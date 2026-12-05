@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Year in the Sky 2027</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<link rel="stylesheet" href="../../stil.css">
+<script src="../../karte.js"></script>
+</head>
+<body>
+<header><h1>Year in the Sky 2027</h1><p>Astronomical events 2027 for amateur astronomers in Kiel, Germany · <a href="../">Deutsch</a> · <a href="../../en/">All years</a></p></header><main>
+<p class="hinweis">The PDFs and map labels are in German for now; English versions will follow.</p>
+<h2>Maps</h2>
+<div class="karte-titel">Annular solar eclipse 6. February 2027</div><div id="k0" class="karte"></div><a href="../dateien/SOFI_20270206.kml">Download KML (Google Earth, GIS)</a><script>karte("k0", "../karten/SOFI_20270206.geojson");</script>
+<div class="karte-titel">Total solar eclipse 2. August 2027</div><div id="k1" class="karte"></div><a href="../dateien/SOFI_20270802.kml">Download KML (Google Earth, GIS)</a><script>karte("k1", "../karten/SOFI_20270802.geojson");</script>
+<div class="karte-titel">Stellar occultations by asteroids (shadow paths near Kiel)</div><div id="k2" class="karte"></div><a href="../dateien/ASTEROIDS_KIELSTW_2027_Bedeckungen.kml">Download KML (Google Earth, GIS)</a><script>karte("k2", "../karten/ASTEROIDS_KIELSTW_2027_Bedeckungen.geojson");</script>
+<h2>Results (PDF)</h2><div class="liste">
+<div class="kachel"><a href="../dateien/ECLIPSE_KIELSTW_2027.pdf">Eclipses</a><p>All solar and lunar eclipses of the year, circumstances from Kiel, maps and sky views.</p></div>
+<div class="kachel"><a href="../dateien/OCCULT_KIELSTW_2027.pdf">Occultations and conjunctions</a><p>Occultations of stars by the Moon and planets, all planetary occultations worldwide, close conjunctions.</p></div>
+<div class="kachel"><a href="../dateien/ASTEROIDS_KIELSTW_2027.pdf">Asteroids</a><p>Visibility of the brightest asteroids and stellar occultations with shadow paths within 300 km of Kiel.</p></div>
+<div class="kachel"><a href="../dateien/COMETS_KIELSTW_2027.pdf">Comets</a><p>Comets brighter than 10 mag with brightness, best altitude per night and finder chart.</p></div>
+<div class="kachel"><a href="../dateien/MOON_KIELSTW_2027.pdf">Moon</a><p>Moon calendar, phases, perigee and apogee, apparent diameter.</p></div>
+<div class="kachel"><a href="../dateien/DARK_KIELSTW_2027.pdf">Dark nights</a><p>Astrophotography darkness: Sun below −18°, Moon below the horizon, dark hours per night.</p></div>
+</div>
+<h2>Visibility of the planets</h2><p class="planeten"><a href="../dateien/MERCURY_2027.pdf">Mercury</a><a href="../dateien/VENUS_2027.pdf">Venus</a><a href="../dateien/MARS_2027.pdf">Mars</a><a href="../dateien/JUPITER_2027.pdf">Jupiter</a><a href="../dateien/SATURN_2027.pdf">Saturn</a><a href="../dateien/URANUS_2027.pdf">Uranus</a><a href="../dateien/NEPTUNE_2027.pdf">Neptune</a><a href="../dateien/PLUTO_2027.pdf">Pluto</a></p>
+</main><footer>Computed with NAIF SPICE (JPL DE442), JPL Horizons, Minor Planet Center, Tycho-2/Hipparcos and star-charter. Map background © OpenStreetMap contributors. No warranty. Standort: Sternwarte (STW) Kiel.</footer>
+</body>
+</html>

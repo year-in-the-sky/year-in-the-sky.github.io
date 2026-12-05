@@ -1,0 +1,16 @@
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;margin:0;color:#1d2330;background:#f7f8fb;line-height:1.5}
+header{background:#101a33;color:#fff;padding:1.6rem 1.2rem}
+header h1{margin:0;font-size:1.8rem}header p{margin:.3rem 0 0;color:#c8d0e4}
+header a{color:#9fc1ff}
+main{max-width:1100px;margin:0 auto;padding:1rem 1.2rem 3rem}
+h2{border-bottom:2px solid #dde2ee;padding-bottom:.2rem;margin-top:2.2rem}
+.karte{height:520px;border:1px solid #ccd;border-radius:6px;margin:.4rem 0 .3rem}
+.karte-titel{font-weight:600;margin-top:1.4rem}
+.liste{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:.8rem}
+.kachel{background:#fff;border:1px solid #dde2ee;border-radius:6px;padding:.8rem 1rem}
+.kachel a{font-weight:600;color:#1747a6;text-decoration:none}.kachel p{margin:.3rem 0 0;font-size:.92rem;color:#444}
+.planeten a{display:inline-block;margin:.2rem .6rem .2rem 0;color:#1747a6}
+footer{font-size:.8rem;color:#666;max-width:1100px;margin:0 auto;padding:0 1.2rem 2rem}
+.lbl{background:rgba(255,255,255,.75);border:none;box-shadow:none;font-size:11px;padding:0 3px;color:#222}
+.lbl:before{display:none}
+.hinweis{background:#fff6db;border:1px solid #ecd9a0;padding:.5rem .8rem;border-radius:6px}

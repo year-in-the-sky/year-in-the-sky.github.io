@@ -9,9 +9,17 @@ function karte(id, url){
     d.ordner.forEach((o, i) => {
       const g = L.geoJSON(o.geojson, {
         style: f => ({color: f.properties.farbe || '#333', weight: f.properties.breite ?? 1.5, stroke: f.properties.breite !== 0,
+                      dashArray: (f.properties.stil || '').includes('weg') ? '6 5' : null,
                       fillColor: f.properties.flaeche || f.properties.farbe, fillOpacity: f.properties.deckkraft || 0}),
         pointToLayer: (f, ll) => {
           const st = f.properties.stil || '';
+          if (st.startsWith('lbl')) {        // reine Beschriftung (z. B. Uhrzeit an einer Linie)
+            const mk = L.circleMarker(ll, {radius: 0, stroke: false, fillOpacity: 0, interactive: false});
+            mk.bindTooltip(f.properties.name, {permanent: true, direction: 'center', className: 'lbl zeit'});
+            mk.zmin = st === 'lbl_f' ? 7 : null;
+            labels.push(mk);
+            return mk;
+          }
           const mk = st.includes('max') || st.includes('best')
             ? L.marker(ll)
             : L.circleMarker(ll, {radius: 3, color: '#222', weight: 1, fillOpacity: .8});
@@ -33,7 +41,7 @@ function karte(id, url){
     });
     m.fitBounds(gesamt || [[20, -30], [65, 40]]);
     const zeige = () => labels.forEach(l => { const t = l.getTooltip(); if (!t) return;
-      if (m.getZoom() >= (d.label_zoom || 5)) l.openTooltip(); else l.closeTooltip(); });
+      if (m.getZoom() >= (l.zmin || d.label_zoom || 5)) l.openTooltip(); else l.closeTooltip(); });
     m.on('zoomend overlayadd', zeige); zeige();
   });
 }

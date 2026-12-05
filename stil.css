@@ -17,4 +17,5 @@ footer a{color:#1747a6}
 .text th{background:#e8ecf4}
 .lbl{background:rgba(255,255,255,.75);border:none;box-shadow:none;font-size:11px;padding:0 3px;color:#222}
 .lbl:before{display:none}
+.lbl.zeit{color:#7a4b00;background:rgba(255,255,255,.6)}
 .hinweis{background:#fff6db;border:1px solid #ecd9a0;padding:.5rem .8rem;border-radius:6px}

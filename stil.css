@@ -11,6 +11,10 @@ h2{border-bottom:2px solid #dde2ee;padding-bottom:.2rem;margin-top:2.2rem}
 .kachel a{font-weight:600;color:#1747a6;text-decoration:none}.kachel p{margin:.3rem 0 0;font-size:.92rem;color:#444}
 .planeten a{display:inline-block;margin:.2rem .6rem .2rem 0;color:#1747a6}
 footer{font-size:.8rem;color:#666;max-width:1100px;margin:0 auto;padding:0 1.2rem 2rem}
+footer a{color:#1747a6}
+.text table{border-collapse:collapse;width:100%;font-size:.9rem;background:#fff}
+.text th,.text td{border:1px solid #dde2ee;padding:.35rem .5rem;text-align:left;vertical-align:top}
+.text th{background:#e8ecf4}
 .lbl{background:rgba(255,255,255,.75);border:none;box-shadow:none;font-size:11px;padding:0 3px;color:#222}
 .lbl:before{display:none}
 .hinweis{background:#fff6db;border:1px solid #ecd9a0;padding:.5rem .8rem;border-radius:6px}

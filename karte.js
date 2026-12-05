@@ -8,7 +8,7 @@ function karte(id, url){
     let gesamt = null;
     d.ordner.forEach((o, i) => {
       const g = L.geoJSON(o.geojson, {
-        style: f => ({color: f.properties.farbe || '#333', weight: f.properties.breite || 1.5,
+        style: f => ({color: f.properties.farbe || '#333', weight: f.properties.breite ?? 1.5, stroke: f.properties.breite !== 0,
                       fillColor: f.properties.flaeche || f.properties.farbe, fillOpacity: f.properties.deckkraft || 0}),
         pointToLayer: (f, ll) => {
           const st = f.properties.stil || '';

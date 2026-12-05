@@ -19,3 +19,6 @@ footer a{color:#1747a6}
 .lbl:before{display:none}
 .lbl.zeit{color:#7a4b00;background:rgba(255,255,255,.6)}
 .hinweis{background:#fff6db;border:1px solid #ecd9a0;padding:.5rem .8rem;border-radius:6px}
+body{position:relative}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(hintergrund.svg) center/cover no-repeat}
+@media(max-width:1300px){body::before{opacity:.55}}

@@ -1,0 +1,9 @@
+{"v": 1,
+ "standard": "kiel",
+ "orte": [
+  {"id": "kiel", "kuerzel": "KIELSTW", "naif": 399800,
+   "name_de": "Kiel", "name_en": "Kiel", "kurz_de": "STW Kiel", "kurz_en": "STW Kiel",
+   "lang_de": "Sternwarte der HAW Kiel", "lang_en": "Observatory of Kiel University of Applied Sciences",
+   "lat": 54.3333, "lon": 10.1803, "hoehe": 20, "tz": "Europe/Berlin",
+   "region_de": "Norddeutschland", "region_en": "Northern Germany", "karte": "europa", "seit": 2026}
+ ]}

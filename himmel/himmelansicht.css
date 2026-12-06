@@ -1,0 +1,50 @@
+/* himmel.css - Aussehen der interaktiven Himmelsansicht (himmel.js) */
+svg.himmel { display: block; width: 100%; height: 100%; touch-action: none; user-select: none; cursor: grab;
+  font-family: "DejaVu Sans", "Segoe UI", system-ui, sans-serif; }
+svg.himmel:active { cursor: grabbing; }
+.himmel .h-netz { stroke: #3a4f7a; stroke-width: 0.7; }
+.himmel .h-horizontlinie { stroke: #7d6a4a; stroke-width: 1; }
+.himmel .h-grenze { stroke: #5d6e92; stroke-width: 0.6; stroke-dasharray: 3 3; }
+.himmel .h-ekliptik { stroke: #b08a3a; stroke-width: 0.8; stroke-dasharray: 6 4; }
+.himmel .h-linie { stroke: #7aa0dc; stroke-width: 1; fill: none; opacity: 0.9; }
+.himmel .h-stern { stroke: none; }
+.himmel .h-bv0 { fill: #cfe0ff; }
+.himmel .h-bv1 { fill: #ffffff; }
+.himmel .h-bv2 { fill: #fff2d6; }
+.himmel .h-bv3 { fill: #ffd8b0; }
+.himmel .h-planet { fill: #ffe8a8; stroke: #0a1022; stroke-width: 1; }
+.himmel .h-sonne { fill: #ffd34d; stroke: #ffb000; stroke-width: 1; }
+.himmel .h-mond-dunkel { fill: #3a3f4c; }
+.himmel .h-mond-hell { fill: #f2f0e6; }
+.himmel .h-objekt { fill: #ff6b5b; stroke: #0a1022; stroke-width: 1; }
+.himmel .h-spur { stroke: #ff6b5b; stroke-width: 1.6; }
+.himmel .h-spurmarke { fill: #0a1022; stroke: #ff6b5b; stroke-width: 1.2; }
+.himmel .h-boden { fill: #1e1a14; stroke: #7d6a4a; stroke-width: 1; }
+.himmel .h-rand { fill: none; stroke: #7d6a4a; stroke-width: 1.5; }
+.himmel .h-dso, .himmel .h-dso-oc, .himmel .h-dso-as { fill: none; stroke: #c59be6; stroke-width: 1; opacity: 0.85; }
+.himmel .h-dso-oc { stroke-dasharray: 3 2; }
+.himmel .h-dso-as { stroke-dasharray: 1 2; }
+.himmel text { pointer-events: none; }
+.himmel .h-koerpertext { fill: #ffe8a8; font-size: 12.5px; font-weight: bold; }
+.himmel .h-objekttext { fill: #ff8a7d; font-size: 12.5px; font-weight: bold; }
+.himmel .h-spurtext { fill: #ff8a7d; font-size: 10.5px; }
+.himmel .h-sterntext { fill: #c9d3e6; font-size: 10.5px; font-style: italic; }
+.himmel .h-bayertext { fill: #9aa7c0; font-size: 10.5px; }
+.himmel .h-bildtext { fill: #a3bbe6; font-size: 11px; letter-spacing: 0.5px; }
+.himmel .h-richtung { fill: #d9c49a; font-size: 13px; font-weight: bold; }
+.himmel .h-netztext { fill: #6d7fa3; font-size: 10px; }
+.himmel .h-dsotext { fill: #c59be6; font-size: 10px; }
+.himmel .h-kopf { fill: #c9d3e6; font-size: 12px; }
+.himmel .h-kopfgrund { fill: rgba(8, 12, 28, 0.72); }
+.himmel-tip { position: absolute; z-index: 5; pointer-events: none; background: rgba(12, 16, 28, 0.93); color: #e6ebf5;
+  border: 1px solid #44557a; border-radius: 4px; padding: 5px 8px; font: 12px/1.4 system-ui, sans-serif; white-space: nowrap; }
+.himmel-steuerung { font: 13px system-ui, sans-serif; display: flex; flex-direction: column; gap: 6px; margin: 8px 0; }
+.himmel-steuerung .zeile { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; }
+.himmel-steuerung input[type=number] { width: 6em; }
+.himmel-steuerung .regler { flex: 1 1 180px; min-width: 140px; }
+.himmel-steuerung .falsch { outline: 2px solid #c0392b; }
+.himmel .h-kopf.h-klein { font-size: 10.5px; }
+/* dunkler Rand um Beschriftungen: auf dem hellen Taghimmel lesbar, nachts unsichtbar */
+.himmel .h-bildtext, .himmel .h-dsotext, .himmel .h-sterntext, .himmel .h-bayertext, .himmel .h-koerpertext,
+.himmel .h-objekttext, .himmel .h-spurtext, .himmel .h-netztext, .himmel .h-richtung {
+  paint-order: stroke; stroke: rgba(8, 12, 28, 0.6); stroke-width: 2.5px; stroke-linejoin: round; }

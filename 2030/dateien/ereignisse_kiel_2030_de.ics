@@ -1,0 +1,213 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Year in the Sky//2030//DE
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Himmel über Kiel 2030
+BEGIN:VEVENT
+UID:met-qua-kiel-2030@year-in-the-sky.github.io
+DTSTAMP:20261206T153652Z
+DTSTART:20300103T214952Z
+DTEND:20300103T221952Z
+SUMMARY:Quadrantiden: Maximum
+DESCRIPTION:Zenitstundenrate 80\; bei 68° Radiantenhöhe unter dunklem Himmel höchstens etwa 74 je Stunde. Mond 0 % beleuchtet.
+URL:https://year-in-the-sky.github.io/2030/#e-met-qua
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-merkur-beste-1-kiel-2030@year-in-the-sky.github.io
+DTSTAMP:20261206T153652Z
+DTSTART:20300113T120000Z
+DTEND:20300113T123000Z
+SUMMARY:Merkur am besten zu sehen
+DESCRIPTION:Beste Nacht der Sichtbarkeitsperiode: 1 h 39 min über dem Horizont bei Dunkelheit.
+URL:https://year-in-the-sky.github.io/2030/#e-pla-merkur-beste-1
+END:VEVENT
+BEGIN:VEVENT
+UID:bed-mond-uranus-1-kiel-2030@year-in-the-sky.github.io
+DTSTAMP:20261206T153652Z
+DTSTART:20300116T031704Z
+DTEND:20300116T035759Z
+SUMMARY:Mond bedeckt Uranus
+DESCRIPTION:Der Planet verschwindet am dunklen Rand hinter dem Mond.
+URL:https://year-in-the-sky.github.io/2030/#e-bed-mond-uranus-1
+END:VEVENT
+BEGIN:VEVENT
+UID:klp-602-tyc-2914-244-1-kiel-2030@year-in-the-sky.github.io
+DTSTAMP:20261206T153652Z
+DTSTART:20300131T034633Z
+DTEND:20300131T041633Z
+SUMMARY:602 Marianna bedeckt TYC 2914-244-1 (10\,3 mag)
+DESCRIPTION:Kiel liegt im vorhergesagten Schattenpfad\, bis 12\,8 s. Kandidat: der Pfad ist auf ±100 km unsicher.
+URL:https://year-in-the-sky.github.io/2030/#e-klp-602-tyc-2914-244-1
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-venus-beste-1-kiel-2030@year-in-the-sky.github.io
+DTSTAMP:20261206T153652Z
+DTSTART:20300206T120000Z
+DTEND:20300206T123000Z
+SUMMARY:Venus am besten zu sehen
+DESCRIPTION:Beste Nacht der Sichtbarkeitsperiode: 2 h 27 min über dem Horizont bei Dunkelheit.
+URL:https://year-in-the-sky.github.io/2030/#e-pla-venus-beste-1
+END:VEVENT
+BEGIN:VEVENT
+UID:bed-mond-uranus-2-kiel-2030@year-in-the-sky.github.io
+DTSTAMP:20261206T153652Z
+DTSTART:20300311T182157Z
+DTEND:20300311T194033Z
+SUMMARY:Mond bedeckt Uranus
+DESCRIPTION:Der Planet verschwindet am dunklen Rand hinter dem Mond.
+URL:https://year-in-the-sky.github.io/2030/#e-bed-mond-uranus-2
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-merkur-beste-2-kiel-2030@year-in-the-sky.github.io
+DTSTAMP:20261206T153652Z
+DTSTART:20300404T120000Z
+DTEND:20300404T123000Z
+SUMMARY:Merkur am besten zu sehen
+DESCRIPTION:Beste Nacht der Sichtbarkeitsperiode: 2 h 05 min über dem Horizont bei Dunkelheit.
+URL:https://year-in-the-sky.github.io/2030/#e-pla-merkur-beste-2
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-jupiter-opp-kiel-2030@year-in-the-sky.github.io
+DTSTAMP:20261206T153652Z
+DTSTART:20300513T000000Z
+DTEND:20300513T003000Z
+SUMMARY:Jupiter in Opposition (−2\,5 mag)
+DESCRIPTION:Jupiter steht der Sonne gegenüber\, ist die ganze Nacht zu sehen und am hellsten.
+URL:https://year-in-the-sky.github.io/2030/#e-pla-jupiter-opp
+END:VEVENT
+BEGIN:VEVENT
+UID:mond-vollmond-05-17-kiel-2030@year-in-the-sky.github.io
+DTSTAMP:20261206T153652Z
+DTSTART:20300517T113600Z
+DTEND:20300517T120600Z
+SUMMARY:Vollmond (größter des Jahres)
+DESCRIPTION:
+URL:https://year-in-the-sky.github.io/2030/#e-mond-vollmond-05-17
+END:VEVENT
+BEGIN:VEVENT
+UID:sofi-20300601-kiel-2030@year-in-the-sky.github.io
+DTSTAMP:20261206T153652Z
+DTSTART:20300601T042501Z
+DTEND:20300601T063025Z
+SUMMARY:Ringförmige Sonnenfinsternis\, in Kiel partiell
+DESCRIPTION:In Kiel bedeckt der Mond bis zu 62 % des Sonnendurchmessers. Nur mit zertifiziertem Sonnenfilter beobachten.
+URL:https://year-in-the-sky.github.io/2030/#e-sofi-20300601
+END:VEVENT
+BEGIN:VEVENT
+UID:mofi-20300615-kiel-2030@year-in-the-sky.github.io
+DTSTAMP:20261206T153652Z
+DTSTART:20300615T161229Z
+DTEND:20300615T205419Z
+SUMMARY:Partielle Mondfinsternis
+DESCRIPTION:Größe 0\,51\; mit bloßem Auge zu sehen. Zum Maximum steht der Mond noch unter dem Horizont.
+URL:https://year-in-the-sky.github.io/2030/#e-mofi-20300615
+END:VEVENT
+BEGIN:VEVENT
+UID:beg-venus-saturn-1-kiel-2030@year-in-the-sky.github.io
+DTSTAMP:20261206T153652Z
+DTSTART:20300625T015946Z
+DTEND:20300625T022946Z
+SUMMARY:Venus nahe Saturn
+DESCRIPTION:Kleinster sichtbarer Abstand 0\,3°.
+URL:https://year-in-the-sky.github.io/2030/#e-beg-venus-saturn-1
+END:VEVENT
+BEGIN:VEVENT
+UID:klp-1021-tyc-6268-2142-1-kiel-2030@year-in-the-sky.github.io
+DTSTAMP:20261206T153652Z
+DTSTART:20300719T215424Z
+DTEND:20300719T222424Z
+SUMMARY:1021 Flammario bedeckt TYC 6268-2142-1 (11\,3 mag)
+DESCRIPTION:Kiel liegt im vorhergesagten Schattenpfad\, bis 7\,4 s. Kandidat: der Pfad ist auf ±100 km unsicher.
+URL:https://year-in-the-sky.github.io/2030/#e-klp-1021-tyc-6268-2142-1
+END:VEVENT
+BEGIN:VEVENT
+UID:met-per-kiel-2030@year-in-the-sky.github.io
+DTSTAMP:20261206T153652Z
+DTSTART:20300813T022349Z
+DTEND:20300813T025349Z
+SUMMARY:Perseiden: Maximum
+DESCRIPTION:Zenitstundenrate 110\; bei 56° Radiantenhöhe unter dunklem Himmel höchstens etwa 91 je Stunde. Mond 99 % beleuchtet.
+URL:https://year-in-the-sky.github.io/2030/#e-met-per
+END:VEVENT
+BEGIN:VEVENT
+UID:beg-mond-saturn-3-kiel-2030@year-in-the-sky.github.io
+DTSTAMP:20261206T153652Z
+DTSTART:20300918T044208Z
+DTEND:20300918T051208Z
+SUMMARY:Mond nahe Saturn
+DESCRIPTION:Kleinster sichtbarer Abstand 2\,3°.
+URL:https://year-in-the-sky.github.io/2030/#e-beg-mond-saturn-3
+END:VEVENT
+BEGIN:VEVENT
+UID:klp-114-tyc-1301-915-1-kiel-2030@year-in-the-sky.github.io
+DTSTAMP:20261206T153652Z
+DTSTART:20300926T230747Z
+DTEND:20300926T233747Z
+SUMMARY:114 Kassandra bedeckt TYC 1301-915-1 (10\,6 mag)
+DESCRIPTION:Kiel liegt im vorhergesagten Schattenpfad\, bis 6\,6 s. Kandidat: der Pfad ist auf ±100 km unsicher.
+URL:https://year-in-the-sky.github.io/2030/#e-klp-114-tyc-1301-915-1
+END:VEVENT
+BEGIN:VEVENT
+UID:bed-mond-tianguan-zeta-tau-1-kiel-2030@year-in-the-sky.github.io
+DTSTAMP:20261206T153652Z
+DTSTART:20301016T225029Z
+DTEND:20301016T235434Z
+SUMMARY:Mond bedeckt Tianguan ζ Tau (3\,0 mag)
+DESCRIPTION:Der Stern verschwindet am hellen Rand hinter dem Mond.
+URL:https://year-in-the-sky.github.io/2030/#e-bed-mond-tianguan-zeta-tau-1
+END:VEVENT
+BEGIN:VEVENT
+UID:met-ori-kiel-2030@year-in-the-sky.github.io
+DTSTAMP:20261206T153652Z
+DTSTART:20301021T184405Z
+DTEND:20301021T191405Z
+SUMMARY:Orioniden: Maximum
+DESCRIPTION:Zenitstundenrate 20\; bei 52° Radiantenhöhe unter dunklem Himmel höchstens etwa 16 je Stunde. Mond 28 % beleuchtet.
+URL:https://year-in-the-sky.github.io/2030/#e-met-ori
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-saturn-opp-kiel-2030@year-in-the-sky.github.io
+DTSTAMP:20261206T153652Z
+DTSTART:20301128T000000Z
+DTEND:20301128T003000Z
+SUMMARY:Saturn in Opposition (−0\,5 mag)
+DESCRIPTION:Saturn steht der Sonne gegenüber\, ist die ganze Nacht zu sehen und am hellsten.
+URL:https://year-in-the-sky.github.io/2030/#e-pla-saturn-opp
+END:VEVENT
+BEGIN:VEVENT
+UID:beg-mond-saturn-6-kiel-2030@year-in-the-sky.github.io
+DTSTAMP:20261206T153652Z
+DTSTART:20301208T185112Z
+DTEND:20301208T192112Z
+SUMMARY:Mond nahe Saturn
+DESCRIPTION:Kleinster sichtbarer Abstand 1\,7°.
+URL:https://year-in-the-sky.github.io/2030/#e-beg-mond-saturn-6
+END:VEVENT
+BEGIN:VEVENT
+UID:mofi-20301209-kiel-2030@year-in-the-sky.github.io
+DTSTAMP:20261206T153652Z
+DTSTART:20301209T200530Z
+DTEND:20301210T004953Z
+SUMMARY:Halbschatten-Mondfinsternis
+DESCRIPTION:Nur eine leichte Abdunklung des Mondrands\, mit bloßem Auge gut erkennbar.
+URL:https://year-in-the-sky.github.io/2030/#e-mofi-20301209
+END:VEVENT
+BEGIN:VEVENT
+UID:met-gem-kiel-2030@year-in-the-sky.github.io
+DTSTAMP:20261206T153652Z
+DTSTART:20301214T140015Z
+DTEND:20301214T143015Z
+SUMMARY:Geminiden: Maximum
+DESCRIPTION:Zenitstundenrate 150\; bei 69° Radiantenhöhe unter dunklem Himmel höchstens etwa 140 je Stunde. Mond 80 % beleuchtet.
+URL:https://year-in-the-sky.github.io/2030/#e-met-gem
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-merkur-beste-3-kiel-2030@year-in-the-sky.github.io
+DTSTAMP:20261206T153652Z
+DTSTART:20301229T120000Z
+DTEND:20301229T123000Z
+SUMMARY:Merkur am besten zu sehen
+DESCRIPTION:Beste Nacht der Sichtbarkeitsperiode: 1 h 56 min über dem Horizont bei Dunkelheit.
+URL:https://year-in-the-sky.github.io/2030/#e-pla-merkur-beste-3
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,204 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Year in the Sky//2028//DE
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Himmel über Kiel 2028
+BEGIN:VEVENT
+UID:met-qua-kiel-2028@year-in-the-sky.github.io
+DTSTAMP:20261206T153649Z
+DTSTART:20280104T093114Z
+DTEND:20280104T100114Z
+SUMMARY:Quadrantiden: Maximum
+DESCRIPTION:Zenitstundenrate 80\; bei 67° Radiantenhöhe unter dunklem Himmel höchstens etwa 74 je Stunde. Mond 48 % beleuchtet.
+URL:https://year-in-the-sky.github.io/2028/#e-met-qua
+END:VEVENT
+BEGIN:VEVENT
+UID:mofi-20280112-kiel-2028@year-in-the-sky.github.io
+DTSTAMP:20261206T153649Z
+DTSTART:20280112T020541Z
+DTEND:20280112T062030Z
+SUMMARY:Partielle Mondfinsternis
+DESCRIPTION:Größe 0\,07\; mit bloßem Auge zu sehen.
+URL:https://year-in-the-sky.github.io/2028/#e-mofi-20280112
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-merkur-beste-1-kiel-2028@year-in-the-sky.github.io
+DTSTAMP:20261206T153649Z
+DTSTART:20280119T120000Z
+DTEND:20280119T123000Z
+SUMMARY:Merkur am besten zu sehen
+DESCRIPTION:Beste Nacht der Sichtbarkeitsperiode: 1 h 49 min über dem Horizont bei Dunkelheit.
+URL:https://year-in-the-sky.github.io/2028/#e-pla-merkur-beste-1
+END:VEVENT
+BEGIN:VEVENT
+UID:sofi-20280126-kiel-2028@year-in-the-sky.github.io
+DTSTAMP:20261206T153649Z
+DTSTART:20280126T153758Z
+DTEND:20280126T175030Z
+SUMMARY:Ringförmige Sonnenfinsternis\, in Kiel partiell
+DESCRIPTION:In Kiel bedeckt der Mond bis zu 68 % des Sonnendurchmessers. Nur mit zertifiziertem Sonnenfilter beobachten.
+URL:https://year-in-the-sky.github.io/2028/#e-sofi-20280126
+END:VEVENT
+BEGIN:VEVENT
+UID:klp-4-hell-kiel-2028@year-in-the-sky.github.io
+DTSTAMP:20261206T153649Z
+DTSTART:20280130T234000Z
+DTEND:20280131T001000Z
+SUMMARY:Kleinplanet 4 Vesta am hellsten (6\,3 mag)
+DESCRIPTION:Hellste Nacht des Jahres.
+URL:https://year-in-the-sky.github.io/2028/#e-klp-4-hell
+END:VEVENT
+BEGIN:VEVENT
+UID:mond-vollmond-02-10-kiel-2028@year-in-the-sky.github.io
+DTSTAMP:20261206T153649Z
+DTSTART:20280210T144800Z
+DTEND:20280210T151800Z
+SUMMARY:Vollmond (größter des Jahres)
+DESCRIPTION:
+URL:https://year-in-the-sky.github.io/2028/#e-mond-vollmond-02-10
+END:VEVENT
+BEGIN:VEVENT
+UID:beg-venus-neptun-1-kiel-2028@year-in-the-sky.github.io
+DTSTAMP:20261206T153649Z
+DTSTART:20280211T164220Z
+DTEND:20280211T171220Z
+SUMMARY:Venus nahe Neptun
+DESCRIPTION:Kleinster sichtbarer Abstand 1\,2°.
+URL:https://year-in-the-sky.github.io/2028/#e-beg-venus-neptun-1
+END:VEVENT
+BEGIN:VEVENT
+UID:klp-78-tyc-2390-723-1-kiel-2028@year-in-the-sky.github.io
+DTSTAMP:20261206T153649Z
+DTSTART:20280301T233535Z
+DTEND:20280302T000535Z
+SUMMARY:78 Diana bedeckt TYC 2390-723-1 (11\,2 mag)
+DESCRIPTION:Kiel liegt im vorhergesagten Schattenpfad\, bis 7\,2 s. Kandidat: der Pfad ist auf ±100 km unsicher.
+URL:https://year-in-the-sky.github.io/2028/#e-klp-78-tyc-2390-723-1
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-jupiter-opp-kiel-2028@year-in-the-sky.github.io
+DTSTAMP:20261206T153649Z
+DTSTART:20280313T000000Z
+DTEND:20280313T003000Z
+SUMMARY:Jupiter in Opposition (−2\,5 mag)
+DESCRIPTION:Jupiter steht der Sonne gegenüber\, ist die ganze Nacht zu sehen und am hellsten.
+URL:https://year-in-the-sky.github.io/2028/#e-pla-jupiter-opp
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-venus-beste-1-kiel-2028@year-in-the-sky.github.io
+DTSTAMP:20261206T153649Z
+DTSTART:20280403T120000Z
+DTEND:20280403T123000Z
+SUMMARY:Venus am besten zu sehen
+DESCRIPTION:Beste Nacht der Sichtbarkeitsperiode: 4 h 55 min über dem Horizont bei Dunkelheit.
+URL:https://year-in-the-sky.github.io/2028/#e-pla-venus-beste-1
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-merkur-beste-2-kiel-2028@year-in-the-sky.github.io
+DTSTAMP:20261206T153649Z
+DTSTART:20280508T120000Z
+DTEND:20280508T123000Z
+SUMMARY:Merkur am besten zu sehen (Abendhimmel)
+DESCRIPTION:Beste Nacht der Sichtbarkeitsperiode: 2 h 21 min über dem Horizont bei Dunkelheit.
+URL:https://year-in-the-sky.github.io/2028/#e-pla-merkur-beste-2
+END:VEVENT
+BEGIN:VEVENT
+UID:kom-22p-kopff-hell-kiel-2028@year-in-the-sky.github.io
+DTSTAMP:20261206T153649Z
+DTSTART:20280701T000000Z
+DTEND:20280701T003000Z
+SUMMARY:Komet 22P/Kopff am hellsten (4\,0 mag)
+DESCRIPTION:Vorausrechnung mit heutigen Bahnelementen\; Kometenhelligkeiten sind unsicher.
+URL:https://year-in-the-sky.github.io/2028/#e-kom-22p-kopff-hell
+END:VEVENT
+BEGIN:VEVENT
+UID:mofi-20280706-kiel-2028@year-in-the-sky.github.io
+DTSTAMP:20261206T153649Z
+DTSTART:20280706T154224Z
+DTEND:20280706T205712Z
+SUMMARY:Partielle Mondfinsternis
+DESCRIPTION:Größe 0\,40\; mit bloßem Auge zu sehen. Zum Maximum steht der Mond noch unter dem Horizont.
+URL:https://year-in-the-sky.github.io/2028/#e-mofi-20280706
+END:VEVENT
+BEGIN:VEVENT
+UID:met-per-kiel-2028@year-in-the-sky.github.io
+DTSTAMP:20261206T153649Z
+DTSTART:20280812T140550Z
+DTEND:20280812T143550Z
+SUMMARY:Perseiden: Maximum
+DESCRIPTION:Zenitstundenrate 110\; bei 57° Radiantenhöhe unter dunklem Himmel höchstens etwa 93 je Stunde. Mond 56 % beleuchtet.
+URL:https://year-in-the-sky.github.io/2028/#e-met-per
+END:VEVENT
+BEGIN:VEVENT
+UID:beg-venus-regulus-alpha-leo-1-kiel-2028@year-in-the-sky.github.io
+DTSTAMP:20261206T153649Z
+DTSTART:20281002T050430Z
+DTEND:20281002T053430Z
+SUMMARY:Venus nahe Regulus α Leo
+DESCRIPTION:Kleinster sichtbarer Abstand 0\,5°.
+URL:https://year-in-the-sky.github.io/2028/#e-beg-venus-regulus-alpha-leo-1
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-merkur-beste-4-kiel-2028@year-in-the-sky.github.io
+DTSTAMP:20261206T153649Z
+DTSTART:20281017T120000Z
+DTEND:20281017T123000Z
+SUMMARY:Merkur am besten zu sehen (Morgenhimmel)
+DESCRIPTION:Beste Nacht der Sichtbarkeitsperiode: 1 h 54 min über dem Horizont bei Dunkelheit.
+URL:https://year-in-the-sky.github.io/2028/#e-pla-merkur-beste-4
+END:VEVENT
+BEGIN:VEVENT
+UID:met-ori-kiel-2028@year-in-the-sky.github.io
+DTSTAMP:20261206T153649Z
+DTSTART:20281021T062548Z
+DTEND:20281021T065548Z
+SUMMARY:Orioniden: Maximum
+DESCRIPTION:Zenitstundenrate 20\; bei 52° Radiantenhöhe unter dunklem Himmel höchstens etwa 16 je Stunde. Mond 11 % beleuchtet.
+URL:https://year-in-the-sky.github.io/2028/#e-met-ori
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-saturn-opp-kiel-2028@year-in-the-sky.github.io
+DTSTAMP:20261206T153649Z
+DTSTART:20281031T000000Z
+DTEND:20281031T003000Z
+SUMMARY:Saturn in Opposition (−0\,1 mag)
+DESCRIPTION:Saturn steht der Sonne gegenüber\, ist die ganze Nacht zu sehen und am hellsten.
+URL:https://year-in-the-sky.github.io/2028/#e-pla-saturn-opp
+END:VEVENT
+BEGIN:VEVENT
+UID:kom-c-2026-c1-tsuchinshan-hell-kiel-2028@year-in-the-sky.github.io
+DTSTAMP:20261206T153649Z
+DTSTART:20281212T164000Z
+DTEND:20281212T171000Z
+SUMMARY:Komet C/2026 C1 (Tsuchinshan) am hellsten (6\,2 mag)
+DESCRIPTION:Vorausrechnung mit heutigen Bahnelementen\; Kometenhelligkeiten sind unsicher.
+URL:https://year-in-the-sky.github.io/2028/#e-kom-c-2026-c1-tsuchinshan-hell
+END:VEVENT
+BEGIN:VEVENT
+UID:met-gem-kiel-2028@year-in-the-sky.github.io
+DTSTAMP:20261206T153649Z
+DTSTART:20281214T014141Z
+DTEND:20281214T021141Z
+SUMMARY:Geminiden: Maximum
+DESCRIPTION:Zenitstundenrate 150\; bei 69° Radiantenhöhe unter dunklem Himmel höchstens etwa 140 je Stunde. Mond 6 % beleuchtet.
+URL:https://year-in-the-sky.github.io/2028/#e-met-gem
+END:VEVENT
+BEGIN:VEVENT
+UID:klp-654-tyc-1138-47-1-kiel-2028@year-in-the-sky.github.io
+DTSTAMP:20261206T153649Z
+DTSTART:20281224T200146Z
+DTEND:20281224T203146Z
+SUMMARY:654 Zelinda bedeckt TYC 1138-47-1 (10\,6 mag)
+DESCRIPTION:Kiel liegt im vorhergesagten Schattenpfad\, bis 6\,0 s. Kandidat: der Pfad ist auf ±100 km unsicher.
+URL:https://year-in-the-sky.github.io/2028/#e-klp-654-tyc-1138-47-1
+END:VEVENT
+BEGIN:VEVENT
+UID:mofi-20281231-kiel-2028@year-in-the-sky.github.io
+DTSTAMP:20261206T153649Z
+DTSTART:20281231T140210Z
+DTEND:20281231T194156Z
+SUMMARY:Totale Mondfinsternis
+DESCRIPTION:Größe 1\,25\; mit bloßem Auge zu sehen.
+URL:https://year-in-the-sky.github.io/2028/#e-mofi-20281231
+END:VEVENT
+END:VCALENDAR

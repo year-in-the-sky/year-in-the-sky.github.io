@@ -1,0 +1,321 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Year in the Sky//2037//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Sky over Kiel 2037
+BEGIN:VEVENT
+UID:met-qua-kiel-2037@year-in-the-sky.github.io
+DTSTAMP:20261206T153705Z
+DTSTART:20370103T165506Z
+DTEND:20370103T172506Z
+SUMMARY:Quadrantids: maximum
+DESCRIPTION:Zenithal hourly rate 80\; with the radiant 68° high under a dark sky at most about 74 per hour. Moon 96 % illuminated.
+URL:https://year-in-the-sky.github.io/2037/en/#e-met-qua
+END:VEVENT
+BEGIN:VEVENT
+UID:bed-jupiter-tyc-1294-631-1-1-kiel-2037@year-in-the-sky.github.io
+DTSTAMP:20261206T153705Z
+DTSTART:20370103T190039Z
+DTEND:20370103T214710Z
+SUMMARY:Jupiter occults TYC 1294-631-1 (8.5 mag)
+DESCRIPTION:The star disappears behind Jupiter.
+URL:https://year-in-the-sky.github.io/2037/en/#e-bed-jupiter-tyc-1294-631-1-1
+END:VEVENT
+BEGIN:VEVENT
+UID:beg-mond-regulus-alpha-leo-1-kiel-2037@year-in-the-sky.github.io
+DTSTAMP:20261206T153705Z
+DTSTART:20370105T071024Z
+DTEND:20370105T074024Z
+SUMMARY:Moon near Regulus α Leo
+DESCRIPTION:Closest visible separation 1.5°.
+URL:https://year-in-the-sky.github.io/2037/en/#e-beg-mond-regulus-alpha-leo-1
+END:VEVENT
+BEGIN:VEVENT
+UID:beg-mond-saturn-1-kiel-2037@year-in-the-sky.github.io
+DTSTAMP:20261206T153705Z
+DTSTART:20370105T071114Z
+DTEND:20370105T074114Z
+SUMMARY:Moon near Saturn
+DESCRIPTION:Closest visible separation 3.5°.
+URL:https://year-in-the-sky.github.io/2037/en/#e-beg-mond-saturn-1
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-merkur-beste-1-kiel-2037@year-in-the-sky.github.io
+DTSTAMP:20261206T153705Z
+DTSTART:20370107T120000Z
+DTEND:20370107T123000Z
+SUMMARY:Mercury best seen (morning sky)
+DESCRIPTION:Best night of the apparition: 1 h 46 min above the horizon in darkness.
+URL:https://year-in-the-sky.github.io/2037/en/#e-pla-merkur-beste-1
+END:VEVENT
+BEGIN:VEVENT
+UID:sofi-20370116-kiel-2037@year-in-the-sky.github.io
+DTSTAMP:20261206T153705Z
+DTSTART:20370116T080142Z
+DTEND:20370116T105035Z
+SUMMARY:Partial solar eclipse
+DESCRIPTION:From Kiel the Moon covers up to 64 % of the Sun's diameter. Observe only with a certified solar filter.
+URL:https://year-in-the-sky.github.io/2037/en/#e-sofi-20370116
+END:VEVENT
+BEGIN:VEVENT
+UID:mofi-20370131-kiel-2037@year-in-the-sky.github.io
+DTSTAMP:20261206T153705Z
+DTSTART:20370131T112246Z
+DTEND:20370131T163811Z
+SUMMARY:Total lunar eclipse
+DESCRIPTION:Magnitude 1.22\; visible to the naked eye. At maximum the Moon is still below the horizon.
+URL:https://year-in-the-sky.github.io/2037/en/#e-mofi-20370131
+END:VEVENT
+BEGIN:VEVENT
+UID:bed-mond-saturn-1-kiel-2037@year-in-the-sky.github.io
+DTSTAMP:20261206T153705Z
+DTSTART:20370201T180005Z
+DTEND:20370201T184307Z
+SUMMARY:Moon occults Saturn
+DESCRIPTION:The planet disappears at the bright limb behind the Moon.
+URL:https://year-in-the-sky.github.io/2037/en/#e-bed-mond-saturn-1
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-saturn-opp-kiel-2037@year-in-the-sky.github.io
+DTSTAMP:20261206T153705Z
+DTSTART:20370218T000000Z
+DTEND:20370218T003000Z
+SUMMARY:Saturn at opposition (0.1 mag)
+DESCRIPTION:Saturn is opposite the Sun\, visible all night and at its brightest.
+URL:https://year-in-the-sky.github.io/2037/en/#e-pla-saturn-opp
+END:VEVENT
+BEGIN:VEVENT
+UID:beg-mond-aldebaran-alpha-tau-1-kiel-2037@year-in-the-sky.github.io
+DTSTAMP:20261206T153705Z
+DTSTART:20370223T170242Z
+DTEND:20370223T173242Z
+SUMMARY:Moon near Aldebaran α Tau
+DESCRIPTION:Closest visible separation 0.6°.
+URL:https://year-in-the-sky.github.io/2037/en/#e-beg-mond-aldebaran-alpha-tau-1
+END:VEVENT
+BEGIN:VEVENT
+UID:beg-mond-saturn-2-kiel-2037@year-in-the-sky.github.io
+DTSTAMP:20261206T153705Z
+DTSTART:20370301T041138Z
+DTEND:20370301T044138Z
+SUMMARY:Moon near Saturn
+DESCRIPTION:Closest visible separation 0.7°.
+URL:https://year-in-the-sky.github.io/2037/en/#e-beg-mond-saturn-2
+END:VEVENT
+BEGIN:VEVENT
+UID:mond-vollmond-03-02-kiel-2037@year-in-the-sky.github.io
+DTSTAMP:20261206T153705Z
+DTSTART:20370302T000500Z
+DTEND:20370302T003500Z
+SUMMARY:Full Moon (largest of the year)
+DESCRIPTION:
+URL:https://year-in-the-sky.github.io/2037/en/#e-mond-vollmond-03-02
+END:VEVENT
+BEGIN:VEVENT
+UID:bed-jupiter-hip-23561-1-kiel-2037@year-in-the-sky.github.io
+DTSTAMP:20261206T153705Z
+DTSTART:20370310T200938Z
+DTEND:20370310T225709Z
+SUMMARY:Jupiter occults HIP 23561 (8.8 mag)
+DESCRIPTION:The star disappears behind Jupiter.
+URL:https://year-in-the-sky.github.io/2037/en/#e-bed-jupiter-hip-23561-1
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-merkur-beste-2-kiel-2037@year-in-the-sky.github.io
+DTSTAMP:20261206T153705Z
+DTSTART:20370328T120000Z
+DTEND:20370328T123000Z
+SUMMARY:Mercury best seen
+DESCRIPTION:Best night of the apparition: 2 h 01 min above the horizon in darkness.
+URL:https://year-in-the-sky.github.io/2037/en/#e-pla-merkur-beste-2
+END:VEVENT
+BEGIN:VEVENT
+UID:beg-mond-regulus-alpha-leo-4-kiel-2037@year-in-the-sky.github.io
+DTSTAMP:20261206T153705Z
+DTSTART:20370328T181227Z
+DTEND:20370328T184227Z
+SUMMARY:Moon near Regulus α Leo
+DESCRIPTION:Closest visible separation 1.8°.
+URL:https://year-in-the-sky.github.io/2037/en/#e-beg-mond-regulus-alpha-leo-4
+END:VEVENT
+BEGIN:VEVENT
+UID:klp-69-tyc-5670-378-1-kiel-2037@year-in-the-sky.github.io
+DTSTAMP:20261206T153705Z
+DTSTART:20370405T020045Z
+DTEND:20370405T023045Z
+SUMMARY:69 Hesperia occults TYC 5670-378-1 (10.3 mag)
+DESCRIPTION:Kiel lies in the predicted shadow path\, up to 21.8 s. Candidate: the path is uncertain by ±100 km.
+URL:https://year-in-the-sky.github.io/2037/en/#e-klp-69-tyc-5670-378-1
+END:VEVENT
+BEGIN:VEVENT
+UID:beg-mars-neptun-1-kiel-2037@year-in-the-sky.github.io
+DTSTAMP:20261206T153705Z
+DTSTART:20370716T023831Z
+DTEND:20370716T030831Z
+SUMMARY:Mars near Neptune
+DESCRIPTION:Closest visible separation 0.7°.
+URL:https://year-in-the-sky.github.io/2037/en/#e-beg-mars-neptun-1
+END:VEVENT
+BEGIN:VEVENT
+UID:beg-venus-saturn-1-kiel-2037@year-in-the-sky.github.io
+DTSTAMP:20261206T153705Z
+DTSTART:20370722T195816Z
+DTEND:20370722T202816Z
+SUMMARY:Venus near Saturn
+DESCRIPTION:Closest visible separation 0.5°.
+URL:https://year-in-the-sky.github.io/2037/en/#e-beg-venus-saturn-1
+END:VEVENT
+BEGIN:VEVENT
+UID:mofi-20370727-kiel-2037@year-in-the-sky.github.io
+DTSTAMP:20261206T153705Z
+DTSTART:20370727T011623Z
+DTEND:20370727T070108Z
+SUMMARY:Partial lunar eclipse
+DESCRIPTION:Magnitude 0.82\; visible to the naked eye. At maximum the Moon is still below the horizon.
+URL:https://year-in-the-sky.github.io/2037/en/#e-mofi-20370727
+END:VEVENT
+BEGIN:VEVENT
+UID:beg-mond-jupiter-1-kiel-2037@year-in-the-sky.github.io
+DTSTAMP:20261206T153705Z
+DTSTART:20370809T031842Z
+DTEND:20370809T034842Z
+SUMMARY:Moon near Jupiter
+DESCRIPTION:Closest visible separation 2.1°.
+URL:https://year-in-the-sky.github.io/2037/en/#e-beg-mond-jupiter-1
+END:VEVENT
+BEGIN:VEVENT
+UID:met-per-kiel-2037@year-in-the-sky.github.io
+DTSTAMP:20261206T153705Z
+DTSTART:20370812T212646Z
+DTEND:20370812T215646Z
+SUMMARY:Perseids: maximum
+DESCRIPTION:Zenithal hourly rate 110\; with the radiant 55° high under a dark sky at most about 91 per hour. Moon 3 % illuminated.
+URL:https://year-in-the-sky.github.io/2037/en/#e-met-per
+END:VEVENT
+BEGIN:VEVENT
+UID:beg-jupiter-uranus-1-kiel-2037@year-in-the-sky.github.io
+DTSTAMP:20261206T153705Z
+DTSTART:20370908T041508Z
+DTEND:20370908T044508Z
+SUMMARY:Jupiter near Uranus
+DESCRIPTION:Closest visible separation 0.4°.
+URL:https://year-in-the-sky.github.io/2037/en/#e-beg-jupiter-uranus-1
+END:VEVENT
+BEGIN:VEVENT
+UID:beg-merkur-saturn-1-kiel-2037@year-in-the-sky.github.io
+DTSTAMP:20261206T153705Z
+DTSTART:20370916T041022Z
+DTEND:20370916T044022Z
+SUMMARY:Mercury near Saturn
+DESCRIPTION:Closest visible separation 0.4°.
+URL:https://year-in-the-sky.github.io/2037/en/#e-beg-merkur-saturn-1
+END:VEVENT
+BEGIN:VEVENT
+UID:beg-mond-aldebaran-alpha-tau-5-kiel-2037@year-in-the-sky.github.io
+DTSTAMP:20261206T153705Z
+DTSTART:20370930T033200Z
+DTEND:20370930T040200Z
+SUMMARY:Moon near Aldebaran α Tau
+DESCRIPTION:Closest visible separation 1.3°.
+URL:https://year-in-the-sky.github.io/2037/en/#e-beg-mond-aldebaran-alpha-tau-5
+END:VEVENT
+BEGIN:VEVENT
+UID:klp-4-hell-kiel-2037@year-in-the-sky.github.io
+DTSTAMP:20261206T153705Z
+DTSTART:20371023T234000Z
+DTEND:20371024T001000Z
+SUMMARY:Asteroid 4 Vesta at its brightest (6.5 mag)
+DESCRIPTION:Brightest night of the year.
+URL:https://year-in-the-sky.github.io/2037/en/#e-klp-4-hell
+END:VEVENT
+BEGIN:VEVENT
+UID:beg-mond-aldebaran-alpha-tau-6-kiel-2037@year-in-the-sky.github.io
+DTSTAMP:20261206T153705Z
+DTSTART:20371027T054649Z
+DTEND:20371027T061649Z
+SUMMARY:Moon near Aldebaran α Tau
+DESCRIPTION:Closest visible separation 2.8°.
+URL:https://year-in-the-sky.github.io/2037/en/#e-beg-mond-aldebaran-alpha-tau-6
+END:VEVENT
+BEGIN:VEVENT
+UID:bed-mond-jupiter-1-kiel-2037@year-in-the-sky.github.io
+DTSTAMP:20261206T153705Z
+DTSTART:20371031T032720Z
+DTEND:20371031T043719Z
+SUMMARY:Moon occults Jupiter
+DESCRIPTION:The planet disappears at the bright limb behind the Moon.
+URL:https://year-in-the-sky.github.io/2037/en/#e-bed-mond-jupiter-1
+END:VEVENT
+BEGIN:VEVENT
+UID:beg-mond-saturn-4-kiel-2037@year-in-the-sky.github.io
+DTSTAMP:20261206T153705Z
+DTSTART:20371103T060358Z
+DTEND:20371103T063358Z
+SUMMARY:Moon near Saturn
+DESCRIPTION:Closest visible separation 2.0°.
+URL:https://year-in-the-sky.github.io/2037/en/#e-beg-mond-saturn-4
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-mars-opp-kiel-2037@year-in-the-sky.github.io
+DTSTAMP:20261206T153705Z
+DTSTART:20371119T000000Z
+DTEND:20371119T003000Z
+SUMMARY:Mars at opposition (−2.2 mag)
+DESCRIPTION:Mars is opposite the Sun\, visible all night and at its brightest.
+URL:https://year-in-the-sky.github.io/2037/en/#e-pla-mars-opp
+END:VEVENT
+BEGIN:VEVENT
+UID:klp-884-tyc-1812-356-1-kiel-2037@year-in-the-sky.github.io
+DTSTAMP:20261206T153705Z
+DTSTART:20371125T033751Z
+DTEND:20371125T040751Z
+SUMMARY:884 Priamus occults TYC 1812-356-1 (10.1 mag)
+DESCRIPTION:Kiel lies in the predicted shadow path\, up to 2.8 s. Candidate: the path is uncertain by ±100 km.
+URL:https://year-in-the-sky.github.io/2037/en/#e-klp-884-tyc-1812-356-1
+END:VEVENT
+BEGIN:VEVENT
+UID:beg-mond-jupiter-4-kiel-2037@year-in-the-sky.github.io
+DTSTAMP:20261206T153705Z
+DTSTART:20371127T064531Z
+DTEND:20371127T071531Z
+SUMMARY:Moon near Jupiter
+DESCRIPTION:Closest visible separation 2.3°.
+URL:https://year-in-the-sky.github.io/2037/en/#e-beg-mond-jupiter-4
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-venus-beste-1-kiel-2037@year-in-the-sky.github.io
+DTSTAMP:20261206T153705Z
+DTSTART:20371202T120000Z
+DTEND:20371202T123000Z
+SUMMARY:Venus best seen
+DESCRIPTION:Best night of the apparition: 2 h 24 min above the horizon in darkness.
+URL:https://year-in-the-sky.github.io/2037/en/#e-pla-venus-beste-1
+END:VEVENT
+BEGIN:VEVENT
+UID:met-gem-kiel-2037@year-in-the-sky.github.io
+DTSTAMP:20261206T153705Z
+DTSTART:20371214T090515Z
+DTEND:20371214T093515Z
+SUMMARY:Geminids: maximum
+DESCRIPTION:Zenithal hourly rate 150\; with the radiant 69° high under a dark sky at most about 140 per hour. Moon 53 % illuminated.
+URL:https://year-in-the-sky.github.io/2037/en/#e-met-gem
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-merkur-beste-3-kiel-2037@year-in-the-sky.github.io
+DTSTAMP:20261206T153705Z
+DTSTART:20371223T120000Z
+DTEND:20371223T123000Z
+SUMMARY:Mercury best seen
+DESCRIPTION:Best night of the apparition: 2 h 01 min above the horizon in darkness.
+URL:https://year-in-the-sky.github.io/2037/en/#e-pla-merkur-beste-3
+END:VEVENT
+BEGIN:VEVENT
+UID:beg-mond-saturn-5-kiel-2037@year-in-the-sky.github.io
+DTSTAMP:20261206T153705Z
+DTSTART:20371227T231915Z
+DTEND:20371227T234915Z
+SUMMARY:Moon near Saturn
+DESCRIPTION:Closest visible separation 2.0°.
+URL:https://year-in-the-sky.github.io/2037/en/#e-beg-mond-saturn-5
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,213 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Year in the Sky//2030//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Sky over Kiel 2030
+BEGIN:VEVENT
+UID:met-qua-kiel-2030@year-in-the-sky.github.io
+DTSTAMP:20261206T153652Z
+DTSTART:20300103T214952Z
+DTEND:20300103T221952Z
+SUMMARY:Quadrantids: maximum
+DESCRIPTION:Zenithal hourly rate 80\; with the radiant 68° high under a dark sky at most about 74 per hour. Moon 0 % illuminated.
+URL:https://year-in-the-sky.github.io/2030/en/#e-met-qua
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-merkur-beste-1-kiel-2030@year-in-the-sky.github.io
+DTSTAMP:20261206T153652Z
+DTSTART:20300113T120000Z
+DTEND:20300113T123000Z
+SUMMARY:Mercury best seen
+DESCRIPTION:Best night of the apparition: 1 h 39 min above the horizon in darkness.
+URL:https://year-in-the-sky.github.io/2030/en/#e-pla-merkur-beste-1
+END:VEVENT
+BEGIN:VEVENT
+UID:bed-mond-uranus-1-kiel-2030@year-in-the-sky.github.io
+DTSTAMP:20261206T153652Z
+DTSTART:20300116T031704Z
+DTEND:20300116T035759Z
+SUMMARY:Moon occults Uranus
+DESCRIPTION:The planet disappears at the dark limb behind the Moon.
+URL:https://year-in-the-sky.github.io/2030/en/#e-bed-mond-uranus-1
+END:VEVENT
+BEGIN:VEVENT
+UID:klp-602-tyc-2914-244-1-kiel-2030@year-in-the-sky.github.io
+DTSTAMP:20261206T153652Z
+DTSTART:20300131T034633Z
+DTEND:20300131T041633Z
+SUMMARY:602 Marianna occults TYC 2914-244-1 (10.3 mag)
+DESCRIPTION:Kiel lies in the predicted shadow path\, up to 12.8 s. Candidate: the path is uncertain by ±100 km.
+URL:https://year-in-the-sky.github.io/2030/en/#e-klp-602-tyc-2914-244-1
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-venus-beste-1-kiel-2030@year-in-the-sky.github.io
+DTSTAMP:20261206T153652Z
+DTSTART:20300206T120000Z
+DTEND:20300206T123000Z
+SUMMARY:Venus best seen
+DESCRIPTION:Best night of the apparition: 2 h 27 min above the horizon in darkness.
+URL:https://year-in-the-sky.github.io/2030/en/#e-pla-venus-beste-1
+END:VEVENT
+BEGIN:VEVENT
+UID:bed-mond-uranus-2-kiel-2030@year-in-the-sky.github.io
+DTSTAMP:20261206T153652Z
+DTSTART:20300311T182157Z
+DTEND:20300311T194033Z
+SUMMARY:Moon occults Uranus
+DESCRIPTION:The planet disappears at the dark limb behind the Moon.
+URL:https://year-in-the-sky.github.io/2030/en/#e-bed-mond-uranus-2
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-merkur-beste-2-kiel-2030@year-in-the-sky.github.io
+DTSTAMP:20261206T153652Z
+DTSTART:20300404T120000Z
+DTEND:20300404T123000Z
+SUMMARY:Mercury best seen
+DESCRIPTION:Best night of the apparition: 2 h 05 min above the horizon in darkness.
+URL:https://year-in-the-sky.github.io/2030/en/#e-pla-merkur-beste-2
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-jupiter-opp-kiel-2030@year-in-the-sky.github.io
+DTSTAMP:20261206T153652Z
+DTSTART:20300513T000000Z
+DTEND:20300513T003000Z
+SUMMARY:Jupiter at opposition (−2.5 mag)
+DESCRIPTION:Jupiter is opposite the Sun\, visible all night and at its brightest.
+URL:https://year-in-the-sky.github.io/2030/en/#e-pla-jupiter-opp
+END:VEVENT
+BEGIN:VEVENT
+UID:mond-vollmond-05-17-kiel-2030@year-in-the-sky.github.io
+DTSTAMP:20261206T153652Z
+DTSTART:20300517T113600Z
+DTEND:20300517T120600Z
+SUMMARY:Full Moon (largest of the year)
+DESCRIPTION:
+URL:https://year-in-the-sky.github.io/2030/en/#e-mond-vollmond-05-17
+END:VEVENT
+BEGIN:VEVENT
+UID:sofi-20300601-kiel-2030@year-in-the-sky.github.io
+DTSTAMP:20261206T153652Z
+DTSTART:20300601T042501Z
+DTEND:20300601T063025Z
+SUMMARY:Annular solar eclipse\, partial from Kiel
+DESCRIPTION:From Kiel the Moon covers up to 62 % of the Sun's diameter. Observe only with a certified solar filter.
+URL:https://year-in-the-sky.github.io/2030/en/#e-sofi-20300601
+END:VEVENT
+BEGIN:VEVENT
+UID:mofi-20300615-kiel-2030@year-in-the-sky.github.io
+DTSTAMP:20261206T153652Z
+DTSTART:20300615T161229Z
+DTEND:20300615T205419Z
+SUMMARY:Partial lunar eclipse
+DESCRIPTION:Magnitude 0.51\; visible to the naked eye. At maximum the Moon is still below the horizon.
+URL:https://year-in-the-sky.github.io/2030/en/#e-mofi-20300615
+END:VEVENT
+BEGIN:VEVENT
+UID:beg-venus-saturn-1-kiel-2030@year-in-the-sky.github.io
+DTSTAMP:20261206T153652Z
+DTSTART:20300625T015946Z
+DTEND:20300625T022946Z
+SUMMARY:Venus near Saturn
+DESCRIPTION:Closest visible separation 0.3°.
+URL:https://year-in-the-sky.github.io/2030/en/#e-beg-venus-saturn-1
+END:VEVENT
+BEGIN:VEVENT
+UID:klp-1021-tyc-6268-2142-1-kiel-2030@year-in-the-sky.github.io
+DTSTAMP:20261206T153652Z
+DTSTART:20300719T215424Z
+DTEND:20300719T222424Z
+SUMMARY:1021 Flammario occults TYC 6268-2142-1 (11.3 mag)
+DESCRIPTION:Kiel lies in the predicted shadow path\, up to 7.4 s. Candidate: the path is uncertain by ±100 km.
+URL:https://year-in-the-sky.github.io/2030/en/#e-klp-1021-tyc-6268-2142-1
+END:VEVENT
+BEGIN:VEVENT
+UID:met-per-kiel-2030@year-in-the-sky.github.io
+DTSTAMP:20261206T153652Z
+DTSTART:20300813T022349Z
+DTEND:20300813T025349Z
+SUMMARY:Perseids: maximum
+DESCRIPTION:Zenithal hourly rate 110\; with the radiant 56° high under a dark sky at most about 91 per hour. Moon 99 % illuminated.
+URL:https://year-in-the-sky.github.io/2030/en/#e-met-per
+END:VEVENT
+BEGIN:VEVENT
+UID:beg-mond-saturn-3-kiel-2030@year-in-the-sky.github.io
+DTSTAMP:20261206T153652Z
+DTSTART:20300918T044208Z
+DTEND:20300918T051208Z
+SUMMARY:Moon near Saturn
+DESCRIPTION:Closest visible separation 2.3°.
+URL:https://year-in-the-sky.github.io/2030/en/#e-beg-mond-saturn-3
+END:VEVENT
+BEGIN:VEVENT
+UID:klp-114-tyc-1301-915-1-kiel-2030@year-in-the-sky.github.io
+DTSTAMP:20261206T153652Z
+DTSTART:20300926T230747Z
+DTEND:20300926T233747Z
+SUMMARY:114 Kassandra occults TYC 1301-915-1 (10.6 mag)
+DESCRIPTION:Kiel lies in the predicted shadow path\, up to 6.6 s. Candidate: the path is uncertain by ±100 km.
+URL:https://year-in-the-sky.github.io/2030/en/#e-klp-114-tyc-1301-915-1
+END:VEVENT
+BEGIN:VEVENT
+UID:bed-mond-tianguan-zeta-tau-1-kiel-2030@year-in-the-sky.github.io
+DTSTAMP:20261206T153652Z
+DTSTART:20301016T225029Z
+DTEND:20301016T235434Z
+SUMMARY:Moon occults Tianguan ζ Tau (3.0 mag)
+DESCRIPTION:The star disappears at the bright limb behind the Moon.
+URL:https://year-in-the-sky.github.io/2030/en/#e-bed-mond-tianguan-zeta-tau-1
+END:VEVENT
+BEGIN:VEVENT
+UID:met-ori-kiel-2030@year-in-the-sky.github.io
+DTSTAMP:20261206T153652Z
+DTSTART:20301021T184405Z
+DTEND:20301021T191405Z
+SUMMARY:Orionids: maximum
+DESCRIPTION:Zenithal hourly rate 20\; with the radiant 52° high under a dark sky at most about 16 per hour. Moon 28 % illuminated.
+URL:https://year-in-the-sky.github.io/2030/en/#e-met-ori
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-saturn-opp-kiel-2030@year-in-the-sky.github.io
+DTSTAMP:20261206T153652Z
+DTSTART:20301128T000000Z
+DTEND:20301128T003000Z
+SUMMARY:Saturn at opposition (−0.5 mag)
+DESCRIPTION:Saturn is opposite the Sun\, visible all night and at its brightest.
+URL:https://year-in-the-sky.github.io/2030/en/#e-pla-saturn-opp
+END:VEVENT
+BEGIN:VEVENT
+UID:beg-mond-saturn-6-kiel-2030@year-in-the-sky.github.io
+DTSTAMP:20261206T153652Z
+DTSTART:20301208T185112Z
+DTEND:20301208T192112Z
+SUMMARY:Moon near Saturn
+DESCRIPTION:Closest visible separation 1.7°.
+URL:https://year-in-the-sky.github.io/2030/en/#e-beg-mond-saturn-6
+END:VEVENT
+BEGIN:VEVENT
+UID:mofi-20301209-kiel-2030@year-in-the-sky.github.io
+DTSTAMP:20261206T153652Z
+DTSTART:20301209T200530Z
+DTEND:20301210T004953Z
+SUMMARY:Penumbral lunar eclipse
+DESCRIPTION:Only a slight dimming of the lunar limb\, well visible to the naked eye.
+URL:https://year-in-the-sky.github.io/2030/en/#e-mofi-20301209
+END:VEVENT
+BEGIN:VEVENT
+UID:met-gem-kiel-2030@year-in-the-sky.github.io
+DTSTAMP:20261206T153652Z
+DTSTART:20301214T140015Z
+DTEND:20301214T143015Z
+SUMMARY:Geminids: maximum
+DESCRIPTION:Zenithal hourly rate 150\; with the radiant 69° high under a dark sky at most about 140 per hour. Moon 80 % illuminated.
+URL:https://year-in-the-sky.github.io/2030/en/#e-met-gem
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-merkur-beste-3-kiel-2030@year-in-the-sky.github.io
+DTSTAMP:20261206T153652Z
+DTSTART:20301229T120000Z
+DTEND:20301229T123000Z
+SUMMARY:Mercury best seen
+DESCRIPTION:Best night of the apparition: 1 h 56 min above the horizon in darkness.
+URL:https://year-in-the-sky.github.io/2030/en/#e-pla-merkur-beste-3
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,267 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Year in the Sky//2033//DE
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Himmel über Kiel 2033
+BEGIN:VEVENT
+UID:met-qua-kiel-2033@year-in-the-sky.github.io
+DTSTAMP:20261206T153658Z
+DTSTART:20330103T161749Z
+DTEND:20330103T164749Z
+SUMMARY:Quadrantiden: Maximum
+DESCRIPTION:Zenitstundenrate 80\; bei 68° Radiantenhöhe unter dunklem Himmel höchstens etwa 74 je Stunde. Mond 8 % beleuchtet.
+URL:https://year-in-the-sky.github.io/2033/#e-met-qua
+END:VEVENT
+BEGIN:VEVENT
+UID:beg-mond-aldebaran-alpha-tau-1-kiel-2033@year-in-the-sky.github.io
+DTSTAMP:20261206T153658Z
+DTSTART:20330112T013611Z
+DTEND:20330112T020611Z
+SUMMARY:Mond nahe Aldebaran α Tau
+DESCRIPTION:Kleinster sichtbarer Abstand 1\,4°.
+URL:https://year-in-the-sky.github.io/2033/#e-beg-mond-aldebaran-alpha-tau-1
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-venus-beste-1-kiel-2033@year-in-the-sky.github.io
+DTSTAMP:20261206T153658Z
+DTSTART:20330119T120000Z
+DTEND:20330119T123000Z
+SUMMARY:Venus am besten zu sehen
+DESCRIPTION:Beste Nacht der Sichtbarkeitsperiode: 4 h 38 min über dem Horizont bei Dunkelheit.
+URL:https://year-in-the-sky.github.io/2033/#e-pla-venus-beste-1
+END:VEVENT
+BEGIN:VEVENT
+UID:beg-mond-mars-1-kiel-2033@year-in-the-sky.github.io
+DTSTAMP:20261206T153658Z
+DTSTART:20330125T055943Z
+DTEND:20330125T062943Z
+SUMMARY:Mond nahe Mars
+DESCRIPTION:Kleinster sichtbarer Abstand 0\,5°.
+URL:https://year-in-the-sky.github.io/2033/#e-beg-mond-mars-1
+END:VEVENT
+BEGIN:VEVENT
+UID:beg-mond-spica-alpha-vir-2-kiel-2033@year-in-the-sky.github.io
+DTSTAMP:20261206T153658Z
+DTSTART:20330219T051454Z
+DTEND:20330219T054454Z
+SUMMARY:Mond nahe Spica α Vir
+DESCRIPTION:Kleinster sichtbarer Abstand 1\,4°.
+URL:https://year-in-the-sky.github.io/2033/#e-beg-mond-spica-alpha-vir-2
+END:VEVENT
+BEGIN:VEVENT
+UID:mofi-20330414-kiel-2033@year-in-the-sky.github.io
+DTSTAMP:20261206T153658Z
+DTSTART:20330414T161008Z
+DTEND:20330414T221513Z
+SUMMARY:Totale Mondfinsternis
+DESCRIPTION:Größe 1\,10\; mit bloßem Auge zu sehen.
+URL:https://year-in-the-sky.github.io/2033/#e-mofi-20330414
+END:VEVENT
+BEGIN:VEVENT
+UID:beg-mond-spica-alpha-vir-3-kiel-2033@year-in-the-sky.github.io
+DTSTAMP:20261206T153658Z
+DTSTART:20330512T001731Z
+DTEND:20330512T004731Z
+SUMMARY:Mond nahe Spica α Vir
+DESCRIPTION:Kleinster sichtbarer Abstand 1\,5°.
+URL:https://year-in-the-sky.github.io/2033/#e-beg-mond-spica-alpha-vir-3
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-merkur-beste-1-kiel-2033@year-in-the-sky.github.io
+DTSTAMP:20261206T153658Z
+DTSTART:20330531T120000Z
+DTEND:20330531T123000Z
+SUMMARY:Merkur am besten zu sehen
+DESCRIPTION:Beste Nacht der Sichtbarkeitsperiode: 2 h 07 min über dem Horizont bei Dunkelheit.
+URL:https://year-in-the-sky.github.io/2033/#e-pla-merkur-beste-1
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-mars-opp-kiel-2033@year-in-the-sky.github.io
+DTSTAMP:20261206T153658Z
+DTSTART:20330628T000000Z
+DTEND:20330628T003000Z
+SUMMARY:Mars in Opposition (−2\,6 mag)
+DESCRIPTION:Mars steht der Sonne gegenüber\, ist die ganze Nacht zu sehen und am hellsten.
+URL:https://year-in-the-sky.github.io/2033/#e-pla-mars-opp
+END:VEVENT
+BEGIN:VEVENT
+UID:beg-mond-aldebaran-alpha-tau-4-kiel-2033@year-in-the-sky.github.io
+DTSTAMP:20261206T153658Z
+DTSTART:20330722T025117Z
+DTEND:20330722T032117Z
+SUMMARY:Mond nahe Aldebaran α Tau
+DESCRIPTION:Kleinster sichtbarer Abstand 2\,2°.
+URL:https://year-in-the-sky.github.io/2033/#e-beg-mond-aldebaran-alpha-tau-4
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-merkur-beste-2-kiel-2033@year-in-the-sky.github.io
+DTSTAMP:20261206T153658Z
+DTSTART:20330730T120000Z
+DTEND:20330730T123000Z
+SUMMARY:Merkur am besten zu sehen
+DESCRIPTION:Beste Nacht der Sichtbarkeitsperiode: 1 h 40 min über dem Horizont bei Dunkelheit.
+URL:https://year-in-the-sky.github.io/2033/#e-pla-merkur-beste-2
+END:VEVENT
+BEGIN:VEVENT
+UID:beg-venus-uranus-1-kiel-2033@year-in-the-sky.github.io
+DTSTAMP:20261206T153658Z
+DTSTART:20330803T030915Z
+DTEND:20330803T033915Z
+SUMMARY:Venus nahe Uranus
+DESCRIPTION:Kleinster sichtbarer Abstand 1\,6°.
+URL:https://year-in-the-sky.github.io/2033/#e-beg-venus-uranus-1
+END:VEVENT
+BEGIN:VEVENT
+UID:met-per-kiel-2033@year-in-the-sky.github.io
+DTSTAMP:20261206T153658Z
+DTSTART:20330812T205047Z
+DTEND:20330812T212047Z
+SUMMARY:Perseiden: Maximum
+DESCRIPTION:Zenitstundenrate 110\; bei 55° Radiantenhöhe unter dunklem Himmel höchstens etwa 91 je Stunde. Mond 94 % beleuchtet.
+URL:https://year-in-the-sky.github.io/2033/#e-met-per
+END:VEVENT
+BEGIN:VEVENT
+UID:beg-venus-saturn-1-kiel-2033@year-in-the-sky.github.io
+DTSTAMP:20261206T153658Z
+DTSTART:20330813T032607Z
+DTEND:20330813T035607Z
+SUMMARY:Venus nahe Saturn
+DESCRIPTION:Kleinster sichtbarer Abstand 0\,5°.
+URL:https://year-in-the-sky.github.io/2033/#e-beg-venus-saturn-1
+END:VEVENT
+BEGIN:VEVENT
+UID:bed-mond-neptun-1-kiel-2033@year-in-the-sky.github.io
+DTSTAMP:20261206T153658Z
+DTSTART:20330814T215935Z
+DTEND:20330814T224843Z
+SUMMARY:Mond bedeckt Neptun
+DESCRIPTION:Der Planet verschwindet am hellen Rand hinter dem Mond.
+URL:https://year-in-the-sky.github.io/2033/#e-bed-mond-neptun-1
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-jupiter-opp-kiel-2033@year-in-the-sky.github.io
+DTSTAMP:20261206T153658Z
+DTSTART:20330825T000000Z
+DTEND:20330825T003000Z
+SUMMARY:Jupiter in Opposition (−2\,9 mag)
+DESCRIPTION:Jupiter steht der Sonne gegenüber\, ist die ganze Nacht zu sehen und am hellsten.
+URL:https://year-in-the-sky.github.io/2033/#e-pla-jupiter-opp
+END:VEVENT
+BEGIN:VEVENT
+UID:klp-4-hell-kiel-2033@year-in-the-sky.github.io
+DTSTAMP:20261206T153658Z
+DTSTART:20330906T234000Z
+DTEND:20330907T001000Z
+SUMMARY:Kleinplanet 4 Vesta am hellsten (6\,1 mag)
+DESCRIPTION:Hellste Nacht des Jahres.
+URL:https://year-in-the-sky.github.io/2033/#e-klp-4-hell
+END:VEVENT
+BEGIN:VEVENT
+UID:beg-venus-regulus-alpha-leo-1-kiel-2033@year-in-the-sky.github.io
+DTSTAMP:20261206T153658Z
+DTSTART:20330919T043733Z
+DTEND:20330919T050733Z
+SUMMARY:Venus nahe Regulus α Leo
+DESCRIPTION:Kleinster sichtbarer Abstand 0\,5°.
+URL:https://year-in-the-sky.github.io/2033/#e-beg-venus-regulus-alpha-leo-1
+END:VEVENT
+BEGIN:VEVENT
+UID:mond-vollmond-10-08-kiel-2033@year-in-the-sky.github.io
+DTSTAMP:20261206T153658Z
+DTSTART:20331008T105500Z
+DTEND:20331008T112500Z
+SUMMARY:Vollmond (größter des Jahres)
+DESCRIPTION:
+URL:https://year-in-the-sky.github.io/2033/#e-mond-vollmond-10-08
+END:VEVENT
+BEGIN:VEVENT
+UID:beg-mond-aldebaran-alpha-tau-5-kiel-2033@year-in-the-sky.github.io
+DTSTAMP:20261206T153658Z
+DTSTART:20331012T032951Z
+DTEND:20331012T035951Z
+SUMMARY:Mond nahe Aldebaran α Tau
+DESCRIPTION:Kleinster sichtbarer Abstand 0\,4°.
+URL:https://year-in-the-sky.github.io/2033/#e-beg-mond-aldebaran-alpha-tau-5
+END:VEVENT
+BEGIN:VEVENT
+UID:met-ori-kiel-2033@year-in-the-sky.github.io
+DTSTAMP:20261206T153658Z
+DTSTART:20331021T131129Z
+DTEND:20331021T134129Z
+SUMMARY:Orioniden: Maximum
+DESCRIPTION:Zenitstundenrate 20\; bei 52° Radiantenhöhe unter dunklem Himmel höchstens etwa 16 je Stunde. Mond 2 % beleuchtet.
+URL:https://year-in-the-sky.github.io/2033/#e-met-ori
+END:VEVENT
+BEGIN:VEVENT
+UID:beg-merkur-venus-1-kiel-2033@year-in-the-sky.github.io
+DTSTAMP:20261206T153658Z
+DTSTART:20331105T060826Z
+DTEND:20331105T063826Z
+SUMMARY:Merkur nahe Venus
+DESCRIPTION:Kleinster sichtbarer Abstand 0\,2°.
+URL:https://year-in-the-sky.github.io/2033/#e-beg-merkur-venus-1
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-merkur-beste-3-kiel-2033@year-in-the-sky.github.io
+DTSTAMP:20261206T153658Z
+DTSTART:20331112T120000Z
+DTEND:20331112T123000Z
+SUMMARY:Merkur am besten zu sehen (Morgenhimmel)
+DESCRIPTION:Beste Nacht der Sichtbarkeitsperiode: 2 h 03 min über dem Horizont bei Dunkelheit.
+URL:https://year-in-the-sky.github.io/2033/#e-pla-merkur-beste-3
+END:VEVENT
+BEGIN:VEVENT
+UID:beg-mars-jupiter-1-kiel-2033@year-in-the-sky.github.io
+DTSTAMP:20261206T153658Z
+DTSTART:20331201T152501Z
+DTEND:20331201T155501Z
+SUMMARY:Mars nahe Jupiter
+DESCRIPTION:Kleinster sichtbarer Abstand 0\,2°.
+URL:https://year-in-the-sky.github.io/2033/#e-beg-mars-jupiter-1
+END:VEVENT
+BEGIN:VEVENT
+UID:beg-mond-aldebaran-alpha-tau-6-kiel-2033@year-in-the-sky.github.io
+DTSTAMP:20261206T153658Z
+DTSTART:20331206T011350Z
+DTEND:20331206T014350Z
+SUMMARY:Mond nahe Aldebaran α Tau
+DESCRIPTION:Kleinster sichtbarer Abstand 0\,5°.
+URL:https://year-in-the-sky.github.io/2033/#e-beg-mond-aldebaran-alpha-tau-6
+END:VEVENT
+BEGIN:VEVENT
+UID:met-gem-kiel-2033@year-in-the-sky.github.io
+DTSTAMP:20261206T153658Z
+DTSTART:20331214T082806Z
+DTEND:20331214T085806Z
+SUMMARY:Geminiden: Maximum
+DESCRIPTION:Zenitstundenrate 150\; bei 69° Radiantenhöhe unter dunklem Himmel höchstens etwa 140 je Stunde. Mond 48 % beleuchtet.
+URL:https://year-in-the-sky.github.io/2033/#e-met-gem
+END:VEVENT
+BEGIN:VEVENT
+UID:beg-mond-jupiter-1-kiel-2033@year-in-the-sky.github.io
+DTSTAMP:20261206T153658Z
+DTSTART:20331226T152120Z
+DTEND:20331226T155120Z
+SUMMARY:Mond nahe Jupiter
+DESCRIPTION:Kleinster sichtbarer Abstand 3\,1°.
+URL:https://year-in-the-sky.github.io/2033/#e-beg-mond-jupiter-1
+END:VEVENT
+BEGIN:VEVENT
+UID:beg-mond-mars-2-kiel-2033@year-in-the-sky.github.io
+DTSTAMP:20261206T153658Z
+DTSTART:20331227T160306Z
+DTEND:20331227T163306Z
+SUMMARY:Mond nahe Mars
+DESCRIPTION:Kleinster sichtbarer Abstand 1\,5°.
+URL:https://year-in-the-sky.github.io/2033/#e-beg-mond-mars-2
+END:VEVENT
+BEGIN:VEVENT
+UID:bed-mond-neptun-2-kiel-2033@year-in-the-sky.github.io
+DTSTAMP:20261206T153658Z
+DTSTART:20331229T164158Z
+DTEND:20331229T175237Z
+SUMMARY:Mond bedeckt Neptun
+DESCRIPTION:Der Planet verschwindet am dunklen Rand hinter dem Mond.
+URL:https://year-in-the-sky.github.io/2033/#e-bed-mond-neptun-2
+END:VEVENT
+END:VCALENDAR

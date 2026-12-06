@@ -1,0 +1,213 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Year in the Sky//2031//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Sky over Kiel 2031
+BEGIN:VEVENT
+UID:met-qua-kiel-2031@year-in-the-sky.github.io
+DTSTAMP:20261206T153654Z
+DTSTART:20310104T035911Z
+DTEND:20310104T042911Z
+SUMMARY:Quadrantids: maximum
+DESCRIPTION:Zenithal hourly rate 80\; with the radiant 67° high under a dark sky at most about 74 per hour. Moon 80 % illuminated.
+URL:https://year-in-the-sky.github.io/2031/en/#e-met-qua
+END:VEVENT
+BEGIN:VEVENT
+UID:beg-mond-saturn-1-kiel-2031@year-in-the-sky.github.io
+DTSTAMP:20261206T153654Z
+DTSTART:20310104T233427Z
+DTEND:20310105T000427Z
+SUMMARY:Moon near Saturn
+DESCRIPTION:Closest visible separation 1.9°.
+URL:https://year-in-the-sky.github.io/2031/en/#e-beg-mond-saturn-1
+END:VEVENT
+BEGIN:VEVENT
+UID:bed-mond-tianguan-zeta-tau-1-kiel-2031@year-in-the-sky.github.io
+DTSTAMP:20261206T153654Z
+DTSTART:20310106T183343Z
+DTEND:20310106T194829Z
+SUMMARY:Moon occults Tianguan ζ Tau (3.0 mag)
+DESCRIPTION:The star disappears at the dark limb behind the Moon.
+URL:https://year-in-the-sky.github.io/2031/en/#e-bed-mond-tianguan-zeta-tau-1
+END:VEVENT
+BEGIN:VEVENT
+UID:beg-mond-saturn-3-kiel-2031@year-in-the-sky.github.io
+DTSTAMP:20261206T153654Z
+DTSTART:20310228T171015Z
+DTEND:20310228T174015Z
+SUMMARY:Moon near Saturn
+DESCRIPTION:Closest visible separation 2.4°.
+URL:https://year-in-the-sky.github.io/2031/en/#e-beg-mond-saturn-3
+END:VEVENT
+BEGIN:VEVENT
+UID:beg-venus-neptun-1-kiel-2031@year-in-the-sky.github.io
+DTSTAMP:20261206T153654Z
+DTSTART:20310301T171732Z
+DTEND:20310301T174732Z
+SUMMARY:Venus near Neptune
+DESCRIPTION:Closest visible separation 0.9°.
+URL:https://year-in-the-sky.github.io/2031/en/#e-beg-venus-neptun-1
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-merkur-beste-1-kiel-2031@year-in-the-sky.github.io
+DTSTAMP:20261206T153654Z
+DTSTART:20310319T120000Z
+DTEND:20310319T123000Z
+SUMMARY:Mercury best seen
+DESCRIPTION:Best night of the apparition: 1 h 57 min above the horizon in darkness.
+URL:https://year-in-the-sky.github.io/2031/en/#e-pla-merkur-beste-1
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-venus-beste-1-kiel-2031@year-in-the-sky.github.io
+DTSTAMP:20261206T153654Z
+DTSTART:20310430T120000Z
+DTEND:20310430T123000Z
+SUMMARY:Venus best seen (evening sky)
+DESCRIPTION:Best night of the apparition: 4 h 19 min above the horizon in darkness.
+URL:https://year-in-the-sky.github.io/2031/en/#e-pla-venus-beste-1
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-mars-opp-kiel-2031@year-in-the-sky.github.io
+DTSTAMP:20261206T153654Z
+DTSTART:20310505T000000Z
+DTEND:20310505T003000Z
+SUMMARY:Mars at opposition (−1.9 mag)
+DESCRIPTION:Mars is opposite the Sun\, visible all night and at its brightest.
+URL:https://year-in-the-sky.github.io/2031/en/#e-pla-mars-opp
+END:VEVENT
+BEGIN:VEVENT
+UID:beg-mond-mars-2-kiel-2031@year-in-the-sky.github.io
+DTSTAMP:20261206T153654Z
+DTSTART:20310602T200654Z
+DTEND:20310602T203654Z
+SUMMARY:Moon near Mars
+DESCRIPTION:Closest visible separation 2.3°.
+URL:https://year-in-the-sky.github.io/2031/en/#e-beg-mond-mars-2
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-jupiter-opp-kiel-2031@year-in-the-sky.github.io
+DTSTAMP:20261206T153654Z
+DTSTART:20310615T000000Z
+DTEND:20310615T003000Z
+SUMMARY:Jupiter at opposition (−2.6 mag)
+DESCRIPTION:Jupiter is opposite the Sun\, visible all night and at its brightest.
+URL:https://year-in-the-sky.github.io/2031/en/#e-pla-jupiter-opp
+END:VEVENT
+BEGIN:VEVENT
+UID:mond-vollmond-07-04-kiel-2031@year-in-the-sky.github.io
+DTSTAMP:20261206T153654Z
+DTSTART:20310704T183700Z
+DTEND:20310704T190700Z
+SUMMARY:Full Moon (largest of the year)
+DESCRIPTION:
+URL:https://year-in-the-sky.github.io/2031/en/#e-mond-vollmond-07-04
+END:VEVENT
+BEGIN:VEVENT
+UID:beg-mond-saturn-5-kiel-2031@year-in-the-sky.github.io
+DTSTAMP:20261206T153654Z
+DTSTART:20310716T024255Z
+DTEND:20310716T031255Z
+SUMMARY:Moon near Saturn
+DESCRIPTION:Closest visible separation 1.8°.
+URL:https://year-in-the-sky.github.io/2031/en/#e-beg-mond-saturn-5
+END:VEVENT
+BEGIN:VEVENT
+UID:met-per-kiel-2031@year-in-the-sky.github.io
+DTSTAMP:20261206T153654Z
+DTSTART:20310813T083248Z
+DTEND:20310813T090248Z
+SUMMARY:Perseids: maximum
+DESCRIPTION:Zenithal hourly rate 110\; with the radiant 56° high under a dark sky at most about 91 per hour. Moon 24 % illuminated.
+URL:https://year-in-the-sky.github.io/2031/en/#e-met-per
+END:VEVENT
+BEGIN:VEVENT
+UID:beg-mond-saturn-7-kiel-2031@year-in-the-sky.github.io
+DTSTAMP:20261206T153654Z
+DTSTART:20310909T041713Z
+DTEND:20310909T044713Z
+SUMMARY:Moon near Saturn
+DESCRIPTION:Closest visible separation 1.6°.
+URL:https://year-in-the-sky.github.io/2031/en/#e-beg-mond-saturn-7
+END:VEVENT
+BEGIN:VEVENT
+UID:beg-mond-venus-1-kiel-2031@year-in-the-sky.github.io
+DTSTAMP:20261206T153654Z
+DTSTART:20310913T043229Z
+DTEND:20310913T050229Z
+SUMMARY:Moon near Venus
+DESCRIPTION:Closest visible separation 2.3°.
+URL:https://year-in-the-sky.github.io/2031/en/#e-beg-mond-venus-1
+END:VEVENT
+BEGIN:VEVENT
+UID:met-ori-kiel-2031@year-in-the-sky.github.io
+DTSTAMP:20261206T153654Z
+DTSTART:20311022T005313Z
+DTEND:20311022T012313Z
+SUMMARY:Orionids: maximum
+DESCRIPTION:Zenithal hourly rate 20\; with the radiant 52° high under a dark sky at most about 16 per hour. Moon 34 % illuminated.
+URL:https://year-in-the-sky.github.io/2031/en/#e-met-ori
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-venus-beste-2-kiel-2031@year-in-the-sky.github.io
+DTSTAMP:20261206T153654Z
+DTSTART:20311030T120000Z
+DTEND:20311030T123000Z
+SUMMARY:Venus best seen (morning sky)
+DESCRIPTION:Best night of the apparition: 4 h 35 min above the horizon in darkness.
+URL:https://year-in-the-sky.github.io/2031/en/#e-pla-venus-beste-2
+END:VEVENT
+BEGIN:VEVENT
+UID:beg-mond-saturn-9-kiel-2031@year-in-the-sky.github.io
+DTSTAMP:20261206T153654Z
+DTSTART:20311102T210356Z
+DTEND:20311102T213356Z
+SUMMARY:Moon near Saturn
+DESCRIPTION:Closest visible separation 2.0°.
+URL:https://year-in-the-sky.github.io/2031/en/#e-beg-mond-saturn-9
+END:VEVENT
+BEGIN:VEVENT
+UID:beg-mond-saturn-10-kiel-2031@year-in-the-sky.github.io
+DTSTAMP:20261206T153654Z
+DTSTART:20311130T023739Z
+DTEND:20311130T030739Z
+SUMMARY:Moon near Saturn
+DESCRIPTION:Closest visible separation 1.7°.
+URL:https://year-in-the-sky.github.io/2031/en/#e-beg-mond-saturn-10
+END:VEVENT
+BEGIN:VEVENT
+UID:beg-mond-spica-alpha-vir-4-kiel-2031@year-in-the-sky.github.io
+DTSTAMP:20261206T153654Z
+DTSTART:20311210T051511Z
+DTEND:20311210T054511Z
+SUMMARY:Moon near Spica α Vir
+DESCRIPTION:Closest visible separation 0.8°.
+URL:https://year-in-the-sky.github.io/2031/en/#e-beg-mond-spica-alpha-vir-4
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-saturn-opp-kiel-2031@year-in-the-sky.github.io
+DTSTAMP:20261206T153654Z
+DTSTART:20311212T000000Z
+DTEND:20311212T003000Z
+SUMMARY:Saturn at opposition (−0.5 mag)
+DESCRIPTION:Saturn is opposite the Sun\, visible all night and at its brightest.
+URL:https://year-in-the-sky.github.io/2031/en/#e-pla-saturn-opp
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-merkur-beste-2-kiel-2031@year-in-the-sky.github.io
+DTSTAMP:20261206T153654Z
+DTSTART:20311214T120000Z
+DTEND:20311214T123000Z
+SUMMARY:Mercury best seen
+DESCRIPTION:Best night of the apparition: 2 h 06 min above the horizon in darkness.
+URL:https://year-in-the-sky.github.io/2031/en/#e-pla-merkur-beste-2
+END:VEVENT
+BEGIN:VEVENT
+UID:met-gem-kiel-2031@year-in-the-sky.github.io
+DTSTAMP:20261206T153654Z
+DTSTART:20311214T200932Z
+DTEND:20311214T203932Z
+SUMMARY:Geminids: maximum
+DESCRIPTION:Zenithal hourly rate 150\; with the radiant 69° high under a dark sky at most about 140 per hour. Moon 0 % illuminated.
+URL:https://year-in-the-sky.github.io/2031/en/#e-met-gem
+END:VEVENT
+END:VCALENDAR

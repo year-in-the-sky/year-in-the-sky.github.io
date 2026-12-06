@@ -1,0 +1,312 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Year in the Sky//2036//DE
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Himmel über Kiel 2036
+BEGIN:VEVENT
+UID:met-qua-kiel-2036@year-in-the-sky.github.io
+DTSTAMP:20261206T153703Z
+DTSTART:20360104T104547Z
+DTEND:20360104T111547Z
+SUMMARY:Quadrantiden: Maximum
+DESCRIPTION:Zenitstundenrate 80\; bei 67° Radiantenhöhe unter dunklem Himmel höchstens etwa 74 je Stunde. Mond 32 % beleuchtet.
+URL:https://year-in-the-sky.github.io/2036/#e-met-qua
+END:VEVENT
+BEGIN:VEVENT
+UID:beg-mond-aldebaran-alpha-tau-1-kiel-2036@year-in-the-sky.github.io
+DTSTAMP:20261206T153703Z
+DTSTART:20360110T153826Z
+DTEND:20360110T160826Z
+SUMMARY:Mond nahe Aldebaran α Tau
+DESCRIPTION:Kleinster sichtbarer Abstand 0\,5°.
+URL:https://year-in-the-sky.github.io/2036/#e-beg-mond-aldebaran-alpha-tau-1
+END:VEVENT
+BEGIN:VEVENT
+UID:mond-vollmond-01-13-kiel-2036@year-in-the-sky.github.io
+DTSTAMP:20261206T153703Z
+DTSTART:20360113T114000Z
+DTEND:20360113T121000Z
+SUMMARY:Vollmond (größter des Jahres)
+DESCRIPTION:
+URL:https://year-in-the-sky.github.io/2036/#e-mond-vollmond-01-13
+END:VEVENT
+BEGIN:VEVENT
+UID:beg-mond-saturn-1-kiel-2036@year-in-the-sky.github.io
+DTSTAMP:20261206T153703Z
+DTSTART:20360115T020710Z
+DTEND:20360115T023710Z
+SUMMARY:Mond nahe Saturn
+DESCRIPTION:Kleinster sichtbarer Abstand 2\,5°.
+URL:https://year-in-the-sky.github.io/2036/#e-beg-mond-saturn-1
+END:VEVENT
+BEGIN:VEVENT
+UID:beg-mond-regulus-alpha-leo-1-kiel-2036@year-in-the-sky.github.io
+DTSTAMP:20261206T153703Z
+DTSTART:20360115T215325Z
+DTEND:20360115T222325Z
+SUMMARY:Mond nahe Regulus α Leo
+DESCRIPTION:Kleinster sichtbarer Abstand 0\,7°.
+URL:https://year-in-the-sky.github.io/2036/#e-beg-mond-regulus-alpha-leo-1
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-saturn-opp-kiel-2036@year-in-the-sky.github.io
+DTSTAMP:20261206T153703Z
+DTSTART:20360205T000000Z
+DTEND:20360205T003000Z
+SUMMARY:Saturn in Opposition (−0\,1 mag)
+DESCRIPTION:Saturn steht der Sonne gegenüber\, ist die ganze Nacht zu sehen und am hellsten.
+URL:https://year-in-the-sky.github.io/2036/#e-pla-saturn-opp
+END:VEVENT
+BEGIN:VEVENT
+UID:mofi-20360211-kiel-2036@year-in-the-sky.github.io
+DTSTAMP:20261206T153703Z
+DTSTART:20360211T193218Z
+DTEND:20360212T005139Z
+SUMMARY:Totale Mondfinsternis
+DESCRIPTION:Größe 1\,31\; mit bloßem Auge zu sehen.
+URL:https://year-in-the-sky.github.io/2036/#e-mofi-20360211
+END:VEVENT
+BEGIN:VEVENT
+UID:bed-mond-porrima-gamma-vir-1-kiel-2036@year-in-the-sky.github.io
+DTSTAMP:20261206T153703Z
+DTSTART:20360215T045141Z
+DTEND:20360215T055737Z
+SUMMARY:Mond bedeckt Porrima γ Vir (2\,7 mag)
+DESCRIPTION:Der Stern verschwindet am hellen Rand hinter dem Mond.
+URL:https://year-in-the-sky.github.io/2036/#e-bed-mond-porrima-gamma-vir-1
+END:VEVENT
+BEGIN:VEVENT
+UID:beg-mond-saturn-3-kiel-2036@year-in-the-sky.github.io
+DTSTAMP:20261206T153703Z
+DTSTART:20360309T173218Z
+DTEND:20360309T180218Z
+SUMMARY:Mond nahe Saturn
+DESCRIPTION:Kleinster sichtbarer Abstand 2\,9°.
+URL:https://year-in-the-sky.github.io/2036/#e-beg-mond-saturn-3
+END:VEVENT
+BEGIN:VEVENT
+UID:beg-mond-regulus-alpha-leo-3-kiel-2036@year-in-the-sky.github.io
+DTSTAMP:20261206T153703Z
+DTSTART:20360310T200255Z
+DTEND:20360310T203255Z
+SUMMARY:Mond nahe Regulus α Leo
+DESCRIPTION:Kleinster sichtbarer Abstand 0\,7°.
+URL:https://year-in-the-sky.github.io/2036/#e-beg-mond-regulus-alpha-leo-3
+END:VEVENT
+BEGIN:VEVENT
+UID:bed-jupiter-hip-14089-1-kiel-2036@year-in-the-sky.github.io
+DTSTAMP:20261206T153703Z
+DTSTART:20360315T174923Z
+DTEND:20360315T182204Z
+SUMMARY:Jupiter bedeckt HIP 14089 (8\,6 mag)
+DESCRIPTION:Der Stern taucht hinter Jupiter wieder auf\; der Eintritt ist nicht zu sehen.
+URL:https://year-in-the-sky.github.io/2036/#e-bed-jupiter-hip-14089-1
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-venus-beste-1-kiel-2036@year-in-the-sky.github.io
+DTSTAMP:20261206T153703Z
+DTSTART:20360402T120000Z
+DTEND:20360402T123000Z
+SUMMARY:Venus am besten zu sehen
+DESCRIPTION:Beste Nacht der Sichtbarkeitsperiode: 4 h 55 min über dem Horizont bei Dunkelheit.
+URL:https://year-in-the-sky.github.io/2036/#e-pla-venus-beste-1
+END:VEVENT
+BEGIN:VEVENT
+UID:beg-mond-saturn-4-kiel-2036@year-in-the-sky.github.io
+DTSTAMP:20261206T153703Z
+DTSTART:20360405T230936Z
+DTEND:20360405T233936Z
+SUMMARY:Mond nahe Saturn
+DESCRIPTION:Kleinster sichtbarer Abstand 3\,0°.
+URL:https://year-in-the-sky.github.io/2036/#e-beg-mond-saturn-4
+END:VEVENT
+BEGIN:VEVENT
+UID:bed-mond-porrima-gamma-vir-2-kiel-2036@year-in-the-sky.github.io
+DTSTAMP:20261206T153703Z
+DTSTART:20360410T005821Z
+DTEND:20360410T020532Z
+SUMMARY:Mond bedeckt Porrima γ Vir (2\,7 mag)
+DESCRIPTION:Der Stern verschwindet am hellen Rand hinter dem Mond.
+URL:https://year-in-the-sky.github.io/2036/#e-bed-mond-porrima-gamma-vir-2
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-merkur-beste-1-kiel-2036@year-in-the-sky.github.io
+DTSTAMP:20261206T153703Z
+DTSTART:20360414T120000Z
+DTEND:20360414T123000Z
+SUMMARY:Merkur am besten zu sehen
+DESCRIPTION:Beste Nacht der Sichtbarkeitsperiode: 2 h 10 min über dem Horizont bei Dunkelheit.
+URL:https://year-in-the-sky.github.io/2036/#e-pla-merkur-beste-1
+END:VEVENT
+BEGIN:VEVENT
+UID:bed-mond-aldebaran-alpha-tau-1-kiel-2036@year-in-the-sky.github.io
+DTSTAMP:20261206T153703Z
+DTSTART:20360428T195920Z
+DTEND:20360428T205048Z
+SUMMARY:Mond bedeckt Aldebaran α Tau (0\,9 mag)
+DESCRIPTION:Der Stern verschwindet am dunklen Rand hinter dem Mond.
+URL:https://year-in-the-sky.github.io/2036/#e-bed-mond-aldebaran-alpha-tau-1
+END:VEVENT
+BEGIN:VEVENT
+UID:klp-4-hell-kiel-2036@year-in-the-sky.github.io
+DTSTAMP:20261206T153703Z
+DTSTART:20360521T232000Z
+DTEND:20360521T235000Z
+SUMMARY:Kleinplanet 4 Vesta am hellsten (5\,5 mag)
+DESCRIPTION:Hellste Nacht des Jahres.
+URL:https://year-in-the-sky.github.io/2036/#e-klp-4-hell
+END:VEVENT
+BEGIN:VEVENT
+UID:beg-mond-venus-2-kiel-2036@year-in-the-sky.github.io
+DTSTAMP:20261206T153703Z
+DTSTART:20360720T024940Z
+DTEND:20360720T031940Z
+SUMMARY:Mond nahe Venus
+DESCRIPTION:Kleinster sichtbarer Abstand 2\,1°.
+URL:https://year-in-the-sky.github.io/2036/#e-beg-mond-venus-2
+END:VEVENT
+BEGIN:VEVENT
+UID:mofi-20360807-kiel-2036@year-in-the-sky.github.io
+DTSTAMP:20261206T153703Z
+DTSTART:20360806T234325Z
+DTEND:20360807T055921Z
+SUMMARY:Totale Mondfinsternis
+DESCRIPTION:Größe 1\,46\; mit bloßem Auge zu sehen.
+URL:https://year-in-the-sky.github.io/2036/#e-mofi-20360807
+END:VEVENT
+BEGIN:VEVENT
+UID:met-per-kiel-2036@year-in-the-sky.github.io
+DTSTAMP:20261206T153703Z
+DTSTART:20360812T151746Z
+DTEND:20360812T154746Z
+SUMMARY:Perseiden: Maximum
+DESCRIPTION:Zenitstundenrate 110\; bei 57° Radiantenhöhe unter dunklem Himmel höchstens etwa 93 je Stunde. Mond 72 % beleuchtet.
+URL:https://year-in-the-sky.github.io/2036/#e-met-per
+END:VEVENT
+BEGIN:VEVENT
+UID:sofi-20360821-kiel-2036@year-in-the-sky.github.io
+DTSTAMP:20261206T153703Z
+DTSTART:20360821T171013Z
+DTEND:20360821T184926Z
+SUMMARY:Partielle Sonnenfinsternis
+DESCRIPTION:In Kiel bedeckt der Mond bis zu 74 % des Sonnendurchmessers. Nur mit zertifiziertem Sonnenfilter beobachten.
+URL:https://year-in-the-sky.github.io/2036/#e-sofi-20360821
+END:VEVENT
+BEGIN:VEVENT
+UID:bed-mond-regulus-alpha-leo-1-kiel-2036@year-in-the-sky.github.io
+DTSTAMP:20261206T153703Z
+DTSTART:20360918T040209Z
+DTEND:20360918T043209Z
+SUMMARY:Mond bedeckt Regulus α Leo (1\,4 mag)
+DESCRIPTION:Der Stern verschwindet am hellen Rand hinter dem Mond. Nur der Eintritt ist zu sehen.
+URL:https://year-in-the-sky.github.io/2036/#e-bed-mond-regulus-alpha-leo-1
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-merkur-beste-2-kiel-2036@year-in-the-sky.github.io
+DTSTAMP:20261206T153703Z
+DTSTART:20360924T120000Z
+DTEND:20360924T123000Z
+SUMMARY:Merkur am besten zu sehen
+DESCRIPTION:Beste Nacht der Sichtbarkeitsperiode: 1 h 49 min über dem Horizont bei Dunkelheit.
+URL:https://year-in-the-sky.github.io/2036/#e-pla-merkur-beste-2
+END:VEVENT
+BEGIN:VEVENT
+UID:beg-venus-regulus-alpha-leo-1-kiel-2036@year-in-the-sky.github.io
+DTSTAMP:20261206T153703Z
+DTSTART:20361002T050803Z
+DTEND:20361002T053803Z
+SUMMARY:Venus nahe Regulus α Leo
+DESCRIPTION:Kleinster sichtbarer Abstand 0\,1°.
+URL:https://year-in-the-sky.github.io/2036/#e-beg-venus-regulus-alpha-leo-1
+END:VEVENT
+BEGIN:VEVENT
+UID:bed-mond-aldebaran-alpha-tau-2-kiel-2036@year-in-the-sky.github.io
+DTSTAMP:20261206T153703Z
+DTSTART:20361009T192338Z
+DTEND:20361009T201559Z
+SUMMARY:Mond bedeckt Aldebaran α Tau (0\,9 mag)
+DESCRIPTION:Der Stern verschwindet am hellen Rand hinter dem Mond.
+URL:https://year-in-the-sky.github.io/2036/#e-bed-mond-aldebaran-alpha-tau-2
+END:VEVENT
+BEGIN:VEVENT
+UID:klp-26-tyc-4666-562-1-kiel-2036@year-in-the-sky.github.io
+DTSTAMP:20261206T153703Z
+DTSTART:20361010T005043Z
+DTEND:20361010T012043Z
+SUMMARY:26 Proserpina bedeckt TYC 4666-562-1 (9\,2 mag)
+DESCRIPTION:Kiel liegt im vorhergesagten Schattenpfad\, bis 5\,9 s. Kandidat: der Pfad ist auf ±100 km unsicher.
+URL:https://year-in-the-sky.github.io/2036/#e-klp-26-tyc-4666-562-1
+END:VEVENT
+BEGIN:VEVENT
+UID:met-ori-kiel-2036@year-in-the-sky.github.io
+DTSTAMP:20261206T153703Z
+DTSTART:20361021T073854Z
+DTEND:20361021T080854Z
+SUMMARY:Orioniden: Maximum
+DESCRIPTION:Zenitstundenrate 20\; bei 52° Radiantenhöhe unter dunklem Himmel höchstens etwa 16 je Stunde. Mond 3 % beleuchtet.
+URL:https://year-in-the-sky.github.io/2036/#e-met-ori
+END:VEVENT
+BEGIN:VEVENT
+UID:beg-mond-aldebaran-alpha-tau-4-kiel-2036@year-in-the-sky.github.io
+DTSTAMP:20261206T153703Z
+DTSTART:20361106T033457Z
+DTEND:20361106T040457Z
+SUMMARY:Mond nahe Aldebaran α Tau
+DESCRIPTION:Kleinster sichtbarer Abstand 0\,5°.
+URL:https://year-in-the-sky.github.io/2036/#e-beg-mond-aldebaran-alpha-tau-4
+END:VEVENT
+BEGIN:VEVENT
+UID:kom-141p-machholz-hell-kiel-2036@year-in-the-sky.github.io
+DTSTAMP:20261206T153703Z
+DTSTART:20361122T164000Z
+DTEND:20361122T171000Z
+SUMMARY:Komet 141P/Machholz am hellsten (6\,0 mag)
+DESCRIPTION:Vorausrechnung mit heutigen Bahnelementen\; Kometenhelligkeiten sind unsicher.
+URL:https://year-in-the-sky.github.io/2036/#e-kom-141p-machholz-hell
+END:VEVENT
+BEGIN:VEVENT
+UID:beg-mond-regulus-alpha-leo-7-kiel-2036@year-in-the-sky.github.io
+DTSTAMP:20261206T153703Z
+DTSTART:20361209T002656Z
+DTEND:20361209T005656Z
+SUMMARY:Mond nahe Regulus α Leo
+DESCRIPTION:Kleinster sichtbarer Abstand 0\,8°.
+URL:https://year-in-the-sky.github.io/2036/#e-beg-mond-regulus-alpha-leo-7
+END:VEVENT
+BEGIN:VEVENT
+UID:bed-mond-saturn-1-kiel-2036@year-in-the-sky.github.io
+DTSTAMP:20261206T153703Z
+DTSTART:20361209T052548Z
+DTEND:20361209T063432Z
+SUMMARY:Mond bedeckt Saturn
+DESCRIPTION:Der Planet verschwindet am hellen Rand hinter dem Mond.
+URL:https://year-in-the-sky.github.io/2036/#e-bed-mond-saturn-1
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-jupiter-opp-kiel-2036@year-in-the-sky.github.io
+DTSTAMP:20261206T153703Z
+DTSTART:20361213T000000Z
+DTEND:20361213T003000Z
+SUMMARY:Jupiter in Opposition (−2\,8 mag)
+DESCRIPTION:Jupiter steht der Sonne gegenüber\, ist die ganze Nacht zu sehen und am hellsten.
+URL:https://year-in-the-sky.github.io/2036/#e-pla-jupiter-opp
+END:VEVENT
+BEGIN:VEVENT
+UID:met-gem-kiel-2036@year-in-the-sky.github.io
+DTSTAMP:20261206T153703Z
+DTSTART:20361214T025558Z
+DTEND:20361214T032558Z
+SUMMARY:Geminiden: Maximum
+DESCRIPTION:Zenitstundenrate 150\; bei 69° Radiantenhöhe unter dunklem Himmel höchstens etwa 140 je Stunde. Mond 15 % beleuchtet.
+URL:https://year-in-the-sky.github.io/2036/#e-met-gem
+END:VEVENT
+BEGIN:VEVENT
+UID:beg-mond-aldebaran-alpha-tau-5-kiel-2036@year-in-the-sky.github.io
+DTSTAMP:20261206T153703Z
+DTSTART:20361230T214539Z
+DTEND:20361230T221539Z
+SUMMARY:Mond nahe Aldebaran α Tau
+DESCRIPTION:Kleinster sichtbarer Abstand 0\,5°.
+URL:https://year-in-the-sky.github.io/2036/#e-beg-mond-aldebaran-alpha-tau-5
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,141 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Year in the Sky//2029//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Sky over Kiel 2029
+BEGIN:VEVENT
+UID:pla-merkur-beste-1-kiel-2029@year-in-the-sky.github.io
+DTSTAMP:20261206T153650Z
+DTSTART:20290103T120000Z
+DTEND:20290103T123000Z
+SUMMARY:Mercury best seen
+DESCRIPTION:Best night of the apparition: 1 h 41 min above the horizon in darkness.
+URL:https://year-in-the-sky.github.io/2029/en/#e-pla-merkur-beste-1
+END:VEVENT
+BEGIN:VEVENT
+UID:met-qua-kiel-2029@year-in-the-sky.github.io
+DTSTAMP:20261206T153650Z
+DTSTART:20290103T154033Z
+DTEND:20290103T161033Z
+SUMMARY:Quadrantids: maximum
+DESCRIPTION:Zenithal hourly rate 80\; with the radiant 68° high under a dark sky at most about 74 per hour. Moon 88 % illuminated.
+URL:https://year-in-the-sky.github.io/2029/en/#e-met-qua
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-mars-opp-kiel-2029@year-in-the-sky.github.io
+DTSTAMP:20261206T153650Z
+DTSTART:20290325T000000Z
+DTEND:20290325T003000Z
+SUMMARY:Mars at opposition (−1.4 mag)
+DESCRIPTION:Mars is opposite the Sun\, visible all night and at its brightest.
+URL:https://year-in-the-sky.github.io/2029/en/#e-pla-mars-opp
+END:VEVENT
+BEGIN:VEVENT
+UID:mond-vollmond-03-30-kiel-2029@year-in-the-sky.github.io
+DTSTAMP:20261206T153650Z
+DTSTART:20290330T022700Z
+DTEND:20290330T025700Z
+SUMMARY:Full Moon (largest of the year)
+DESCRIPTION:
+URL:https://year-in-the-sky.github.io/2029/en/#e-mond-vollmond-03-30
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-jupiter-opp-kiel-2029@year-in-the-sky.github.io
+DTSTAMP:20261206T153650Z
+DTSTART:20290412T000000Z
+DTEND:20290412T003000Z
+SUMMARY:Jupiter at opposition (−2.5 mag)
+DESCRIPTION:Jupiter is opposite the Sun\, visible all night and at its brightest.
+URL:https://year-in-the-sky.github.io/2029/en/#e-pla-jupiter-opp
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-merkur-beste-2-kiel-2029@year-in-the-sky.github.io
+DTSTAMP:20261206T153650Z
+DTSTART:20290421T120000Z
+DTEND:20290421T123000Z
+SUMMARY:Mercury best seen (evening sky)
+DESCRIPTION:Best night of the apparition: 2 h 15 min above the horizon in darkness.
+URL:https://year-in-the-sky.github.io/2029/en/#e-pla-merkur-beste-2
+END:VEVENT
+BEGIN:VEVENT
+UID:sofi-20290612-kiel-2029@year-in-the-sky.github.io
+DTSTAMP:20261206T153650Z
+DTSTART:20290612T022919Z
+DTEND:20290612T033555Z
+SUMMARY:Partial solar eclipse
+DESCRIPTION:From Kiel the Moon covers up to 21 % of the Sun's diameter. Observe only with a certified solar filter.
+URL:https://year-in-the-sky.github.io/2029/en/#e-sofi-20290612
+END:VEVENT
+BEGIN:VEVENT
+UID:mofi-20290626-kiel-2029@year-in-the-sky.github.io
+DTSTAMP:20261206T153650Z
+DTSTART:20290626T003302Z
+DTEND:20290626T061131Z
+SUMMARY:Total lunar eclipse
+DESCRIPTION:Magnitude 1.85\; visible to the naked eye. At maximum the Moon is still below the horizon.
+URL:https://year-in-the-sky.github.io/2029/en/#e-mofi-20290626
+END:VEVENT
+BEGIN:VEVENT
+UID:klp-4-hell-kiel-2029@year-in-the-sky.github.io
+DTSTAMP:20261206T153650Z
+DTSTART:20290709T232000Z
+DTEND:20290709T235000Z
+SUMMARY:Asteroid 4 Vesta at its brightest (5.3 mag)
+DESCRIPTION:Brightest night of the year.
+URL:https://year-in-the-sky.github.io/2029/en/#e-klp-4-hell
+END:VEVENT
+BEGIN:VEVENT
+UID:met-per-kiel-2029@year-in-the-sky.github.io
+DTSTAMP:20261206T153650Z
+DTSTART:20290812T201449Z
+DTEND:20290812T204449Z
+SUMMARY:Perseids: maximum
+DESCRIPTION:Zenithal hourly rate 110\; with the radiant 55° high under a dark sky at most about 91 per hour. Moon 11 % illuminated.
+URL:https://year-in-the-sky.github.io/2029/en/#e-met-per
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-merkur-beste-4-kiel-2029@year-in-the-sky.github.io
+DTSTAMP:20261206T153650Z
+DTSTART:20291001T120000Z
+DTEND:20291001T123000Z
+SUMMARY:Mercury best seen
+DESCRIPTION:Best night of the apparition: 1 h 50 min above the horizon in darkness.
+URL:https://year-in-the-sky.github.io/2029/en/#e-pla-merkur-beste-4
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-saturn-opp-kiel-2029@year-in-the-sky.github.io
+DTSTAMP:20261206T153650Z
+DTSTART:20291114T000000Z
+DTEND:20291114T003000Z
+SUMMARY:Saturn at opposition (−0.3 mag)
+DESCRIPTION:Saturn is opposite the Sun\, visible all night and at its brightest.
+URL:https://year-in-the-sky.github.io/2029/en/#e-pla-saturn-opp
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-venus-beste-1-kiel-2029@year-in-the-sky.github.io
+DTSTAMP:20261206T153650Z
+DTSTART:20291204T120000Z
+DTEND:20291204T123000Z
+SUMMARY:Venus best seen (evening sky)
+DESCRIPTION:Best night of the apparition: 2 h 32 min above the horizon in darkness.
+URL:https://year-in-the-sky.github.io/2029/en/#e-pla-venus-beste-1
+END:VEVENT
+BEGIN:VEVENT
+UID:met-gem-kiel-2029@year-in-the-sky.github.io
+DTSTAMP:20261206T153650Z
+DTSTART:20291214T075058Z
+DTEND:20291214T082058Z
+SUMMARY:Geminids: maximum
+DESCRIPTION:Zenithal hourly rate 150\; with the radiant 69° high under a dark sky at most about 140 per hour. Moon 61 % illuminated.
+URL:https://year-in-the-sky.github.io/2029/en/#e-met-gem
+END:VEVENT
+BEGIN:VEVENT
+UID:mofi-20291220-kiel-2029@year-in-the-sky.github.io
+DTSTAMP:20261206T153650Z
+DTSTART:20291220T194106Z
+DTEND:20291221T014255Z
+SUMMARY:Total lunar eclipse
+DESCRIPTION:Magnitude 1.12\; visible to the naked eye.
+URL:https://year-in-the-sky.github.io/2029/en/#e-mofi-20291220
+END:VEVENT
+END:VCALENDAR

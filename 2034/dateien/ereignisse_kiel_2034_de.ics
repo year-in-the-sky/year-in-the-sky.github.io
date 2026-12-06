@@ -1,0 +1,249 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Year in the Sky//2034//DE
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Himmel über Kiel 2034
+BEGIN:VEVENT
+UID:met-qua-kiel-2034@year-in-the-sky.github.io
+DTSTAMP:20261206T153659Z
+DTSTART:20340103T222708Z
+DTEND:20340103T225708Z
+SUMMARY:Quadrantiden: Maximum
+DESCRIPTION:Zenitstundenrate 80\; bei 68° Radiantenhöhe unter dunklem Himmel höchstens etwa 74 je Stunde. Mond 99 % beleuchtet.
+URL:https://year-in-the-sky.github.io/2034/#e-met-qua
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-saturn-opp-kiel-2034@year-in-the-sky.github.io
+DTSTAMP:20261206T153659Z
+DTSTART:20340108T000000Z
+DTEND:20340108T003000Z
+SUMMARY:Saturn in Opposition (−0\,5 mag)
+DESCRIPTION:Saturn steht der Sonne gegenüber\, ist die ganze Nacht zu sehen und am hellsten.
+URL:https://year-in-the-sky.github.io/2034/#e-pla-saturn-opp
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-merkur-beste-1-kiel-2034@year-in-the-sky.github.io
+DTSTAMP:20261206T153659Z
+DTSTART:20340128T120000Z
+DTEND:20340128T123000Z
+SUMMARY:Merkur am besten zu sehen
+DESCRIPTION:Beste Nacht der Sichtbarkeitsperiode: 1 h 51 min über dem Horizont bei Dunkelheit.
+URL:https://year-in-the-sky.github.io/2034/#e-pla-merkur-beste-1
+END:VEVENT
+BEGIN:VEVENT
+UID:beg-mars-neptun-1-kiel-2034@year-in-the-sky.github.io
+DTSTAMP:20261206T153659Z
+DTSTART:20340206T163119Z
+DTEND:20340206T170119Z
+SUMMARY:Mars nahe Neptun
+DESCRIPTION:Kleinster sichtbarer Abstand 1\,7°.
+URL:https://year-in-the-sky.github.io/2034/#e-beg-mars-neptun-1
+END:VEVENT
+BEGIN:VEVENT
+UID:beg-venus-jupiter-1-kiel-2034@year-in-the-sky.github.io
+DTSTAMP:20261206T153659Z
+DTSTART:20340222T170119Z
+DTEND:20340222T173119Z
+SUMMARY:Venus nahe Jupiter
+DESCRIPTION:Kleinster sichtbarer Abstand 0\,5°.
+URL:https://year-in-the-sky.github.io/2034/#e-beg-venus-jupiter-1
+END:VEVENT
+BEGIN:VEVENT
+UID:bed-mond-aldebaran-alpha-tau-1-kiel-2034@year-in-the-sky.github.io
+DTSTAMP:20261206T153659Z
+DTSTART:20340225T223633Z
+DTEND:20340225T233324Z
+SUMMARY:Mond bedeckt Aldebaran α Tau (0\,9 mag)
+DESCRIPTION:Der Stern verschwindet am dunklen Rand hinter dem Mond.
+URL:https://year-in-the-sky.github.io/2034/#e-bed-mond-aldebaran-alpha-tau-1
+END:VEVENT
+BEGIN:VEVENT
+UID:sofi-20340320-kiel-2034@year-in-the-sky.github.io
+DTSTAMP:20261206T153659Z
+DTSTART:20340320T102018Z
+DTEND:20340320T105230Z
+SUMMARY:Totale Sonnenfinsternis\, in Kiel partiell
+DESCRIPTION:In Kiel bedeckt der Mond bis zu 2 % des Sonnendurchmessers. Nur mit zertifiziertem Sonnenfilter beobachten.
+URL:https://year-in-the-sky.github.io/2034/#e-sofi-20340320
+END:VEVENT
+BEGIN:VEVENT
+UID:mofi-20340403-kiel-2034@year-in-the-sky.github.io
+DTSTAMP:20261206T153659Z
+DTSTART:20340403T165029Z
+DTEND:20340403T212109Z
+SUMMARY:Halbschatten-Mondfinsternis
+DESCRIPTION:Nur eine leichte Abdunklung des Mondrands\, mit bloßem Auge gut erkennbar.
+URL:https://year-in-the-sky.github.io/2034/#e-mofi-20340403
+END:VEVENT
+BEGIN:VEVENT
+UID:beg-venus-mars-1-kiel-2034@year-in-the-sky.github.io
+DTSTAMP:20261206T153659Z
+DTSTART:20340511T211525Z
+DTEND:20340511T214525Z
+SUMMARY:Venus nahe Mars
+DESCRIPTION:Kleinster sichtbarer Abstand 0\,5°.
+URL:https://year-in-the-sky.github.io/2034/#e-beg-venus-mars-1
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-merkur-beste-2-kiel-2034@year-in-the-sky.github.io
+DTSTAMP:20261206T153659Z
+DTSTART:20340517T120000Z
+DTEND:20340517T123000Z
+SUMMARY:Merkur am besten zu sehen (Abendhimmel)
+DESCRIPTION:Beste Nacht der Sichtbarkeitsperiode: 2 h 19 min über dem Horizont bei Dunkelheit.
+URL:https://year-in-the-sky.github.io/2034/#e-pla-merkur-beste-2
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-venus-beste-1-kiel-2034@year-in-the-sky.github.io
+DTSTAMP:20261206T153659Z
+DTSTART:20340517T120000Z
+DTEND:20340517T123000Z
+SUMMARY:Venus am besten zu sehen (Abendhimmel)
+DESCRIPTION:Beste Nacht der Sichtbarkeitsperiode: 3 h 02 min über dem Horizont bei Dunkelheit.
+URL:https://year-in-the-sky.github.io/2034/#e-pla-venus-beste-1
+END:VEVENT
+BEGIN:VEVENT
+UID:beg-mond-jupiter-2-kiel-2034@year-in-the-sky.github.io
+DTSTAMP:20261206T153659Z
+DTSTART:20340805T022947Z
+DTEND:20340805T025947Z
+SUMMARY:Mond nahe Jupiter
+DESCRIPTION:Kleinster sichtbarer Abstand 1\,0°.
+URL:https://year-in-the-sky.github.io/2034/#e-beg-mond-jupiter-2
+END:VEVENT
+BEGIN:VEVENT
+UID:met-per-kiel-2034@year-in-the-sky.github.io
+DTSTAMP:20261206T153659Z
+DTSTART:20340813T025947Z
+DTEND:20340813T032947Z
+SUMMARY:Perseiden: Maximum
+DESCRIPTION:Zenitstundenrate 110\; bei 56° Radiantenhöhe unter dunklem Himmel höchstens etwa 91 je Stunde. Mond 2 % beleuchtet.
+URL:https://year-in-the-sky.github.io/2034/#e-met-per
+END:VEVENT
+BEGIN:VEVENT
+UID:beg-mond-jupiter-3-kiel-2034@year-in-the-sky.github.io
+DTSTAMP:20261206T153659Z
+DTSTART:20340901T040121Z
+DTEND:20340901T043121Z
+SUMMARY:Mond nahe Jupiter
+DESCRIPTION:Kleinster sichtbarer Abstand 2\,1°.
+URL:https://year-in-the-sky.github.io/2034/#e-beg-mond-jupiter-3
+END:VEVENT
+BEGIN:VEVENT
+UID:mofi-20340928-kiel-2034@year-in-the-sky.github.io
+DTSTAMP:20261206T153659Z
+DTSTART:20340928T004002Z
+DTEND:20340928T045258Z
+SUMMARY:Partielle Mondfinsternis
+DESCRIPTION:Größe 0\,02\; mit bloßem Auge zu sehen.
+URL:https://year-in-the-sky.github.io/2034/#e-mofi-20340928
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-jupiter-opp-kiel-2034@year-in-the-sky.github.io
+DTSTAMP:20261206T153659Z
+DTSTART:20341002T000000Z
+DTEND:20341002T003000Z
+SUMMARY:Jupiter in Opposition (−2\,9 mag)
+DESCRIPTION:Jupiter steht der Sonne gegenüber\, ist die ganze Nacht zu sehen und am hellsten.
+URL:https://year-in-the-sky.github.io/2034/#e-pla-jupiter-opp
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-merkur-beste-4-kiel-2034@year-in-the-sky.github.io
+DTSTAMP:20261206T153659Z
+DTSTART:20341027T120000Z
+DTEND:20341027T123000Z
+SUMMARY:Merkur am besten zu sehen (Morgenhimmel)
+DESCRIPTION:Beste Nacht der Sichtbarkeitsperiode: 1 h 57 min über dem Horizont bei Dunkelheit.
+URL:https://year-in-the-sky.github.io/2034/#e-pla-merkur-beste-4
+END:VEVENT
+BEGIN:VEVENT
+UID:beg-mond-aldebaran-alpha-tau-3-kiel-2034@year-in-the-sky.github.io
+DTSTAMP:20261206T153659Z
+DTSTART:20341029T211137Z
+DTEND:20341029T214137Z
+SUMMARY:Mond nahe Aldebaran α Tau
+DESCRIPTION:Kleinster sichtbarer Abstand 0\,3°.
+URL:https://year-in-the-sky.github.io/2034/#e-beg-mond-aldebaran-alpha-tau-3
+END:VEVENT
+BEGIN:VEVENT
+UID:beg-mond-mars-1-kiel-2034@year-in-the-sky.github.io
+DTSTAMP:20261206T153659Z
+DTSTART:20341108T061608Z
+DTEND:20341108T064608Z
+SUMMARY:Mond nahe Mars
+DESCRIPTION:Kleinster sichtbarer Abstand 2\,2°.
+URL:https://year-in-the-sky.github.io/2034/#e-beg-mond-mars-1
+END:VEVENT
+BEGIN:VEVENT
+UID:bed-mond-jupiter-1-kiel-2034@year-in-the-sky.github.io
+DTSTAMP:20261206T153659Z
+DTSTART:20341121T232938Z
+DTEND:20341122T000850Z
+SUMMARY:Mond bedeckt Jupiter
+DESCRIPTION:Der Planet verschwindet am dunklen Rand hinter dem Mond.
+URL:https://year-in-the-sky.github.io/2034/#e-bed-mond-jupiter-1
+END:VEVENT
+BEGIN:VEVENT
+UID:mond-vollmond-11-25-kiel-2034@year-in-the-sky.github.io
+DTSTAMP:20261206T153659Z
+DTSTART:20341125T221900Z
+DTEND:20341125T224900Z
+SUMMARY:Vollmond (größter des Jahres)
+DESCRIPTION:
+URL:https://year-in-the-sky.github.io/2034/#e-mond-vollmond-11-25
+END:VEVENT
+BEGIN:VEVENT
+UID:beg-mond-mars-2-kiel-2034@year-in-the-sky.github.io
+DTSTAMP:20261206T153659Z
+DTSTART:20341207T064529Z
+DTEND:20341207T071529Z
+SUMMARY:Mond nahe Mars
+DESCRIPTION:Kleinster sichtbarer Abstand 2\,2°.
+URL:https://year-in-the-sky.github.io/2034/#e-beg-mond-mars-2
+END:VEVENT
+BEGIN:VEVENT
+UID:klp-1583-tyc-5381-154-1-kiel-2034@year-in-the-sky.github.io
+DTSTAMP:20261206T153659Z
+DTSTART:20341209T045417Z
+DTEND:20341209T052417Z
+SUMMARY:1583 Antilochus bedeckt TYC 5381-154-1 (11\,0 mag)
+DESCRIPTION:Kiel liegt im vorhergesagten Schattenpfad\, bis 6\,3 s. Kandidat: der Pfad ist auf ±100 km unsicher.
+URL:https://year-in-the-sky.github.io/2034/#e-klp-1583-tyc-5381-154-1
+END:VEVENT
+BEGIN:VEVENT
+UID:met-gem-kiel-2034@year-in-the-sky.github.io
+DTSTAMP:20261206T153659Z
+DTSTART:20341214T143724Z
+DTEND:20341214T150724Z
+SUMMARY:Geminiden: Maximum
+DESCRIPTION:Zenitstundenrate 150\; bei 69° Radiantenhöhe unter dunklem Himmel höchstens etwa 140 je Stunde. Mond 15 % beleuchtet.
+URL:https://year-in-the-sky.github.io/2034/#e-met-gem
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-venus-beste-2-kiel-2034@year-in-the-sky.github.io
+DTSTAMP:20261206T153659Z
+DTSTART:20341215T120000Z
+DTEND:20341215T123000Z
+SUMMARY:Venus am besten zu sehen (Morgenhimmel)
+DESCRIPTION:Beste Nacht der Sichtbarkeitsperiode: 4 h 28 min über dem Horizont bei Dunkelheit.
+URL:https://year-in-the-sky.github.io/2034/#e-pla-venus-beste-2
+END:VEVENT
+BEGIN:VEVENT
+UID:bed-mond-aldebaran-alpha-tau-2-kiel-2034@year-in-the-sky.github.io
+DTSTAMP:20261206T153659Z
+DTSTART:20341223T192553Z
+DTEND:20341223T201604Z
+SUMMARY:Mond bedeckt Aldebaran α Tau (0\,9 mag)
+DESCRIPTION:Der Stern verschwindet am dunklen Rand hinter dem Mond.
+URL:https://year-in-the-sky.github.io/2034/#e-bed-mond-aldebaran-alpha-tau-2
+END:VEVENT
+BEGIN:VEVENT
+UID:klp-4-hell-kiel-2034@year-in-the-sky.github.io
+DTSTAMP:20261206T153659Z
+DTSTART:20341231T234000Z
+DTEND:20350101T001000Z
+SUMMARY:Kleinplanet 4 Vesta am hellsten (6\,4 mag)
+DESCRIPTION:Hellste Nacht des Jahres.
+URL:https://year-in-the-sky.github.io/2034/#e-klp-4-hell
+END:VEVENT
+END:VCALENDAR

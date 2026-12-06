@@ -1,0 +1,141 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Year in the Sky//2029//DE
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Himmel über Kiel 2029
+BEGIN:VEVENT
+UID:pla-merkur-beste-1-kiel-2029@year-in-the-sky.github.io
+DTSTAMP:20261206T153650Z
+DTSTART:20290103T120000Z
+DTEND:20290103T123000Z
+SUMMARY:Merkur am besten zu sehen
+DESCRIPTION:Beste Nacht der Sichtbarkeitsperiode: 1 h 41 min über dem Horizont bei Dunkelheit.
+URL:https://year-in-the-sky.github.io/2029/#e-pla-merkur-beste-1
+END:VEVENT
+BEGIN:VEVENT
+UID:met-qua-kiel-2029@year-in-the-sky.github.io
+DTSTAMP:20261206T153650Z
+DTSTART:20290103T154033Z
+DTEND:20290103T161033Z
+SUMMARY:Quadrantiden: Maximum
+DESCRIPTION:Zenitstundenrate 80\; bei 68° Radiantenhöhe unter dunklem Himmel höchstens etwa 74 je Stunde. Mond 88 % beleuchtet.
+URL:https://year-in-the-sky.github.io/2029/#e-met-qua
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-mars-opp-kiel-2029@year-in-the-sky.github.io
+DTSTAMP:20261206T153650Z
+DTSTART:20290325T000000Z
+DTEND:20290325T003000Z
+SUMMARY:Mars in Opposition (−1\,4 mag)
+DESCRIPTION:Mars steht der Sonne gegenüber\, ist die ganze Nacht zu sehen und am hellsten.
+URL:https://year-in-the-sky.github.io/2029/#e-pla-mars-opp
+END:VEVENT
+BEGIN:VEVENT
+UID:mond-vollmond-03-30-kiel-2029@year-in-the-sky.github.io
+DTSTAMP:20261206T153650Z
+DTSTART:20290330T022700Z
+DTEND:20290330T025700Z
+SUMMARY:Vollmond (größter des Jahres)
+DESCRIPTION:
+URL:https://year-in-the-sky.github.io/2029/#e-mond-vollmond-03-30
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-jupiter-opp-kiel-2029@year-in-the-sky.github.io
+DTSTAMP:20261206T153650Z
+DTSTART:20290412T000000Z
+DTEND:20290412T003000Z
+SUMMARY:Jupiter in Opposition (−2\,5 mag)
+DESCRIPTION:Jupiter steht der Sonne gegenüber\, ist die ganze Nacht zu sehen und am hellsten.
+URL:https://year-in-the-sky.github.io/2029/#e-pla-jupiter-opp
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-merkur-beste-2-kiel-2029@year-in-the-sky.github.io
+DTSTAMP:20261206T153650Z
+DTSTART:20290421T120000Z
+DTEND:20290421T123000Z
+SUMMARY:Merkur am besten zu sehen (Abendhimmel)
+DESCRIPTION:Beste Nacht der Sichtbarkeitsperiode: 2 h 15 min über dem Horizont bei Dunkelheit.
+URL:https://year-in-the-sky.github.io/2029/#e-pla-merkur-beste-2
+END:VEVENT
+BEGIN:VEVENT
+UID:sofi-20290612-kiel-2029@year-in-the-sky.github.io
+DTSTAMP:20261206T153650Z
+DTSTART:20290612T022919Z
+DTEND:20290612T033555Z
+SUMMARY:Partielle Sonnenfinsternis
+DESCRIPTION:In Kiel bedeckt der Mond bis zu 21 % des Sonnendurchmessers. Nur mit zertifiziertem Sonnenfilter beobachten.
+URL:https://year-in-the-sky.github.io/2029/#e-sofi-20290612
+END:VEVENT
+BEGIN:VEVENT
+UID:mofi-20290626-kiel-2029@year-in-the-sky.github.io
+DTSTAMP:20261206T153650Z
+DTSTART:20290626T003302Z
+DTEND:20290626T061131Z
+SUMMARY:Totale Mondfinsternis
+DESCRIPTION:Größe 1\,85\; mit bloßem Auge zu sehen. Zum Maximum steht der Mond noch unter dem Horizont.
+URL:https://year-in-the-sky.github.io/2029/#e-mofi-20290626
+END:VEVENT
+BEGIN:VEVENT
+UID:klp-4-hell-kiel-2029@year-in-the-sky.github.io
+DTSTAMP:20261206T153650Z
+DTSTART:20290709T232000Z
+DTEND:20290709T235000Z
+SUMMARY:Kleinplanet 4 Vesta am hellsten (5\,3 mag)
+DESCRIPTION:Hellste Nacht des Jahres.
+URL:https://year-in-the-sky.github.io/2029/#e-klp-4-hell
+END:VEVENT
+BEGIN:VEVENT
+UID:met-per-kiel-2029@year-in-the-sky.github.io
+DTSTAMP:20261206T153650Z
+DTSTART:20290812T201449Z
+DTEND:20290812T204449Z
+SUMMARY:Perseiden: Maximum
+DESCRIPTION:Zenitstundenrate 110\; bei 55° Radiantenhöhe unter dunklem Himmel höchstens etwa 91 je Stunde. Mond 11 % beleuchtet.
+URL:https://year-in-the-sky.github.io/2029/#e-met-per
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-merkur-beste-4-kiel-2029@year-in-the-sky.github.io
+DTSTAMP:20261206T153650Z
+DTSTART:20291001T120000Z
+DTEND:20291001T123000Z
+SUMMARY:Merkur am besten zu sehen
+DESCRIPTION:Beste Nacht der Sichtbarkeitsperiode: 1 h 50 min über dem Horizont bei Dunkelheit.
+URL:https://year-in-the-sky.github.io/2029/#e-pla-merkur-beste-4
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-saturn-opp-kiel-2029@year-in-the-sky.github.io
+DTSTAMP:20261206T153650Z
+DTSTART:20291114T000000Z
+DTEND:20291114T003000Z
+SUMMARY:Saturn in Opposition (−0\,3 mag)
+DESCRIPTION:Saturn steht der Sonne gegenüber\, ist die ganze Nacht zu sehen und am hellsten.
+URL:https://year-in-the-sky.github.io/2029/#e-pla-saturn-opp
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-venus-beste-1-kiel-2029@year-in-the-sky.github.io
+DTSTAMP:20261206T153650Z
+DTSTART:20291204T120000Z
+DTEND:20291204T123000Z
+SUMMARY:Venus am besten zu sehen (Abendhimmel)
+DESCRIPTION:Beste Nacht der Sichtbarkeitsperiode: 2 h 32 min über dem Horizont bei Dunkelheit.
+URL:https://year-in-the-sky.github.io/2029/#e-pla-venus-beste-1
+END:VEVENT
+BEGIN:VEVENT
+UID:met-gem-kiel-2029@year-in-the-sky.github.io
+DTSTAMP:20261206T153650Z
+DTSTART:20291214T075058Z
+DTEND:20291214T082058Z
+SUMMARY:Geminiden: Maximum
+DESCRIPTION:Zenitstundenrate 150\; bei 69° Radiantenhöhe unter dunklem Himmel höchstens etwa 140 je Stunde. Mond 61 % beleuchtet.
+URL:https://year-in-the-sky.github.io/2029/#e-met-gem
+END:VEVENT
+BEGIN:VEVENT
+UID:mofi-20291220-kiel-2029@year-in-the-sky.github.io
+DTSTAMP:20261206T153650Z
+DTSTART:20291220T194106Z
+DTEND:20291221T014255Z
+SUMMARY:Totale Mondfinsternis
+DESCRIPTION:Größe 1\,12\; mit bloßem Auge zu sehen.
+URL:https://year-in-the-sky.github.io/2029/#e-mofi-20291220
+END:VEVENT
+END:VCALENDAR

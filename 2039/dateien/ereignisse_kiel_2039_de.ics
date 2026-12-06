@@ -1,0 +1,285 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Year in the Sky//2039//DE
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Himmel über Kiel 2039
+BEGIN:VEVENT
+UID:met-qua-kiel-2039@year-in-the-sky.github.io
+DTSTAMP:20261206T153709Z
+DTSTART:20390104T051344Z
+DTEND:20390104T054344Z
+SUMMARY:Quadrantiden: Maximum
+DESCRIPTION:Zenitstundenrate 80\; bei 67° Radiantenhöhe unter dunklem Himmel höchstens etwa 74 je Stunde. Mond 65 % beleuchtet.
+URL:https://year-in-the-sky.github.io/2039/#e-met-qua
+END:VEVENT
+BEGIN:VEVENT
+UID:beg-jupiter-regulus-alpha-leo-1-kiel-2039@year-in-the-sky.github.io
+DTSTAMP:20261206T153709Z
+DTSTART:20390112T005626Z
+DTEND:20390112T012626Z
+SUMMARY:Jupiter nahe Regulus α Leo
+DESCRIPTION:Kleinster sichtbarer Abstand 0\,6°.
+URL:https://year-in-the-sky.github.io/2039/#e-beg-jupiter-regulus-alpha-leo-1
+END:VEVENT
+BEGIN:VEVENT
+UID:klp-4-hell-kiel-2039@year-in-the-sky.github.io
+DTSTAMP:20261206T153709Z
+DTSTART:20390213T234000Z
+DTEND:20390214T001000Z
+SUMMARY:Kleinplanet 4 Vesta am hellsten (6\,2 mag)
+DESCRIPTION:Hellste Nacht des Jahres.
+URL:https://year-in-the-sky.github.io/2039/#e-klp-4-hell
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-jupiter-opp-kiel-2039@year-in-the-sky.github.io
+DTSTAMP:20261206T153709Z
+DTSTART:20390215T000000Z
+DTEND:20390215T003000Z
+SUMMARY:Jupiter in Opposition (−2\,5 mag)
+DESCRIPTION:Jupiter steht der Sonne gegenüber\, ist die ganze Nacht zu sehen und am hellsten.
+URL:https://year-in-the-sky.github.io/2039/#e-pla-jupiter-opp
+END:VEVENT
+BEGIN:VEVENT
+UID:beg-mond-jupiter-2-kiel-2039@year-in-the-sky.github.io
+DTSTAMP:20261206T153709Z
+DTSTART:20390308T174025Z
+DTEND:20390308T181025Z
+SUMMARY:Mond nahe Jupiter
+DESCRIPTION:Kleinster sichtbarer Abstand 2\,5°.
+URL:https://year-in-the-sky.github.io/2039/#e-beg-mond-jupiter-2
+END:VEVENT
+BEGIN:VEVENT
+UID:beg-mond-saturn-3-kiel-2039@year-in-the-sky.github.io
+DTSTAMP:20261206T153709Z
+DTSTART:20390311T035012Z
+DTEND:20390311T042012Z
+SUMMARY:Mond nahe Saturn
+DESCRIPTION:Kleinster sichtbarer Abstand 1\,7°.
+URL:https://year-in-the-sky.github.io/2039/#e-beg-mond-saturn-3
+END:VEVENT
+BEGIN:VEVENT
+UID:beg-venus-neptun-1-kiel-2039@year-in-the-sky.github.io
+DTSTAMP:20261206T153709Z
+DTSTART:20390315T174624Z
+DTEND:20390315T181624Z
+SUMMARY:Venus nahe Neptun
+DESCRIPTION:Kleinster sichtbarer Abstand 1\,8°.
+URL:https://year-in-the-sky.github.io/2039/#e-beg-venus-neptun-1
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-saturn-opp-kiel-2039@year-in-the-sky.github.io
+DTSTAMP:20261206T153709Z
+DTSTART:20390317T000000Z
+DTEND:20390317T003000Z
+SUMMARY:Saturn in Opposition (0\,6 mag)
+DESCRIPTION:Saturn steht der Sonne gegenüber\, ist die ganze Nacht zu sehen und am hellsten.
+URL:https://year-in-the-sky.github.io/2039/#e-pla-saturn-opp
+END:VEVENT
+BEGIN:VEVENT
+UID:beg-mond-jupiter-3-kiel-2039@year-in-the-sky.github.io
+DTSTAMP:20261206T153709Z
+DTSTART:20390405T015923Z
+DTEND:20390405T022923Z
+SUMMARY:Mond nahe Jupiter
+DESCRIPTION:Kleinster sichtbarer Abstand 2\,3°.
+URL:https://year-in-the-sky.github.io/2039/#e-beg-mond-jupiter-3
+END:VEVENT
+BEGIN:VEVENT
+UID:bed-mond-acrab-beta-1-sco-1-kiel-2039@year-in-the-sky.github.io
+DTSTAMP:20261206T153709Z
+DTSTART:20390412T020209Z
+DTEND:20390412T025131Z
+SUMMARY:Mond bedeckt Acrab β1 Sco (2\,6 mag)
+DESCRIPTION:Der Stern verschwindet am hellen Rand hinter dem Mond.
+URL:https://year-in-the-sky.github.io/2039/#e-bed-mond-acrab-beta-1-sco-1
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-venus-beste-1-kiel-2039@year-in-the-sky.github.io
+DTSTAMP:20261206T153709Z
+DTSTART:20390430T120000Z
+DTEND:20390430T123000Z
+SUMMARY:Venus am besten zu sehen (Abendhimmel)
+DESCRIPTION:Beste Nacht der Sichtbarkeitsperiode: 4 h 21 min über dem Horizont bei Dunkelheit.
+URL:https://year-in-the-sky.github.io/2039/#e-pla-venus-beste-1
+END:VEVENT
+BEGIN:VEVENT
+UID:beg-mond-saturn-5-kiel-2039@year-in-the-sky.github.io
+DTSTAMP:20261206T153709Z
+DTSTART:20390504T192403Z
+DTEND:20390504T195403Z
+SUMMARY:Mond nahe Saturn
+DESCRIPTION:Kleinster sichtbarer Abstand 2\,6°.
+URL:https://year-in-the-sky.github.io/2039/#e-beg-mond-saturn-5
+END:VEVENT
+BEGIN:VEVENT
+UID:beg-mond-jupiter-4-kiel-2039@year-in-the-sky.github.io
+DTSTAMP:20261206T153709Z
+DTSTART:20390529T221848Z
+DTEND:20390529T224848Z
+SUMMARY:Mond nahe Jupiter
+DESCRIPTION:Kleinster sichtbarer Abstand 2\,8°.
+URL:https://year-in-the-sky.github.io/2039/#e-beg-mond-jupiter-4
+END:VEVENT
+BEGIN:VEVENT
+UID:mond-vollmond-06-06-kiel-2039@year-in-the-sky.github.io
+DTSTAMP:20261206T153709Z
+DTSTART:20390606T185300Z
+DTEND:20390606T192300Z
+SUMMARY:Vollmond (größter des Jahres)
+DESCRIPTION:
+URL:https://year-in-the-sky.github.io/2039/#e-mond-vollmond-06-06
+END:VEVENT
+BEGIN:VEVENT
+UID:mofi-20390606-kiel-2039@year-in-the-sky.github.io
+DTSTAMP:20261206T153709Z
+DTSTART:20390606T162314Z
+DTEND:20390606T212319Z
+SUMMARY:Partielle Mondfinsternis
+DESCRIPTION:Größe 0\,89\; mit bloßem Auge zu sehen. Zum Maximum steht der Mond noch unter dem Horizont.
+URL:https://year-in-the-sky.github.io/2039/#e-mofi-20390606
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-merkur-beste-1-kiel-2039@year-in-the-sky.github.io
+DTSTAMP:20261206T153709Z
+DTSTART:20390608T120000Z
+DTEND:20390608T123000Z
+SUMMARY:Merkur am besten zu sehen
+DESCRIPTION:Beste Nacht der Sichtbarkeitsperiode: 1 h 55 min über dem Horizont bei Dunkelheit.
+URL:https://year-in-the-sky.github.io/2039/#e-pla-merkur-beste-1
+END:VEVENT
+BEGIN:VEVENT
+UID:sofi-20390621-kiel-2039@year-in-the-sky.github.io
+DTSTAMP:20261206T153709Z
+DTSTART:20390621T172447Z
+DTEND:20390621T192647Z
+SUMMARY:Ringförmige Sonnenfinsternis\, in Kiel partiell
+DESCRIPTION:In Kiel bedeckt der Mond bis zu 83 % des Sonnendurchmessers. Nur mit zertifiziertem Sonnenfilter beobachten.
+URL:https://year-in-the-sky.github.io/2039/#e-sofi-20390621
+END:VEVENT
+BEGIN:VEVENT
+UID:beg-mars-neptun-1-kiel-2039@year-in-the-sky.github.io
+DTSTAMP:20261206T153709Z
+DTSTART:20390623T022015Z
+DTEND:20390623T025015Z
+SUMMARY:Mars nahe Neptun
+DESCRIPTION:Kleinster sichtbarer Abstand 0\,4°.
+URL:https://year-in-the-sky.github.io/2039/#e-beg-mars-neptun-1
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-merkur-beste-2-kiel-2039@year-in-the-sky.github.io
+DTSTAMP:20261206T153709Z
+DTSTART:20390808T120000Z
+DTEND:20390808T123000Z
+SUMMARY:Merkur am besten zu sehen
+DESCRIPTION:Beste Nacht der Sichtbarkeitsperiode: 1 h 44 min über dem Horizont bei Dunkelheit.
+URL:https://year-in-the-sky.github.io/2039/#e-pla-merkur-beste-2
+END:VEVENT
+BEGIN:VEVENT
+UID:met-per-kiel-2039@year-in-the-sky.github.io
+DTSTAMP:20261206T153709Z
+DTSTART:20390813T094445Z
+DTEND:20390813T101445Z
+SUMMARY:Perseiden: Maximum
+DESCRIPTION:Zenitstundenrate 110\; bei 56° Radiantenhöhe unter dunklem Himmel höchstens etwa 91 je Stunde. Mond 31 % beleuchtet.
+URL:https://year-in-the-sky.github.io/2039/#e-met-per
+END:VEVENT
+BEGIN:VEVENT
+UID:beg-mond-mars-1-kiel-2039@year-in-the-sky.github.io
+DTSTAMP:20261206T153709Z
+DTSTART:20390911T042124Z
+DTEND:20390911T045124Z
+SUMMARY:Mond nahe Mars
+DESCRIPTION:Kleinster sichtbarer Abstand 1\,1°.
+URL:https://year-in-the-sky.github.io/2039/#e-beg-mond-mars-1
+END:VEVENT
+BEGIN:VEVENT
+UID:klp-410-tyc-1357-1800-1-kiel-2039@year-in-the-sky.github.io
+DTSTAMP:20261206T153709Z
+DTSTART:20390925T022653Z
+DTEND:20390925T025653Z
+SUMMARY:410 Chloris bedeckt TYC 1357-1800-1 (9\,3 mag)
+DESCRIPTION:Kiel liegt im vorhergesagten Schattenpfad\, bis 5\,9 s. Kandidat: der Pfad ist auf ±100 km unsicher.
+URL:https://year-in-the-sky.github.io/2039/#e-klp-410-tyc-1357-1800-1
+END:VEVENT
+BEGIN:VEVENT
+UID:klp-120-tyc-5240-956-1-kiel-2039@year-in-the-sky.github.io
+DTSTAMP:20261206T153709Z
+DTSTART:20390930T214454Z
+DTEND:20390930T221454Z
+SUMMARY:120 Lachesis bedeckt TYC 5240-956-1 (11\,3 mag)
+DESCRIPTION:Kiel liegt im vorhergesagten Schattenpfad\, bis 14\,4 s. Kandidat: der Pfad ist auf ±100 km unsicher.
+URL:https://year-in-the-sky.github.io/2039/#e-klp-120-tyc-5240-956-1
+END:VEVENT
+BEGIN:VEVENT
+UID:met-ori-kiel-2039@year-in-the-sky.github.io
+DTSTAMP:20261206T153709Z
+DTSTART:20391022T020619Z
+DTEND:20391022T023619Z
+SUMMARY:Orioniden: Maximum
+DESCRIPTION:Zenitstundenrate 20\; bei 52° Radiantenhöhe unter dunklem Himmel höchstens etwa 16 je Stunde. Mond 22 % beleuchtet.
+URL:https://year-in-the-sky.github.io/2039/#e-met-ori
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-venus-beste-2-kiel-2039@year-in-the-sky.github.io
+DTSTAMP:20261206T153709Z
+DTSTART:20391028T120000Z
+DTEND:20391028T123000Z
+SUMMARY:Venus am besten zu sehen (Morgenhimmel)
+DESCRIPTION:Beste Nacht der Sichtbarkeitsperiode: 4 h 34 min über dem Horizont bei Dunkelheit.
+URL:https://year-in-the-sky.github.io/2039/#e-pla-venus-beste-2
+END:VEVENT
+BEGIN:VEVENT
+UID:beg-venus-jupiter-1-kiel-2039@year-in-the-sky.github.io
+DTSTAMP:20261206T153709Z
+DTSTART:20391102T060255Z
+DTEND:20391102T063255Z
+SUMMARY:Venus nahe Jupiter
+DESCRIPTION:Kleinster sichtbarer Abstand 0\,3°.
+URL:https://year-in-the-sky.github.io/2039/#e-beg-venus-jupiter-1
+END:VEVENT
+BEGIN:VEVENT
+UID:beg-venus-saturn-1-kiel-2039@year-in-the-sky.github.io
+DTSTAMP:20261206T153709Z
+DTSTART:20391115T063002Z
+DTEND:20391115T070002Z
+SUMMARY:Venus nahe Saturn
+DESCRIPTION:Kleinster sichtbarer Abstand 0\,6°.
+URL:https://year-in-the-sky.github.io/2039/#e-beg-venus-saturn-1
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-merkur-beste-3-kiel-2039@year-in-the-sky.github.io
+DTSTAMP:20261206T153709Z
+DTSTART:20391122T120000Z
+DTEND:20391122T123000Z
+SUMMARY:Merkur am besten zu sehen (Morgenhimmel)
+DESCRIPTION:Beste Nacht der Sichtbarkeitsperiode: 2 h 06 min über dem Horizont bei Dunkelheit.
+URL:https://year-in-the-sky.github.io/2039/#e-pla-merkur-beste-3
+END:VEVENT
+BEGIN:VEVENT
+UID:mofi-20391130-kiel-2039@year-in-the-sky.github.io
+DTSTAMP:20261206T153709Z
+DTSTART:20391130T135317Z
+DTEND:20391130T195722Z
+SUMMARY:Partielle Mondfinsternis
+DESCRIPTION:Größe 0\,95\; mit bloßem Auge zu sehen.
+URL:https://year-in-the-sky.github.io/2039/#e-mofi-20391130
+END:VEVENT
+BEGIN:VEVENT
+UID:met-gem-kiel-2039@year-in-the-sky.github.io
+DTSTAMP:20261206T153709Z
+DTSTART:20391214T212349Z
+DTEND:20391214T215349Z
+SUMMARY:Geminiden: Maximum
+DESCRIPTION:Zenitstundenrate 150\; bei 69° Radiantenhöhe unter dunklem Himmel höchstens etwa 140 je Stunde. Mond 1 % beleuchtet.
+URL:https://year-in-the-sky.github.io/2039/#e-met-gem
+END:VEVENT
+BEGIN:VEVENT
+UID:beg-mond-mars-4-kiel-2039@year-in-the-sky.github.io
+DTSTAMP:20261206T153709Z
+DTSTART:20391230T210226Z
+DTEND:20391230T213226Z
+SUMMARY:Mond nahe Mars
+DESCRIPTION:Kleinster sichtbarer Abstand 1\,6°.
+URL:https://year-in-the-sky.github.io/2039/#e-beg-mond-mars-4
+END:VEVENT
+END:VCALENDAR

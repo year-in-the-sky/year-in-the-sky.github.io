@@ -1,0 +1,1072 @@
+/*
+ * himmel.js - interaktive Himmelsansicht fuer Year in the Sky (SVG, Vanilla-JS, keine Fremdbibliothek)
+ *
+ *   const h = new HimmelAnsicht(svgElement, daten, {ort, orte, zeit, ansicht, az, alt, sprache, objekt});
+ *     ort: {name, lat, lon, h, tz} (frei) oder id/Kuerzel aus orte; orte: Inhalt von data/orte.json (Standard dessen
+ *     "standard", ohne Liste Kiel/KIELSTW); az/alt: Blickrichtung der Horizontansicht (az allein schaltet auf Horizont)
+ *   h.setzeOrt({name, lat, lon, h, tz});   h.waehleOrt('kiel');  h.setzeZeit(msUTC);  h.setzeAnsicht('ganzhimmel'|'horizont'|'karte')
+ *   h.setzeBlick(az, alt); h.blick()       h.setzeSprache('de'|'en');  h.setzeObjekt(name);  h.tippe(clientX, clientY)
+ *   h.optionen.grenzen = true; h.zeichne() h.optionen.deepsky = false  Messier-Ebene aus (OpenNGC CC BY-SA 4.0)
+ *   h.adresse()                            Suchteil der Adresse fuer replaceState (t, ort|lat/lon/tz, az/alt, ansicht)
+ *   HimmelAnsicht.ausAdresse(location.search, orte)  -> Optionen fuer den Konstruktor
+ *   HimmelAnsicht.laden({katalog, bahnen, orte})     -> Promise der Daten (fetch der Kompaktdateien)
+ *   HimmelAnsicht.steuerung(container, h)  baut Ort-, Datums- und Zeitregler (lokale Zeit der gewaehlten Zone)
+ *   HimmelAnsicht.lokalNachUtc(j, m, t, std, min, tz)  Wandzeit -> ms UTC (Sommerzeit ueber Intl)
+ *
+ * daten, eine von zwei Formen:
+ *   kompakt {katalog, bahnen[, orte]}: sternkatalog.json (sternkatalog.py, J2000; hier auf das Datum der Jahresmitte
+ *     praezediert) + bahnen_<J>.json (bahnen.py, grobes Raster, kubisch interpoliert), zusammen ~170 KB je Jahr
+ *   voll: JSON aus build/tools/himmel/export.py (Aequinoktium des Datums zur Jahresmitte, mit Kometen/Kleinplaneten).
+ * Rechnung wie himmel/kern.py, vereinfacht: Sternzeit IAU 2006, Nutation in Laenge (Hauptterm), WGS84-Ort,
+ * topozentrische Korrektur fuer alle Koerper, Refraktion nach Saemundsson. Genauigkeit am Bildschirm < 1'.
+ */
+(function (global) {
+  "use strict";
+  const D2R = Math.PI / 180, R2D = 180 / Math.PI, NS = "http://www.w3.org/2000/svg";
+  const TT_UTC = 69.184 / 86400;
+
+  // ------------------------------------------------------------ Zeit und Zeitzonen
+  function jdAusMs(ms) { return ms / 86400000 + 2440587.5; }
+  const _fmt = {};
+  function versatzMin(ms, tz) {          // Ortszeit minus UTC in Minuten zum Zeitpunkt ms
+    if (!_fmt[tz]) _fmt[tz] = new Intl.DateTimeFormat("en-US", { timeZone: tz, hourCycle: "h23", year: "numeric",
+      month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit" });
+    const p = {};
+    for (const x of _fmt[tz].formatToParts(new Date(ms))) p[x.type] = x.value;
+    return Math.round((Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour, +p.minute, +p.second) - ms) / 60000);
+  }
+  function lokalNachUtc(j, m, t, std, min, tz) {
+    const w = Date.UTC(j, m - 1, t, std, min);
+    const o1 = versatzMin(w, tz);
+    let u = w - o1 * 60000;
+    const o2 = versatzMin(u, tz);
+    if (o2 !== o1) u = w - o2 * 60000;
+    return u;
+  }
+  function wandzeit(ms, tz) {             // {j, m, t, std, min} in der Zone
+    const d = new Date(ms + versatzMin(ms, tz) * 60000);
+    return { j: d.getUTCFullYear(), m: d.getUTCMonth() + 1, t: d.getUTCDate(), std: d.getUTCHours(),
+      min: d.getUTCMinutes() };
+  }
+  function zonenKuerzel(ms, tz, sprache) {
+    let best = tz;
+    for (const loc of sprache === "de" ? ["de-DE", "en-US"] : ["en-US", "en-GB"]) {
+      try {
+        const p = new Intl.DateTimeFormat(loc, { timeZone: tz, timeZoneName: "short" })
+          .formatToParts(new Date(ms)).find(x => x.type === "timeZoneName");
+        if (p && !/^(GMT|UTC)[+-−]/.test(p.value)) return p.value;      // MEZ, CEST, EST ...
+        if (p && best === tz) best = p.value;
+      } catch (e) { return tz; }
+    }
+    return best;
+  }
+  function zoneGueltig(tz) { try { new Intl.DateTimeFormat("en", { timeZone: tz }); return true; } catch (e) { return false; } }
+
+  // ------------------------------------------------------------ Astronomie
+  function gast(jd) {                    // scheinbare Sternzeit Greenwich in Grad
+    const du = jd - 2451545.0, T = (jd + TT_UTC - 2451545.0) / 36525;
+    const era = 360 * ((0.7790572732640 + 0.00273781191135448 * du + du) % 1);
+    const gmst = era + (0.014506 + 4612.156534 * T + 1.3915817 * T * T) / 3600;
+    const om = (125.04452 - 1934.136261 * T) * D2R, ls = (280.4665 + 36000.7698 * T) * D2R;
+    const dpsi = (-17.20 * Math.sin(om) - 1.32 * Math.sin(2 * ls)) / 3600;
+    return ((gmst + dpsi * Math.cos(23.4393 * D2R)) % 360 + 360) % 360;
+  }
+  function refraktion(h) {                // Grad, fuer die wahre Hoehe
+    if (h < -2) return 0;
+    const hh = Math.max(h, -1.9);
+    return 1.02 / Math.tan((hh + 10.3 / (hh + 5.11)) * D2R) / 60;
+  }
+  function beobachter(ort, lst) {         // geozentrischer Ortsvektor (km) im Aequatorsystem des Datums
+    const a = 6378.137, f = 1 / 298.257223563, e2 = f * (2 - f), p = ort.lat * D2R;
+    const n = a / Math.sqrt(1 - e2 * Math.sin(p) ** 2), hk = (ort.h || 0) / 1000;
+    const rxy = (n + hk) * Math.cos(p);
+    return [rxy * Math.cos(lst * D2R), rxy * Math.sin(lst * D2R), (n * (1 - e2) + hk) * Math.sin(p)];
+  }
+  function azalt(ra, dec, lst, lat) {    // -> [az, alt] ohne Refraktion
+    const H = (lst - ra) * D2R, d = dec * D2R, p = lat * D2R;
+    const sd = Math.sin(d), cd = Math.cos(d), sp = Math.sin(p), cp = Math.cos(p), cH = Math.cos(H);
+    const alt = Math.asin(sp * sd + cp * cd * cH) * R2D;
+    const az = Math.atan2(-cd * Math.sin(H), sd * cp - cd * sp * cH) * R2D;
+    return [(az + 360) % 360, alt];
+  }
+  function winkel(ra1, d1, ra2, d2) {
+    const a = d1 * D2R, b = d2 * D2R, c = (ra2 - ra1) * D2R;
+    return Math.acos(Math.min(1, Math.sin(a) * Math.sin(b) + Math.cos(a) * Math.cos(b) * Math.cos(c))) * R2D;
+  }
+  function lagrange4(y0, y1, y2, y3, f) {  // kubisch durch Stuetzstellen -1, 0, 1, 2; f relativ zu Stelle 0
+    return (-f * (f - 1) * (f - 2) * y0 + 3 * (f + 1) * (f - 1) * (f - 2) * y1
+      - 3 * (f + 1) * f * (f - 2) * y2 + (f + 1) * f * (f - 1) * y3) / 6;
+  }
+  function stelle(e, jd) {                // Interpolation einer Bahntabelle -> {ra, dec, d, mag} oder null
+    const n = e.ra.length, x = (jd - e.t0) / e.dt;
+    if (!(x >= 0 && x <= n - 1)) return null;
+    let r;
+    if (n >= 4) {                         // kubisch (4 Punkte); RA um Stelle i entfaltet
+      const i = Math.max(1, Math.min(n - 3, Math.floor(x))), f = x - i, k = [i - 1, i, i + 1, i + 2];
+      const a = k.map(j => e.ra[i] + ((e.ra[j] - e.ra[i] + 540) % 360) - 180);
+      const w = arr => lagrange4(arr[k[0]], arr[k[1]], arr[k[2]], arr[k[3]], f);
+      r = { ra: (lagrange4(a[0], a[1], a[2], a[3], f) % 360 + 360) % 360, dec: w(e.dec), d: w(e.d) };
+    } else {                              // linear (kurze Tabellen)
+      const i = Math.min(n - 2, Math.floor(x)), f = x - i, dra = ((e.ra[i + 1] - e.ra[i] + 540) % 360) - 180;
+      r = { ra: (e.ra[i] + f * dra + 360) % 360, dec: e.dec[i] + f * (e.dec[i + 1] - e.dec[i]),
+        d: e.d[i] + f * (e.d[i + 1] - e.d[i]) };
+    }
+    if (e.mag) {
+      if (e.mdt) {                        // eigenes Raster (bahnen.py), linear
+        const y = Math.max(0, Math.min(e.mag.length - 1, (jd - e.mt0) / e.mdt)), j = Math.min(e.mag.length - 2, Math.floor(y));
+        r.mag = e.mag.length > 1 ? e.mag[j] + (y - j) * (e.mag[j + 1] - e.mag[j]) : e.mag[0];
+      } else r.mag = e.mag[Math.min(e.mag.length - 1, Math.max(0, Math.round(jd - e.t0)))];
+    }
+    return r;
+  }
+  function j2000NachDatum(jd) {           // -> f(ra, dec) J2000 -> wahres Aequinoktium des Datums (Grad)
+    const T = (jd + TT_UTC - 2451545.0) / 36525, as = D2R / 3600;  // Praezession IAU 1976, Nutation Hauptterme
+    const ze = (2306.2181 * T + 0.30188 * T * T + 0.017998 * T ** 3) * as;
+    const z = (2306.2181 * T + 1.09468 * T * T + 0.018203 * T ** 3) * as;
+    const th = (2004.3109 * T - 0.42665 * T * T - 0.041833 * T ** 3) * as;
+    const cz = Math.cos(z), sz = Math.sin(z), ct = Math.cos(th), st = Math.sin(th), cZ = Math.cos(ze), sZ = Math.sin(ze);
+    const P = [[cz * ct * cZ - sz * sZ, -cz * ct * sZ - sz * cZ, -cz * st],
+      [sz * ct * cZ + cz * sZ, -sz * ct * sZ + cz * cZ, -sz * st], [st * cZ, -st * sZ, ct]];
+    const om = (125.04452 - 1934.136261 * T) * D2R, L = (280.4665 + 36000.7698 * T) * D2R, Lm = (218.3165 + 481267.8813 * T) * D2R;
+    const dpsi = (-17.20 * Math.sin(om) - 1.32 * Math.sin(2 * L) - 0.23 * Math.sin(2 * Lm) + 0.21 * Math.sin(2 * om)) * as;
+    const deps = (9.20 * Math.cos(om) + 0.57 * Math.cos(2 * L) + 0.10 * Math.cos(2 * Lm) - 0.09 * Math.cos(2 * om)) * as;
+    const eps = (23.439291 - 0.0130042 * T) * D2R + deps, ce = Math.cos(eps), se = Math.sin(eps);
+    return (ra, dec) => {
+      const a = ra * D2R, d = dec * D2R, v = [Math.cos(d) * Math.cos(a), Math.cos(d) * Math.sin(a), Math.sin(d)];
+      let [x, y, w] = P.map(r => r[0] * v[0] + r[1] * v[1] + r[2] * v[2]);
+      // Nutation: Drehung um dpsi um die Ekliptikachse und um deps um die x-Achse (erste Ordnung)
+      const dx = -dpsi * (ce * y + se * w), dy = dpsi * ce * x - deps * w, dw = dpsi * se * x + deps * y;
+      x += dx; y += dy; w += dw;
+      return [((Math.atan2(y, x) * R2D) % 360 + 360) % 360, Math.asin(Math.max(-1, Math.min(1, w / Math.hypot(x, y, w)))) * R2D];
+    };
+  }
+  function topo(p, ort, lst) {            // geozentrisch -> topozentrisch
+    const c = Math.cos(p.dec * D2R), v = [p.d * c * Math.cos(p.ra * D2R), p.d * c * Math.sin(p.ra * D2R),
+      p.d * Math.sin(p.dec * D2R)], o = beobachter(ort, lst);
+    const w = [v[0] - o[0], v[1] - o[1], v[2] - o[2]], d = Math.hypot(w[0], w[1], w[2]);
+    return { ra: (Math.atan2(w[1], w[0]) * R2D + 360) % 360, dec: Math.asin(w[2] / d) * R2D, d: d, mag: p.mag };
+  }
+
+  // ------------------------------------------------------------ Texte
+  const TXT = {
+    de: { N: "N", NO: "NO", O: "O", SO: "SO", S: "S", SW: "SW", W: "W", NW: "NW", mag: "mag", hoehe: "Höhe",
+      az: "Azimut", abstand: "Abstand", ae: "AE", unter: "unter dem Horizont", stern: "Stern", ekl: "Ekliptik" },
+    en: { N: "N", NO: "NE", O: "E", SO: "SE", S: "S", SW: "SW", W: "W", NW: "NW", mag: "mag", hoehe: "Altitude",
+      az: "Azimuth", abstand: "Distance", ae: "au", unter: "below the horizon", stern: "Star", ekl: "Ecliptic" }
+  };
+  const DSO_TXT = {                     // Deep-Sky-Typen wie kataloge.DSO_TYP (export.py: deepsky)
+    de: { G: "Galaxie", OC: "offener Sternhaufen", GC: "Kugelsternhaufen", NB: "Nebel", CN: "Sternhaufen mit Nebel",
+      PN: "planetarischer Nebel", AS: "Sterngruppe" },
+    en: { G: "galaxy", OC: "open cluster", GC: "globular cluster", NB: "nebula", CN: "cluster with nebula",
+      PN: "planetary nebula", AS: "asterism" }
+  };
+  function zahl(v, n, sp) { const s = v.toFixed(n).replace("-", "−"); return sp === "de" ? s.replace(".", ",") : s; }
+  function hms(ra, sp) { const h = ra / 15, m = (h - Math.floor(h)) * 60; return `${Math.floor(h)}h ${zahl(m, 1, sp)}m`; }
+  function gms(d, sp) {
+    const s = d < 0 ? "−" : "+", a = Math.abs(d), g = Math.floor(a), m = Math.round((a - g) * 60);
+    return `${s}${m === 60 ? g + 1 : g}° ${m === 60 ? 0 : m}′`;
+  }
+  function el(tag, attr, eltern) {
+    const e = document.createElementNS(NS, tag);
+    for (const k in attr) e.setAttribute(k, attr[k]);
+    if (eltern) eltern.appendChild(e);
+    return e;
+  }
+
+  // ------------------------------------------------------------ Daten und Orte
+  const KIEL = { id: "kiel", kuerzel: "KIELSTW", name: { de: "Kiel", en: "Kiel" }, lat: 54.3333, lon: 10.1803, h: 20,
+    tz: "Europe/Berlin" };                // wie data/orte.json (KIELSTW), falls keine Ortsliste da ist
+  function ortNorm(o) {                   // [name, lat, lon, h, tz] | orte.json-Eintrag | {name, lat, lon, h, tz}
+    if (Array.isArray(o)) return { id: String(o[0]).toLowerCase(), kuerzel: "", name: { de: o[0], en: o[0] }, lat: +o[1], lon: +o[2],
+      h: +(o[3] || 0), tz: o[4] || "Europe/Berlin" };
+    const nm = typeof o.name === "object" && o.name ? o.name : null;
+    // Anzeige wie make_site.py/orte.py: kurz_* aus orte.json ("STW Kiel"), sonst lang_*, sonst name_*
+    const de = o.kurz_de || o.lang_de || o.name_de || (nm ? nm.de : o.name) || o.kurz || o.id || "";
+    const en = o.kurz_en || o.lang_en || o.name_en || (nm ? nm.en : "") || de;
+    return { id: String(o.id || de).toLowerCase(), kuerzel: o.kuerzel || "", name: { de: de, en: en },
+      lat: +(o.lat ?? o.breite), lon: +(o.lon ?? o.laenge), h: +(o.hoehe ?? o.h ?? 0), tz: o.tz || o.zeitzone || "Europe/Berlin" };
+  }
+  function orteNorm(q) {                  // orte.json ({standard, orte}) oder Liste -> {liste, standard}
+    if (!q) return { liste: [KIEL], standard: KIEL };
+    const roh = Array.isArray(q) ? q : (q.orte || []), liste = roh.map(ortNorm).filter(o => isFinite(o.lat) && isFinite(o.lon));
+    if (!liste.length) liste.push(KIEL);
+    const s = !Array.isArray(q) && q.standard ? String(q.standard).toLowerCase() : null;
+    return { liste: liste, standard: (s && findeOrt(liste, s)) || liste[0] };
+  }
+  function findeOrt(liste, k) {           // id ("kiel") oder Kuerzel ("KIELSTW")
+    if (!k) return null;
+    k = String(k).toLowerCase();
+    return liste.find(o => o.id === k || (o.kuerzel && o.kuerzel.toLowerCase() === k)) || null;
+  }
+  // Kompaktdaten (sternkatalog.json J2000 + bahnen_<J>.json) -> Arbeitsform wie export.py (Aequinoktium des Datums)
+  function datenAus(katalog, bahnen, orte) {
+    const jahr = bahnen.jahr, jdm = jdAusMs(Date.UTC(jahr, 6, 2)), f = j2000NachDatum(jdm);
+    const s = katalog.sterne, n = s.felder ? s.felder.length : 5, d = s.d || s, sterne = [];
+    for (let i = 0; i + n <= d.length; i += n) {
+      const [ra, dec] = f(d[i], d[i + 1]);
+      sterne.push([ra, dec, d[i + 2], d[i + 3], d[i + 4]]);
+    }
+    const namen = {};                     // katalog: [de, en, bayer] -> [de, bayer, en] (Arbeitsform [eigen, bayer])
+    for (const k in katalog.namen || {}) { const x = katalog.namen[k]; namen[k] = x.length > 2 ? [x[0], x[2], x[1]] : x; }
+    const um = pk => pk.map(p => f(p[0], p[1]));
+    const ds = katalog.deepsky || bahnen.deepsky || null;
+    return { version: 2, jahr: jahr, vmax: katalog.vmax || 5.0, sterne: sterne, namen: namen, linien: katalog.linien || [],
+      bilder: (katalog.bilder || []).map(b => [b[0], b[1], b[2], um(b[3] || [])]), grenzen: (katalog.grenzen || []).map(um),
+      deepsky: ds ? ds.map(o => { const [ra, dec] = f(o[2], o[3]); return [o[0], o[1], ra, dec].concat(o.slice(4)); }) : null,
+      koerper: bahnen.koerper, objekte: bahnen.objekte || {}, orte: orte || null,
+      quelle: [katalog.quelle, bahnen.quelle].filter(Boolean).join(" · ") };
+  }
+
+  // ------------------------------------------------------------ Ansicht
+  class HimmelAnsicht {
+    constructor(svg, daten, opt) {
+      opt = opt || {};
+      if (daten.katalog && daten.bahnen) daten = datenAus(daten.katalog, daten.bahnen, daten.orte);
+      this.svg = svg; this.d = daten;
+      this.sprache = opt.sprache || "de";
+      const ol = orteNorm(opt.orte || daten.orte);
+      this.orte = ol.liste;
+      const o = (typeof opt.ort === "string" ? findeOrt(this.orte, opt.ort) : null) || ol.standard;
+      this.ort = opt.ort && typeof opt.ort === "object" ? opt.ort :
+        { id: o.id, name: o.name[this.sprache] || o.name.de, lat: o.lat, lon: o.lon, h: o.h, tz: o.tz };
+      this.zeit = opt.zeit || lokalNachUtc(daten.jahr, 3, 1, 21, 0, this.ort.tz);
+      if (opt.az != null && isFinite(opt.az)) this.lon0h = ((+opt.az % 360) + 360) % 360;
+      if (opt.alt != null && isFinite(opt.alt)) this.lat0h = Math.max(-10, Math.min(89, +opt.alt));
+      if (!opt.ansicht && this.lon0h != null) opt.ansicht = "horizont";
+      this.optionen = Object.assign({ linien: true, grenzen: false, namen: true, raster: true, ekliptik: true,
+        vmax: 6.0, deepsky: true }, opt.optionen || {});
+      this.objekt = opt.objekt || Object.keys(daten.objekte || {})[0] || null;
+      this.hipIndex = new Map(daten.sterne.map((s, i) => [s[4], i]));
+      this.beiAenderung = opt.beiAenderung || null;
+      this._baue();
+      this.setzeAnsicht(opt.ansicht || "ganzhimmel");
+    }
+
+    _baue() {
+      const s = this.svg;
+      s.setAttribute("class", (s.getAttribute("class") || "") + " himmel");
+      while (s.firstChild) s.removeChild(s.firstChild);
+      this.g = {};
+      for (const n of ["grund", "raster", "grenzen", "ekliptik", "linien", "deepsky", "spur", "sterne", "koerper", "boden",
+        "text", "rand"]) this.g[n] = el("g", { class: "h-" + n }, s);
+      this.tip = document.createElement("div");
+      this.tip.className = "himmel-tip";
+      this.tip.style.display = "none";
+      (s.parentNode || document.body).appendChild(this.tip);
+      if (s.parentNode && getComputedStyle(s.parentNode).position === "static") s.parentNode.style.position = "relative";
+      // Maus: ziehen, Rad, Hover, Doppelklick
+      let zug = null;
+      s.addEventListener("pointerdown", e => { zug = { x: e.clientX, y: e.clientY }; s.setPointerCapture(e.pointerId); });
+      s.addEventListener("pointerup", () => { zug = null; if (this._gedreht) { this._gedreht = false; this._melde(); } });
+      s.addEventListener("pointermove", e => {
+        if (zug) { this._ziehe(e.clientX - zug.x, e.clientY - zug.y); zug = { x: e.clientX, y: e.clientY }; this.tip.style.display = "none"; }
+        else this._hover(e);
+      });
+      s.addEventListener("pointerleave", () => { this.tip.style.display = "none"; });
+      s.addEventListener("wheel", e => { e.preventDefault(); this._zoom(e); }, { passive: false });
+      s.addEventListener("dblclick", () => this.setzeAnsicht(this.ansicht));
+      this._ro = new ResizeObserver(() => this.zeichne());
+      this._ro.observe(s);
+    }
+
+    // --- oeffentliche API
+    setzeOrt(o) { this.ort = Object.assign({}, this.ort, o); this.zeichne(); this._melde(); }
+    setzeZeit(ms) { this.zeit = ms; this.zeichne(); this._melde(); }
+    setzeSprache(sp) {
+      this.sprache = sp;
+      const o = this.ort.id && findeOrt(this.orte, this.ort.id);
+      if (o && o.lat === this.ort.lat && o.lon === this.ort.lon) this.ort.name = o.name[sp] || o.name.de;
+      this.zeichne(); this._melde();
+    }
+    _eigenname(n) { return n ? (this.sprache === "en" && n[2] ? n[2] : n[0]) : ""; }   // namen: [de, bayer, en?]
+    waehleOrt(k) {                       // Ort der Liste ueber id oder Kuerzel; gleiche Wandzeit am neuen Ort
+      const o = findeOrt(this.orte, k);
+      if (!o) return false;
+      const w = wandzeit(this.zeit, this.ort.tz);
+      this.ort = { id: o.id, name: o.name[this.sprache] || o.name.de, lat: o.lat, lon: o.lon, h: o.h, tz: o.tz };
+      this.zeit = lokalNachUtc(w.j, w.m, w.t, w.std, w.min, o.tz);
+      this.zeichne(); this._melde();
+      return true;
+    }
+    blick() {                            // {ansicht, az, alt} (az/alt der Bildmitte in der Horizontansicht)
+      return { ansicht: this.ansicht, az: this.ansicht === "horizont" ? this.lon0 : this.lon0h ?? null,
+        alt: this.ansicht === "horizont" ? this.lat0 : this.lat0h ?? null };
+    }
+    setzeBlick(az, alt) {                // Blickrichtung (Azimut N=0, O=90) und Hoehe der Bildmitte; schaltet auf Horizont
+      if (az != null) this.lon0h = ((+az % 360) + 360) % 360;
+      if (alt != null) this.lat0h = Math.max(-10, Math.min(89, +alt));
+      this.setzeAnsicht("horizont");
+    }
+    tippe(x, y) {                        // Info zum naechsten Objekt an Bildschirmpunkt (clientX/Y), wie Hover
+      this._hover({ clientX: x, clientY: y });
+    }
+    adresse() {                          // Suchteil der Adresse (ohne "?") fuer den aktuellen Zustand
+      const w = wandzeit(this.zeit, this.ort.tz), z = n => String(n).padStart(2, "0"), q = new URLSearchParams();
+      q.set("t", `${w.j}-${z(w.m)}-${z(w.t)}T${z(w.std)}:${z(w.min)}`);
+      const o = this.ort.id && findeOrt(this.orte, this.ort.id);
+      if (o && o.lat === this.ort.lat && o.lon === this.ort.lon) q.set("ort", o.id);
+      else {
+        q.set("lat", (+this.ort.lat).toFixed(4)); q.set("lon", (+this.ort.lon).toFixed(4)); q.set("tz", this.ort.tz);
+        if (this.ort.h) q.set("h", Math.round(this.ort.h));
+        if (this.ort.name) q.set("name", this.ort.name);
+      }
+      if (this.ansicht === "horizont") { q.set("az", Math.round(this.lon0)); q.set("alt", Math.round(this.lat0)); }
+      else if (this.ansicht !== "ganzhimmel") q.set("ansicht", this.ansicht);
+      return q.toString();
+    }
+    setzeObjekt(n) { this.objekt = n; if (this.ansicht === "karte") this.setzeAnsicht("karte"); else this.zeichne(); }
+    setzeAnsicht(a) {
+      this.ansicht = a;
+      this.tx = 0; this.ty = 0; this.zoomf = 1;
+      if (a === "ganzhimmel") { this.lon0 = 180; this.lat0 = 90; this.rahmen = "hor"; this.spiegeln = false; }
+      else if (a === "horizont") {
+        this.lon0 = this.lon0h ?? 180; this.lat0 = this.lat0h ?? 20; this.rahmen = "hor"; this.spiegeln = false;
+      }
+      else {
+        this.rahmen = "aeq"; this.spiegeln = true; this.lat0 = 0; this.lon0 = 0;
+        const o = this.objekt && this.d.objekte[this.objekt];
+        const p = o && stelle(o, jdAusMs(this.zeit));
+        if (p) { this.lon0 = p.ra; this.lat0 = p.dec; }
+      }
+      this.zeichne(); this._melde();
+    }
+    _melde() { if (this.beiAenderung) this.beiAenderung(this); }
+
+    // --- Projektion
+    _grundmass() {
+      const W = this.W, H = this.H;
+      if (this.ansicht === "ganzhimmel") return Math.min(W, H) / 2 / 2.12;
+      if (this.ansicht === "horizont") return W / 2 / (2 * Math.tan(55 / 2 * D2R));
+      return Math.min(W, H) / 2 / (2 * Math.tan(12 / 2 * D2R));
+    }
+    _p(lon, lat) {                       // -> [x, y] Bildschirm oder null
+      const l = (lon - this.lon0) * D2R, b = lat * D2R, b0 = this.lat0 * D2R;
+      const cb = Math.cos(b), cosc = Math.sin(b0) * Math.sin(b) + Math.cos(b0) * cb * Math.cos(l);
+      if (cosc < -0.5) return null;
+      const k = 2 / (1 + cosc);
+      let x = k * cb * Math.sin(l);
+      const y = k * (Math.cos(b0) * Math.sin(b) - Math.sin(b0) * cb * Math.cos(l));
+      if (this.spiegeln) x = -x;
+      return [this.W / 2 + this.tx + this.s * x, this.H / 2 + this.ty - this.s * y];
+    }
+    _drin(p, rand) { rand = rand || 0; return p && p[0] > -rand && p[0] < this.W + rand && p[1] > -rand && p[1] < this.H + rand; }
+    _radec(ra, dec) {                    // Aequatorsystem des Datums -> {p, az, alt}
+      if (this.rahmen === "aeq") return { p: this._p(ra, dec) };
+      const [az, a0] = azalt(ra, dec, this.lst, this.ort.lat);
+      const alt = a0 + refraktion(a0);
+      return { p: this._p(az, alt), az: az, alt: alt };
+    }
+    _sichtbar(q) {
+      if (!q.p || !this._drin(q.p, 2)) return false;
+      if (this.rahmen === "hor" && q.alt < -0.3) return false;
+      if (this.ansicht === "ganzhimmel") return Math.hypot(q.p[0] - this.W / 2 - this.tx, q.p[1] - this.H / 2 - this.ty) <= this.s * 2.0 + 1;
+      return true;
+    }
+
+    // --- Interaktion
+    _ziehe(dx, dy) {
+      if (this.ansicht === "ganzhimmel") { this.tx += dx; this.ty += dy; }
+      else {
+        const f = R2D / this.s * (this.ansicht === "karte" ? 1 / Math.max(0.2, Math.cos(this.lat0 * D2R)) : 1);
+        this.lon0 = (this.lon0 + (this.spiegeln ? 1 : -1) * dx * f + 360) % 360;
+        this.lat0 = Math.max(this.ansicht === "horizont" ? -10 : -89, Math.min(89, this.lat0 + dy * R2D / this.s));
+        if (this.ansicht === "horizont") { this.lon0h = this.lon0; this.lat0h = this.lat0; this._gedreht = true; }
+      }
+      this.zeichne();
+    }
+    _zoom(e) {
+      const r = this.svg.getBoundingClientRect(), mx = e.clientX - r.left - this.W / 2, my = e.clientY - r.top - this.H / 2;
+      const f = Math.exp(-e.deltaY * 0.0015), z = Math.max(0.5, Math.min(40, this.zoomf * f)), g = z / this.zoomf;
+      this.zoomf = z;
+      this.tx = mx - (mx - this.tx) * g; this.ty = my - (my - this.ty) * g;
+      this.zeichne();
+    }
+    _hover(e) {
+      if (!this.treffer) return;
+      const r = this.svg.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+      let best = null, bd = 10;
+      for (const t of this.treffer) {
+        const dd = Math.hypot(t.x - x, t.y - y) - (t.r || 0);
+        if (dd < bd) { bd = dd; best = t; }
+      }
+      if (!best) { this.tip.style.display = "none"; return; }
+      this.tip.innerHTML = best.info();
+      this.tip.style.display = "block";
+      const pr = this.svg.parentNode.getBoundingClientRect();
+      this.tip.style.left = (e.clientX - pr.left + 14) + "px";
+      this.tip.style.top = (e.clientY - pr.top + 10) + "px";
+    }
+
+    // --- Zeichnen
+    zeichne() {
+      const bb = this.svg.getBoundingClientRect();
+      this.W = bb.width || 800; this.H = bb.height || 600;
+      if (!this.W || !this.H) return;
+      this.svg.setAttribute("viewBox", `0 0 ${this.W} ${this.H}`);
+      this.s = this._grundmass() * this.zoomf;
+      this.jd = jdAusMs(this.zeit);
+      this.lst = (gast(this.jd) + this.ort.lon + 360) % 360;
+      for (const k in this.g) while (this.g[k].firstChild) this.g[k].removeChild(this.g[k].firstChild);
+      this.boxen = []; this.treffer = [];
+      this._sperren();
+      this.sonne = this._koerperStelle("SONNE");
+      this._grund();
+      if (this.optionen.raster) this._raster();
+      if (this.optionen.grenzen) this._grenzen();
+      if (this.optionen.ekliptik) this._ekliptik();
+      if (this.optionen.linien) this._linien();
+      this._dsoSicht = [];
+      if (this.optionen.deepsky && this.d.deepsky) this._deepsky();
+      this._sterne();
+      this._koerper();
+      this._objekte();
+      if (this.rahmen === "hor") this._horizont();
+      if (this.optionen.namen) { this._bildnamen(); this._sternnamen(); this._deepskyNamen(); }
+      this._einpassen();
+    }
+
+    // Kopfzeile und Himmelsrichtungen zuerst eintragen und fuer andere Beschriftungen sperren
+    // (vorher lagen "Wega", "Betelgeuse" oder M-Objekte unter der Kopfzeile, "Großer Hund" auf "SW")
+    _sperren() {
+      this.sperr = []; this._ri = []; this.kboxen = []; this._hsp = null;
+      this._kopf();
+      if (this.rahmen !== "hor") return;               // Aufsuchkarte: keine Himmelsrichtungen
+      const t = TXT[this.sprache], hor = this.ansicht !== "ganzhimmel";
+      if (hor) this._horizontSpalten();
+      for (const [n, a] of [["N", 0], ["NO", 45], ["O", 90], ["SO", 135], ["S", 180], ["SW", 225], ["W", 270], ["NW", 315]]) {
+        const p = this._p(a, hor ? 0 : -4);
+        if (!p || (hor && !this._drin(p))) continue;
+        const w = t[n].length * 13 * 0.7 + 6;
+        const x = Math.min(Math.max(p[0], w / 2 + 2), this.W - w / 2 - 2);
+        let y = Math.min(Math.max(hor ? p[1] + 18 : p[1] + 4, 16), this.H - 4);
+        const k = this.sperr[0];                         // Kopfzeile: Richtung daneben, nicht darunter
+        if (k && x - w / 2 < k[2] && x + w / 2 > k[0] && y - 14 < k[3] && y + 4 > k[1])
+          y = k[1] > this.H / 2 ? k[1] - 5 : k[3] + 15;
+        const b = [x - w / 2, y - 14, x + w / 2, y + 4];
+        this.boxen.push(b); this.sperr.push(b); this._ri.push([x, y, t[n]]);
+      }
+    }
+
+    // Horizontlinie je Bildspalte (y-Werte), damit Beschriftungen nicht von ihr durchschnitten werden
+    // ("Adhara", "M 68", "Steinbock" lagen auf der Linie)
+    _horizontSpalten() {
+      const W = Math.ceil(this.W), sp = new Array(W + 1);
+      let alt = null;
+      for (let i = 0; i <= 1440; i++) {
+        const p = this._p(this.lon0 + 180 + i / 4, 0);
+        if (p && alt && Math.abs(p[0] - alt[0]) < this.W / 2) {
+          const x0 = Math.max(0, Math.ceil(Math.min(p[0], alt[0]))), x1 = Math.min(W, Math.floor(Math.max(p[0], alt[0])));
+          for (let x = x0; x <= x1; x++) {
+            const f = p[0] === alt[0] ? 0 : (x - alt[0]) / (p[0] - alt[0]);
+            (sp[x] = sp[x] || []).push(alt[1] + f * (p[1] - alt[1]));
+          }
+        }
+        alt = p;
+      }
+      this._hsp = sp;
+    }
+    _aufHorizont(b) {
+      const sp = this._hsp;
+      if (!sp) return false;
+      for (let x = Math.max(0, Math.floor(b[0])); x <= Math.min(sp.length - 1, Math.ceil(b[2])); x++)
+        if (sp[x] && sp[x].some(y => y > b[1] - 1.5 && y < b[3] + 1.5)) return true;
+      return false;
+    }
+
+    // Beschriftungen, die (gemessen, nicht geschaetzt) ueber den Rand ragen, nach innen schieben ("Nept…" am Rand)
+    _einpassen() {
+      const r = 2;
+      if (!this.svg.querySelectorAll) return;
+      for (const t of this.svg.querySelectorAll("text")) {
+        let b;
+        try { b = t.getBBox(); } catch (e) { return; }      // nicht dargestellt (display:none): nichts zu messen
+        if (!b || !b.width) continue;
+        const dx = b.x < r ? r - b.x : b.x + b.width > this.W - r ? this.W - r - b.x - b.width : 0;
+        const dy = b.y < r ? r - b.y : b.y + b.height > this.H - r ? this.H - r - b.y - b.height : 0;
+        if (dx) t.setAttribute("x", (+t.getAttribute("x") + dx).toFixed(1));
+        if (dy) t.setAttribute("y", (+t.getAttribute("y") + dy).toFixed(1));
+      }
+    }
+
+    _koerperStelle(n) {
+      const e = this.d.koerper[n];
+      const g = e && stelle(e, this.jd);
+      return g ? topo(g, this.ort, this.lst) : null;
+    }
+
+    _grund() {
+      let farbe = "#0a1022";
+      if (this.rahmen === "hor" && this.sonne) {
+        const a = azalt(this.sonne.ra, this.sonne.dec, this.lst, this.ort.lat)[1];
+        farbe = a > 0 ? "#5d82bd" : a > -6 ? "#34507f" : a > -12 ? "#1d2c4d" : a > -18 ? "#121b33" : "#0a1022";
+      }
+      this.svg.style.background = this.ansicht === "ganzhimmel" ? "#0c0f16" : farbe;
+      if (this.ansicht === "ganzhimmel")
+        el("circle", { cx: this.W / 2 + this.tx, cy: this.H / 2 + this.ty, r: this.s * 2, fill: farbe }, this.g.grund);
+      this.himmelFarbe = farbe;
+    }
+
+    _pfad(punkte, gruppe, attr) {        // Punkte [[lon, lat] im Rahmen] -> Pfad mit Unterbrechungen
+      let d = "", vor = null;
+      const sprung = Math.max(this.W, this.H) * 0.6;
+      for (const q of punkte) {
+        const p = q ? this._p(q[0], q[1]) : null;
+        if (!p) { vor = null; continue; }
+        if (vor && Math.hypot(p[0] - vor[0], p[1] - vor[1]) < sprung) d += `L${p[0].toFixed(1)} ${p[1].toFixed(1)}`;
+        else d += `M${p[0].toFixed(1)} ${p[1].toFixed(1)}`;
+        vor = p;
+      }
+      if (d) el("path", Object.assign({ d: d, fill: "none" }, attr), gruppe);
+    }
+    _inRahmen(ra, dec) {                 // RA/Dec des Datums -> [lon, lat] im Rahmen (Hoehe mit Refraktion)
+      if (this.rahmen === "aeq") return [ra, dec];
+      const [az, a] = azalt(ra, dec, this.lst, this.ort.lat);
+      return [az, a + refraktion(a)];
+    }
+
+    _raster() {
+      const g = this.g.raster, a = { class: "h-netz" };
+      if (this.rahmen === "hor") {
+        for (let h = 0; h < 90; h += (this.zoomf > 3 ? 5 : 10)) {
+          const p = []; for (let az = 0; az <= 360; az += 2) p.push([az, h]);
+          this._pfad(p, g, h === 0 ? { class: "h-horizontlinie" } : a);
+        }
+        for (let az = 0; az < 360; az += 15) {
+          const p = []; for (let h = 0; h <= (az % 90 ? 80 : 90); h += 2) p.push([az, h]);
+          this._pfad(p, g, a);
+        }
+      } else {
+        const sd = this.zoomf > 3 ? 1 : 5, sr = this.zoomf > 3 ? 7.5 : 15;
+        for (let dec = -80; dec <= 80; dec += sd) {
+          const p = []; for (let ra = 0; ra <= 360; ra += 1) p.push([ra, dec]);
+          this._pfad(p, g, a);
+        }
+        for (let ra = 0; ra < 360; ra += sr) {
+          const p = []; for (let dec = -88; dec <= 88; dec += 1) p.push([ra, dec]);
+          this._pfad(p, g, a);
+          const q = this._p(ra, Math.max(-80, Math.min(80, this.lat0 - 0.0)));
+          if (this._drin(q, -10)) this._text(q[0], this.H - 6, `${Math.round(ra / 15 * 10) / 10}h`, "h-netztext", "middle", false);
+        }
+      }
+    }
+    _ekliptik() {
+      const p = [], e = 23.4393 * D2R;
+      for (let l = 0; l <= 360; l += 2) {
+        const x = Math.cos(l * D2R), y = Math.sin(l * D2R) * Math.cos(e), z = Math.sin(l * D2R) * Math.sin(e);
+        p.push(this._inRahmen((Math.atan2(y, x) * R2D + 360) % 360, Math.asin(z) * R2D));
+      }
+      this._pfad(p, this.g.ekliptik, { class: "h-ekliptik" });
+    }
+    _grenzen() {
+      for (const z of this.d.grenzen) this._pfad(z.map(q => this._inRahmen(q[0], q[1])), this.g.grenzen, { class: "h-grenze" });
+    }
+    _linien() {
+      let d = "";
+      const S = this.d.sterne;
+      for (const [a, b] of this.d.linien) {
+        const i = this.hipIndex.get(a), j = this.hipIndex.get(b);
+        if (i === undefined || j === undefined) continue;
+        const p = this._radec(S[i][0], S[i][1]), q = this._radec(S[j][0], S[j][1]);
+        if (!p.p || !q.p) continue;
+        if (this.rahmen === "hor" && (p.alt < -1 && q.alt < -1)) continue;
+        if (!this._drin(p.p, 200) && !this._drin(q.p, 200)) continue;
+        if (Math.hypot(p.p[0] - q.p[0], p.p[1] - q.p[1]) > Math.max(this.W, this.H)) continue;
+        d += `M${p.p[0].toFixed(1)} ${p.p[1].toFixed(1)}L${q.p[0].toFixed(1)} ${q.p[1].toFixed(1)}`;
+      }
+      if (d) el("path", { d: d, class: "h-linie" }, this.g.linien);
+    }
+
+    _vgrenze() { return Math.min(this.ansicht === "karte" ? 11 : 8, this.optionen.vmax + 1.6 * Math.log2(this.zoomf)); }
+    _sternradius(v, vg) { return Math.max(0.45, 0.6 + 2.6 * Math.pow(Math.max(0, (vg + 0.8 - v) / (vg + 2.2)), 1.5) * (1 + 0.15 * Math.log2(this.zoomf))); }
+
+    _sterne() {
+      const vg = this._vgrenze(), pf = { 0: "", 1: "", 2: "", 3: "" };
+      this.sichtSterne = [];
+      const zeichne = (ra, dec, v, bv, id, hip) => {
+        if (v > vg) return;
+        const q = this._radec(ra, dec);
+        if (!this._sichtbar(q)) return;
+        const r = this._sternradius(v, vg), k = bv == null ? 1 : bv < 0.0 ? 0 : bv < 0.6 ? 1 : bv < 1.2 ? 2 : 3;
+        const [x, y] = q.p;
+        pf[k] += `M${(x - r).toFixed(1)} ${y.toFixed(1)}a${r.toFixed(2)} ${r.toFixed(2)} 0 1 0 ${(2 * r).toFixed(2)} 0a${r.toFixed(2)} ${r.toFixed(2)} 0 1 0 ${(-2 * r).toFixed(2)} 0`;
+        const ans = this;
+        this.treffer.push({ x: x, y: y, r: r, info() { return ans._sternInfo(ra, dec, v, id, hip, q); } });
+        if (hip && v < 4.5) this.sichtSterne.push({ x: x, y: y, r: r, v: v, hip: hip });
+        if (v < 3.5) this.boxen.push([x - r - 1, y - r - 1, x + r + 1, y + r + 1]);
+      };
+      for (const s of this.d.sterne) zeichne(s[0], s[1], s[2], s[3], s[4] ? "HIP " + s[4] : "", s[4]);
+      if (this.ansicht === "karte" && vg > this.d.vmax && this.objekt) {
+        const o = this.d.objekte[this.objekt];
+        for (const s of (o && o.feld) || []) if (!s[3].startsWith("HIP") || s[2] > this.d.vmax) zeichne(s[0], s[1], s[2], null, s[3], 0);
+      }
+      for (const k in pf) if (pf[k]) el("path", { d: pf[k], class: "h-stern h-bv" + k }, this.g.sterne);
+    }
+    _sternInfo(ra, dec, v, id, hip, q) {
+      const sp = this.sprache, n = hip && this.d.namen[hip], t = TXT[sp];
+      const e = this._eigenname(n);
+      let kopf = n ? (e ? `${e}${n[1] ? " · " + n[1] : ""}` : n[1]) : (id || t.stern);
+      let s = `<b>${kopf}</b><br>${zahl(v, 1, sp)} mag · ${id}<br>α ${hms(ra, sp)}  δ ${gms(dec)}`;
+      if (q.alt !== undefined) s += `<br>${t.az} ${zahl(q.az, 1, sp)}° · ${t.hoehe} ${zahl(q.alt, 1, sp)}°`;
+      return s;
+    }
+
+    // --- Deep-Sky (Messier, daten.deepsky: [m, typ, ra, dec, mag, maj, min, pa, name, id], OpenNGC)
+    _deepsky() {
+      const pf = { "": "", "-oc": "", "-as": "" }, f = n => n.toFixed(1), ans = this;
+      for (const o of this.d.deepsky) {
+        const [m, typ, ra, dec, mag, maj, mi, pa] = o;
+        const q = this._radec(ra, dec);
+        if (!this._sichtbar(q) || (this.rahmen === "hor" && q.alt < 0)) continue;
+        const [x, y] = q.p, h = 0.1, vz = dec > 89 ? -1 : 1;
+        // Nord- und Ostrichtung am Bildschirm und Massstab (px je Grad) am Ort des Objekts
+        const qn = this._radec(ra, dec + vz * h), qe = this._radec(ra + h / Math.max(0.02, Math.cos(dec * D2R)), dec);
+        let nx = 0, ny = -1, ex = this.spiegeln ? -1 : 1, ey = 0, jeGrad = this.s * D2R;
+        if (qn.p && qe.p) {
+          nx = (qn.p[0] - x) * vz; ny = (qn.p[1] - y) * vz; ex = qe.p[0] - x; ey = qe.p[1] - y;
+          const ln = Math.hypot(nx, ny) || 1, le = Math.hypot(ex, ey) || 1;
+          jeGrad = ln / h; nx /= ln; ny /= ln; ex /= le; ey /= le;
+        }
+        let a = Math.max(3, (maj || 0) / 120 * jeGrad), r = a, d = "";
+        const kreis = (rr) => `M${f(x + rr)} ${f(y)}A${f(rr)} ${f(rr)} 0 1 0 ${f(x - rr)} ${f(y)}A${f(rr)} ${f(rr)} 0 1 0 ${f(x + rr)} ${f(y)}`;
+        const linie = (r1, r2, ux, uy) => `M${f(x + r1 * ux)} ${f(y + r1 * uy)}L${f(x + r2 * ux)} ${f(y + r2 * uy)}`;
+        let k = "";
+        if (typ === "G") {
+          const w = (pa || 0) * D2R, ux = Math.cos(w) * nx + Math.sin(w) * ex, uy = Math.cos(w) * ny + Math.sin(w) * ey;
+          const b = Math.max(1.4, a * Math.max(0.25, Math.min(1, maj && mi ? mi / maj : 1)));
+          const rot = (Math.atan2(uy, ux) * R2D).toFixed(1);
+          d = `M${f(x + a * ux)} ${f(y + a * uy)}A${f(a)} ${f(b)} ${rot} 1 0 ${f(x - a * ux)} ${f(y - a * uy)}` +
+            `A${f(a)} ${f(b)} ${rot} 1 0 ${f(x + a * ux)} ${f(y + a * uy)}`;
+        } else if (typ === "NB" || typ === "CN") {
+          const c = a * 0.9, ecke = (s, z) => `${f(x + c * (s * ex + z * nx))} ${f(y + c * (s * ey + z * ny))}`;
+          d = `M${ecke(-1, -1)}L${ecke(1, -1)}L${ecke(1, 1)}L${ecke(-1, 1)}Z`;
+          if (typ === "CN") d += kreis(0.6 * c);
+          r = c * 1.2;
+        } else {
+          d = kreis(a);
+          k = typ === "OC" ? "-oc" : typ === "AS" ? "-as" : "";
+          if (typ === "GC") d += linie(-a, a, nx, ny) + linie(-a, a, ex, ey);
+          if (typ === "PN") { for (const [ux, uy] of [[nx, ny], [-nx, -ny], [ex, ey], [-ex, -ey]]) d += linie(a, a + 2.5, ux, uy); r = a + 2.5; }
+        }
+        pf[k] += d;
+        const name = "M " + m;
+        this._dsoSicht.push({ x: x, y: y, r: r, name: name });
+        this.treffer.push({ x: x, y: y, r: Math.min(r, 8), info() { return ans._dsoInfo(o, q); } });
+      }
+      for (const k in pf) if (pf[k]) el("path", { d: pf[k], class: "h-dso" + k }, this.g.deepsky);
+      // Symbole gleich belegen, damit Planeten- und Sternnamen sie nicht ueberdecken ("Mars" auf einem M-Symbol)
+      for (const s of this._dsoSicht) if (s.r <= 15) this.boxen.push([s.x - s.r, s.y - s.r, s.x + s.r, s.y + s.r]);
+    }
+    _deepskyNamen() {
+      const liste = this._dsoSicht || [];
+      for (const s of liste) this._marke(s.x, s.y, Math.min(s.r, 15) + 3, s.name, "h-dsotext", false);
+    }
+    _dsoInfo(o, q) {
+      const sp = this.sprache, t = TXT[sp], [m, typ, ra, dec, mag, maj, mi, , name, id] = o;
+      let s = `<b>M ${m}${name ? " · " + name : ""}</b><br>${DSO_TXT[sp][typ] || typ}`;
+      if (mag !== null && mag !== undefined) s += ` · ${zahl(mag, 1, sp)} mag`;
+      if (maj) s += ` · ${zahl(maj, maj < 10 ? 1 : 0, sp)}′${mi && mi !== maj ? " × " + zahl(mi, mi < 10 ? 1 : 0, sp) + "′" : ""}`;
+      if (id && id !== "M " + m) s += `<br>${id}`;
+      s += `<br>α ${hms(ra, sp)}  δ ${gms(dec)}`;
+      if (q.alt !== undefined) s += `<br>${t.az} ${zahl(q.az, 1, sp)}° · ${t.hoehe} ${zahl(q.alt, 1, sp)}°`;
+      return s;
+    }
+
+    _koerper() {
+      const sp = this.sprache, sicht = [];
+      for (const n in this.d.koerper) {
+        const e = this.d.koerper[n], p = n === "SONNE" ? this.sonne : this._koerperStelle(n);
+        if (!p) continue;
+        const q = this._radec(p.ra, p.dec);
+        if (!this._sichtbar(q)) continue;
+        const [x, y] = q.p, rw = Math.asin(Math.min(1, e.r / p.d)) * R2D;
+        const rpx = Math.max(n === "MOND" || n === "SONNE" ? 6 : 2.5 + Math.max(0, -(p.mag || 3)) * 0.9, rw * D2R * this.s);
+        if (n === "MOND") this._mond(x, y, rpx, p);
+        else el("circle", { cx: x, cy: y, r: rpx, class: "h-" + (n === "SONNE" ? "sonne" : "planet") }, this.g.koerper);
+        // alle Scheiben belegen, bevor beschriftet wird ("Sun" lag auf der Mond- bzw. Venusscheibe)
+        const b = [x - rpx - 1, y - rpx - 1, x + rpx + 1, y + rpx + 1];
+        this.boxen.push(b); this.kboxen.push(b);
+        sicht.push([n, e, p, q, x, y, rw, rpx]);
+      }
+      for (const [n, e, p, q, x, y, rw, rpx] of sicht) {
+        this._marke(x, y, rpx + 3, e[sp] || e.de, "h-koerpertext", true);
+        const ans = this;
+        this.treffer.push({ x: x, y: y, r: rpx, info() { return ans._koerperInfo(e[sp] || e.de, p, q, rw); } });
+      }
+    }
+    _koerperInfo(name, p, q, rw) {
+      const sp = this.sprache, t = TXT[sp];
+      let s = `<b>${name}</b>`;
+      if (p.mag !== undefined && p.mag !== null) s += `<br>${zahl(p.mag, 1, sp)} mag`;
+      s += `<br>α ${hms(p.ra, sp)}  δ ${gms(p.dec)}`;
+      if (q.alt !== undefined) s += `<br>${t.az} ${zahl(q.az, 1, sp)}° · ${t.hoehe} ${zahl(q.alt, 1, sp)}°`;
+      s += `<br>${t.abstand} ${p.d > 3e6 ? zahl(p.d / 149597870.7, 3, sp) + " " + t.ae : Math.round(p.d).toLocaleString(sp) + " km"}`;
+      if (rw > 0.05) s += ` · Ø ${zahl(2 * rw * 60, 1, sp)}′`;
+      return s;
+    }
+    _mond(x, y, r, p) {                  // Mond mit Lichtgestalt; helle Seite zur Sonne
+      el("circle", { cx: x, cy: y, r: r, class: "h-mond-dunkel" }, this.g.koerper);
+      if (!this.sonne) return;
+      const e = winkel(p.ra, p.dec, this.sonne.ra, this.sonne.dec) * D2R, k = (1 - Math.cos(e)) / 2;
+      const qs = this._radec(this.sonne.ra, this.sonne.dec);
+      let ang = 0;
+      if (qs.p) ang = Math.atan2(qs.p[1] - y, qs.p[0] - x);
+      else {                             // Sonne ausserhalb: Richtung ueber einen Punkt kurz Richtung Sonne
+        const f = 0.5 / Math.max(e * R2D, 0.5), q2 = this._radec(p.ra + f * (((this.sonne.ra - p.ra + 540) % 360) - 180), p.dec + f * (this.sonne.dec - p.dec));
+        if (q2.p) ang = Math.atan2(q2.p[1] - y, q2.p[0] - x);
+      }
+      const c = Math.cos(ang + Math.PI / 2), s = Math.sin(ang + Math.PI / 2);
+      const ax = x + r * c, ay = y + r * s, bx = x - r * c, by = y - r * s;
+      const rx = r * Math.abs(1 - 2 * k), rot = (ang * R2D).toFixed(1);
+      // Halbkreis auf der Sonnenseite, zurueck ueber die Terminator-Ellipse
+      const d = `M${ax.toFixed(2)} ${ay.toFixed(2)}A${r} ${r} 0 0 0 ${bx.toFixed(2)} ${by.toFixed(2)}` +
+        `A${rx.toFixed(2)} ${r} ${rot} 0 ${k > 0.5 ? 0 : 1} ${ax.toFixed(2)} ${ay.toFixed(2)}Z`;
+      el("path", { d: d, class: "h-mond-hell" }, this.g.koerper);
+    }
+
+    _objekte() {
+      const sp = this.sprache;
+      for (const n in (this.d.objekte || {})) {
+        const e = this.d.objekte[n], g = stelle(e, this.jd);
+        if (!g) continue;
+        const akt = n === this.objekt;
+        if (this.ansicht === "karte" && akt) this._spur(e);
+        const p = topo(g, this.ort, this.lst), q = this._radec(p.ra, p.dec);
+        if (!this._sichtbar(q)) continue;
+        const [x, y] = q.p;
+        el("circle", { cx: x, cy: y, r: akt ? 4 : 3, class: "h-objekt" }, this.g.koerper);
+        this.boxen.push([x - 5, y - 5, x + 5, y + 5]);
+        this._marke(x, y, 6, e[sp] || n, "h-objekttext", true);
+        const ans = this;
+        this.treffer.push({ x: x, y: y, r: 4, info() { return ans._koerperInfo(e[sp] || n, p, q, 0); } });
+      }
+    }
+    _spur(e) {
+      const p = [];
+      for (let i = 0; i < e.ra.length; i++) p.push([e.ra[i], e.dec[i]]);
+      this._pfad(p, this.g.spur, { class: "h-spur" });
+      const sp = this.sprache, schr = this.zoomf > 4 ? 2 : this.zoomf > 1.5 ? 5 : 10;
+      for (let i = 0; i < e.ra.length; i++) {
+        const jd = e.t0 + i * e.dt, w = wandzeit((jd - 2440587.5) * 86400000, "UTC");
+        if (w.t !== 1 && (w.t - 1) % schr !== 0 || w.t > 29) continue;
+        const q = this._p(e.ra[i], e.dec[i]);
+        if (!this._drin(q)) continue;
+        el("circle", { cx: q[0], cy: q[1], r: 2.2, class: "h-spurmarke" }, this.g.spur);
+        const m = e.mag ? e.mag[Math.min(e.mag.length - 1, Math.round(i * e.dt))] : null;
+        this._marke(q[0], q[1], 4, `${w.t}.${w.m}.` + (m != null ? ` ${zahl(m, 1, sp)}` : ""), "h-spurtext", false);
+      }
+    }
+
+    _horizont() {
+      const g = this.g.boden;
+      if (this.ansicht === "ganzhimmel") {
+        const cx = this.W / 2 + this.tx, cy = this.H / 2 + this.ty, R = this.s * 2;
+        el("path", { d: `M0 0H${this.W}V${this.H}H0Z M${cx + R} ${cy}A${R} ${R} 0 1 0 ${cx - R} ${cy}A${R} ${R} 0 1 0 ${cx + R} ${cy}Z`,
+          class: "h-boden", "fill-rule": "evenodd" }, g);
+        el("circle", { cx: cx, cy: cy, r: R, class: "h-rand" }, g);
+        for (const [x, y, n] of this._ri) this._text(x, y, n, "h-richtung", "middle", false);
+        return;
+      }
+      // Horizontpunkte in Azimut-Reihenfolge, beginnend gegenueber der Blickrichtung: der unsichtbare Teil (hinter dem
+      // Betrachter) liegt dann an beiden Enden, der sichtbare ist zusammenhaengend. Nach x sortieren ging nicht: bei
+      // steilem Blick (lat0 > ~30 Grad) ist der ganze Horizontkreis sichtbar und die Sortierung springt zwischen den Aesten.
+      const pk = []; let fehlt = false;
+      for (let i = 1; i < 360; i++) {
+        const p = this._p(this.lon0 + 180 + i, 0);
+        if (p) pk.push(p); else fehlt = true;
+      }
+      const f = n => n.toFixed(1);
+      if (!fehlt && pk.length > 2) {          // ganzer Horizont sichtbar: Boden = ausserhalb des Kreises
+        let d = `M0 0H${this.W}V${this.H}H0Z M${f(pk[0][0])} ${f(pk[0][1])}`;
+        for (const p of pk.slice(1)) d += `L${f(p[0])} ${f(p[1])}`;
+        el("path", { d: d + "Z", class: "h-boden", "fill-rule": "evenodd" }, g);
+      } else if (pk.length > 1) {
+        let d = `M${f(pk[0][0])} ${this.H + 10}`;
+        for (const p of pk) d += `L${f(p[0])} ${f(p[1])}`;
+        el("path", { d: d + `L${f(pk[pk.length - 1][0])} ${this.H + 10}Z`, class: "h-boden" }, g);
+      }
+      for (const [x, y, n] of this._ri) this._text(x, y, n, "h-richtung", "middle", false);
+    }
+
+    // --- Beschriftung ohne Ueberlappung (Kaesten wie in karten.py)
+    _frei(b) { return b[0] >= 0 && b[2] <= this.W && b[1] >= 0 && b[3] <= this.H && !this.boxen.some(c => c[0] < b[2] && c[2] > b[0] && c[1] < b[3] && c[3] > b[1]) && !this._aufHorizont(b); }
+    _messe(text, cls, fs, fett) {        // Breite/Hoehe einer Beschriftung, gemessen (mit Zwischenspeicher), sonst geschaetzt
+      const k = cls + "|" + text;
+      this._mass = this._mass || new Map();
+      if (this._mass.has(k)) return this._mass.get(k);
+      let m = [text.length * fs * (fett ? 0.64 : 0.56), fs * 1.05];
+      try {
+        const t = this._text(-1000, -1000, text, cls, "start", false), b = t.getBBox();
+        t.remove();
+        if (b && b.width) m = [b.width + 1, Math.max(b.height, fs)];
+      } catch (e) { /* ohne Layout (Node-Test): Schaetzung */ }
+      this._mass.set(k, m);
+      return m;
+    }
+    _marke(x, y, ab, text, cls, pflicht) {
+      const fett = cls === "h-koerpertext" || cls === "h-objekttext";
+      const fs = fett ? 12.5 : cls === "h-bildtext" ? 11 : 10.5;
+      const [w, h] = this._messe(text, cls, fs, fett);
+      const st = [[ab, 0, "start"], [-ab, 0, "end"], [0, -ab - h / 2, "middle"], [0, ab + h / 2, "middle"],
+        [ab * 0.7, -ab * 0.7 - h / 3, "start"], [-ab * 0.7, -ab * 0.7 - h / 3, "end"], [ab * 0.7, ab * 0.7 + h / 3, "start"], [-ab * 0.7, ab * 0.7 + h / 3, "end"]];
+      const kasten = ([dx, dy, an]) => {
+        const x0 = an === "start" ? x + dx : an === "end" ? x + dx - w : x + dx - w / 2;
+        return [x0, y + dy - h / 2, x0 + w, y + dy + h / 2];
+      };
+      for (const s of (cls === "h-bildtext" ? [[0, 0, "middle"], [0, -14, "middle"], [0, 14, "middle"]] : st)) {
+        const b = kasten(s);
+        if (this._frei(b)) { this.boxen.push(b); if (pflicht) this.kboxen.push(b); return this._text(x + s[0], y + s[1] + fs * 0.35, text, cls, s[2], false); }
+      }
+      if (pflicht) {   // weiter weg versuchen (dicht stehende Planeten, z. B. Saturn und Neptun)
+        for (const f of [2, 3.2]) for (const s of st) {
+          const b = kasten([s[0] * f, s[1] * f, s[2]]);
+          if (this._frei(b)) { this.boxen.push(b); this.kboxen.push(b); return this._text(x + s[0] * f, y + s[1] * f + fs * 0.35, text, cls, s[2], false); }
+        }
+      }
+      if (pflicht) {   // alles belegt: Ueberlappung mit Sternnamen hinnehmen, aber nie ueber den Rand, die Kopfzeile oder Himmelsrichtungen
+        const imRahmen = b => b[0] >= 0 && b[2] <= this.W && b[1] >= 0 && b[3] <= this.H;
+        const hart = b => (this.sperr || []).some(c => c[0] < b[2] && c[2] > b[0] && c[1] < b[3] && c[3] > b[1]);
+        const unter = s => {             // Stelle unter die sperrende Flaeche (Kopfzeile) bzw. darueber (Richtungen) schieben
+          const b = kasten(s), c = (this.sperr || []).find(c => c[0] < b[2] && c[2] > b[0] && c[1] < b[3] && c[3] > b[1]);
+          if (!c) return s;
+          const dy = c[1] < this.H / 2 ? c[3] - b[1] + 1 : c[1] - b[3] - 1;
+          return [s[0], s[1] + dy, s[2]];
+        };
+        // Planeten-/Objektnamen untereinander nie ueberdecken (Sonne/Mond/Venus bei Konjunktionen); Sternnamen notfalls ja
+        const koerper = b => (this.kboxen || []).some(c => c[0] < b[2] && c[2] > b[0] && c[1] < b[3] && c[3] > b[1]);
+        const weit = [1, 2, 3.2, 4.5, 6].flatMap(f => st.map(s => [s[0] * f, s[1] * f, s[2]]));
+        const gut = s => { const b = kasten(s); return imRahmen(b) && !hart(b); };
+        const rein = weit.find(s => gut(s) && !koerper(kasten(s)))
+          || weit.map(unter).find(s => gut(s) && !koerper(kasten(s)))
+          || st.find(gut) || st.map(unter).find(gut)
+          || st.find(s => imRahmen(kasten(s))) || (x + ab + w > this.W ? [-ab, 0, "end"] : st[0]);
+        this.boxen.push(kasten(rein)); this.kboxen.push(kasten(rein));
+        return this._text(x + rein[0], y + rein[1] + fs * 0.35, text, cls, rein[2], false);
+      }
+      return null;
+    }
+    _text(x, y, s, cls, an, box) {
+      const t = el("text", { x: x.toFixed(1), y: y.toFixed(1), class: cls, "text-anchor": an || "start" }, this.g.text);
+      t.textContent = s;
+      return t;
+    }
+    _bildnamen() {
+      if (this.zoomf < 0.8) return;
+      for (const [abk, de, en, orte] of this.d.bilder) {
+        for (const o of orte) {
+          const q = this._radec(o[0], o[1]);
+          if (!this._sichtbar(q)) continue;
+          if (this._marke(q.p[0], q.p[1], 0, this.sprache === "en" ? en : de, "h-bildtext", false)) break;
+        }
+      }
+    }
+    _sternnamen() {
+      const grenze = 1.6 + 1.5 * Math.log2(Math.max(1, this.zoomf));
+      for (const s of this.sichtSterne.sort((a, b) => a.v - b.v)) {
+        if (s.v > grenze) break;
+        const n = this.d.namen[s.hip];
+        if (!n) continue;
+        const e = this._eigenname(n), t = e || (s.v < grenze - 1 ? (n[1] || "").split(" ")[0] : "");
+        if (t) this._marke(s.x, s.y, s.r + 3, t, e ? "h-sterntext" : "h-bayertext", false);
+      }
+    }
+    _kopf() {          // Ort, Koordinaten, Zeit; bei wenig Platz auf mehrere Zeilen, Ganzhimmel unten links (oben steht N)
+      const w = wandzeit(this.zeit, this.ort.tz), sp = this.sprache;
+      const uhr = `${String(w.std).padStart(2, "0")}:${String(w.min).padStart(2, "0")}`;
+      const tag = sp === "de" ? `${w.t}.${w.m}.${w.j}` : `${w.j}-${String(w.m).padStart(2, "0")}-${String(w.t).padStart(2, "0")}`;
+      const teile = [this.ort.name || "", `${zahl(this.ort.lat, 2, sp)}° ${zahl(this.ort.lon, 2, sp)}°`,
+        `${tag} ${uhr} ${zonenKuerzel(this.zeit, this.ort.tz, sp)}`].filter(Boolean);
+      const ganz = this.ansicht === "ganzhimmel";
+      const klein = this.W < 600, kc = klein ? "h-kopf h-klein" : "h-kopf";   // Handy: kleinere Kopfzeile
+      const breite = s => this._messe(s, kc, klein ? 10.5 : 12, false)[0];
+      const lh = klein ? 13 : 16;
+      const umbruch = (tt, maxw) => {
+        const zeilen = [];
+        for (const t of tt) {
+          const z = zeilen.length ? zeilen[zeilen.length - 1] + (zeilen.length === 1 && zeilen[0] === tt[0] ? " " : " · ") + t : null;
+          if (z && breite(z) <= maxw) zeilen[zeilen.length - 1] = z; else zeilen.push(t);
+        }
+        return zeilen;
+      };
+      let zeilen = umbruch(teile, ganz ? this.W / 2 - 30 : this.W - 24);
+      if (ganz) {      // Kasten unten links so schmal umbrechen, dass er neben dem Himmelskreis bleibt (Handy)
+        const cx = this.W / 2 + this.tx, cy = this.H / 2 + this.ty, R = this.s * 2;
+        const frei = z => {
+          const bw = Math.max(...z.map(breite)) + 16, y = this.H - z.length * lh - 12;
+          const dx = Math.max(0, cx - bw), dy = Math.max(0, y - cy);
+          return Math.hypot(dx, dy) > R + 2;
+        };
+        const ohneKoord = [teile[0], teile[teile.length - 1]];
+        const wahl = [zeilen, umbruch(teile, 0), umbruch(ohneKoord, 0)].find(frei);
+        if (wahl) zeilen = wahl;
+      }
+      const bw = Math.max(...zeilen.map(breite)), hh = zeilen.length * lh + 6;
+      const y0 = ganz ? this.H - hh - 4 : 6;
+      el("rect", { x: 4, y: y0, width: (bw + 12).toFixed(1), height: hh, rx: 4, class: "h-kopfgrund" }, this.g.text);
+      zeilen.forEach((z, i) => this._text(10, y0 + (klein ? 12 : 14) + i * lh, z, kc, "start", false));
+      const b = [0, y0 - 2, bw + 16, y0 + hh + 2];
+      this.boxen.push(b); this.sperr.push(b);
+    }
+  }
+
+  // ------------------------------------------------------------ Steuerung (Ort, Datum, Zeit)
+  HimmelAnsicht.steuerung = function (box, h) {
+    const sp = () => h.sprache;
+    const T = { de: { ort: "Ort", eigen: "eigener Ort", br: "Breite", la: "Länge", hoehe: "Höhe m", zone: "Zeitzone",
+      datum: "Datum", zeit: "Ortszeit", jetzt: "jetzt", ansicht: "Ansicht", ganz: "ganzer Himmel", hor: "Horizont",
+      karte: "Aufsuchkarte", objekt: "Objekt", linien: "Sternbilder", grenzen: "Grenzen", namen: "Namen", spiel: "▶",
+      deepsky: "Messier" },
+      en: { ort: "Place", eigen: "custom place", br: "Latitude", la: "Longitude", hoehe: "Height m", zone: "Time zone",
+      datum: "Date", zeit: "Local time", jetzt: "now", ansicht: "View", ganz: "whole sky", hor: "horizon",
+      karte: "finder chart", objekt: "Object", linien: "Constellations", grenzen: "Boundaries", namen: "Names", spiel: "▶",
+      deepsky: "Messier" } };
+    const t = k => T[sp()][k];
+    box.classList.add("himmel-steuerung");
+    const orte = h.orte || [];
+    box.innerHTML = `
+      <div class="zeile">
+        <label><span data-t="ort"></span> <select name="ort">${orte.map((o, i) => `<option value="${i}">${o.name[sp()] || o.name.de}</option>`).join("")}<option value="x" data-t="eigen"></option></select></label>
+        <label><span data-t="br"></span> <input name="lat" type="text" inputmode="decimal" size="8"></label>
+        <label><span data-t="la"></span> <input name="lon" type="text" inputmode="decimal" size="8"></label>
+        <label><span data-t="hoehe"></span> <input name="h" type="text" inputmode="numeric" size="5"></label>
+        <label><span data-t="zone"></span> <input name="tz" list="himmel-zonen" size="16"></label>
+        <datalist id="himmel-zonen">${["Europe/Berlin", "Europe/London", "Europe/Vienna", "Europe/Zurich", "Europe/Paris", "Europe/Helsinki", "Atlantic/Reykjavik", "America/New_York", "America/Los_Angeles", "Asia/Tokyo", "Australia/Sydney", "UTC"].map(z => `<option value="${z}">`).join("")}</datalist>
+      </div>
+      <div class="zeile">
+        <label><span data-t="datum"></span> <input name="datum" type="date"></label>
+        <input name="tag" type="range" min="0" max="364" step="1" class="regler">
+        <label><span data-t="zeit"></span> <input name="uhr" type="time" step="300"></label>
+        <input name="minute" type="range" min="0" max="1435" step="5" class="regler">
+        <button name="jetzt" type="button" data-t="jetzt"></button>
+        <button name="spiel" type="button">▶</button>
+      </div>
+      <div class="zeile">
+        <label><span data-t="ansicht"></span> <select name="ansicht"><option value="ganzhimmel" data-t="ganz"></option><option value="horizont" data-t="hor"></option><option value="karte" data-t="karte"></option></select></label>
+        <label><span data-t="objekt"></span> <select name="objekt"${Object.keys(h.d.objekte || {}).length ? "" : " disabled"}>${Object.keys(h.d.objekte || {}).map(n => `<option>${n}</option>`).join("") || '<option value="">–</option>'}</select></label>
+        <label><input name="linien" type="checkbox" checked> <span data-t="linien"></span></label>
+        <label><input name="grenzen" type="checkbox"> <span data-t="grenzen"></span></label>
+        <label><input name="namen" type="checkbox" checked> <span data-t="namen"></span></label>
+        <label${h.d.deepsky ? "" : ' style="display:none"'}><input name="deepsky" type="checkbox"${h.optionen.deepsky ? " checked" : ""}> <span data-t="deepsky"></span></label>
+        <button name="sprache" type="button">EN</button>
+      </div>`;
+    const q = n => box.querySelector(`[name="${n}"]`);
+    const jahr = h.d.jahr;
+    const texte = () => {
+      box.querySelectorAll("[data-t]").forEach(e => { e.textContent = t(e.dataset.t); }); q("sprache").textContent = sp() === "de" ? "EN" : "DE";
+      orte.forEach((o, i) => { const e = q("ort").options[i]; if (e) e.textContent = o.name[sp()] || o.name.de; });
+    };
+    // Breite/Laenge als Text in der Schreibweise der Sprache (type=number zeigte "54,3333" auch auf EN);
+    // gelesen wird Komma und Punkt
+    const zahlFeld = v => zahl(v, 4, sp());
+    const liesZahl = v => parseFloat(String(v).trim().replace(/\s/g, "").replace(",", ".").replace("−", "-"));
+    const zeigeOrt = () => {
+      q("lat").value = zahlFeld(h.ort.lat); q("lon").value = zahlFeld(h.ort.lon); q("h").value = Math.round(h.ort.h || 0);
+      q("tz").value = h.ort.tz;
+      const i = orte.findIndex(o => o.lat === h.ort.lat && o.lon === h.ort.lon && o.tz === h.ort.tz);
+      q("ort").value = i >= 0 ? String(i) : "x";
+    };
+    const zeigeZeit = () => {
+      const w = wandzeit(h.zeit, h.ort.tz);
+      q("datum").value = `${w.j}-${String(w.m).padStart(2, "0")}-${String(w.t).padStart(2, "0")}`;
+      q("uhr").value = `${String(w.std).padStart(2, "0")}:${String(w.min).padStart(2, "0")}`;
+      q("tag").value = Math.round((Date.UTC(w.j, w.m - 1, w.t) - Date.UTC(jahr, 0, 1)) / 86400000);
+      q("minute").value = w.std * 60 + w.min;
+    };
+    const setzeLokal = (j, m, d, std, min) => { h.setzeZeit(lokalNachUtc(j, m, d, std, min, h.ort.tz)); zeigeZeit(); };
+    q("tag").min = 0; q("tag").max = (Date.UTC(jahr + 1, 0, 1) - Date.UTC(jahr, 0, 1)) / 86400000 - 1;
+    q("tag").addEventListener("input", () => {
+      const d = new Date(Date.UTC(jahr, 0, 1) + (+q("tag").value) * 86400000), mi = +q("minute").value;
+      setzeLokal(d.getUTCFullYear(), d.getUTCMonth() + 1, d.getUTCDate(), Math.floor(mi / 60), mi % 60);
+    });
+    q("minute").addEventListener("input", () => {
+      const w = wandzeit(h.zeit, h.ort.tz), mi = +q("minute").value;
+      setzeLokal(w.j, w.m, w.t, Math.floor(mi / 60), mi % 60);
+    });
+    q("datum").addEventListener("change", () => {
+      const [j, m, d] = q("datum").value.split("-").map(Number), w = wandzeit(h.zeit, h.ort.tz);
+      if (j) setzeLokal(j, m, d, w.std, w.min);
+    });
+    q("uhr").addEventListener("change", () => {
+      const [std, min] = q("uhr").value.split(":").map(Number), w = wandzeit(h.zeit, h.ort.tz);
+      setzeLokal(w.j, w.m, w.t, std, min);
+    });
+    q("jetzt").addEventListener("click", () => { h.setzeZeit(Date.now()); zeigeZeit(); });
+    let lauf = null;
+    q("spiel").addEventListener("click", () => {
+      if (lauf) { clearInterval(lauf); lauf = null; q("spiel").textContent = "▶"; return; }
+      q("spiel").textContent = "❚❚";
+      lauf = setInterval(() => { h.setzeZeit(h.zeit + 5 * 60000); zeigeZeit(); }, 80);
+    });
+    q("ort").addEventListener("change", () => {
+      const v = q("ort").value;
+      if (v === "x") return;
+      h.waehleOrt(orte[+v].id);           // gleiche Wandzeit am neuen Ort
+      zeigeOrt(); zeigeZeit();
+    });
+    const eigen = () => {
+      const tz = q("tz").value.trim();
+      if (!zoneGueltig(tz)) { q("tz").classList.add("falsch"); return; }
+      q("tz").classList.remove("falsch");
+      const la = liesZahl(q("lat").value), lo = liesZahl(q("lon").value);
+      if (!isFinite(la) || !isFinite(lo)) { q(isFinite(la) ? "lon" : "lat").classList.add("falsch"); return; }
+      q("lat").classList.remove("falsch"); q("lon").classList.remove("falsch");
+      const lat = Math.max(-90, Math.min(90, la)), lon = ((lo + 540) % 360) - 180;
+      q("ort").value = "x";
+      h.setzeOrt({ id: "", name: "", lat: lat, lon: lon, h: liesZahl(q("h").value) || 0, tz: tz });
+      zeigeZeit();
+    };
+    ["lat", "lon", "h", "tz"].forEach(n => q(n).addEventListener("change", eigen));
+    q("ansicht").addEventListener("change", () => h.setzeAnsicht(q("ansicht").value));
+    q("objekt").addEventListener("change", () => h.setzeObjekt(q("objekt").value));
+    ["linien", "grenzen", "namen", "deepsky"].forEach(n => q(n).addEventListener("change", () => { h.optionen[n] = q(n).checked; h.zeichne(); }));
+    q("sprache").addEventListener("click", () => { h.setzeSprache(sp() === "de" ? "en" : "de"); texte(); zeigeOrt(); });
+    q("ansicht").value = h.ansicht;
+    if (h.objekt) q("objekt").value = h.objekt;
+    texte(); zeigeOrt(); zeigeZeit();
+  };
+  // ------------------------------------------------------------ Adresse und Laden
+  // ?t=2027-02-16T21:20 (Wandzeit am Ort; mit Z oder +01:00 als absolute Zeit; nur Datum: 21:00)
+  //  &ort=kiel (id oder Kuerzel aus orte.json) oder &lat=&lon=[&tz=][&h=][&name=]  &az=[&alt=] (Horizontansicht)
+  //  &ansicht=ganzhimmel|horizont|karte  -> Optionen fuer new HimmelAnsicht(svg, daten, opt)
+  HimmelAnsicht.ausAdresse = function (suche, orte) {
+    const q = new URLSearchParams(suche || ""), opt = {}, ol = orteNorm(orte);
+    if (orte) opt.orte = orte;
+    let o = findeOrt(ol.liste, q.get("ort"));
+    const lat = parseFloat(q.get("lat")), lon = parseFloat(q.get("lon"));
+    if (isFinite(lat) && isFinite(lon)) {
+      const tz = q.get("tz") && zoneGueltig(q.get("tz")) ? q.get("tz") : (o || ol.standard).tz;
+      opt.ort = { id: "", name: q.get("name") || (o ? o.name.de : q.get("ort")) || "", lat: Math.max(-90, Math.min(90, lat)),
+        lon: lon > 180 ? lon - 360 : lon < -180 ? lon + 360 : lon, h: parseFloat(q.get("h")) || 0, tz: tz };
+      o = null;
+    } else if (o) opt.ort = o.id;
+    const tz = opt.ort && typeof opt.ort === "object" ? opt.ort.tz : (o || ol.standard).tz;
+    const t = (q.get("t") || "").trim();
+    if (t) {
+      const m = /^(\d{4})-(\d{2})-(\d{2})(?:[T ](\d{1,2}):(\d{2}))?$/.exec(t);
+      const ms = m ? lokalNachUtc(+m[1], +m[2], +m[3], m[4] != null ? +m[4] : 21, m[5] != null ? +m[5] : 0, tz) : Date.parse(t);
+      if (isFinite(ms)) opt.zeit = ms;
+    }
+    const az = parseFloat(q.get("az")), alt = parseFloat(q.get("alt"));
+    if (isFinite(az)) opt.az = az;
+    if (isFinite(alt)) opt.alt = alt;
+    const a = q.get("ansicht");
+    if (a === "ganzhimmel" || a === "horizont" || a === "karte") opt.ansicht = a;
+    return opt;
+  };
+  // Kompaktdaten holen: HimmelAnsicht.laden({katalog: "/sternkatalog.json", bahnen: "/himmel/bahnen_2027.json",
+  //   orte: "/himmel/orte.json"}) -> Promise der Daten fuer new HimmelAnsicht (fetch, also ueber http)
+  //   oder HimmelAnsicht.laden(W, jahr) mit W = Pfad zur Wurzel der Seite: W+"sternkatalog.json",
+  //   W+"himmel/bahnen_<jahr>.json", W+"himmel/orte.json" (Ortsliste optional)
+  HimmelAnsicht.laden = async function (u, jahr) {
+    if (typeof u === "string") u = { katalog: u + "sternkatalog.json", bahnen: `${u}himmel/bahnen_${jahr}.json`, orte: u + "himmel/orte.json" };
+    const hol = async p => { if (!p) return null; const r = await fetch(p); if (!r.ok) throw new Error(`${p}: ${r.status}`); return r.json(); };
+    const [k, b, o] = await Promise.all([hol(u.katalog), hol(u.bahnen), u.orte ? hol(u.orte).catch(() => null) : null]);
+    return datenAus(k, b, o);
+  };
+  HimmelAnsicht.datenAus = datenAus;
+  HimmelAnsicht.orteNorm = orteNorm;
+  HimmelAnsicht.lokalNachUtc = lokalNachUtc;
+  HimmelAnsicht.wandzeit = wandzeit;
+  HimmelAnsicht.rechne = { gast: gast, azalt: azalt, refraktion: refraktion, stelle: stelle, topo: topo, jdAusMs: jdAusMs,
+    j2000NachDatum: j2000NachDatum };
+  global.HimmelAnsicht = HimmelAnsicht;
+})(typeof window !== "undefined" ? window : globalThis);

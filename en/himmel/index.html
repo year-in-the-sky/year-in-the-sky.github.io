@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="msvalidate.01" content="339094EED65F6CF83B2E66010290F10C">
+<title>Sky for place and time | Year in the Sky</title>
+<meta name="description" content="Sky view for any location and time.">
+<link rel="canonical" href="https://year-in-the-sky.github.io/en/himmel/">
+<link rel="alternate" hreflang="de" href="https://year-in-the-sky.github.io/himmel/">
+<link rel="alternate" hreflang="en" href="https://year-in-the-sky.github.io/en/himmel/">
+<link rel="alternate" hreflang="x-default" href="https://year-in-the-sky.github.io/himmel/">
+<meta property="og:title" content="Sky for place and time | Year in the Sky">
+<meta property="og:description" content="Sky view for any location and time.">
+<meta property="og:url" content="https://year-in-the-sky.github.io/en/himmel/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<link rel="stylesheet" href="../../stil.css?v=d17a7ab3">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="../../himmel/himmelansicht.css?v=b7119c89">
+</head>
+<body>
+<a class="sprung" href="#inhalt">Skip to content</a>
+<header><div class="innen"><nav class="kopfnav" aria-label="Main navigation"><a href="../../en/">Home</a><a href="../../en/#jahre">Years</a><a href="../../en/himmel/" aria-current="page">Sky</a><a href="../../himmel/" lang="de" hreflang="de">Deutsch</a></nav><h1>Sky for place and time</h1><p>Free location and time (local time of the selected zone). Drag to pan, scroll or pinch to zoom, double click resets.</p></div></header><main id="inhalt"><div id="steuerung"></div><div id="himmel-box"><svg id="himmel" role="img" aria-label="Sky view"></svg></div><p class="leise" id="himmel-hinweis">Data: Hipparcos, Tycho-2, IAU (constellations, star names), d3-celestial (figures); Sun, Moon, planets NAIF SPICE DE442.</p></main><footer class="fuss">Computed with NAIF SPICE (JPL DE442), JPL Horizons, Minor Planet Center, Hipparcos/Tycho-2, IMO. Map background © OpenStreetMap contributors. No warranty. Results (PDF, KML, maps, data) under CC BY 4.0, code under the MIT licence.<br><a href="../../en/impressum/">Legal notice and licences</a> · <a href="https://github.com/year-in-the-sky/ayear">Source code</a></footer>
+<script src="../../seite.js?v=5d4b33a8"></script>
+<script src="../../himmel/himmelansicht.js?v=d6665dbc"></script>
+<script>
+(async () => {
+  const W = '../../', H = HimmelAnsicht;
+  const bahnen = [2026, 2027, 2028, 2029, 2030, 2031, 2032, 2033, 2034, 2035, 2036, 2037, 2038, 2039, 2040], alt = [];
+  const naechstes = (j, js) => js.includes(j) ? j : js.reduce((a, b) => Math.abs(b - j) < Math.abs(a - j) ? b : a, js[0]);
+  const orte = await fetch(W + 'himmel/orte.json').then(r => r.json()).catch(() => null);
+  const opt = H.ausAdresse(location.search, orte);
+  opt.sprache = 'en';
+  const j = new Date(opt.zeit ?? Date.now()).getUTCFullYear();
+  let daten;
+  if (bahnen.length) {                          // kompakt: sternkatalog.json + bahnen_<J>.json
+    const jj = naechstes(j, bahnen);
+    daten = await H.laden({katalog: W + 'sternkatalog.json', bahnen: W + 'himmel/bahnen_' + jj + '.json',
+                            orte: W + 'himmel/orte.json'});
+  } else {                                       // alt: daten_<J>.js setzt window.HIMMEL_DATEN
+    await new Promise((ok, nein) => document.body.append(Object.assign(document.createElement('script'),
+      {src: W + 'himmel/daten_' + naechstes(j, alt) + '.js', onload: ok, onerror: nein})));
+    daten = window.HIMMEL_DATEN;
+  }
+  const h = new H(document.getElementById('himmel'), daten, opt);
+  H.steuerung(document.getElementById('steuerung'), h);
+  const merke = () => history.replaceState(null, '', '?' + h.adresse());
+  ['pointerup', 'change', 'keyup'].forEach(t => addEventListener(t, () => setTimeout(merke)));
+})();
+</script>
+</body>
+</html>

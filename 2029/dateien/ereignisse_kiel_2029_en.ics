@@ -5,7 +5,7 @@ CALSCALE:GREGORIAN
 X-WR-CALNAME:Sky over Kiel 2029
 BEGIN:VEVENT
 UID:met-qua-kiel-2029@year-in-the-sky.github.io
-DTSTAMP:20261206T183526Z
+DTSTAMP:20261206T185736Z
 DTSTART:20290104T053000Z
 DTEND:20290104T070000Z
 SUMMARY:Quadrantids: maximum
@@ -15,7 +15,7 @@ URL:https://year-in-the-sky.github.io/2029/en/#e-met-qua
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mars-porrima-gamma-vir-1-kiel-2029@year-in-the-sky.github.io
-DTSTAMP:20261206T183526Z
+DTSTAMP:20261206T185736Z
 DTSTART:20290120T063900Z
 DTEND:20290120T070900Z
 SUMMARY:Mars near Porrima γ Vir
@@ -25,7 +25,7 @@ URL:https://year-in-the-sky.github.io/2029/en/#e-beg-mars-porrima-gamma-vir-1
 END:VEVENT
 BEGIN:VEVENT
 UID:pla-mars-opp-kiel-2029@year-in-the-sky.github.io
-DTSTAMP:20261206T183526Z
+DTSTAMP:20261206T185736Z
 DTSTART:20290324T230000Z
 DTEND:20290325T000000Z
 SUMMARY:Mars at opposition (−1.4 mag)
@@ -35,7 +35,7 @@ URL:https://year-in-the-sky.github.io/2029/en/#e-pla-mars-opp
 END:VEVENT
 BEGIN:VEVENT
 UID:mond-vollmond-03-30-kiel-2029@year-in-the-sky.github.io
-DTSTAMP:20261206T183526Z
+DTSTAMP:20261206T185736Z
 DTSTART:20290330T022600Z
 DTEND:20290330T025600Z
 SUMMARY:Full Moon (largest of the year)
@@ -45,7 +45,7 @@ URL:https://year-in-the-sky.github.io/2029/en/#e-mond-vollmond-03-30
 END:VEVENT
 BEGIN:VEVENT
 UID:pla-jupiter-opp-kiel-2029@year-in-the-sky.github.io
-DTSTAMP:20261206T183526Z
+DTSTAMP:20261206T185736Z
 DTSTART:20290411T230000Z
 DTEND:20290412T000000Z
 SUMMARY:Jupiter at opposition (−2.5 mag)
@@ -55,7 +55,7 @@ URL:https://year-in-the-sky.github.io/2029/en/#e-pla-jupiter-opp
 END:VEVENT
 BEGIN:VEVENT
 UID:sofi-20290612-kiel-2029@year-in-the-sky.github.io
-DTSTAMP:20261206T183526Z
+DTSTAMP:20261206T185736Z
 DTSTART:20290612T032004Z
 DTEND:20290612T033504Z
 SUMMARY:Partial solar eclipse
@@ -65,7 +65,7 @@ URL:https://year-in-the-sky.github.io/2029/en/#e-sofi-20290612
 END:VEVENT
 BEGIN:VEVENT
 UID:mofi-20290626-kiel-2029@year-in-the-sky.github.io
-DTSTAMP:20261206T183526Z
+DTSTAMP:20261206T185736Z
 DTSTART:20290626T013155Z
 DTEND:20290626T014555Z
 SUMMARY:Total lunar eclipse
@@ -75,7 +75,7 @@ URL:https://year-in-the-sky.github.io/2029/en/#e-mofi-20290626
 END:VEVENT
 BEGIN:VEVENT
 UID:klp-4-hell-kiel-2029@year-in-the-sky.github.io
-DTSTAMP:20261206T183526Z
+DTSTAMP:20261206T185736Z
 DTSTART:20290709T232000Z
 DTEND:20290709T235000Z
 SUMMARY:Asteroid 4 Vesta at its brightest (5.3 mag)
@@ -85,7 +85,7 @@ URL:https://year-in-the-sky.github.io/2029/en/#e-klp-4-hell
 END:VEVENT
 BEGIN:VEVENT
 UID:met-per-kiel-2029@year-in-the-sky.github.io
-DTSTAMP:20261206T183526Z
+DTSTAMP:20261206T185736Z
 DTSTART:20290813T014000Z
 DTEND:20290813T031000Z
 SUMMARY:Perseids: maximum
@@ -95,7 +95,7 @@ URL:https://year-in-the-sky.github.io/2029/en/#e-met-per
 END:VEVENT
 BEGIN:VEVENT
 UID:pla-saturn-opp-kiel-2029@year-in-the-sky.github.io
-DTSTAMP:20261206T183526Z
+DTSTAMP:20261206T185736Z
 DTSTART:20291113T223000Z
 DTEND:20291113T233000Z
 SUMMARY:Saturn at opposition (−0.3 mag)
@@ -105,7 +105,7 @@ URL:https://year-in-the-sky.github.io/2029/en/#e-pla-saturn-opp
 END:VEVENT
 BEGIN:VEVENT
 UID:pla-venus-beste-1-kiel-2029@year-in-the-sky.github.io
-DTSTAMP:20261206T183526Z
+DTSTAMP:20261206T185736Z
 DTSTART:20291205T151811Z
 DTEND:20291205T161811Z
 SUMMARY:Venus best seen (evening)
@@ -115,7 +115,7 @@ URL:https://year-in-the-sky.github.io/2029/en/#e-pla-venus-beste-1
 END:VEVENT
 BEGIN:VEVENT
 UID:met-gem-kiel-2029@year-in-the-sky.github.io
-DTSTAMP:20261206T183526Z
+DTSTAMP:20261206T185736Z
 DTSTART:20291214T005000Z
 DTEND:20291214T022000Z
 SUMMARY:Geminids: maximum
@@ -125,7 +125,7 @@ URL:https://year-in-the-sky.github.io/2029/en/#e-met-gem
 END:VEVENT
 BEGIN:VEVENT
 UID:mofi-20291220-kiel-2029@year-in-the-sky.github.io
-DTSTAMP:20261206T183526Z
+DTSTAMP:20261206T185736Z
 DTSTART:20291220T205453Z
 DTEND:20291221T002853Z
 SUMMARY:Total lunar eclipse

@@ -5,7 +5,7 @@ CALSCALE:GREGORIAN
 X-WR-CALNAME:Sky over Kiel 2026
 BEGIN:VEVENT
 UID:beg-mond-elnath-beta-tau-1-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261206T183520Z
+DTSTAMP:20261206T185730Z
 DTSTART:20260102T023706Z
 DTEND:20260102T030706Z
 SUMMARY:Moon near Elnath β Tau
@@ -15,7 +15,7 @@ URL:https://year-in-the-sky.github.io/2026/en/#e-beg-mond-elnath-beta-tau-1
 END:VEVENT
 BEGIN:VEVENT
 UID:met-qua-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261206T183520Z
+DTSTAMP:20261206T185730Z
 DTSTART:20260104T053000Z
 DTEND:20260104T070000Z
 SUMMARY:Quadrantids: maximum
@@ -25,7 +25,7 @@ URL:https://year-in-the-sky.github.io/2026/en/#e-met-qua
 END:VEVENT
 BEGIN:VEVENT
 UID:pla-jupiter-opp-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261206T183520Z
+DTSTAMP:20261206T185730Z
 DTSTART:20260109T230000Z
 DTEND:20260110T000000Z
 SUMMARY:Jupiter at opposition (−2.7 mag)
@@ -35,7 +35,7 @@ URL:https://year-in-the-sky.github.io/2026/en/#e-pla-jupiter-opp
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mond-regulus-alpha-leo-1-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261206T183520Z
+DTSTAMP:20261206T185730Z
 DTSTART:20260203T034725Z
 DTEND:20260203T041725Z
 SUMMARY:Moon near Regulus α Leo
@@ -45,7 +45,7 @@ URL:https://year-in-the-sky.github.io/2026/en/#e-beg-mond-regulus-alpha-leo-1
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mond-elnath-beta-tau-2-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261206T183520Z
+DTSTAMP:20261206T185730Z
 DTSTART:20260225T172929Z
 DTEND:20260225T175929Z
 SUMMARY:Moon near Elnath β Tau
@@ -55,7 +55,7 @@ URL:https://year-in-the-sky.github.io/2026/en/#e-beg-mond-elnath-beta-tau-2
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mond-elnath-beta-tau-3-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261206T183520Z
+DTSTAMP:20261206T185730Z
 DTSTART:20260324T232453Z
 DTEND:20260324T235453Z
 SUMMARY:Moon near Elnath β Tau
@@ -65,7 +65,7 @@ URL:https://year-in-the-sky.github.io/2026/en/#e-beg-mond-elnath-beta-tau-3
 END:VEVENT
 BEGIN:VEVENT
 UID:bed-mond-regulus-alpha-leo-1-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261206T183520Z
+DTSTAMP:20261206T185730Z
 DTSTART:20260329T181933Z
 DTEND:20260329T193143Z
 SUMMARY:Moon occults Regulus α Leo (1.4 mag)
@@ -75,7 +75,7 @@ URL:https://year-in-the-sky.github.io/2026/en/#e-bed-mond-regulus-alpha-leo-1
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-jupiter-wasat-delta-gem-2-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261206T183520Z
+DTSTAMP:20261206T185730Z
 DTSTART:20260430T194046Z
 DTEND:20260430T201046Z
 SUMMARY:Jupiter near Wasat δ Gem
@@ -85,7 +85,7 @@ URL:https://year-in-the-sky.github.io/2026/en/#e-beg-jupiter-wasat-delta-gem-2
 END:VEVENT
 BEGIN:VEVENT
 UID:pla-venus-beste-1-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261206T183520Z
+DTSTAMP:20261206T185730Z
 DTSTART:20260512T193712Z
 DTEND:20260512T203712Z
 SUMMARY:Venus best seen (evening)
@@ -95,7 +95,7 @@ URL:https://year-in-the-sky.github.io/2026/en/#e-pla-venus-beste-1
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-venus-jupiter-1-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261206T183520Z
+DTSTAMP:20261206T185730Z
 DTSTART:20260609T201509Z
 DTEND:20260609T204509Z
 SUMMARY:Venus near Jupiter
@@ -105,7 +105,7 @@ URL:https://year-in-the-sky.github.io/2026/en/#e-beg-venus-jupiter-1
 END:VEVENT
 BEGIN:VEVENT
 UID:sofi-20260812-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261206T183520Z
+DTSTAMP:20261206T185730Z
 DTSTART:20260812T171257Z
 DTEND:20260812T182757Z
 SUMMARY:Total solar eclipse\, partial from Kiel
@@ -115,7 +115,7 @@ URL:https://year-in-the-sky.github.io/2026/en/#e-sofi-20260812
 END:VEVENT
 BEGIN:VEVENT
 UID:met-per-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261206T183520Z
+DTSTAMP:20261206T185730Z
 DTSTART:20260813T014000Z
 DTEND:20260813T031000Z
 SUMMARY:Perseids: maximum
@@ -125,7 +125,7 @@ URL:https://year-in-the-sky.github.io/2026/en/#e-met-per
 END:VEVENT
 BEGIN:VEVENT
 UID:mofi-20260828-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261206T183520Z
+DTSTAMP:20261206T185730Z
 DTSTART:20260828T023318Z
 DTEND:20260828T034118Z
 SUMMARY:Partial lunar eclipse
@@ -135,7 +135,7 @@ URL:https://year-in-the-sky.github.io/2026/en/#e-mofi-20260828
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mond-elnath-beta-tau-5-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261206T183520Z
+DTSTAMP:20261206T185730Z
 DTSTART:20260905T020206Z
 DTEND:20260905T023206Z
 SUMMARY:Moon near Elnath β Tau
@@ -145,7 +145,7 @@ URL:https://year-in-the-sky.github.io/2026/en/#e-beg-mond-elnath-beta-tau-5
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mond-elnath-beta-tau-6-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261206T183520Z
+DTSTAMP:20261206T185730Z
 DTSTART:20261002T043935Z
 DTEND:20261002T050935Z
 SUMMARY:Moon near Elnath β Tau
@@ -155,7 +155,7 @@ URL:https://year-in-the-sky.github.io/2026/en/#e-beg-mond-elnath-beta-tau-6
 END:VEVENT
 BEGIN:VEVENT
 UID:pla-saturn-opp-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261206T183520Z
+DTSTAMP:20261206T185730Z
 DTSTART:20261003T224500Z
 DTEND:20261003T234500Z
 SUMMARY:Saturn at opposition (0.3 mag)
@@ -165,7 +165,7 @@ URL:https://year-in-the-sky.github.io/2026/en/#e-pla-saturn-opp
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mond-jupiter-4-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261206T183520Z
+DTSTAMP:20261206T185730Z
 DTSTART:20261006T051105Z
 DTEND:20261006T054105Z
 SUMMARY:Moon near Jupiter
@@ -175,7 +175,7 @@ URL:https://year-in-the-sky.github.io/2026/en/#e-beg-mond-jupiter-4
 END:VEVENT
 BEGIN:VEVENT
 UID:klp-4-hell-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261206T183520Z
+DTSTAMP:20261206T185730Z
 DTSTART:20261010T234000Z
 DTEND:20261011T001000Z
 SUMMARY:Asteroid 4 Vesta at its brightest (6.4 mag)
@@ -185,7 +185,7 @@ URL:https://year-in-the-sky.github.io/2026/en/#e-klp-4-hell
 END:VEVENT
 BEGIN:VEVENT
 UID:klp-53-tyc-1313-2-1-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261206T183520Z
+DTSTAMP:20261206T185730Z
 DTSTART:20261019T004207Z
 DTEND:20261019T011207Z
 SUMMARY:53 Kalypso occults TYC 1313-2-1 (9.4 mag)
@@ -195,7 +195,7 @@ URL:https://year-in-the-sky.github.io/2026/en/#e-klp-53-tyc-1313-2-1
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mars-jupiter-1-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261206T183520Z
+DTSTAMP:20261206T185730Z
 DTSTART:20261116T015916Z
 DTEND:20261116T022916Z
 SUMMARY:Mars near Jupiter
@@ -205,7 +205,7 @@ URL:https://year-in-the-sky.github.io/2026/en/#e-beg-mars-jupiter-1
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mond-elnath-beta-tau-7-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261206T183520Z
+DTSTAMP:20261206T185730Z
 DTSTART:20261125T232721Z
 DTEND:20261125T235721Z
 SUMMARY:Moon near Elnath β Tau
@@ -215,7 +215,7 @@ URL:https://year-in-the-sky.github.io/2026/en/#e-beg-mond-elnath-beta-tau-7
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mond-jupiter-6-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261206T183520Z
+DTSTAMP:20261206T185730Z
 DTSTART:20261130T065557Z
 DTEND:20261130T072557Z
 SUMMARY:Moon near Jupiter
@@ -225,7 +225,7 @@ URL:https://year-in-the-sky.github.io/2026/en/#e-beg-mond-jupiter-6
 END:VEVENT
 BEGIN:VEVENT
 UID:met-gem-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261206T183520Z
+DTSTAMP:20261206T185730Z
 DTSTART:20261214T005000Z
 DTEND:20261214T022000Z
 SUMMARY:Geminids: maximum
@@ -235,7 +235,7 @@ URL:https://year-in-the-sky.github.io/2026/en/#e-met-gem
 END:VEVENT
 BEGIN:VEVENT
 UID:pla-venus-beste-2-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261206T183520Z
+DTSTAMP:20261206T185730Z
 DTSTART:20261217T061308Z
 DTEND:20261217T071308Z
 SUMMARY:Venus best seen (morning)
@@ -245,7 +245,7 @@ URL:https://year-in-the-sky.github.io/2026/en/#e-pla-venus-beste-2
 END:VEVENT
 BEGIN:VEVENT
 UID:mond-vollmond-12-24-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261206T183520Z
+DTSTAMP:20261206T185730Z
 DTSTART:20261224T012800Z
 DTEND:20261224T015800Z
 SUMMARY:Full Moon (largest of the year)

@@ -5,7 +5,7 @@ CALSCALE:GREGORIAN
 X-WR-CALNAME:Himmel über Kiel 2027
 BEGIN:VEVENT
 UID:met-qua-kiel-2027@year-in-the-sky.github.io
-DTSTAMP:20261206T183522Z
+DTSTAMP:20261206T185732Z
 DTSTART:20270104T053000Z
 DTEND:20270104T070000Z
 SUMMARY:Quadrantiden: Maximum
@@ -15,7 +15,7 @@ URL:https://year-in-the-sky.github.io/2027/#e-met-qua
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mond-elnath-beta-tau-1-kiel-2027@year-in-the-sky.github.io
-DTSTAMP:20261206T183522Z
+DTSTAMP:20261206T185732Z
 DTSTART:20270119T221459Z
 DTEND:20270119T224459Z
 SUMMARY:Mond nahe Elnath β Tau
@@ -25,7 +25,7 @@ URL:https://year-in-the-sky.github.io/2027/#e-beg-mond-elnath-beta-tau-1
 END:VEVENT
 BEGIN:VEVENT
 UID:mond-vollmond-01-22-kiel-2027@year-in-the-sky.github.io
-DTSTAMP:20261206T183522Z
+DTSTAMP:20261206T185732Z
 DTSTART:20270122T121700Z
 DTEND:20270122T124700Z
 SUMMARY:Vollmond (größter des Jahres)
@@ -35,7 +35,7 @@ URL:https://year-in-the-sky.github.io/2027/#e-mond-vollmond-01-22
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mond-jupiter-1-kiel-2027@year-in-the-sky.github.io
-DTSTAMP:20261206T183522Z
+DTSTAMP:20261206T185732Z
 DTSTART:20270123T221031Z
 DTEND:20270123T224031Z
 SUMMARY:Mond nahe Jupiter
@@ -45,7 +45,7 @@ URL:https://year-in-the-sky.github.io/2027/#e-beg-mond-jupiter-1
 END:VEVENT
 BEGIN:VEVENT
 UID:pla-jupiter-opp-kiel-2027@year-in-the-sky.github.io
-DTSTAMP:20261206T183522Z
+DTSTAMP:20261206T185732Z
 DTSTART:20270210T230000Z
 DTEND:20270211T000000Z
 SUMMARY:Jupiter in Opposition (−2\,6 mag)
@@ -55,7 +55,7 @@ URL:https://year-in-the-sky.github.io/2027/#e-pla-jupiter-opp
 END:VEVENT
 BEGIN:VEVENT
 UID:pla-mars-opp-kiel-2027@year-in-the-sky.github.io
-DTSTAMP:20261206T183522Z
+DTSTAMP:20261206T185732Z
 DTSTART:20270219T231500Z
 DTEND:20270220T001500Z
 SUMMARY:Mars in Opposition (−1\,3 mag)
@@ -64,8 +64,18 @@ LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2027/#e-pla-mars-opp
 END:VEVENT
 BEGIN:VEVENT
+UID:mofi-20270220-kiel-2027@year-in-the-sky.github.io
+DTSTAMP:20261206T185732Z
+DTSTART:20270220T223200Z
+DTEND:20270220T235200Z
+SUMMARY:Halbschatten-Mondfinsternis
+DESCRIPTION:Größe 0\,95: leichte Abdunklung am Mondrand\, im Fernglas oder mit bloßem Auge zum Maximum gerade zu bemerken.\nRichtung S\, 45° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2027/#e-mofi-20270220
+END:VEVENT
+BEGIN:VEVENT
 UID:beg-mars-eta-leo-1-kiel-2027@year-in-the-sky.github.io
-DTSTAMP:20261206T183522Z
+DTSTAMP:20261206T185732Z
 DTSTART:20270225T212638Z
 DTEND:20270225T215638Z
 SUMMARY:Mars nahe η Leo
@@ -75,7 +85,7 @@ URL:https://year-in-the-sky.github.io/2027/#e-beg-mars-eta-leo-1
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mond-jupiter-4-kiel-2027@year-in-the-sky.github.io
-DTSTAMP:20261206T183522Z
+DTSTAMP:20261206T185732Z
 DTSTART:20270415T184356Z
 DTEND:20270415T191356Z
 SUMMARY:Mond nahe Jupiter
@@ -85,7 +95,7 @@ URL:https://year-in-the-sky.github.io/2027/#e-beg-mond-jupiter-4
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mond-jupiter-5-kiel-2027@year-in-the-sky.github.io
-DTSTAMP:20261206T183522Z
+DTSTAMP:20261206T185732Z
 DTSTART:20270512T215341Z
 DTEND:20270512T222341Z
 SUMMARY:Mond nahe Jupiter
@@ -95,7 +105,7 @@ URL:https://year-in-the-sky.github.io/2027/#e-beg-mond-jupiter-5
 END:VEVENT
 BEGIN:VEVENT
 UID:met-sda-kiel-2027@year-in-the-sky.github.io
-DTSTAMP:20261206T183522Z
+DTSTAMP:20261206T185732Z
 DTSTART:20270801T005000Z
 DTEND:20270801T022000Z
 SUMMARY:Südliche Delta-Aquariiden: Maximum
@@ -105,7 +115,7 @@ URL:https://year-in-the-sky.github.io/2027/#e-met-sda
 END:VEVENT
 BEGIN:VEVENT
 UID:sofi-20270802-kiel-2027@year-in-the-sky.github.io
-DTSTAMP:20261206T183522Z
+DTSTAMP:20261206T185732Z
 DTSTART:20270802T081841Z
 DTEND:20270802T100541Z
 SUMMARY:Totale Sonnenfinsternis\, in Kiel partiell
@@ -115,7 +125,7 @@ URL:https://year-in-the-sky.github.io/2027/#e-sofi-20270802
 END:VEVENT
 BEGIN:VEVENT
 UID:met-per-ausbruch-1-kiel-2027@year-in-the-sky.github.io
-DTSTAMP:20261206T183522Z
+DTSTAMP:20261206T185732Z
 DTSTART:20270812T234600Z
 DTEND:20270813T001600Z
 SUMMARY:Perseiden: möglicher Ausbruch
@@ -125,7 +135,7 @@ URL:https://year-in-the-sky.github.io/2027/#e-met-per-ausbruch-1
 END:VEVENT
 BEGIN:VEVENT
 UID:met-per-kiel-2027@year-in-the-sky.github.io
-DTSTAMP:20261206T183522Z
+DTSTAMP:20261206T185732Z
 DTSTART:20270813T014000Z
 DTEND:20270813T031000Z
 SUMMARY:Perseiden: Maximum
@@ -135,7 +145,7 @@ URL:https://year-in-the-sky.github.io/2027/#e-met-per
 END:VEVENT
 BEGIN:VEVENT
 UID:bed-mond-alcyone-eta-tau-1-kiel-2027@year-in-the-sky.github.io
-DTSTAMP:20261206T183522Z
+DTSTAMP:20261206T185732Z
 DTSTART:20270824T225023Z
 DTEND:20270824T235211Z
 SUMMARY:Mond bedeckt Alcyone η Tau (2\,9 mag)
@@ -145,7 +155,7 @@ URL:https://year-in-the-sky.github.io/2027/#e-bed-mond-alcyone-eta-tau-1
 END:VEVENT
 BEGIN:VEVENT
 UID:pla-saturn-opp-kiel-2027@year-in-the-sky.github.io
-DTSTAMP:20261206T183522Z
+DTSTAMP:20261206T185732Z
 DTSTART:20271017T224500Z
 DTEND:20271017T234500Z
 SUMMARY:Saturn in Opposition (0\,1 mag)
@@ -155,7 +165,7 @@ URL:https://year-in-the-sky.github.io/2027/#e-pla-saturn-opp
 END:VEVENT
 BEGIN:VEVENT
 UID:met-and-ausbruch-1-kiel-2027@year-in-the-sky.github.io
-DTSTAMP:20261206T183522Z
+DTSTAMP:20261206T185732Z
 DTSTART:20271206T193000Z
 DTEND:20271206T210000Z
 SUMMARY:Andromediden: möglicher Ausbruch
@@ -165,7 +175,7 @@ URL:https://year-in-the-sky.github.io/2027/#e-met-and-ausbruch-1
 END:VEVENT
 BEGIN:VEVENT
 UID:met-gem-kiel-2027@year-in-the-sky.github.io
-DTSTAMP:20261206T183522Z
+DTSTAMP:20261206T185732Z
 DTSTART:20271215T004000Z
 DTEND:20271215T021000Z
 SUMMARY:Geminiden: Maximum

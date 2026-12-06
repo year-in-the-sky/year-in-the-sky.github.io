@@ -5,7 +5,7 @@ CALSCALE:GREGORIAN
 X-WR-CALNAME:Sky over Kiel 2032
 BEGIN:VEVENT
 UID:met-qua-kiel-2032@year-in-the-sky.github.io
-DTSTAMP:20261206T183532Z
+DTSTAMP:20261206T185742Z
 DTSTART:20320104T053000Z
 DTEND:20320104T070000Z
 SUMMARY:Quadrantids: maximum
@@ -15,7 +15,7 @@ URL:https://year-in-the-sky.github.io/2032/en/#e-met-qua
 END:VEVENT
 BEGIN:VEVENT
 UID:bed-mond-venus-1-kiel-2032@year-in-the-sky.github.io
-DTSTAMP:20261206T183532Z
+DTSTAMP:20261206T185742Z
 DTSTART:20320110T063724Z
 DTEND:20320110T065224Z
 SUMMARY:Moon occults Venus
@@ -25,7 +25,7 @@ URL:https://year-in-the-sky.github.io/2032/en/#e-bed-mond-venus-1
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mond-saturn-2-kiel-2032@year-in-the-sky.github.io
-DTSTAMP:20261206T183532Z
+DTSTAMP:20261206T185742Z
 DTSTART:20320219T165818Z
 DTEND:20320219T172818Z
 SUMMARY:Moon near Saturn
@@ -35,7 +35,7 @@ URL:https://year-in-the-sky.github.io/2032/en/#e-beg-mond-saturn-2
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mond-spica-alpha-vir-1-kiel-2032@year-in-the-sky.github.io
-DTSTAMP:20261206T183532Z
+DTSTAMP:20261206T185742Z
 DTSTART:20320301T035435Z
 DTEND:20320301T042435Z
 SUMMARY:Moon near Spica α Vir
@@ -45,7 +45,7 @@ URL:https://year-in-the-sky.github.io/2032/en/#e-beg-mond-spica-alpha-vir-1
 END:VEVENT
 BEGIN:VEVENT
 UID:bed-mond-acrab-beta-1-sco-1-kiel-2032@year-in-the-sky.github.io
-DTSTAMP:20261206T183532Z
+DTSTAMP:20261206T185742Z
 DTSTART:20320304T043051Z
 DTEND:20320304T044551Z
 SUMMARY:Moon occults Acrab β1 Sco (2.6 mag)
@@ -55,7 +55,7 @@ URL:https://year-in-the-sky.github.io/2032/en/#e-bed-mond-acrab-beta-1-sco-1
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mond-saturn-3-kiel-2032@year-in-the-sky.github.io
-DTSTAMP:20261206T183532Z
+DTSTAMP:20261206T185742Z
 DTSTART:20320317T220743Z
 DTEND:20320317T223743Z
 SUMMARY:Moon near Saturn
@@ -65,7 +65,7 @@ URL:https://year-in-the-sky.github.io/2032/en/#e-beg-mond-saturn-3
 END:VEVENT
 BEGIN:VEVENT
 UID:klp-4-hell-kiel-2032@year-in-the-sky.github.io
-DTSTAMP:20261206T183532Z
+DTSTAMP:20261206T185742Z
 DTSTART:20320320T234000Z
 DTEND:20320321T001000Z
 SUMMARY:Asteroid 4 Vesta at its brightest (6.0 mag)
@@ -75,7 +75,7 @@ URL:https://year-in-the-sky.github.io/2032/en/#e-klp-4-hell
 END:VEVENT
 BEGIN:VEVENT
 UID:klp-596-tyc-5621-136-1-kiel-2032@year-in-the-sky.github.io
-DTSTAMP:20261206T183532Z
+DTSTAMP:20261206T185742Z
 DTSTART:20320414T225446Z
 DTEND:20320414T232446Z
 SUMMARY:596 Scheila occults TYC 5621-136-1 (10.7 mag)
@@ -85,7 +85,7 @@ URL:https://year-in-the-sky.github.io/2032/en/#e-klp-596-tyc-5621-136-1
 END:VEVENT
 BEGIN:VEVENT
 UID:pla-jupiter-opp-kiel-2032@year-in-the-sky.github.io
-DTSTAMP:20261206T183532Z
+DTSTAMP:20261206T185742Z
 DTSTART:20320718T230000Z
 DTEND:20320719T000000Z
 SUMMARY:Jupiter at opposition (−2.8 mag)
@@ -95,7 +95,7 @@ URL:https://year-in-the-sky.github.io/2032/en/#e-pla-jupiter-opp
 END:VEVENT
 BEGIN:VEVENT
 UID:met-sda-kiel-2032@year-in-the-sky.github.io
-DTSTAMP:20261206T183532Z
+DTSTAMP:20261206T185742Z
 DTSTART:20320731T005000Z
 DTEND:20320731T022000Z
 SUMMARY:Southern Delta Aquariids: maximum
@@ -105,7 +105,7 @@ URL:https://year-in-the-sky.github.io/2032/en/#e-met-sda
 END:VEVENT
 BEGIN:VEVENT
 UID:met-per-kiel-2032@year-in-the-sky.github.io
-DTSTAMP:20261206T183532Z
+DTSTAMP:20261206T185742Z
 DTSTART:20320813T014000Z
 DTEND:20320813T031000Z
 SUMMARY:Perseids: maximum
@@ -115,7 +115,7 @@ URL:https://year-in-the-sky.github.io/2032/en/#e-met-per
 END:VEVENT
 BEGIN:VEVENT
 UID:mond-vollmond-08-21-kiel-2032@year-in-the-sky.github.io
-DTSTAMP:20261206T183532Z
+DTSTAMP:20261206T185742Z
 DTSTART:20320821T014700Z
 DTEND:20320821T021700Z
 SUMMARY:Full Moon (largest of the year)
@@ -125,7 +125,7 @@ URL:https://year-in-the-sky.github.io/2032/en/#e-mond-vollmond-08-21
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-saturn-tejat-mu-gem-1-kiel-2032@year-in-the-sky.github.io
-DTSTAMP:20261206T183532Z
+DTSTAMP:20261206T185742Z
 DTSTART:20320909T012128Z
 DTEND:20320909T015128Z
 SUMMARY:Saturn near Tejat μ Gem
@@ -135,7 +135,7 @@ URL:https://year-in-the-sky.github.io/2032/en/#e-beg-saturn-tejat-mu-gem-1
 END:VEVENT
 BEGIN:VEVENT
 UID:mofi-20321018-kiel-2032@year-in-the-sky.github.io
-DTSTAMP:20261206T183532Z
+DTSTAMP:20261206T185742Z
 DTSTART:20321018T172358Z
 DTEND:20321018T203958Z
 SUMMARY:Total lunar eclipse
@@ -145,7 +145,7 @@ URL:https://year-in-the-sky.github.io/2032/en/#e-mofi-20321018
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mond-aldebaran-alpha-tau-1-kiel-2032@year-in-the-sky.github.io
-DTSTAMP:20261206T183532Z
+DTSTAMP:20261206T185742Z
 DTSTART:20321021T214133Z
 DTEND:20321021T221133Z
 SUMMARY:Moon near Aldebaran α Tau
@@ -155,7 +155,7 @@ URL:https://year-in-the-sky.github.io/2032/en/#e-beg-mond-aldebaran-alpha-tau-1
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mond-alhena-gamma-gem-3-kiel-2032@year-in-the-sky.github.io
-DTSTAMP:20261206T183532Z
+DTSTAMP:20261206T185742Z
 DTSTART:20321024T045351Z
 DTEND:20321024T052351Z
 SUMMARY:Moon near Alhena γ Gem
@@ -165,7 +165,7 @@ URL:https://year-in-the-sky.github.io/2032/en/#e-beg-mond-alhena-gamma-gem-3
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-saturn-tejat-mu-gem-2-kiel-2032@year-in-the-sky.github.io
-DTSTAMP:20261206T183532Z
+DTSTAMP:20261206T185742Z
 DTSTART:20321128T005551Z
 DTEND:20321128T012551Z
 SUMMARY:Saturn near Tejat μ Gem
@@ -175,7 +175,7 @@ URL:https://year-in-the-sky.github.io/2032/en/#e-beg-saturn-tejat-mu-gem-2
 END:VEVENT
 BEGIN:VEVENT
 UID:met-gem-kiel-2032@year-in-the-sky.github.io
-DTSTAMP:20261206T183532Z
+DTSTAMP:20261206T185742Z
 DTSTART:20321214T004000Z
 DTEND:20321214T021000Z
 SUMMARY:Geminids: maximum
@@ -185,7 +185,7 @@ URL:https://year-in-the-sky.github.io/2032/en/#e-met-gem
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mond-aldebaran-alpha-tau-3-kiel-2032@year-in-the-sky.github.io
-DTSTAMP:20261206T183532Z
+DTSTAMP:20261206T185742Z
 DTSTART:20321215T163140Z
 DTEND:20321215T170140Z
 SUMMARY:Moon near Aldebaran α Tau
@@ -195,7 +195,7 @@ URL:https://year-in-the-sky.github.io/2032/en/#e-beg-mond-aldebaran-alpha-tau-3
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mond-alhena-gamma-gem-5-kiel-2032@year-in-the-sky.github.io
-DTSTAMP:20261206T183532Z
+DTSTAMP:20261206T185742Z
 DTSTART:20321217T221641Z
 DTEND:20321217T224641Z
 SUMMARY:Moon near Alhena γ Gem
@@ -205,7 +205,7 @@ URL:https://year-in-the-sky.github.io/2032/en/#e-beg-mond-alhena-gamma-gem-5
 END:VEVENT
 BEGIN:VEVENT
 UID:pla-saturn-opp-kiel-2032@year-in-the-sky.github.io
-DTSTAMP:20261206T183532Z
+DTSTAMP:20261206T185742Z
 DTSTART:20321224T224500Z
 DTEND:20321224T234500Z
 SUMMARY:Saturn at opposition (−0.6 mag)
@@ -215,7 +215,7 @@ URL:https://year-in-the-sky.github.io/2032/en/#e-pla-saturn-opp
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-venus-deneb-delta-cap-1-kiel-2032@year-in-the-sky.github.io
-DTSTAMP:20261206T183532Z
+DTSTAMP:20261206T185742Z
 DTSTART:20321228T154644Z
 DTEND:20321228T161644Z
 SUMMARY:Venus near Deneb δ Cap

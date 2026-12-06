@@ -60,6 +60,11 @@
     }
     return best;
   }
+  function zonenListe() {                // alle IANA-Zonen des Browsers, sonst eine Auswahl
+    try { if (Intl.supportedValuesOf) return Intl.supportedValuesOf("timeZone").concat(["UTC"]); } catch (e) { /* alt */ }
+    return ["Europe/Berlin", "Europe/London", "Europe/Vienna", "Europe/Zurich", "Europe/Paris", "Europe/Helsinki", "Atlantic/Reykjavik",
+      "America/New_York", "America/Chicago", "America/Denver", "America/Los_Angeles", "Asia/Tokyo", "Australia/Sydney", "UTC"];
+  }
   function zoneGueltig(tz) { try { new Intl.DateTimeFormat("en", { timeZone: tz }); return true; } catch (e) { return false; } }
 
   // ------------------------------------------------------------ Astronomie
@@ -150,9 +155,13 @@
   // ------------------------------------------------------------ Texte
   const TXT = {
     de: { N: "N", NO: "NO", O: "O", SO: "SO", S: "S", SW: "SW", W: "W", NW: "NW", mag: "mag", hoehe: "Höhe",
-      az: "Azimut", abstand: "Abstand", ae: "AE", unter: "unter dem Horizont", stern: "Stern", ekl: "Ekliptik" },
+      az: "Azimut", abstand: "Abstand", ae: "AE", unter: "unter dem Horizont", stern: "Stern", ekl: "Ekliptik",
+      richtung: "Richtung", ueber: "über dem Horizont", hell: "Helligkeit", heller: "je kleiner, desto heller",
+      koord: "Himmelskoordinaten", aeL: "Astronomische Einheiten" },
     en: { N: "N", NO: "NE", O: "E", SO: "SE", S: "S", SW: "SW", W: "W", NW: "NW", mag: "mag", hoehe: "Altitude",
-      az: "Azimuth", abstand: "Distance", ae: "au", unter: "below the horizon", stern: "Star", ekl: "Ecliptic" }
+      az: "Azimuth", abstand: "Distance", ae: "au", unter: "below the horizon", stern: "Star", ekl: "Ecliptic",
+      richtung: "Direction", ueber: "above the horizon", hell: "Brightness", heller: "smaller is brighter",
+      koord: "Sky coordinates", aeL: "astronomical units" }
   };
   const DSO_TXT = {                     // Deep-Sky-Typen wie kataloge.DSO_TYP (export.py: deepsky)
     de: { G: "Galaxie", OC: "offener Sternhaufen", GC: "Kugelsternhaufen", NB: "Nebel", CN: "Sternhaufen mit Nebel",
@@ -160,6 +169,33 @@
     en: { G: "galaxy", OC: "open cluster", GC: "globular cluster", NB: "nebula", CN: "cluster with nebula",
       PN: "planetary nebula", AS: "asterism" }
   };
+  const HTXT = {                        // Hinweise, Knoepfe und Legende der Ansicht
+    de: { laedt: "Bahndaten {j} werden geladen …", fehlt: "Für {j} liegen keine Bahndaten vor: Sonne, Mond und Planeten fehlen (verfügbar 2026–2040).",
+      strg: "Zum Zoomen Strg + Mausrad oder die Knöpfe + und − verwenden", rein: "Vergrößern", raus: "Verkleinern", zurueck: "Ansicht zurücksetzen",
+      legende: "Legende", sterne: "Sterne, Punktgröße nach Helligkeit", planet: "Sonne, Mond (mit Lichtgestalt) und Planeten",
+      ekl: "Ekliptik: scheinbare Bahn der Sonne, nahe ihr laufen Mond und Planeten", netzH: "Höhenkreise alle 10° und Richtungslinien (Azimut)",
+      netzA: "Netz der Himmelskoordinaten: senkrecht Rektaszension (Stunden), waagrecht Deklination (Grad)",
+      ganz: "Ganzer Himmel: Mitte = Zenit (senkrecht über dir), Kreisrand = Horizont. Karte über den Kopf halten und nach Norden ausrichten – dann liegt Osten links.",
+      hor: "Horizont: Blick in eine Richtung wie aus dem Fenster; unten der Boden, am Horizont die Himmelsrichtungen.",
+      karte: "Aufsuchkarte: Ausschnitt um das gewählte Objekt, Norden oben, Osten links (wie am Himmel gesehen).", ziel: "gewähltes Objekt der Aufsuchkarte", linien: "Sternbildfiguren", grenzen: "Sternbildgrenzen",
+      messier: "Messier-Objekte:", klick: "Klick oder Tipp auf ein Objekt zeigt Helligkeit, Richtung (Azimut) und Höhe über dem Horizont. Ziehen verschiebt, Strg + Mausrad, zwei Finger oder + / − zoomen.",
+      dso: { G: "Galaxie", OC: "offener Sternhaufen", GC: "Kugelsternhaufen", NB: "Nebel", PN: "planetarischer Nebel" } },
+    en: { laedt: "Loading orbit data for {j} …", fehlt: "No orbit data for {j}: Sun, Moon and planets are missing (available 2026–2040).",
+      strg: "To zoom use Ctrl + mouse wheel or the + and − buttons", rein: "Zoom in", raus: "Zoom out", zurueck: "Reset view",
+      legende: "Legend", sterne: "Stars, dot size by brightness", planet: "Sun, Moon (with phase) and planets",
+      ekl: "Ecliptic: apparent path of the Sun; Moon and planets stay close to it", netzH: "Altitude circles every 10° and azimuth lines",
+      netzA: "Sky coordinate grid: vertical lines right ascension (hours), horizontal lines declination (degrees)",
+      ganz: "Whole sky: centre = zenith (straight overhead), rim = horizon. Hold the map overhead and turn it to the north – east is then on the left.",
+      hor: "Horizon: looking one way as through a window; ground at the bottom, compass points along the horizon.",
+      karte: "Finder chart: field around the selected object, north up, east left (as seen in the sky).", ziel: "selected object of the finder chart", linien: "Constellation figures", grenzen: "Constellation boundaries",
+      messier: "Messier objects:", klick: "Click or tap an object for its brightness, direction (azimuth) and altitude above the horizon. Drag to pan; Ctrl + mouse wheel, two fingers or + / − to zoom.",
+      dso: { G: "galaxy", OC: "open cluster", GC: "globular cluster", NB: "nebula", PN: "planetary nebula" } }
+  };
+  function richtung16(az, sp) {           // Azimut -> Himmelsrichtung (16 Striche)
+    const de = ["N", "NNO", "NO", "ONO", "O", "OSO", "SO", "SSO", "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW"];
+    const en = ["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW"];
+    return (sp === "en" ? en : de)[Math.round(((az % 360) + 360) % 360 / 22.5) % 16];
+  }
   function zahl(v, n, sp) { const s = v.toFixed(n).replace("-", "−"); return sp === "de" ? s.replace(".", ",") : s; }
   function hms(ra, sp) { const h = ra / 15, m = (h - Math.floor(h)) * 60; return `${Math.floor(h)}h ${zahl(m, 1, sp)}m`; }
   function gms(d, sp) {
@@ -180,9 +216,9 @@
     if (Array.isArray(o)) return { id: String(o[0]).toLowerCase(), kuerzel: "", name: { de: o[0], en: o[0] }, lat: +o[1], lon: +o[2],
       h: +(o[3] || 0), tz: o[4] || "Europe/Berlin" };
     const nm = typeof o.name === "object" && o.name ? o.name : null;
-    // Anzeige wie make_site.py/orte.py: kurz_* aus orte.json ("STW Kiel"), sonst lang_*, sonst name_*
-    const de = o.kurz_de || o.lang_de || o.name_de || (nm ? nm.de : o.name) || o.kurz || o.id || "";
-    const en = o.kurz_en || o.lang_en || o.name_en || (nm ? nm.en : "") || de;
+    // Anzeige: name_* aus orte.json ("Kiel"; "STW Kiel" war fuer Besucher unverstaendlich), sonst kurz_*, lang_*
+    const de = o.name_de || o.kurz_de || o.lang_de || (nm ? nm.de : o.name) || o.kurz || o.id || "";
+    const en = o.name_en || o.kurz_en || o.lang_en || (nm ? nm.en : "") || de;
     return { id: String(o.id || de).toLowerCase(), kuerzel: o.kuerzel || "", name: { de: de, en: en },
       lat: +(o.lat ?? o.breite), lon: +(o.lon ?? o.laenge), h: +(o.hoehe ?? o.h ?? 0), tz: o.tz || o.zeitzone || "Europe/Berlin" };
   }
@@ -229,41 +265,133 @@
       const o = (typeof opt.ort === "string" ? findeOrt(this.orte, opt.ort) : null) || ol.standard;
       this.ort = opt.ort && typeof opt.ort === "object" ? opt.ort :
         { id: o.id, name: o.name[this.sprache] || o.name.de, lat: o.lat, lon: o.lon, h: o.h, tz: o.tz };
-      this.zeit = opt.zeit || lokalNachUtc(daten.jahr, 3, 1, 21, 0, this.ort.tz);
+      // ohne ?t= "jetzt", wenn das Jahr passt oder nachgeladen werden kann (sonst 1. Maerz 21 Uhr des Datenjahrs)
+      this.zeit = opt.zeit || (daten._bahnenUrl || new Date().getUTCFullYear() === daten.jahr ? Date.now() :
+        lokalNachUtc(daten.jahr, 3, 1, 21, 0, this.ort.tz));
+      this.legende = opt.legende !== false;
       if (opt.az != null && isFinite(opt.az)) this.lon0h = ((+opt.az % 360) + 360) % 360;
       if (opt.alt != null && isFinite(opt.alt)) this.lat0h = Math.max(-10, Math.min(89, +opt.alt));
       if (!opt.ansicht && this.lon0h != null) opt.ansicht = "horizont";
       this.optionen = Object.assign({ linien: true, grenzen: false, namen: true, raster: true, ekliptik: true,
-        vmax: 6.0, deepsky: true }, opt.optionen || {});
-      this.objekt = opt.objekt || Object.keys(daten.objekte || {})[0] || null;
+        vmax: 6.0, deepsky: !(typeof window !== "undefined" && window.innerWidth < 600) }, opt.optionen || {});  // Handy: Messier aus
+      this.objekt = opt.objekt || Object.keys(daten.objekte || {})[0] || "K:JUPITER";
       this.hipIndex = new Map(daten.sterne.map((s, i) => [s[4], i]));
       this.beiAenderung = opt.beiAenderung || null;
+      this._fehlt = new Set();
       this._baue();
+      this._jahr();
       this.setzeAnsicht(opt.ansicht || "ganzhimmel");
     }
+
+    // Bahndaten des Jahres der eingestellten Zeit nachladen (sonst fehlen Sonne, Mond und Planeten nach einem Jahreswechsel)
+    _jahr() {
+      const j = new Date(this.zeit).getUTCFullYear(), d = this.d, T = HTXT[this.sprache];
+      if (j === d.jahr) { this._hinweis(""); return; }
+      if (!d._bahnenUrl) return;                       // feste Daten (Jahresseiten)
+      if (this._fehlt.has(j)) { this._hinweis(T.fehlt.replace("{j}", j)); return; }
+      if (this._laedt === j) return;
+      this._laedt = j;
+      this._hinweis(T.laedt.replace("{j}", j));
+      fetch(d._bahnenUrl.replace(/bahnen_\d{4}/, "bahnen_" + j)).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .then(b => {
+          if (this._laedt !== j) return;
+          this._laedt = null;
+          d.koerper = b.koerper; d.objekte = b.objekte || {}; d.jahr = b.jahr || j;
+          if (new Date(this.zeit).getUTCFullYear() === d.jahr) this._hinweis("");
+          this.zeichne(); this._melde();
+        }).catch(() => {
+          if (this._laedt !== j) return;
+          this._laedt = null; this._fehlt.add(j);
+          if (new Date(this.zeit).getUTCFullYear() === j) this._hinweis(T.fehlt.replace("{j}", j));
+        });
+    }
+    _texteUI() {                         // Beschriftung der Knoepfe und Legende in der aktuellen Sprache
+      const T = HTXT[this.sprache];
+      if (this.zk) for (const b of this.zk.children) { b.title = T[b.dataset.k]; b.setAttribute("aria-label", T[b.dataset.k]); }
+      if (!this.leg) return;
+      const ic = (inhalt, w) => `<svg width="${w || 34}" height="18" viewBox="0 0 ${w || 34} 18" aria-hidden="true"><rect width="${w || 34}" height="18" rx="3" fill="#0a1022"/>${inhalt}</svg>`;
+      const dso = {
+        G: '<ellipse cx="17" cy="9" rx="7" ry="3.5" class="h-dso"/>',
+        OC: '<circle cx="17" cy="9" r="5" class="h-dso h-dso-oc"/>',
+        GC: '<circle cx="17" cy="9" r="5" class="h-dso"/><path d="M17 4V14M12 9H22" class="h-dso"/>',
+        NB: '<rect x="12.5" y="4.5" width="9" height="9" class="h-dso"/>',
+        PN: '<circle cx="17" cy="9" r="3.5" class="h-dso"/><path d="M17 3V5.5M17 12.5V15M11 9H13.5M20.5 9H23" class="h-dso"/>' };
+      const zeile = (i, s) => `<li>${i}<span>${s}</span></li>`;
+      const offen = this.leg.open;
+      this.leg.innerHTML = `<summary>${T.legende}</summary><p>${T[this.ansicht === "karte" ? "karte" : this.ansicht === "horizont" ? "hor" : "ganz"]}</p><ul>` +
+        (this.ansicht === "karte" ? zeile(ic('<circle cx="17" cy="9" r="6.5" class="h-zielring"/>'), T.ziel) : "") +
+        zeile(ic('<circle cx="6" cy="9" r="3.2" class="h-stern h-bv1"/><circle cx="15" cy="9" r="2.2" class="h-stern h-bv1"/><circle cx="23" cy="9" r="1.4" class="h-stern h-bv1"/><circle cx="29.5" cy="9" r="0.8" class="h-stern h-bv1"/>'), T.sterne) +
+        zeile(ic('<circle cx="7" cy="9" r="4.5" class="h-sonne"/><circle cx="18" cy="9" r="4.5" class="h-mond-hell"/><circle cx="28" cy="9" r="3" class="h-planet"/>'), T.planet) +
+        zeile(ic('<path d="M2 13L32 5" class="h-ekliptik"/>'), T.ekl) +
+        zeile(ic('<path d="M2 13Q17 3 32 13M17 1V17" class="h-netz" fill="none"/>'), this.ansicht === "karte" ? T.netzA : T.netzH) +
+        zeile(ic('<path d="M4 12L12 6L22 10L30 4" class="h-linie"/><circle cx="4" cy="12" r="1.5" class="h-stern h-bv1"/><circle cx="12" cy="6" r="1.5" class="h-stern h-bv1"/><circle cx="22" cy="10" r="1.5" class="h-stern h-bv1"/><circle cx="30" cy="4" r="1.5" class="h-stern h-bv1"/>'), T.linien) +
+        (this.d.grenzen && this.d.grenzen.length ? zeile(ic('<path d="M2 9H32" class="h-grenze"/>'), T.grenzen) : "") +
+        (this.d.deepsky ? `<li class="breit"><span>${T.messier}</span>` + Object.keys(dso).map(k => `<span class="paar">${ic(dso[k])}${T.dso[k]}</span>`).join("") + "</li>" : "") +
+        `</ul><p>${T.klick}</p>`;
+      this.leg.open = offen;
+    }
+    _hinweis(s) { if (this.hinw) { this.hinw.textContent = s; this.hinw.style.display = s ? "block" : "none"; } }
 
     _baue() {
       const s = this.svg;
       s.setAttribute("class", (s.getAttribute("class") || "") + " himmel");
       while (s.firstChild) s.removeChild(s.firstChild);
       this.g = {};
-      for (const n of ["grund", "raster", "grenzen", "ekliptik", "linien", "deepsky", "spur", "sterne", "koerper", "boden",
-        "text", "rand"]) this.g[n] = el("g", { class: "h-" + n }, s);
+      for (const n of ["grund", "raster", "grenzen", "ekliptik", "linien", "deepsky", "spur", "sterne", "koerper", "zusatz",
+        "boden", "text", "rand"]) this.g[n] = el("g", { class: "h-" + n }, s);
       this.tip = document.createElement("div");
       this.tip.className = "himmel-tip";
       this.tip.style.display = "none";
       (s.parentNode || document.body).appendChild(this.tip);
       if (s.parentNode && getComputedStyle(s.parentNode).position === "static") s.parentNode.style.position = "relative";
       // Maus: ziehen, Rad, Hover, Doppelklick
-      let zug = null;
-      s.addEventListener("pointerdown", e => { zug = { x: e.clientX, y: e.clientY }; s.setPointerCapture(e.pointerId); });
-      s.addEventListener("pointerup", () => { zug = null; if (this._gedreht) { this._gedreht = false; this._melde(); } });
-      s.addEventListener("pointermove", e => {
-        if (zug) { this._ziehe(e.clientX - zug.x, e.clientY - zug.y); zug = { x: e.clientX, y: e.clientY }; this.tip.style.display = "none"; }
-        else this._hover(e);
+      const box = s.parentNode || document.body, T = () => HTXT[this.sprache];
+      this.hinw = document.createElement("div");
+      this.hinw.className = "himmel-hinweis"; this.hinw.style.display = "none"; this.hinw.setAttribute("role", "status");
+      box.appendChild(this.hinw);
+      // Zoom ueber Knoepfe (Mausrad nur mit Strg, sonst scrollt die Seite)
+      this.zk = document.createElement("div");
+      this.zk.className = "himmel-zoom";
+      for (const [k, f] of [["rein", 1.5], ["raus", 1 / 1.5], ["zurueck", 0]]) {
+        const b = document.createElement("button");
+        b.type = "button"; b.dataset.k = k; b.textContent = k === "rein" ? "+" : k === "raus" ? "−" : "⟲";
+        b.addEventListener("click", () => {
+          if (!f) { this.setzeAnsicht(this.ansicht); return; }
+          this._zoom({ clientX: null, faktor: f });
+        });
+        this.zk.appendChild(b);
+      }
+      box.appendChild(this.zk);
+      if (this.legende && box.parentNode) {
+        this.leg = document.createElement("details");
+        this.leg.className = "himmel-legende himmel";   // "himmel": Farben der Zeichen wie in der Ansicht
+        box.insertAdjacentElement("afterend", this.leg);
+      }
+      this._texteUI();
+      let zug = null, start = null;
+      s.addEventListener("pointerdown", e => { zug = { x: e.clientX, y: e.clientY }; start = zug; s.setPointerCapture(e.pointerId); });
+      s.addEventListener("pointerup", e => {
+        const klick = start && Math.hypot(e.clientX - start.x, e.clientY - start.y) < 6;
+        zug = null; start = null;
+        if (this._gedreht) { this._gedreht = false; this._melde(); }
+        if (klick) this._hover(e);                     // Klick oder Tipp: Angaben zum naechsten Objekt
       });
-      s.addEventListener("pointerleave", () => { this.tip.style.display = "none"; });
-      s.addEventListener("wheel", e => { e.preventDefault(); this._zoom(e); }, { passive: false });
+      s.addEventListener("pointermove", e => {
+        if (zug) {
+          if (start && Math.hypot(e.clientX - start.x, e.clientY - start.y) < 6) return;
+          this._ziehe(e.clientX - zug.x, e.clientY - zug.y); zug = { x: e.clientX, y: e.clientY }; this.tip.style.display = "none";
+        }
+        else if (e.pointerType === "mouse") this._hover(e);
+      });
+      s.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") this.tip.style.display = "none"; });
+      s.addEventListener("wheel", e => {
+        if (!(e.ctrlKey || e.metaKey)) {               // Seite scrollen lassen, kurz zeigen, wie man zoomt
+          this._hinweis(T().strg); clearTimeout(this._hz);
+          this._hz = setTimeout(() => this._jahr() || (this.hinw.textContent === T().strg && this._hinweis("")), 1500);
+          return;
+        }
+        e.preventDefault(); this._zoom(e);
+      }, { passive: false });
       s.addEventListener("dblclick", () => this.setzeAnsicht(this.ansicht));
       this._ro = new ResizeObserver(() => this.zeichne());
       this._ro.observe(s);
@@ -271,9 +399,9 @@
 
     // --- oeffentliche API
     setzeOrt(o) { this.ort = Object.assign({}, this.ort, o); this.zeichne(); this._melde(); }
-    setzeZeit(ms) { this.zeit = ms; this.zeichne(); this._melde(); }
+    setzeZeit(ms) { this.zeit = ms; this._jahr(); this.zeichne(); this._melde(); }
     setzeSprache(sp) {
-      this.sprache = sp;
+      this.sprache = sp; this._texteUI();
       const o = this.ort.id && findeOrt(this.orte, this.ort.id);
       if (o && o.lat === this.ort.lat && o.lon === this.ort.lon) this.ort.name = o.name[sp] || o.name.de;
       this.zeichne(); this._melde();
@@ -324,11 +452,38 @@
       }
       else {
         this.rahmen = "aeq"; this.spiegeln = true; this.lat0 = 0; this.lon0 = 0;
-        const o = this.objekt && this.d.objekte[this.objekt];
-        const p = o && stelle(o, jdAusMs(this.zeit));
+        const p = this._ziel(this.objekt);
         if (p) { this.lon0 = p.ra; this.lat0 = p.dec; }
       }
+      this._texteUI();
       this.zeichne(); this._melde();
+    }
+    ziele() {                            // Auswahl der Aufsuchkarte: [wert, anzeigename]
+      const sp = this.sprache, r = [];
+      for (const n in this.d.objekte || {}) r.push([n, this.d.objekte[n][sp] || n]);
+      for (const n in this.d.koerper || {}) if (n !== "SONNE") r.push(["K:" + n, this.d.koerper[n][sp] || this.d.koerper[n].de || n]);
+      for (const o of this.d.deepsky || []) r.push(["M:" + o[0], "M " + o[0]]);
+      return r;
+    }
+    _ziel(w) {                           // Rektaszension/Deklination des gewaehlten Ziels zur eingestellten Zeit
+      if (!w) return null;
+      if (w.startsWith("K:")) {
+        this.jd = jdAusMs(this.zeit); this.lst = (gast(this.jd) + this.ort.lon + 360) % 360;
+        return this._koerperStelle(w.slice(2));
+      }
+      if (w.startsWith("M:")) { const o = (this.d.deepsky || []).find(o => String(o[0]) === w.slice(2)); return o ? { ra: o[2], dec: o[3] } : null; }
+      const o = this.d.objekte && this.d.objekte[w];
+      return o ? stelle(o, jdAusMs(this.zeit)) : null;
+    }
+    _zielMarke() {                       // Aufsuchkarte: Ring um das gewaehlte Ziel (auch wenn Messier ausgeblendet ist)
+      const p = this._ziel(this.objekt);
+      if (!p) return;
+      const q = this._radec(p.ra, p.dec);
+      if (!this._sichtbar(q)) return;
+      const [x, y] = q.p, z = this.ziele().find(z => z[0] === this.objekt);
+      el("circle", { cx: x, cy: y, r: 14, class: "h-zielring" }, this.g.koerper);
+      this.boxen.push([x - 15, y - 15, x + 15, y + 15]);
+      if (z && !this.objekt.startsWith("K:") && !(this.objekt.startsWith("M:") && this.optionen.deepsky)) this._marke(x, y, 17, z[1], "h-objekttext", true);
     }
     _melde() { if (this.beiAenderung) this.beiAenderung(this); }
 
@@ -375,8 +530,9 @@
       this.zeichne();
     }
     _zoom(e) {
-      const r = this.svg.getBoundingClientRect(), mx = e.clientX - r.left - this.W / 2, my = e.clientY - r.top - this.H / 2;
-      const f = Math.exp(-e.deltaY * 0.0015), z = Math.max(0.5, Math.min(40, this.zoomf * f)), g = z / this.zoomf;
+      const r = this.svg.getBoundingClientRect();
+      const mx = e.clientX == null ? 0 : e.clientX - r.left - this.W / 2, my = e.clientX == null ? 0 : e.clientY - r.top - this.H / 2;
+      const f = e.faktor || Math.exp(-e.deltaY * 0.0015), z = Math.max(0.5, Math.min(40, this.zoomf * f)), g = z / this.zoomf;
       this.zoomf = z;
       this.tx = mx - (mx - this.tx) * g; this.ty = my - (my - this.ty) * g;
       this.zeichne();
@@ -393,8 +549,13 @@
       this.tip.innerHTML = best.info();
       this.tip.style.display = "block";
       const pr = this.svg.parentNode.getBoundingClientRect();
-      this.tip.style.left = (e.clientX - pr.left + 14) + "px";
-      this.tip.style.top = (e.clientY - pr.top + 10) + "px";
+      // im Kasten halten und nicht ueber die Zoomknoepfe rechts legen
+      let lx = e.clientX - pr.left + 14, ly = e.clientY - pr.top + 10;
+      const tw = this.tip.offsetWidth, th = this.tip.offsetHeight;
+      if (lx + tw > pr.width - 52) lx = Math.max(4, e.clientX - pr.left - 14 - tw);
+      if (ly + th > pr.height - 4) ly = Math.max(4, e.clientY - pr.top - 10 - th);
+      this.tip.style.left = lx + "px";
+      this.tip.style.top = ly + "px";
     }
 
     // --- Zeichnen
@@ -420,9 +581,14 @@
       this._sterne();
       this._koerper();
       this._objekte();
+      if (this.ansicht === "karte") this._zielMarke();
       if (this.rahmen === "hor") this._horizont();
       if (this.optionen.namen) { this._bildnamen(); this._sternnamen(); this._deepskyNamen(); }
+      if (this.zusatz) this.zusatz(this, this.g.zusatz);   // Overlay des Aufrufers (z. B. Satellitenspuren /sat/)
       this._einpassen();
+    }
+    punkt(az, alt) {                     // oeffentlich: Azimut (N=0, O=90), scheinbare Hoehe -> [x, y] oder null
+      return this.rahmen === "hor" ? this._p(az, alt) : null;
     }
 
     // Kopfzeile und Himmelsrichtungen zuerst eintragen und fuer andere Beschriftungen sperren
@@ -601,13 +767,19 @@
       }
       for (const k in pf) if (pf[k]) el("path", { d: pf[k], class: "h-stern h-bv" + k }, this.g.sterne);
     }
+    // Infokasten in Worten: Richtung und Hoehe, Helligkeit mit Erklaerung, Koordinaten klein darunter
+    _infoLage(q) {
+      if (q.alt === undefined) return "";
+      const sp = this.sprache, t = TXT[sp];
+      return `<br>${t.richtung} ${zahl(q.az, 0, sp)}° ${richtung16(q.az, sp)} · ${t.hoehe} ${zahl(q.alt, 0, sp)}° ${q.alt < 0 ? t.unter : t.ueber}`;
+    }
+    _infoHell(v) { const sp = this.sprache, t = TXT[sp]; return `${t.hell} ${zahl(v, 1, sp)} mag (${t.heller})`; }
+    _infoKoord(ra, dec) { const t = TXT[this.sprache]; return `<br><small>${t.koord}: α ${hms(ra, this.sprache)}  δ ${gms(dec)}</small>`; }
     _sternInfo(ra, dec, v, id, hip, q) {
       const sp = this.sprache, n = hip && this.d.namen[hip], t = TXT[sp];
       const e = this._eigenname(n);
       let kopf = n ? (e ? `${e}${n[1] ? " · " + n[1] : ""}` : n[1]) : (id || t.stern);
-      let s = `<b>${kopf}</b><br>${zahl(v, 1, sp)} mag · ${id}<br>α ${hms(ra, sp)}  δ ${gms(dec)}`;
-      if (q.alt !== undefined) s += `<br>${t.az} ${zahl(q.az, 1, sp)}° · ${t.hoehe} ${zahl(q.alt, 1, sp)}°`;
-      return s;
+      return `<b>${kopf}</b>${this._infoLage(q)}<br>${this._infoHell(v)}${this._infoKoord(ra, dec)}<br><small>${id}</small>`;
     }
 
     // --- Deep-Sky (Messier, daten.deepsky: [m, typ, ra, dec, mag, maj, min, pa, name, id], OpenNGC)
@@ -663,11 +835,11 @@
     _dsoInfo(o, q) {
       const sp = this.sprache, t = TXT[sp], [m, typ, ra, dec, mag, maj, mi, , name, id] = o;
       let s = `<b>M ${m}${name ? " · " + name : ""}</b><br>${DSO_TXT[sp][typ] || typ}`;
-      if (mag !== null && mag !== undefined) s += ` · ${zahl(mag, 1, sp)} mag`;
       if (maj) s += ` · ${zahl(maj, maj < 10 ? 1 : 0, sp)}′${mi && mi !== maj ? " × " + zahl(mi, mi < 10 ? 1 : 0, sp) + "′" : ""}`;
-      if (id && id !== "M " + m) s += `<br>${id}`;
-      s += `<br>α ${hms(ra, sp)}  δ ${gms(dec)}`;
-      if (q.alt !== undefined) s += `<br>${t.az} ${zahl(q.az, 1, sp)}° · ${t.hoehe} ${zahl(q.alt, 1, sp)}°`;
+      s += this._infoLage(q);
+      if (mag !== null && mag !== undefined) s += `<br>${this._infoHell(mag)}`;
+      s += this._infoKoord(ra, dec);
+      if (id && id !== "M " + m) s += `<br><small>${id}</small>`;
       return s;
     }
 
@@ -688,18 +860,17 @@
         sicht.push([n, e, p, q, x, y, rw, rpx]);
       }
       for (const [n, e, p, q, x, y, rw, rpx] of sicht) {
-        this._marke(x, y, rpx + 3, e[sp] || e.de, "h-koerpertext", true);
+        this._marke(x, y, rpx + 3, e[sp] || e.de, n === "URANUS" || n === "NEPTUN" ? "h-koerpertext h-fern" : "h-koerpertext", true);
         const ans = this;
         this.treffer.push({ x: x, y: y, r: rpx, info() { return ans._koerperInfo(e[sp] || e.de, p, q, rw); } });
       }
     }
     _koerperInfo(name, p, q, rw) {
       const sp = this.sprache, t = TXT[sp];
-      let s = `<b>${name}</b>`;
-      if (p.mag !== undefined && p.mag !== null) s += `<br>${zahl(p.mag, 1, sp)} mag`;
-      s += `<br>α ${hms(p.ra, sp)}  δ ${gms(p.dec)}`;
-      if (q.alt !== undefined) s += `<br>${t.az} ${zahl(q.az, 1, sp)}° · ${t.hoehe} ${zahl(q.alt, 1, sp)}°`;
-      s += `<br>${t.abstand} ${p.d > 3e6 ? zahl(p.d / 149597870.7, 3, sp) + " " + t.ae : Math.round(p.d).toLocaleString(sp) + " km"}`;
+      let s = `<b>${name}</b>${this._infoLage(q)}`;
+      if (p.mag !== undefined && p.mag !== null) s += `<br>${this._infoHell(p.mag)}`;
+      s += `<br>${t.abstand} ${p.d > 3e6 ? zahl(p.d / 149597870.7, 3, sp) + ` ${t.ae} <small>(${t.aeL})</small>` : Math.round(p.d).toLocaleString(sp) + " km"}`;
+      s += this._infoKoord(p.ra, p.dec);
       if (rw > 0.05) s += ` · Ø ${zahl(2 * rw * 60, 1, sp)}′`;
       return s;
     }
@@ -803,8 +974,8 @@
       return m;
     }
     _marke(x, y, ab, text, cls, pflicht) {
-      const fett = cls === "h-koerpertext" || cls === "h-objekttext";
-      const fs = fett ? 12.5 : cls === "h-bildtext" ? 11 : 10.5;
+      const fern = cls.indexOf("h-fern") >= 0, fett = !fern && (cls === "h-koerpertext" || cls === "h-objekttext");
+      const fs = fern ? 11 : fett ? 12.5 : cls === "h-bildtext" ? 11 : 10.5;
       const [w, h] = this._messe(text, cls, fs, fett);
       const st = [[ab, 0, "start"], [-ab, 0, "end"], [0, -ab - h / 2, "middle"], [0, ab + h / 2, "middle"],
         [ab * 0.7, -ab * 0.7 - h / 3, "start"], [-ab * 0.7, -ab * 0.7 - h / 3, "end"], [ab * 0.7, ab * 0.7 + h / 3, "start"], [-ab * 0.7, ab * 0.7 + h / 3, "end"]];
@@ -914,11 +1085,17 @@
     const T = { de: { ort: "Ort", eigen: "eigener Ort", br: "Breite", la: "Länge", hoehe: "Höhe m", zone: "Zeitzone",
       datum: "Datum", zeit: "Ortszeit", jetzt: "jetzt", ansicht: "Ansicht", ganz: "ganzer Himmel", hor: "Horizont",
       karte: "Aufsuchkarte", objekt: "Objekt", linien: "Sternbilder", grenzen: "Grenzen", namen: "Namen", spiel: "▶",
-      deepsky: "Messier" },
+      deepsky: "Messier", tagR: "Tag im Jahr", minR: "Uhrzeit", spielL: "Zeit laufen lassen", jetztL: "Zeit auf jetzt setzen",
+      fBr: "Breite: Zahl von −90 bis 90 (Nord positiv), z. B. 54,33", fLa: "Länge: Zahl von −180 bis 180 (Ost positiv), z. B. 10,18",
+      fTz: "Zeitzone unbekannt: IANA-Name wie Europe/Berlin oder America/New_York", fH: "Höhe: Zahl in Metern",
+      letzt: ". Die Karte zeigt weiter den letzten gültigen Ort mit dessen Zeitzone." },
       en: { ort: "Place", eigen: "custom place", br: "Latitude", la: "Longitude", hoehe: "Height m", zone: "Time zone",
       datum: "Date", zeit: "Local time", jetzt: "now", ansicht: "View", ganz: "whole sky", hor: "horizon",
       karte: "finder chart", objekt: "Object", linien: "Constellations", grenzen: "Boundaries", namen: "Names", spiel: "▶",
-      deepsky: "Messier" } };
+      deepsky: "Messier", tagR: "Day of the year", minR: "Time of day", spielL: "Run time", jetztL: "Set time to now",
+      fBr: "Latitude: number from −90 to 90 (north positive), e.g. 54.33", fLa: "Longitude: number from −180 to 180 (east positive), e.g. 10.18",
+      fTz: "Unknown time zone: IANA name such as Europe/Berlin or America/New_York", fH: "Height: number in metres",
+      letzt: ". The map still shows the last valid place and its time zone." } };
     const t = k => T[sp()][k];
     box.classList.add("himmel-steuerung");
     const orte = h.orte || [];
@@ -928,31 +1105,43 @@
         <label><span data-t="br"></span> <input name="lat" type="text" inputmode="decimal" size="8"></label>
         <label><span data-t="la"></span> <input name="lon" type="text" inputmode="decimal" size="8"></label>
         <label><span data-t="hoehe"></span> <input name="h" type="text" inputmode="numeric" size="5"></label>
-        <label><span data-t="zone"></span> <input name="tz" list="himmel-zonen" size="16"></label>
-        <datalist id="himmel-zonen">${["Europe/Berlin", "Europe/London", "Europe/Vienna", "Europe/Zurich", "Europe/Paris", "Europe/Helsinki", "Atlantic/Reykjavik", "America/New_York", "America/Los_Angeles", "Asia/Tokyo", "Australia/Sydney", "UTC"].map(z => `<option value="${z}">`).join("")}</datalist>
+        <label><span data-t="zone"></span> <input name="tz" list="himmel-zonen" size="18" autocomplete="off"></label>
+        <datalist id="himmel-zonen">${zonenListe().map(z => `<option value="${z}">`).join("")}</datalist>
+        <p class="himmel-fehler" role="alert" hidden></p>
       </div>
       <div class="zeile">
         <label><span data-t="datum"></span> <input name="datum" type="date"></label>
-        <input name="tag" type="range" min="0" max="364" step="1" class="regler">
+        <input name="tag" type="range" min="0" max="364" step="1" class="regler" data-a="tagR">
         <label><span data-t="zeit"></span> <input name="uhr" type="time" step="300"></label>
-        <input name="minute" type="range" min="0" max="1435" step="5" class="regler">
-        <button name="jetzt" type="button" data-t="jetzt"></button>
-        <button name="spiel" type="button">▶</button>
+        <input name="minute" type="range" min="0" max="1435" step="5" class="regler" data-a="minR">
+        <button name="jetzt" type="button" data-t="jetzt" data-a="jetztL"></button>
+        <button name="spiel" type="button" data-a="spielL">▶</button>
       </div>
       <div class="zeile">
         <label><span data-t="ansicht"></span> <select name="ansicht"><option value="ganzhimmel" data-t="ganz"></option><option value="horizont" data-t="hor"></option><option value="karte" data-t="karte"></option></select></label>
-        <label><span data-t="objekt"></span> <select name="objekt"${Object.keys(h.d.objekte || {}).length ? "" : " disabled"}>${Object.keys(h.d.objekte || {}).map(n => `<option>${n}</option>`).join("") || '<option value="">–</option>'}</select></label>
+        <label class="nur-karte"><span data-t="objekt"></span> <select name="objekt"></select></label>
         <label><input name="linien" type="checkbox" checked> <span data-t="linien"></span></label>
-        <label><input name="grenzen" type="checkbox"> <span data-t="grenzen"></span></label>
+        <label${h.d.grenzen && h.d.grenzen.length ? "" : ' style="display:none"'}><input name="grenzen" type="checkbox"> <span data-t="grenzen"></span></label>
         <label><input name="namen" type="checkbox" checked> <span data-t="namen"></span></label>
         <label${h.d.deepsky ? "" : ' style="display:none"'}><input name="deepsky" type="checkbox"${h.optionen.deepsky ? " checked" : ""}> <span data-t="deepsky"></span></label>
-        <button name="sprache" type="button">EN</button>
       </div>`;
     const q = n => box.querySelector(`[name="${n}"]`);
-    const jahr = h.d.jahr;
+    const jahr = () => wandzeit(h.zeit, h.ort.tz).j;      // Jahr der eingestellten Zeit (Regler folgt dem Jahreswechsel)
+    const ziele = () => {                                  // Aufsuchkarte: Objekte, Mond/Planeten, Messier
+      const z = h.ziele();
+      q("objekt").innerHTML = z.map(([w, n]) => `<option value="${w}">${n}</option>`).join("");
+      if (h.objekt) q("objekt").value = h.objekt;
+    };
     const texte = () => {
-      box.querySelectorAll("[data-t]").forEach(e => { e.textContent = t(e.dataset.t); }); q("sprache").textContent = sp() === "de" ? "EN" : "DE";
+      box.querySelectorAll("[data-t]").forEach(e => { e.textContent = t(e.dataset.t); });
+      box.querySelectorAll("[data-a]").forEach(e => { e.setAttribute("aria-label", t(e.dataset.a)); e.title = t(e.dataset.a); });
       orte.forEach((o, i) => { const e = q("ort").options[i]; if (e) e.textContent = o.name[sp()] || o.name.de; });
+      ziele();
+    };
+    const fehler = (n, k) => {                             // Eingabe am Feld als falsch markieren und erklaeren
+      for (const m of ["lat", "lon", "h", "tz"]) { q(m).classList.toggle("falsch", m === n); q(m).setAttribute("aria-invalid", m === n ? "true" : "false"); }
+      const p = box.querySelector(".himmel-fehler");
+      p.textContent = k ? t(k) + t("letzt") : ""; p.hidden = !k;
     };
     // Breite/Laenge als Text in der Schreibweise der Sprache (type=number zeigte "54,3333" auch auf EN);
     // gelesen wird Komma und Punkt
@@ -968,13 +1157,14 @@
       const w = wandzeit(h.zeit, h.ort.tz);
       q("datum").value = `${w.j}-${String(w.m).padStart(2, "0")}-${String(w.t).padStart(2, "0")}`;
       q("uhr").value = `${String(w.std).padStart(2, "0")}:${String(w.min).padStart(2, "0")}`;
-      q("tag").value = Math.round((Date.UTC(w.j, w.m - 1, w.t) - Date.UTC(jahr, 0, 1)) / 86400000);
+      q("tag").max = (Date.UTC(w.j + 1, 0, 1) - Date.UTC(w.j, 0, 1)) / 86400000 - 1;
+      q("tag").value = Math.round((Date.UTC(w.j, w.m - 1, w.t) - Date.UTC(w.j, 0, 1)) / 86400000);
       q("minute").value = w.std * 60 + w.min;
     };
     const setzeLokal = (j, m, d, std, min) => { h.setzeZeit(lokalNachUtc(j, m, d, std, min, h.ort.tz)); zeigeZeit(); };
-    q("tag").min = 0; q("tag").max = (Date.UTC(jahr + 1, 0, 1) - Date.UTC(jahr, 0, 1)) / 86400000 - 1;
+    q("tag").min = 0;
     q("tag").addEventListener("input", () => {
-      const d = new Date(Date.UTC(jahr, 0, 1) + (+q("tag").value) * 86400000), mi = +q("minute").value;
+      const d = new Date(Date.UTC(jahr(), 0, 1) + (+q("tag").value) * 86400000), mi = +q("minute").value;
       setzeLokal(d.getUTCFullYear(), d.getUTCMonth() + 1, d.getUTCDate(), Math.floor(mi / 60), mi % 60);
     });
     q("minute").addEventListener("input", () => {
@@ -1000,28 +1190,30 @@
       const v = q("ort").value;
       if (v === "x") return;
       h.waehleOrt(orte[+v].id);           // gleiche Wandzeit am neuen Ort
-      zeigeOrt(); zeigeZeit();
+      fehler(null, null); zeigeOrt(); zeigeZeit();
     });
-    const eigen = () => {
-      const tz = q("tz").value.trim();
-      if (!zoneGueltig(tz)) { q("tz").classList.add("falsch"); return; }
-      q("tz").classList.remove("falsch");
-      const la = liesZahl(q("lat").value), lo = liesZahl(q("lon").value);
-      if (!isFinite(la) || !isFinite(lo)) { q(isFinite(la) ? "lon" : "lat").classList.add("falsch"); return; }
-      q("lat").classList.remove("falsch"); q("lon").classList.remove("falsch");
-      const lat = Math.max(-90, Math.min(90, la)), lon = ((lo + 540) % 360) - 180;
+    const eigen = () => {                                  // falsche Eingaben melden, nicht stumm aendern
+      const tz = q("tz").value.trim(), la = liesZahl(q("lat").value), lo = liesZahl(q("lon").value);
+      const hs = q("h").value.trim(), hh = hs === "" ? 0 : liesZahl(hs);
+      if (!isFinite(la) || la < -90 || la > 90) return fehler("lat", "fBr");
+      if (!isFinite(lo) || lo < -180 || lo > 180) return fehler("lon", "fLa");
+      if (!isFinite(hh)) return fehler("h", "fH");
+      if (!zoneGueltig(tz)) return fehler("tz", "fTz");
+      fehler(null, null);
       q("ort").value = "x";
-      h.setzeOrt({ id: "", name: "", lat: lat, lon: lon, h: liesZahl(q("h").value) || 0, tz: tz });
+      h.setzeOrt({ id: "", name: "", lat: la, lon: lo, h: hh, tz: tz });
       zeigeZeit();
     };
     ["lat", "lon", "h", "tz"].forEach(n => q(n).addEventListener("change", eigen));
-    q("ansicht").addEventListener("change", () => h.setzeAnsicht(q("ansicht").value));
+    const karteZeigen = () => box.querySelectorAll(".nur-karte").forEach(e => { e.style.display = q("ansicht").value === "karte" ? "" : "none"; });
+    q("ansicht").addEventListener("change", () => { h.setzeAnsicht(q("ansicht").value); karteZeigen(); });
     q("objekt").addEventListener("change", () => h.setzeObjekt(q("objekt").value));
     ["linien", "grenzen", "namen", "deepsky"].forEach(n => q(n).addEventListener("change", () => { h.optionen[n] = q(n).checked; h.zeichne(); }));
-    q("sprache").addEventListener("click", () => { h.setzeSprache(sp() === "de" ? "en" : "de"); texte(); zeigeOrt(); });
     q("ansicht").value = h.ansicht;
-    if (h.objekt) q("objekt").value = h.objekt;
-    texte(); zeigeOrt(); zeigeZeit();
+    q("deepsky").checked = !!h.optionen.deepsky;
+    texte(); zeigeOrt(); zeigeZeit(); karteZeigen();
+    // von aussen (Sprache der Seite) umschalten: h.setzeSprache(sp) und danach steuerung.texte()
+    return { texte: () => { texte(); zeigeOrt(); }, zeigeZeit: zeigeZeit };
   };
   // ------------------------------------------------------------ Adresse und Laden
   // ?t=2027-02-16T21:20 (Wandzeit am Ort; mit Z oder +01:00 als absolute Zeit; nur Datum: 21:00)
@@ -1060,7 +1252,9 @@
     if (typeof u === "string") u = { katalog: u + "sternkatalog.json", bahnen: `${u}himmel/bahnen_${jahr}.json`, orte: u + "himmel/orte.json" };
     const hol = async p => { if (!p) return null; const r = await fetch(p); if (!r.ok) throw new Error(`${p}: ${r.status}`); return r.json(); };
     const [k, b, o] = await Promise.all([hol(u.katalog), hol(u.bahnen), u.orte ? hol(u.orte).catch(() => null) : null]);
-    return datenAus(k, b, o);
+    const d = datenAus(k, b, o);
+    d._bahnenUrl = u.bahnen;            // Vorlage fuer andere Jahre (bahnen_<J>.json), siehe _jahr()
+    return d;
   };
   HimmelAnsicht.datenAus = datenAus;
   HimmelAnsicht.orteNorm = orteNorm;

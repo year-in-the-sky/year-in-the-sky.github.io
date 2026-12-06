@@ -17,6 +17,8 @@ header{background:var(--kopf);color:var(--kopftext);padding:1rem 1.2rem}
 header .innen{max-width:1100px;margin:0 auto}
 header h1{margin:0;font-size:1.6rem;line-height:1.25}
 header h1 .jahr{white-space:nowrap}
+header h1 .logo{display:inline-block;vertical-align:-.5rem;margin-right:.6rem;line-height:0}header h1 .logo img{width:2.4rem;height:2.4rem;display:block}
+@media(max-width:600px){header h1 .logo img{width:2rem;height:2rem}header h1 .logo{vertical-align:-.35rem;margin-right:.45rem}}
 header p{margin:.35rem 0 0;color:var(--kopfleise)}
 header a{color:var(--kopflink)}
 nav.kopfnav{display:flex;flex-wrap:wrap;gap:.1rem 1.1rem;font-size:.95rem;margin-bottom:.5rem}
@@ -105,7 +107,7 @@ form.filter legend{float:left;margin-right:.5rem;color:var(--leise)}
 .ereignisse summary{display:grid;grid-template-columns:6.5rem 1fr;gap:.1rem .8rem;padding:.5rem .7rem;cursor:pointer;min-height:44px;align-items:start}
 .ereignisse summary::-webkit-details-marker{display:none}
 .dat{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
-.dat small{display:block;font-weight:400;color:var(--leise)}
+.dat small{display:block;font-weight:400;color:var(--leise);white-space:normal}
 .ereignisse .titel{font-weight:600;display:block}
 .ereignisse .d{display:block;font-size:.88rem;color:var(--leise)}
 .ereignisse .innen{padding:0 .7rem .7rem 7.8rem;font-size:.93rem}
@@ -116,7 +118,7 @@ form.filter legend{float:left;margin-right:.5rem;color:var(--leise)}
 .ereignisse .innen button{padding:.3rem 0;line-height:1.6;min-height:40px;vertical-align:baseline}
 .ereignisse .innen ul{align-items:baseline}
 @media(max-width:600px){.ereignisse summary{grid-template-columns:5.2rem 1fr}.ereignisse .innen{padding-left:.7rem}
-  .ereignisse .innen ul{flex-direction:column}}
+  .ereignisse .innen ul{gap:0 1rem}}
 .ereignisse li:target{outline:2px solid var(--gold)}
 .band svg{cursor:pointer}
 /* Themen, Karten, Texte */
@@ -128,9 +130,25 @@ form.filter legend{float:left;margin-right:.5rem;color:var(--leise)}
 .karten details{background:var(--flaeche);border:1px solid var(--rand);border-radius:6px;margin:.5rem 0}
 .karten summary{padding:.6rem .9rem;cursor:pointer;min-height:44px}
 .karten .vorschau{padding:0 .9rem .9rem}
-.karten .vorschau>svg{width:100%;height:auto;max-height:420px;border:1px solid var(--rand);border-radius:6px;background:var(--grund)}
+.karten .vorschau>svg{width:100%;height:auto;border:1px solid var(--rand);border-radius:6px;background:#dce8f4}
+.karten .vorschau svg .meer{fill:#dce8f4}.karten .vorschau svg .land path{fill:#f4efdd;stroke:#7d8a9e;stroke-width:.8}
+.karten .vorschau svg .netz{stroke:#aebcd0;stroke-width:.6}
+.karten .vorschau svg .wert{font:600 13px system-ui,sans-serif;fill:#1e4f8f;paint-order:stroke;stroke:#fff;stroke-width:3.5px;stroke-linejoin:round}
+.karten .vorschau svg .ort text{font:600 16px system-ui,sans-serif;fill:#1d2330;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+.karten .vorschau svg .wert.dauer{fill:#9a5200}
+.karten .vorschau svg .geo{font:italic 600 14px system-ui,sans-serif;fill:#4a5568;letter-spacing:.04em;paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}
+@media(max-width:600px){.karten .vorschau svg .wert,.karten .vorschau svg .geo{font-size:30px;stroke-width:7px}.karten .vorschau svg .ort text{font-size:34px;stroke-width:8px}.karten .vorschau svg .zwei{display:none}}
+@media(prefers-color-scheme:dark){.karten .vorschau>svg{filter:brightness(.88)}}
+.kleg{list-style:none;padding:0;margin:.5rem 0 0;display:flex;flex-wrap:wrap;gap:.3rem 1.2rem;font-size:.85rem}
+.kleg li{display:flex;align-items:center;gap:.45rem;margin:0}.kleg i{display:inline-block;flex:none}
+.kleg .fl{width:18px;height:12px;border-radius:2px;opacity:.55}.kleg .fl.land{background:#f4efdd;border:1px solid #7d8a9e;opacity:1}
+.kleg .li{width:20px;border-top:3px solid;box-shadow:0 0 0 3px #dce8f4;margin:0 3px}
+.kleg .fl{box-shadow:0 0 0 2px #dce8f4}
+.kleg .pf{width:0;height:0;border-left:13px solid #d4145a;border-top:7px solid transparent;border-bottom:7px solid transparent}
+.kleg .pu{width:12px;height:12px;border-radius:50%;background:#d4145a;border:2px solid #fff;box-shadow:0 0 0 1px #8a8a8a}
 .karten button{font:inherit;padding:.45rem .9rem;min-height:44px;margin:.5rem .8rem 0 0;cursor:pointer;border:1px solid var(--link);border-radius:4px;background:var(--flaeche);color:var(--link)}
-.karte{height:520px;border:1px solid var(--rand);border-radius:6px;margin:.4rem 0 .3rem}
+.karte{height:520px;border:1px solid var(--rand);border-radius:6px;margin:.4rem 0 .3rem;color-scheme:light;color:#222}
+.karte .leaflet-popup-content-wrapper,.karte .leaflet-popup-tip,.karte .leaflet-control-layers{background:#fff;color:#222}
 @media(max-width:600px){.karte{height:420px}}
 .lbl{background:rgba(255,255,255,.75);border:none;box-shadow:none;font-size:11px;padding:0 3px;color:#222}
 .lbl:before{display:none}
@@ -138,6 +156,8 @@ form.filter legend{float:left;margin-right:.5rem;color:var(--leise)}
 .text table{border-collapse:collapse;width:100%;font-size:.9rem;background:var(--flaeche)}
 .text th,.text td{border:1px solid var(--rand);padding:.35rem .5rem;text-align:left;vertical-align:top}
 .text th{background:var(--tabkopf)}
+@media(max-width:600px){.text table.quellen,.quellen tbody,.quellen tr,.quellen td{display:block;width:auto}.quellen thead{display:none}.quellen tr{border:1px solid var(--rand);border-radius:6px;margin:.5rem 0;padding:.3rem .5rem}.quellen td{border:0;padding:.15rem 0}.quellen td:first-child{font-weight:600}}
+.heute .hilfe{font-size:.8rem;margin:.3rem 0 0}
 .kachel{background:var(--flaeche);border:1px solid var(--rand);border-radius:6px;padding:.8rem 1rem}
 .kachel a{font-weight:600;color:var(--link);text-decoration:none}.kachel p{margin:.3rem 0 0;font-size:.92rem;color:var(--leise)}
 .liste{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:.8rem}

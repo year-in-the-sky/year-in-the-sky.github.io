@@ -28,8 +28,10 @@
     : ['N', 'NNE', 'NE', 'ENE', 'E', 'ESE', 'SE', 'SSE', 'S', 'SSW', 'SW', 'WSW', 'W', 'WNW', 'NW', 'NNW'];
   const PHASE = {NM: [L('Neumond', 'New Moon'), '●'], EV: [L('Erstes Viertel', 'First Quarter'), '◐'],
     VM: [L('Vollmond', 'Full Moon'), '○'], LV: [L('Letztes Viertel', 'Last Quarter'), '◑']};
-  const ART = {a: L('abends', 'evening'), m: L('morgens', 'morning'), n: L('ganze Nacht', 'all night'),
-    x: L('nachts', 'at night')};
+  // Art des Beobachtungsfensters (wie im PDF): beginnt mit der Abenddaemmerung, endet mit der Morgendaemmerung,
+  // beides, oder liegt ganz in der Nacht (Planet geht erst nach der Daemmerung auf bzw. vorher unter)
+  const ART = {a: L('abends', 'evening'), m: L('morgens', 'morning'), n: L('die ganze Nacht', 'all night'),
+    x: L('mitten in der Nacht', 'middle of the night')};
   const R_MOND = 1737.4;
 
   let D, HD, Y, T0, NTAGE, ORT;
@@ -194,7 +196,7 @@
   }
 
   /* ================= 1. Planeten-Sichtbarkeit ================= */
-  const V = {x0: 0, x1: 365, an: {}, mond: false, hover: null, wahl: null};
+  const V = {x0: 0, x1: 365, an: {}, mond: false, hover: null, wahl: null, fokus: null};
   const VW = 1000, VH = 540, ML = 50, MR = 50, MT = 30, MB = 30, PW = VW - ML - MR, PH = VH - MT - MB, YMIN = 15.75, YMAX = 33;
   const vx = d => ML + (d - V.x0) / (V.x1 - V.x0) * PW;
   const vy = y => MT + PH - (y - YMIN) / (YMAX - YMIN) * PH;
@@ -246,11 +248,12 @@
     for (const [st, farbe] of STUFEN) {
       el('path', {d: band(n => { const p = sonnePaar(st, n); return p && [yVon(p[0]), yVon(p[1])]; }, n0, n1), fill: farbe}, g);
     }
-    // Beobachtungsfenster (Planet oben, Sonne unten): bis zu zwei Fenster je Nacht als eigene Flaechen
-    // viele Planeten zugleich: Flaechen blasser, Rand in Planetenfarbe, damit sich die Schichten nicht zu einem Brei mischen
-    const deck = Math.min(0.4, 0.45 / Math.sqrt(Math.max(1, PL.filter(p => V.an[p]).length)));
-    for (const p of PL) {
-      if (!V.an[p]) continue;
+    // Beobachtungsfenster (Planet hoch genug, Sonne unter -6 Grad): bis zu zwei Fenster je Nacht als eigene Flaechen.
+    // Lesbarkeit: bei bis zu zwei Planeten Flaechen fuer beide, sonst nur fuer den hervorgehobenen (V.fokus)
+    const an = PL.filter(p => V.an[p]);
+    const flaechen = an.length <= 2 ? an : (V.fokus && V.an[V.fokus] ? [V.fokus] : []);
+    const deck = flaechen.length > 1 ? 0.22 : 0.28;
+    for (const p of flaechen) {
       const nacht = {};
       for (const [art, a, b] of D.planeten[p].fenster) (nacht[nachtVon(a)] = nacht[nachtVon(a)] || []).push([yVon(a), yVon(a) + (b - a) / 60]);
       for (let k = 0; k < 2; k++) {
@@ -324,7 +327,7 @@
       }
     }
     // Markierung gewaehlte/aktuelle Nacht
-    V.markWahl = el('rect', {y: MT, height: PH, fill: 'none', stroke: '#ff4d6d', 'stroke-width': 1.5, visibility: 'hidden'}, vEbene);
+    V.markWahl = el('rect', {y: MT, height: PH, fill: 'none', stroke: '#22c55e', 'stroke-width': 1.5, visibility: 'hidden'}, vEbene);
     V.markHover = el('rect', {y: MT, height: PH, fill: '#fff', 'fill-opacity': 0.18, stroke: '#fff', 'stroke-width': 0.8, visibility: 'hidden', 'pointer-events': 'none'}, vEbene);
     V.zug = el('rect', {y: MT, height: PH, fill: '#ffffff', 'fill-opacity': 0.25, visibility: 'hidden'}, vEbene);
     markiere();
@@ -346,7 +349,7 @@
     const beste = pd.beste.find(b => b[0] === n);
     const fen = fe.length ? fe.map(f => `${uhr(f[1])}–${uhr(f[2])} (${ART[f[0]]})`).join(', ') : L('nicht sichtbar', 'not visible');
     return `<tr><td><span class="hb-punkt" style="background:${FARBE[p]}"></span>${NAME[p]}</td>` +
-      `<td>${zahl(mag, 1)} mag</td><td>${auf.map(uhr).join(', ') || '–'}</td><td>${ab.map(uhr).join(', ') || '–'}</td>` +
+      `<td>${zahl(mag, 1)} mag</td><td>${ab.map(uhr).join(', ') || '–'}</td><td>${auf.map(uhr).join(', ') || '–'}</td>` +
       `<td>${zahl(elg, 0)}°</td><td>${fen}${beste ? ' <b>★ ' + L('beste Nacht', 'best night') + '</b>' : ''}</td></tr>`;
   }
   function nachtInfo(n, nurAn) {
@@ -356,30 +359,43 @@
     const ab = st.map(([k]) => zwischen(so[k].ab, t0, t1)[0]), auf = st.map(([k]) => zwischen(so[k].auf, t0, t1).pop());
     const sab = zwischen(so.h0.ab, t0, t1)[0], sauf = zwischen(so.h0.auf, t0, t1).pop();
     const z = v => (v === undefined ? '–' : uhr(v));
-    let s = `<div class="hb-kopf">${L('Nacht', 'Night')} ${nachtTxt(n)}</div>`;
-    s += `<div>☀ ${L('Untergang', 'sunset')} <b>${z(sab)}</b> · ${L('Aufgang', 'sunrise')} <b>${z(sauf)}</b> <span class="hb-zone">${zone(t0 + 600)}</span></div>`;
+    // eine Zeitangabe fuer die ganze Nacht: die gesetzliche Zeit; in der Umstellungsnacht beide
+    const zt = zone(t0) === zone(t1) ? zone(t0) : `${zone(t0)}, ${L('nach der Umstellung', 'after the change')} ${zone(t1)}`;
+    let s = `<button type="button" class="hb-tip-zu" aria-label="${L('Schließen', 'Close')}">×</button>` +
+      `<div class="hb-kopf">${L('Nacht', 'Night')} ${nachtTxt(n)} <span class="hb-zone">(${L('Zeiten in', 'times in')} ${zt})</span></div>`;
+    s += `<div>☀ ${L('Untergang', 'sunset')} <b>${z(sab)}</b> · ${L('Aufgang', 'sunrise')} <b>${z(sauf)}</b></div>`;
     s += `<div>${L('Dämmerung endet', 'Twilight ends')}: ` + st.map(([, de, en], i) => `${L(de, en)} ${z(ab[i])}`).join(' · ') + '</div>';
     s += `<div>${L('Dämmerung beginnt', 'Twilight begins')}: ` + st.slice().reverse().map(([, de, en], i) => `${L(de, en)} ${z(auf[2 - i])}`).join(' · ') + '</div>';
     if (ab[2] === undefined) s += `<div class="hb-hinweis">${L('Keine astronomische Nacht: die Sonne sinkt nicht unter −18°.', 'No astronomical night: the Sun stays above −18°.')}</div>`;
-    const ma = zwischen(D.mond.auf, t0, t1), mu = zwischen(D.mond.unter, t0, t1);
-    s += `<div>☾ ${L('Mond', 'Moon')}: ${L('Aufgang', 'rise')} ${ma.map(uhr).join(', ') || '–'} · ${L('Untergang', 'set')} ${mu.map(uhr).join(', ') || '–'} · ${phaseTxt(n)}</div>`;
+    // Mond: Auf- und Untergaenge in zeitlicher Reihenfolge
+    const me = zwischen(D.mond.auf, t0, t1).map(t => [t, L('Aufgang', 'rise')]).concat(zwischen(D.mond.unter, t0, t1).map(t => [t, L('Untergang', 'set')]))
+      .sort((a, b) => a[0] - b[0]).map(([t, w]) => `${w} ${uhr(t)}`);
+    s += `<div>☾ ${L('Mond', 'Moon')}: ${me.join(' · ') || L('kein Auf- oder Untergang', 'no rise or set')} · ${phaseTxt(n)}</div>`;
     const pl = PL.filter(p => !nurAn || V.an[p]);
     if (pl.length) {
-      s += `<table class="hb-tab"><tr><th></th><th>${L('Hell.', 'Mag.')}</th><th>${L('Aufgang', 'Rise')}</th><th>${L('Untergang', 'Set')}</th><th>${L('Elong.', 'Elong.')}</th><th>${L('Beobachtungsfenster', 'Observing window')}</th></tr>`;
+      s += `<table class="hb-tab"><tr><th></th><th>${L('Hell.', 'Mag.')}</th><th>${L('Untergang', 'Set')}</th><th>${L('Aufgang', 'Rise')}</th><th>${L('Elong.', 'Elong.')}</th><th>${L('Beobachtungsfenster', 'Observing window')}</th></tr>`;
       s += pl.map(p => planetZeile(p, n)).join('') + '</table>';
+      s += `<div class="hb-klein">${L('Zeiten von 12 Uhr bis 12 Uhr am Folgetag; –: in dieser Zeit kein Untergang bzw. Aufgang. Hell.: Helligkeit in mag, je kleiner (negativer), desto heller. Elong.: Winkelabstand von der Sonne am Himmel (nicht die Höhe). Fenster: Planet mindestens 5° hoch (Merkur, Venus 3°), Sonne unter −6°.',
+        'Times from noon to noon the next day; –: no set or rise in that time. Mag.: brightness in magnitudes, the smaller (more negative), the brighter. Elong.: angular distance from the Sun in the sky (not the altitude). Window: planet at least 5° high (Mercury, Venus 3°), Sun below −6°.')}</div>`;
     }
     return s;
   }
 
   function baueSicht(box) {
     const leiste = h('div', {class: 'hb-leiste'}, box);
+    // Hervorgehoben (mit Flaeche) ist anfangs der helle Planet mit den laengsten Fenstern im Jahr
+    const summe = p => D.planeten[p] ? D.planeten[p].fenster.reduce((s, f) => s + f[2] - f[1], 0) : 0;
+    V.fokus = ['MERCURY', 'VENUS', 'MARS', 'JUPITER', 'SATURN'].reduce((a, p) => (summe(p) > summe(a) ? p : a), 'JUPITER');
+    const chips = {};
+    const fokus = p => { V.fokus = p; for (const k in chips) chips[k].classList.toggle('hb-fokus', k === p); zeichneSicht(); };
     for (const p of PL) {
       V.an[p] = !['URANUS', 'NEPTUNE', 'PLUTO'].includes(p);      // Standard: die hellen Planeten
-      const b = h('label', {class: 'hb-chip'}, leiste);
+      const b = chips[p] = h('label', {class: 'hb-chip' + (p === V.fokus ? ' hb-fokus' : ''), title: L('Maus darüber: Fläche dieses Planeten zeigen', 'Hover: show this planet’s windows')}, leiste);
       const c = h('input', V.an[p] ? {type: 'checkbox', checked: ''} : {type: 'checkbox'}, b);
       h('span', {class: 'hb-punkt', style: `background:${FARBE[p]}`}, b);
       b.appendChild(document.createTextNode(NAME[p]));
-      c.addEventListener('change', () => { V.an[p] = c.checked; zeichneSicht(); });
+      c.addEventListener('change', () => { V.an[p] = c.checked; if (c.checked) fokus(p); else zeichneSicht(); });
+      b.addEventListener('pointerenter', ev => { if (ev.pointerType === 'mouse' && V.an[p] && V.fokus !== p) fokus(p); });
     }
     const mb = h('label', {class: 'hb-chip'}, leiste);
     const mc = h('input', {type: 'checkbox'}, mb);
@@ -407,12 +423,22 @@
     vTip = h('div', {class: 'hb-tip', hidden: ''}, vWrap);
     const legende = h('div', {class: 'hb-legende'}, box);
     legende.innerHTML = L(
-      'Durchgezogen: Aufgang, gestrichelt: Untergang (Planetenfarbe). Gelb strichpunktiert: Sonne. Flächen: Beobachtungsfenster (Planet über, Sonne unter dem Horizont). ' +
-      'Hintergrund: Tag, Dämmerung bis −6°, −12°, −18°, Nacht. Balken mit Punkt: beste Nacht der Sichtbarkeitsperiode (längstes Fenster). Punkte oben: Vollmond (gelb), Neumond (schwarz). ' +
-      'Höhen gelten für den Mittelpunkt ohne Refraktion, wie in den PDFs.',
-      'Solid: rise, dashed: set (planet colour). Yellow dash-dot: Sun. Shaded: observing window (planet above, Sun below the horizon). ' +
-      'Background: day, twilight to −6°, −12°, −18°, night. Bar with dot: best night of the visibility period (longest window). Dots at the top: Full Moon (yellow), New Moon (black). ' +
-      'Altitudes refer to the centre without refraction, as in the PDFs.');
+      'Waagrecht die Nächte des Jahres, senkrecht die Uhrzeit: unten der Abend, oben der Morgen. ' +
+      'Linien in Planetenfarbe: Aufgang (durchgezogen) und Untergang (gestrichelt). Gelb strichpunktiert: Sonnenuntergang und -aufgang. ' +
+      'Weiß (nach Einschalten von „Mond auf/unter“): Mondaufgang (durchgezogen) und -untergang (gestrichelt). ' +
+      'Fläche in Planetenfarbe: Beobachtungsfenster, der Planet steht mindestens 5° hoch (Merkur, Venus 3°) und die Sonne unter −6°. ' +
+      'Bei mehr als zwei Planeten nur für den hervorgehobenen Planeten (umrandet; Maus über den Namen oder neu einschalten). ' +
+      'Hintergrund: Tag, Dämmerung bis −6°, −12°, −18°, Nacht. Balken mit Punkt: beste Nacht der Sichtbarkeitsperiode (längstes Fenster). ' +
+      'Punkte über dem Diagramm: Vollmond (gelb), Neumond (schwarz). Grüner Rahmen: gewählte Nacht (im Himmel unten gezeigt). ' +
+      'Auf- und Untergänge mit Refraktion, Sonne und Mond für den oberen Rand, wie in den PDFs.',
+      'Across: the nights of the year; up: the time of night, evening at the bottom, morning at the top. ' +
+      'Lines in planet colour: rise (solid) and set (dashed). Yellow dash-dot: sunset and sunrise. ' +
+      'White (after ticking “Moon rise/set”): moonrise (solid) and moonset (dashed). ' +
+      'Shaded in planet colour: observing window, the planet at least 5° high (Mercury, Venus 3°) and the Sun below −6°. ' +
+      'With more than two planets only for the highlighted planet (outlined; hover over its name or switch it on again). ' +
+      'Background: day, twilight to −6°, −12°, −18°, night. Bar with dot: best night of the visibility period (longest window). ' +
+      'Dots above the chart: Full Moon (yellow), New Moon (black). Green frame: selected night (shown in the sky view below). ' +
+      'Rise and set with refraction, Sun and Moon for the upper limb, as in the PDFs.');
 
     let zug = null;
     const nachtBei = ev => { const p = svgPunkt(vSvg, ev); return [p, V.x0 + (p.x - ML) / PW * (V.x1 - V.x0)]; };
@@ -430,6 +456,7 @@
       return true;
     };
     const verberge = () => { V.hover = null; markiere(); vTip.hidden = true; };
+    vTip.addEventListener('click', ev => { if (ev.target.classList.contains('hb-tip-zu')) verberge(); });   // Schliessen am Handy
     // Maus: Ueberfahren zeigt, Ziehen vergroessert, Klick oeffnet den Himmel. Touch/Stift: Tippen zeigt die Nacht
     // und waehlt sie im Himmel, ohne zu scrollen; Wischen bleibt Scrollen der Seite.
     vSvg.addEventListener('pointermove', ev => {
@@ -486,13 +513,15 @@
     HA.setzeZeit(T0 + m * 60000);
     const lm = lokal(m);
     hZeit.textContent = `${WT[lm.getUTCDay()]} ${datumTxt(lm, true)}, ${uhr(m)} ${zone(m)}`;
-    hDatum.value = `${tagDatum(H.n).getUTCFullYear()}-${pad(tagDatum(H.n).getUTCMonth() + 1)}-${pad(tagDatum(H.n).getUTCDate())}`;
+    hDatum.value = `${lm.getUTCFullYear()}-${pad(lm.getUTCMonth() + 1)}-${pad(lm.getUTCDate())}`;   // Kalenderdatum der gezeigten Zeit
     hRegler.value = H.v;
     hStreifen.querySelector('.hb-jetzt').setAttribute('x', H.v / 1440 * HW - 1);
     zeichneTabelle(m);
     clearTimeout(hAdresse);                // Adresse mitfuehren (?t=), damit sich der Zeitpunkt teilen laesst
     hAdresse = setTimeout(() => {
       try { const u = new URL(location.href); u.searchParams.set('t', isoLokal(m)); history.replaceState(null, '', u); } catch (e) { /* file:// */ }
+      const sp = document.querySelector('a.hb-sprache');    // Sprachlink behaelt den Zeitpunkt
+      if (sp) { try { const v = new URL(sp.getAttribute('href'), location.href); v.searchParams.set('t', isoLokal(m)); sp.href = v.href; } catch (e) { /* alt */ } }
     }, 400);
   }
   function zeichneTabelle(m) {
@@ -500,11 +529,14 @@
     const vs = vec(salt, saz), vm = vec(malt, maz);
     const elong = Math.acos(Math.max(-1, Math.min(1, vs[0] * vm[0] + vs[1] * vm[1] + vs[2] * vm[2]))) / RAD;
     const [t0, t1] = nachtFenster(H.n);
-    const zeiten = a => (D ? `<td>${(a ? zwischen(a, t0, t1) : []).map(uhr).join(', ') || '–'}</td>` : '');
+    // Zeiten am folgenden Kalendertag mit Datum, damit klar ist, zu welchem Tag sie gehoeren
+    const tag0 = lokal(t0).getUTCDate();
+    const uhrTag = t => { const l = lokal(t); return uhr(t) + (l.getUTCDate() !== tag0 ? ` <span class="hb-klein">(${datumTxt(l)})</span>` : ''); };
+    const zeiten = a => (D ? `<td>${(a ? zwischen(a, t0, t1) : []).map(uhrTag).join(', ') || '–'}</td>` : '');
     const zeile = (k, alt, az, extra, auf, ab) => `<tr class="${alt > 0 ? '' : 'hb-unten'}"><td><span class="hb-punkt" style="background:${k === 'SUN' ? '#ffd23c' : FARBE[k]}"></span>${NAME[k]}</td>` +
-      `<td>${zahl(alt, 1)}°</td><td>${zahl(az, 0)}° ${richtung(az)}</td><td>${extra}</td>${zeiten(auf)}${zeiten(ab)}</tr>`;
+      `<td>${zahl(alt, 1)}°</td><td>${zahl(az, 0)}° ${richtung(az)}</td><td>${extra}</td>${zeiten(ab)}${zeiten(auf)}</tr>`;
     let s = `<table class="hb-tab"><tr><th></th><th>${L('Höhe', 'Alt<span class="hb-lang">itude</span>')}</th><th>${L('Az<span class="hb-lang">imut</span>', 'Az<span class="hb-lang">imuth</span>')}</th><th>${L('Hell.', 'Mag.')}</th>` +
-      (D ? `<th>${L('Auf<span class="hb-lang">gang</span>', 'Rise')}</th><th>${L('Unt<span class="hb-lang">ergang</span>', 'Set')}</th>` : '') + '</tr>';
+      (D ? `<th>${L('Unt<span class="hb-lang">ergang</span>', 'Set')}</th><th>${L('Auf<span class="hb-lang">gang</span>', 'Rise')}</th>` : '') + '</tr>';
     s += zeile('SUN', salt, saz, '', D && D.sonne.h0.auf, D && D.sonne.h0.ab);
     s += zeile('MOON', malt, maz, `${zahl((1 - Math.cos(elong * RAD)) / 2 * 100, 0)} %<span class="hb-lang"> ${L('beleuchtet', 'lit')}</span>`, D && D.mond.auf, D && D.mond.unter);
     for (const p of PL) {
@@ -515,8 +547,9 @@
       s += zeile(p, alt, az, mag !== undefined && mag !== null ? `${zahl(mag, 1)}<span class="hb-lang"> mag</span>` : '', D && D.planeten[p] && D.planeten[p].auf, D && D.planeten[p] && D.planeten[p].ab);
     }
     hTab.innerHTML = s + `</table><p class="hb-klein">${L('Grau und kursiv: unter dem Horizont. Höhe und Azimut für den Mittelpunkt ohne Refraktion, wie in den PDFs', 'Grey italics: below the horizon. Altitude and azimuth of the centre without refraction, as in the PDFs')}` +
-      L('; Hell.: Helligkeit in mag, beim Mond der beleuchtete Anteil', '; Mag.: brightness in magnitudes, for the Moon the illuminated fraction') +
-      (D ? L('; Auf- und Untergang zwischen 12 Uhr mittags und 12 Uhr am Folgetag', '; rise and set between noon and noon the next day') + ` (${zone(t0) === zone(t1) ? zone(t0) : zone(t0) + '/' + zone(t1)})` : '') + '.</p>';
+      L('; Az.: Himmelsrichtung (0° Nord, 90° Ost); Hell.: Helligkeit in mag (je kleiner, desto heller), beim Mond der beleuchtete Anteil', '; Az.: compass direction (0° north, 90° east); Mag.: brightness in magnitudes (smaller is brighter), for the Moon the illuminated fraction') +
+      (D ? L('; Zeiten am Folgetag mit Datum', '; times on the next day with their date') : '') +
+      (D ? L('; Unter- und Aufgang zwischen 12 Uhr mittags und 12 Uhr am Folgetag, mit Refraktion (Sonne, Mond: oberer Rand); –: keiner in dieser Zeit', '; set and rise between noon and noon the next day, with refraction (Sun, Moon: upper limb); –: none in that time') + ` (${zone(t0) === zone(t1) ? zone(t0) : zone(t0) + '/' + zone(t1)})` : '') + '.</p>';
   }
   function zeichneStreifen() {           // Sonnenhoehe ueber die Nacht als Farbband, Mond oben als Linie
     const g = hStreifen.querySelector('.hb-band');
@@ -567,9 +600,13 @@
     hZeit = h('span', {class: 'hb-zeitanzeige'}, kopf);
     zur.onclick = () => waehleNacht(H.n - 1, false, H.v);
     vor.onclick = () => waehleNacht(H.n + 1, false, H.v);
-    hDatum.addEventListener('change', () => { if (!hDatum.value) return; const [yy, mm, dd] = hDatum.value.split('-').map(Number); waehleNacht((Date.UTC(yy, mm - 1, dd) - T0) / 864e5); });
+    hDatum.addEventListener('change', () => {         // gewaehltes Datum, gleiche Uhrzeit (nach Mitternacht: Nacht davor)
+      if (!hDatum.value) return;
+      const [yy, mm, dd] = hDatum.value.split('-').map(Number), n = (Date.UTC(yy, mm - 1, dd) - T0) / 864e5;
+      waehleNacht(H.v >= 720 ? n - 1 : n, false, H.v);
+    });
     const ansichten = h('span', {class: 'hb-schalter', role: 'group', 'aria-label': L('Ansicht', 'view')}, kopf);
-    const knoepfe = {};
+    const knoepfe = H.knoepfe = {};
     for (const [a, de, en] of [['horizont', 'Horizont', 'Horizon'], ['ganzhimmel', 'Ganzer Himmel', 'Whole sky']]) {
       knoepfe[a] = h('button', {type: 'button', class: 'hb-knopf', 'aria-pressed': String(a === H.ansicht)}, ansichten, L(de, en));
       knoepfe[a].onclick = () => {
@@ -582,7 +619,7 @@
     hNacht = h('div', {class: 'hb-klein hb-nachttitel'}, box);
     hStreifen = el('svg', {viewBox: `0 0 ${HW} 40`, class: 'hb-streifen'}, box);
     el('g', {class: 'hb-band'}, hStreifen);
-    el('rect', {class: 'hb-jetzt', y: 0, width: 2, height: 22, fill: '#ff4d6d'}, hStreifen);
+    el('rect', {class: 'hb-jetzt', y: 0, width: 2, height: 22, fill: '#22c55e'}, hStreifen);
     hRegler = h('input', {type: 'range', min: 0, max: 1440, step: 5, class: 'hb-regler', 'aria-label': L('Uhrzeit', 'time')}, box);
     hRegler.addEventListener('input', () => { H.v = +hRegler.value; zeichneHimmel(); });
     window.addEventListener('resize', () => {     // Uhrzeiten des Bands an die neue Breite anpassen
@@ -594,12 +631,13 @@
     const svg = el('svg', {role: 'img', 'aria-label': L(`Himmel über ${ORT.name}`, `Sky above ${ORT.name}`)}, hRahmen);
     HA = new window.HimmelAnsicht(svg, HD, {ansicht: H.ansicht, sprache: DE ? 'de' : 'en', ort: ORT, zeit: T0 + himmelM() * 60000});
     tippen(svg, HA);
+    { const lg = hRahmen.nextElementSibling; if (lg && lg.classList.contains('himmel-legende')) lg.open = true; }   // Zeichenschluessel sichtbar
     hTab = h('div', {}, box);
     h('div', {class: 'hb-legende'}, box, L(
-      `Himmel vom Standort ${ORT.name} (${zahl(ORT.lat, 2)}° N, ${zahl(ORT.lon, 2)}° O). Ziehen dreht die Ansicht, Mausrad zoomt, Doppelklick setzt zurück; ` +
+      `Himmel vom Standort ${ORT.name} (${zahl(ORT.lat, 2)}° N, ${zahl(ORT.lon, 2)}° O). Ziehen dreht die Ansicht, Strg + Mausrad oder + und − zoomen, Doppelklick setzt zurück; ` +
       'Maus über einem Stern oder Planeten (am Handy: Tippen) zeigt Angaben. Farbband über dem Regler: Himmelshelligkeit nach Sonnenhöhe, gelber Strich oben: Mond über dem Horizont. ' +
       'Sterne aus Hipparcos (ESA), Sternbildfiguren und -namen der IAU; Sonne, Mond und Planeten aus NAIF SPICE (DE442). Die Ansicht zeigt die Örter mit Refraktion, die Tabelle ohne.',
-      `Sky from ${ORT.name} (${zahl(ORT.lat, 2)}° N, ${zahl(ORT.lon, 2)}° E). Drag to turn the view, mouse wheel to zoom, double-click to reset; ` +
+      `Sky from ${ORT.name} (${zahl(ORT.lat, 2)}° N, ${zahl(ORT.lon, 2)}° E). Drag to turn the view, Ctrl + mouse wheel or + and − to zoom, double-click to reset; ` +
       'hover over a star or planet (on a phone: tap) for details. Colour strip above the slider: sky brightness from the Sun’s altitude, yellow line at the top: Moon above the horizon. ' +
       'Stars from Hipparcos (ESA), constellation figures and names from the IAU; Sun, Moon and planets from NAIF SPICE (DE442). The view shows positions with refraction, the table without.'));
   }
@@ -607,14 +645,22 @@
   /* ================= 3. Mondkalender ================= */
   const MK = {W: 1000, LI: 40, OB: 22, ch: 42, hover: null, x0: 0, x1: 365};
   MK.cw = (MK.W - MK.LI - 4) / 31;
-  const CW = 1000, CH = 260, CL = 46, CR = 12, CT = 16, CB = 28, CPW = CW - CL - CR, CPH = CH - CT - CB;
+  const CW = 1000, CH = 276, CL = 50, CR = 16, CT = 30, CB = 28, CPW = CW - CL - CR, CPH = CH - CT - CB;
   let mSvg, mMarke, cSvg, cEbene, cCursor, mInfo, cGrenzen;
   const cx_ = d => CL + (d - MK.x0) / (MK.x1 - MK.x0) * CPW;
   const cy_ = v => CT + CPH - (v - cGrenzen[0]) / (cGrenzen[1] - cGrenzen[0]) * CPH;
   const zelle = n => { const d = tagDatum(n); return [MK.LI + (d.getUTCDate() - 1) * MK.cw, MK.OB + d.getUTCMonth() * MK.ch]; };
 
   function baueMondkalender(box) {
-    mSvg = el('svg', {viewBox: `0 0 ${MK.W} ${MK.OB + 12 * MK.ch + 4}`, class: 'hb-svg', role: 'img', 'aria-label': L('Mondkalender', 'Moon calendar')}, h('div', {class: 'hb-breit'}, box));
+    {  // Zone der Uhrzeiten direkt am Kalender nennen
+      const zn = zonenName(false), zsom = SOM !== null ? zonenName(true) : null;
+      h('div', {class: 'hb-tipp'}, box, zsom
+        ? L(`Uhrzeiten in ${zn}, während der Sommerzeit in ${zsom}. Mauszeiger auf einen Tag: Einzelheiten; Klick: Himmel mit Blick zum Mond.`,
+            `Times in ${zn}, during summer time in ${zsom}. Hover over a day for details; click to see the sky towards the Moon.`)
+        : L(`Uhrzeiten in ${zn}. Mauszeiger auf einen Tag: Einzelheiten; Klick: Himmel mit Blick zum Mond.`,
+            `Times in ${zn}. Hover over a day for details; click to see the sky towards the Moon.`));
+    }
+    mSvg =el('svg', {viewBox: `0 0 ${MK.W} ${MK.OB + 12 * MK.ch + 4}`, class: 'hb-svg', role: 'img', 'aria-label': L('Mondkalender', 'Moon calendar')}, h('div', {class: 'hb-breit'}, box));
     const g = el('g', {}, mSvg);
     for (let t = 1; t <= 31; t++) el('text', {x: MK.LI + (t - 0.5) * MK.cw, y: 15, 'text-anchor': 'middle', class: 'hb-achse'}, g, t);
     for (let mo = 0; mo < 12; mo++) el('text', {x: MK.LI - 6, y: MK.OB + mo * MK.ch + MK.ch / 2 + 4, 'text-anchor': 'end', class: 'hb-achse hb-monat', 'data-mo': mo}, g, MON[mo]);
@@ -639,7 +685,7 @@
       const l = lokal(m);
       if (l.getUTCFullYear() !== Y) continue;
       const n = (Date.UTC(Y, l.getUTCMonth(), l.getUTCDate()) - T0) / 864e5, [x, y] = zelle(n);
-      el('text', {x: x + MK.cw - 2, y: y + 10, 'text-anchor': 'end', class: 'hb-mini hb-fett', fill: art === 'P' ? '#ff6b6b' : '#6bb8ff'}, auf, art === 'P' ? L('P', 'P') : 'A');
+      el('text', {x: x + MK.cw - 2, y: y + 10, 'text-anchor': 'end', class: 'hb-mini hb-fett', fill: '#cfd6e6'}, auf, art === 'P' ? L('P', 'P') : 'A');
     }
     for (const [m, farbe] of [[D.mond.super, '#ff4d4d'], [D.mond.mini, '#4da6ff']]) {
       if (m === null) continue;
@@ -647,7 +693,7 @@
       el('rect', {x: x + 1.5, y: y + 1.5, width: MK.cw - 3, height: MK.ch - 3, rx: 4, fill: 'none', stroke: farbe, 'stroke-width': 2}, auf);
     }
     mMarke = el('rect', {width: MK.cw, height: MK.ch, fill: 'none', stroke: '#fff', 'stroke-width': 1.5, visibility: 'hidden', 'pointer-events': 'none'}, mSvg);
-    MK.wahl = el('rect', {width: MK.cw, height: MK.ch, fill: 'none', stroke: '#ff4d6d', 'stroke-width': 1.5, visibility: 'hidden', 'pointer-events': 'none'}, mSvg);
+    MK.wahl = el('rect', {width: MK.cw, height: MK.ch, fill: 'none', stroke: '#22c55e', 'stroke-width': 1.5, visibility: 'hidden', 'pointer-events': 'none'}, mSvg);
     // Maus: Ueberfahren zeigt, Klick oeffnet den Himmel. Touch/Stift: Tippen zeigt den Tag und waehlt ihn, ohne zu scrollen.
     let mZeiger = 'mouse';
     mSvg.addEventListener('pointerdown', ev => { mZeiger = ev.pointerType; });
@@ -655,7 +701,7 @@
     mSvg.addEventListener('pointerleave', ev => { if (ev.pointerType === 'mouse') mondHover(null); });
     mSvg.addEventListener('click', ev => {
       const t = ev.target, maus = mZeiger === 'mouse';
-      if (t.dataset && t.dataset.n !== undefined) { if (!maus) mondHover(+t.dataset.n); waehleNacht(+t.dataset.n, maus); }
+      if (t.dataset && t.dataset.n !== undefined) { if (!maus) mondHover(+t.dataset.n); zeigeMond(+t.dataset.n, maus); }
       else if (t.dataset && t.dataset.mo !== undefined) zoomeKurve(+t.dataset.mo);
     });
 
@@ -682,15 +728,22 @@
     cSvg.addEventListener('pointerdown', ev => { cZeiger = ev.pointerType; });
     cSvg.addEventListener('pointermove', ev => { if (ev.pointerType === 'mouse') kurveBei(ev); });
     cSvg.addEventListener('pointerleave', ev => { if (ev.pointerType === 'mouse') mondHover(null); });
-    cSvg.addEventListener('click', ev => { const n = kurveBei(ev); if (n !== null) waehleNacht(n, cZeiger === 'mouse'); });
-    const zn = zonenName(false), zs = SOM !== null ? zn + '/' + zonenName(true) : zn;
+    cSvg.addEventListener('click', ev => { const n = kurveBei(ev); if (n !== null) zeigeMond(n, cZeiger === 'mouse'); });
+    const zn = zonenName(false), zsom = SOM !== null ? zonenName(true) : null;
+    const abendTxt = zsom ? `22:00 ${zn} (${uhr(ABEND() + 180 * 1440)} ${zsom})` : `22:00 ${zn}`;
     h('div', {class: 'hb-legende'}, box, L(
-      `Kalender: Scheibe mit der Phase um 22:00 ${zn}, Größe proportional zum Winkeldurchmesser (geozentrisch); Hauptphasen mit Uhrzeit (${zs}), P Perigäum, A Apogäum, ` +
-      `Rahmen rot: Supermond (größter Vollmond des Jahres), blau: Minimond (kleinster). Kurve: Winkeldurchmesser geozentrisch (dick) und vom Standort (dünn), Achse in ${zn}. ` +
-      'Kalender und Kurve sind gekoppelt; Klick auf einen Tag öffnet den Himmel, Klick auf einen Monatsnamen vergrößert die Kurve.',
-      `Calendar: disc with the phase at 22:00 ${zn}, size proportional to the apparent diameter (geocentric); principal phases with time (${zs}), P perigee, A apogee, ` +
-      `red frame: supermoon (largest Full Moon of the year), blue: micromoon (smallest). Curve: apparent diameter, geocentric (thick) and from the site (thin), axis in ${zn}. ` +
-      'Calendar and curve are linked; click a day to open the sky view, click a month name to zoom the curve.'));
+      `Kalender: Scheibe mit der Phase um ${abendTxt}, Größe proportional zum Winkeldurchmesser (geozentrisch; in Bogenminuten ′, 60′ = 1°, der Vollmond misst etwa 30′). ` +
+      `Unten im Tag die Hauptphasen (● Neumond, ◐ Erstes Viertel, ○ Vollmond, ◑ Letztes Viertel) mit Uhrzeit in der dann gültigen Zeit (${zsom ? zn + ' bzw. ' + zsom : zn}); oben rechts P Perigäum, A Apogäum. ` +
+      'Roter Rahmen: Supermond (größter Vollmond des Jahres), blauer Rahmen: Minimond (kleinster); grüner Rahmen: gewählter Tag. ' +
+      `Kurve: Winkeldurchmesser vom Erdmittelpunkt (dick) und vom Standort (dünn), Zeitachse in ${zn}; gelbe Punkte Vollmond, schwarze Neumond, ` +
+      'Zahlen über bzw. unter der Kurve: Durchmesser im Perigäum bzw. Apogäum. ' +
+      'Kalender und Kurve sind gekoppelt. Klick auf einen Tag zeigt unten den Himmel zu einer Zeit, in der der Mond über dem Horizont steht, mit Blick zum Mond; Klick auf einen Monatsnamen vergrößert die Kurve.',
+      `Calendar: disc with the phase at ${abendTxt}, size proportional to the apparent diameter (geocentric; in arcminutes ′, 60′ = 1°, the Full Moon is about 30′ across). ` +
+      `At the bottom of a day the principal phases (● New Moon, ◐ First Quarter, ○ Full Moon, ◑ Last Quarter) with the time in the zone then in force (${zsom ? zn + ' or ' + zsom : zn}); top right P perigee, A apogee. ` +
+      'Red frame: supermoon (largest Full Moon of the year), blue frame: micromoon (smallest); green frame: selected day. ' +
+      `Curve: apparent diameter from the Earth’s centre (thick) and from the site (thin), time axis in ${zn}; yellow dots Full Moon, black New Moon, ` +
+      'numbers above or below the curve: diameter at perigee or apogee. ' +
+      'Calendar and curve are linked. Clicking a day shows the sky below at a time when the Moon is above the horizon, looking towards it; clicking a month name zooms the curve.'));
     zeichneKurve();
     mondHover(null);
   }
@@ -715,17 +768,21 @@
     for (const [art, m, dd] of D.mond.phasen) {
       if (art !== 'VM' && art !== 'NM') continue;
       const x = cx_((m + STD) / 1440);
-      const c = el('circle', {cx: x, cy: cy_(dd), r: art === 'VM' ? 5 : 3.5, fill: art === 'VM' ? '#ffd75e' : '#111', stroke: '#000', 'stroke-width': 0.7}, g);
-      if (m === D.mond.super || m === D.mond.mini) {
-        c.setAttribute('stroke', m === D.mond.super ? '#ff2d2d' : '#2d8cff'); c.setAttribute('stroke-width', 2.2);
-        el('text', {x: x + 9, y: cy_(dd) + 4, 'text-anchor': 'start', class: 'hb-klein hb-fett', fill: m === D.mond.super ? '#c02020' : '#1d5fb8'}, g,
-          m === D.mond.super ? L('Supermond', 'Supermoon') : L('Minimond', 'Micromoon'));
+      const c = el('circle', {cx: x, cy: cy_(dd), r: art === 'VM' ? 5 : 3.5, fill: art === 'VM' ? '#ffd75e' : '#111', stroke: '#000', 'stroke-width': 0.7,
+        class: art === 'VM' ? 'hb-vollmond' : 'hb-neumond'}, g);
+      if ((m === D.mond.super || m === D.mond.mini) && x >= CL && x <= CL + CPW) {
+        const sup = m === D.mond.super, rechts = x + 90 < CL + CPW;    // Beschriftung nie ueber den Rand
+        c.setAttribute('class', sup ? 'hb-ring-super' : 'hb-ring-mini'); c.setAttribute('stroke-width', 2.2);
+        el('text', {x: rechts ? x + 9 : x - 9, y: cy_(dd) + 4, 'text-anchor': rechts ? 'start' : 'end', class: 'hb-klein hb-fett hb-halo ' + (sup ? 'hb-super' : 'hb-minim')}, cEbene,
+          sup ? L('Supermond', 'Supermoon') : L('Minimond', 'Micromoon'));
       }
     }
+    // Durchmesser im Perigaeum (ueber der Kurve) und Apogaeum (darunter); ausserhalb der Kappung, mit hellem Rand
     for (const [art, m, km, dd] of D.mond.apsiden) {
       const x = cx_((m + STD) / 1440), per = art === 'P';
-      const y = per ? cy_(dd) - 14 : cy_(dd) + 14;
-      el('text', {x, y, 'text-anchor': 'middle', class: 'hb-klein', fill: per ? '#c03030' : '#2060c0'}, g, zahl(dd, 2) + '′');
+      if (x < CL || x > CL + CPW) continue;
+      const y = Math.max(CT + 10, Math.min(CT + CPH - 3, per ? cy_(dd) - 12 : cy_(dd) + 17));
+      el('text', {x: Math.max(CL + 18, Math.min(CL + CPW - 18, x)), y, 'text-anchor': 'middle', class: 'hb-klein hb-halo hb-apsis'}, cEbene, zahl(dd, 2) + '′');
     }
     const spanne = MK.x1 - MK.x0;
     if (spanne > 70) {
@@ -743,7 +800,7 @@
       el('text', {x: CL, y: CT + CPH + 27, class: 'hb-achse'}, cEbene, MON[tagDatum(Math.ceil(MK.x0)).getUTCMonth()] + ' ' + Y);
     }
     el('text', {x: 12, y: CT + CPH / 2, transform: `rotate(-90 12 ${CT + CPH / 2})`, 'text-anchor': 'middle', class: 'hb-achse'}, cEbene, L('Winkeldurchmesser', 'apparent diameter'));
-    cCursor = el('line', {y1: CT, y2: CT + CPH, stroke: '#ff4d6d', 'stroke-width': 1.2, visibility: 'hidden'}, cEbene);
+    cCursor = el('line', {y1: CT, y2: CT + CPH, stroke: '#22c55e', 'stroke-width': 1.2, visibility: 'hidden'}, cEbene);
     markiereMond();
   }
   function markiereMond() {
@@ -760,6 +817,29 @@
       cCursor.setAttribute('visibility', x >= CL && x <= CL + CPW ? 'visible' : 'hidden');
     }
   }
+  /* Klick auf einen Tag im Mondkalender: Zeitpunkt der Nacht (12 bis 12 Uhr), zu dem der Mond moeglichst hoch steht,
+     bevorzugt bei dunklem Himmel (Sonne unter -6 Grad); Himmel mit Blick zum Mond, Seite scrollt hin */
+  function mondZeit(n) {
+    const t0 = nachtFenster(n)[0];
+    let best = null, bs = -Infinity;
+    for (let v = 0; v < 1440; v += 10) {
+      const [ma, maz] = hoeheAzimut('MOON', t0 + v);
+      if (!(ma > 2)) continue;
+      const [sa] = hoeheAzimut('SUN', t0 + v), s = ma + (sa < -6 ? 200 : sa < -0.8 ? 100 : 0);
+      if (s > bs) { bs = s; best = {v, az: maz, alt: ma}; }
+    }
+    return best;
+  }
+  function zeigeMond(n, scrollen) {
+    const z = HA ? mondZeit(n) : null;
+    waehleNacht(n, scrollen, z ? z.v : undefined);
+    if (z && HA) {
+      HA.setzeBlick(z.az, Math.max(15, Math.min(z.alt, 45)));
+      H.ansicht = 'horizont';
+      if (H.knoepfe) for (const k in H.knoepfe) H.knoepfe[k].setAttribute('aria-pressed', String(k === 'horizont'));
+      if (hRahmen) hRahmen.classList.remove('hb-rund');
+    }
+  }
   function mondHover(n, m) {
     if (n !== null && (n < 0 || n >= NTAGE)) n = null;
     MK.hover = n;
@@ -769,8 +849,8 @@
     if (k === null) {
       const sm = D.mond.super, mm = D.mond.mini;
       mInfo.innerHTML = `<div>${L('Fahren Sie über einen Tag im Kalender oder über die Kurve (am Handy: tippen).', 'Hover over a day in the calendar or over the curve (on a phone: tap).')}</div>` +
-        (sm !== null ? `<div><b style="color:#c02020">${L('Supermond', 'Supermoon')}</b>: ${datumTxt(lokal(sm), true)} ${uhr(sm)} ${zone(sm)}, ${zahl(D.mond.phasen.find(p => p[1] === sm)[2], 2)}′ · ` +
-          `<b style="color:#1d5fb8">${L('Minimond', 'Micromoon')}</b>: ${datumTxt(lokal(mm), true)} ${uhr(mm)} ${zone(mm)}, ${zahl(D.mond.phasen.find(p => p[1] === mm)[2], 2)}′</div>` : '');
+        (sm !== null ? `<div><b class="hb-super">${L('Supermond', 'Supermoon')}</b>: ${datumTxt(lokal(sm), true)} ${uhr(sm)} ${zone(sm)}, ${zahl(D.mond.phasen.find(p => p[1] === sm)[2], 2)}′ · ` +
+          `<b class="hb-minim">${L('Minimond', 'Micromoon')}</b>: ${datumTxt(lokal(mm), true)} ${uhr(mm)} ${zone(mm)}, ${zahl(D.mond.phasen.find(p => p[1] === mm)[2], 2)}′</div>` : '');
       return;
     }
     const t0 = k * 1440 - STD, t1 = t0 + 1440;            // Kalendertag in Normalzeit
@@ -780,13 +860,13 @@
     const ma = mondAbend(k);
     const d = tagDatum(k);
     const ereig = [];
-    for (const [art, t] of D.mond.phasen) if (t >= t0 && t < t1) ereig.push(`${PHASE[art][1]} ${PHASE[art][0]} ${uhr(t)}`);
-    for (const [art, t, a] of D.mond.apsiden) if (t >= t0 && t < t1) ereig.push(`${art === 'P' ? L('Perigäum', 'Perigee') : L('Apogäum', 'Apogee')} ${uhr(t)}, ${a.toLocaleString(DE ? 'de-DE' : 'en-GB')} km`);
-    if (D.mond.super >= t0 && D.mond.super < t1) ereig.push(`<b style="color:#c02020">${L('Supermond: größter Vollmond des Jahres', 'Supermoon: largest Full Moon of the year')}</b>`);
-    if (D.mond.mini >= t0 && D.mond.mini < t1) ereig.push(`<b style="color:#1d5fb8">${L('Minimond: kleinster Vollmond des Jahres', 'Micromoon: smallest Full Moon of the year')}</b>`);
+    for (const [art, t] of D.mond.phasen) if (t >= t0 && t < t1) ereig.push(`${PHASE[art][1]} ${PHASE[art][0]} ${uhr(t)} ${zone(t)}`);
+    for (const [art, t, a] of D.mond.apsiden) if (t >= t0 && t < t1) ereig.push(`${art === 'P' ? L('Perigäum', 'Perigee') : L('Apogäum', 'Apogee')} ${uhr(t)} ${zone(t)}, ${a.toLocaleString(DE ? 'de-DE' : 'en-GB')} km`);
+    if (D.mond.super >= t0 && D.mond.super < t1) ereig.push(`<b class="hb-super">${L('Supermond: größter Vollmond des Jahres', 'Supermoon: largest Full Moon of the year')}</b>`);
+    if (D.mond.mini >= t0 && D.mond.mini < t1) ereig.push(`<b class="hb-minim">${L('Minimond: kleinster Vollmond des Jahres', 'Micromoon: smallest Full Moon of the year')}</b>`);
     const au = zwischen(D.mond.auf, t0, t1), un = zwischen(D.mond.unter, t0, t1);
     mInfo.innerHTML = `<div class="hb-kopf">${WT[d.getUTCDay()]} ${datumTxt(d, true)}${m !== undefined ? ', ' + uhr(m) + ' ' + zone(m) : ''}</div>` +
-      `<div>${ma ? `${L('Um 22:00 ', 'At 22:00 ') + zonenName(false)}: ${zahl(ma.f * 100, 0)} % ${L('beleuchtet', 'illuminated')}, ${ma.zu ? L('zunehmend', 'waxing') : L('abnehmend', 'waning')} · ` : ''}` +
+      `<div>${ma ? `${L('Um ', 'At ') + uhr(k * 1440 + ABEND()) + ' ' + zone(k * 1440 + ABEND())}: ${zahl(ma.f * 100, 0)} % ${L('beleuchtet', 'illuminated')}, ${ma.zu ? L('zunehmend', 'waxing') : L('abnehmend', 'waning')} · ` : ''}` +
       `${L('Durchmesser', 'Diameter')} ${zahl(dg, 2)}′ (${L('vom Standort', 'from site')} ${zahl(dt, 2)}′), ${L('Abstand', 'distance')} ${(Math.round(km / 100) * 100).toLocaleString(DE ? 'de-DE' : 'en-GB')} km</div>` +
       `<div>${L('Mondaufgang', 'Moonrise')} ${au.map(t => uhr(t) + ' ' + zone(t)).join(', ') || '–'} · ${L('Monduntergang', 'Moonset')} ${un.map(t => uhr(t) + ' ' + zone(t)).join(', ') || '–'}</div>` +
       (ereig.length ? `<div>${ereig.join(' · ')}</div>` : '');
@@ -821,6 +901,11 @@
     if (HD && window.HimmelAnsicht && box('hb-himmel-box')) baueHimmel(box('hb-himmel-box'));
     if (D && box('hb-mond')) baueMondkalender(box('hb-mond'));
     const m = zeitAusAdresse();
+    const tRoh = new URLSearchParams(location.search).get('t');
+    if (tRoh && !(m !== null && m >= -1440 && m < NTAGE * 1440) && box('hb-himmel-box')) {
+      box('hb-himmel-box').insertAdjacentHTML('afterbegin', `<p class="hinweis">${L(`Der Zeitpunkt „${tRoh.replace(/[<>&"]/g, '')}“ in der Adresse ist ungültig oder liegt nicht in ${Y}; gezeigt wird heute bzw. der 1. Januar.`,
+        `The time “${tRoh.replace(/[<>&"]/g, '')}” in the address is invalid or not in ${Y}; showing today or 1 January instead.`)}</p>`);
+    }
     if (m !== null && m >= -1440 && m < NTAGE * 1440) {
       const n = nachtVon(m);
       waehleNacht(n, true, m - (n * 1440 + MITTAG()));

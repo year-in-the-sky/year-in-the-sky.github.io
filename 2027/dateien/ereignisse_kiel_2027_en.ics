@@ -5,173 +5,172 @@ CALSCALE:GREGORIAN
 X-WR-CALNAME:Sky over Kiel 2027
 BEGIN:VEVENT
 UID:met-qua-kiel-2027@year-in-the-sky.github.io
-DTSTAMP:20261206T153647Z
-DTSTART:20270104T032155Z
-DTEND:20270104T035155Z
+DTSTAMP:20261206T183522Z
+DTSTART:20270104T053000Z
+DTEND:20270104T070000Z
 SUMMARY:Quadrantids: maximum
-DESCRIPTION:Zenithal hourly rate 80\; with the radiant 67° high under a dark sky at most about 74 per hour. Moon 14 % illuminated.
+DESCRIPTION:Best time: night of 3/4 Jan\, around 7:00\, radiant 73° high. Zenithal hourly rate 80\; under a dark sky then at most about 77 per hour. Moon 14 % illuminated.\nDirection E\, 73° high\nLocation: Kiel
+LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2027/en/#e-met-qua
 END:VEVENT
 BEGIN:VEVENT
+UID:beg-mond-elnath-beta-tau-1-kiel-2027@year-in-the-sky.github.io
+DTSTAMP:20261206T183522Z
+DTSTART:20270119T221459Z
+DTEND:20270119T224459Z
+SUMMARY:Moon near Elnath β Tau
+DESCRIPTION:Closest visible separation 1.4°.\nDirection SW\, 59° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2027/en/#e-beg-mond-elnath-beta-tau-1
+END:VEVENT
+BEGIN:VEVENT
 UID:mond-vollmond-01-22-kiel-2027@year-in-the-sky.github.io
-DTSTAMP:20261206T153647Z
-DTSTART:20270122T123300Z
-DTEND:20270122T130300Z
+DTSTAMP:20261206T183522Z
+DTSTART:20270122T121700Z
+DTEND:20270122T124700Z
 SUMMARY:Full Moon (largest of the year)
-DESCRIPTION:
+DESCRIPTION:\nLocation: Kiel
+LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2027/en/#e-mond-vollmond-01-22
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mond-jupiter-1-kiel-2027@year-in-the-sky.github.io
-DTSTAMP:20261206T153647Z
+DTSTAMP:20261206T183522Z
 DTSTART:20270123T221031Z
 DTEND:20270123T224031Z
 SUMMARY:Moon near Jupiter
-DESCRIPTION:Closest visible separation 1.8°.
+DESCRIPTION:Closest visible separation 1.8°.\nDirection SE\, 38° high\nLocation: Kiel
+LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2027/en/#e-beg-mond-jupiter-1
 END:VEVENT
 BEGIN:VEVENT
-UID:pla-merkur-beste-1-kiel-2027@year-in-the-sky.github.io
-DTSTAMP:20261206T153647Z
-DTSTART:20270204T120000Z
-DTEND:20270204T123000Z
-SUMMARY:Mercury best seen
-DESCRIPTION:Best night of the apparition: 1 h 51 min above the horizon in darkness.
-URL:https://year-in-the-sky.github.io/2027/en/#e-pla-merkur-beste-1
-END:VEVENT
-BEGIN:VEVENT
 UID:pla-jupiter-opp-kiel-2027@year-in-the-sky.github.io
-DTSTAMP:20261206T153647Z
-DTSTART:20270211T000000Z
-DTEND:20270211T003000Z
-SUMMARY:Jupiter at opposition (−2.6 mag)
-DESCRIPTION:Jupiter is opposite the Sun\, visible all night and at its brightest.
+DTSTAMP:20261206T183522Z
+DTSTART:20270210T230000Z
+DTEND:20270211T000000Z
+SUMMARY:Jupiter at opposition (−2.6 mag)
+DESCRIPTION:Jupiter is opposite the Sun\, visible all night and at its brightest.\nDirection S\, 51° high\nLocation: Kiel
+LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2027/en/#e-pla-jupiter-opp
 END:VEVENT
 BEGIN:VEVENT
 UID:pla-mars-opp-kiel-2027@year-in-the-sky.github.io
-DTSTAMP:20261206T153647Z
-DTSTART:20270220T000000Z
-DTEND:20270220T003000Z
-SUMMARY:Mars at opposition (−1.3 mag)
-DESCRIPTION:Mars is opposite the Sun\, visible all night and at its brightest.
+DTSTAMP:20261206T183522Z
+DTSTART:20270219T231500Z
+DTEND:20270220T001500Z
+SUMMARY:Mars at opposition (−1.3 mag)
+DESCRIPTION:Mars is opposite the Sun\, visible all night and at its brightest.\nDirection S\, 51° high\nLocation: Kiel
+LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2027/en/#e-pla-mars-opp
 END:VEVENT
 BEGIN:VEVENT
-UID:mofi-20270220-kiel-2027@year-in-the-sky.github.io
-DTSTAMP:20261206T153647Z
-DTSTART:20270220T211014Z
-DTEND:20270221T011534Z
-SUMMARY:Penumbral lunar eclipse
-DESCRIPTION:Only a slight dimming of the lunar limb\, well visible to the naked eye.
-URL:https://year-in-the-sky.github.io/2027/en/#e-mofi-20270220
+UID:beg-mars-eta-leo-1-kiel-2027@year-in-the-sky.github.io
+DTSTAMP:20261206T183522Z
+DTSTART:20270225T212638Z
+DTEND:20270225T215638Z
+SUMMARY:Mars near η Leo
+DESCRIPTION:Closest visible separation 0.5°.\nDirection SE\, 47° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2027/en/#e-beg-mars-eta-leo-1
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mond-jupiter-4-kiel-2027@year-in-the-sky.github.io
-DTSTAMP:20261206T153647Z
+DTSTAMP:20261206T183522Z
 DTSTART:20270415T184356Z
 DTEND:20270415T191356Z
 SUMMARY:Moon near Jupiter
-DESCRIPTION:Closest visible separation 3.3°.
+DESCRIPTION:Closest visible separation 3.3°.\nDirection S\, 50° high\nLocation: Kiel
+LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2027/en/#e-beg-mond-jupiter-4
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mond-jupiter-5-kiel-2027@year-in-the-sky.github.io
-DTSTAMP:20261206T153647Z
+DTSTAMP:20261206T183522Z
 DTSTART:20270512T215341Z
 DTEND:20270512T222341Z
 SUMMARY:Moon near Jupiter
-DESCRIPTION:Closest visible separation 2.1°.
+DESCRIPTION:Closest visible separation 2.1°.\nDirection W\, 24° high\nLocation: Kiel
+LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2027/en/#e-beg-mond-jupiter-5
 END:VEVENT
 BEGIN:VEVENT
-UID:pla-merkur-beste-2-kiel-2027@year-in-the-sky.github.io
-DTSTAMP:20261206T153647Z
-DTSTART:20270523T120000Z
-DTEND:20270523T123000Z
-SUMMARY:Mercury best seen (evening sky)
-DESCRIPTION:Best night of the apparition: 2 h 15 min above the horizon in darkness.
-URL:https://year-in-the-sky.github.io/2027/en/#e-pla-merkur-beste-2
-END:VEVENT
-BEGIN:VEVENT
-UID:pla-merkur-beste-3-kiel-2027@year-in-the-sky.github.io
-DTSTAMP:20261206T153647Z
-DTSTART:20270722T120000Z
-DTEND:20270722T123000Z
-SUMMARY:Mercury best seen
-DESCRIPTION:Best night of the apparition: 1 h 34 min above the horizon in darkness.
-URL:https://year-in-the-sky.github.io/2027/en/#e-pla-merkur-beste-3
+UID:met-sda-kiel-2027@year-in-the-sky.github.io
+DTSTAMP:20261206T183522Z
+DTSTART:20270801T005000Z
+DTEND:20270801T022000Z
+SUMMARY:Southern Delta Aquariids: maximum
+DESCRIPTION:Best time: night of 31 Jul/1 Aug\, around 3:00\, radiant 20° high. Zenithal hourly rate 25\; under a dark sky then at most about 8 per hour. Moon 4 % illuminated.\nDirection S\, 20° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2027/en/#e-met-sda
 END:VEVENT
 BEGIN:VEVENT
 UID:sofi-20270802-kiel-2027@year-in-the-sky.github.io
-DTSTAMP:20261206T153647Z
-DTSTART:20270802T081746Z
-DTEND:20270802T100553Z
+DTSTAMP:20261206T183522Z
+DTSTART:20270802T081841Z
+DTEND:20270802T100541Z
 SUMMARY:Total solar eclipse\, partial from Kiel
-DESCRIPTION:From Kiel the Moon covers up to 41 % of the Sun's diameter. Observe only with a certified solar filter.
+DESCRIPTION:From Kiel the Moon covers up to 41 % of the Sun's diameter (30 % of its area)\, most at 11:10. Observe only with a certified solar filter.\nDirection SE\, 45° high\nLocation: Kiel
+LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2027/en/#e-sofi-20270802
 END:VEVENT
 BEGIN:VEVENT
-UID:met-per-ausbruch-2-kiel-2027@year-in-the-sky.github.io
-DTSTAMP:20261206T153647Z
+UID:met-per-ausbruch-1-kiel-2027@year-in-the-sky.github.io
+DTSTAMP:20261206T183522Z
 DTSTART:20270812T234600Z
 DTEND:20270813T001600Z
 SUMMARY:Perseids: possible outburst
-DESCRIPTION:Possible\, predicted by the IMO: dust trail of 109P/Swift-Tuttle (Jenniskens 2006)\, zenithal hourly rate up to about 280. Radiant 48° high in Kiel. Moon 83 % illuminated.
-URL:https://year-in-the-sky.github.io/2027/en/#e-met-per-ausbruch-2
+DESCRIPTION:Possible\, predicted by the IMO: dust trail of 109P/Swift-Tuttle (Jenniskens 2006)\, zenithal hourly rate up to about 280\; times 21:18 (up to 20)\, 01:46 (up to 280)\, 09:00 (up to 50). Radiant 48° high in Kiel. Moon 83 % illuminated.\nDirection NE\, 48° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2027/en/#e-met-per-ausbruch-1
 END:VEVENT
 BEGIN:VEVENT
 UID:met-per-kiel-2027@year-in-the-sky.github.io
-DTSTAMP:20261206T153647Z
-DTSTART:20270813T075650Z
-DTEND:20270813T082650Z
+DTSTAMP:20261206T183522Z
+DTSTART:20270813T014000Z
+DTEND:20270813T031000Z
 SUMMARY:Perseids: maximum
-DESCRIPTION:Zenithal hourly rate 110\; with the radiant 56° high under a dark sky at most about 91 per hour. Moon 83 % illuminated.
+DESCRIPTION:Best time: night of 12/13 Aug\, around 4:00\, radiant 66° high. Zenithal hourly rate 110\; under a dark sky then at most about 100 per hour. Moon 83 % illuminated.\nDirection NE\, 66° high\nLocation: Kiel
+LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2027/en/#e-met-per
 END:VEVENT
 BEGIN:VEVENT
 UID:bed-mond-alcyone-eta-tau-1-kiel-2027@year-in-the-sky.github.io
-DTSTAMP:20261206T153647Z
-DTSTART:20270824T230023Z
-DTEND:20270824T234711Z
-SUMMARY:Moon occults Alcyone η Tau (2.9 mag)
-DESCRIPTION:The star disappears at the bright limb behind the Moon.
+DTSTAMP:20261206T183522Z
+DTSTART:20270824T225023Z
+DTEND:20270824T235211Z
+SUMMARY:Moon occults Alcyone η Tau (2.9 mag)
+DESCRIPTION:The star Alcyone η Tau disappears at the bright limb behind the Moon at 01:00 and reappears at the dark limb at 01:47.\nDirection E\, 20° high\nLocation: Kiel
+LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2027/en/#e-bed-mond-alcyone-eta-tau-1
 END:VEVENT
 BEGIN:VEVENT
 UID:pla-saturn-opp-kiel-2027@year-in-the-sky.github.io
-DTSTAMP:20261206T153647Z
-DTSTART:20271018T000000Z
-DTEND:20271018T003000Z
-SUMMARY:Saturn at opposition (0.1 mag)
-DESCRIPTION:Saturn is opposite the Sun\, visible all night and at its brightest.
+DTSTAMP:20261206T183522Z
+DTSTART:20271017T224500Z
+DTEND:20271017T234500Z
+SUMMARY:Saturn at opposition (0.1 mag)
+DESCRIPTION:Saturn is opposite the Sun\, visible all night and at its brightest.\nDirection S\, 42° high\nLocation: Kiel
+LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2027/en/#e-pla-saturn-opp
 END:VEVENT
 BEGIN:VEVENT
-UID:pla-merkur-beste-4-kiel-2027@year-in-the-sky.github.io
-DTSTAMP:20261206T153647Z
-DTSTART:20271103T120000Z
-DTEND:20271103T123000Z
-SUMMARY:Mercury best seen (morning sky)
-DESCRIPTION:Best night of the apparition: 1 h 59 min above the horizon in darkness.
-URL:https://year-in-the-sky.github.io/2027/en/#e-pla-merkur-beste-4
-END:VEVENT
-BEGIN:VEVENT
 UID:met-and-ausbruch-1-kiel-2027@year-in-the-sky.github.io
-DTSTAMP:20261206T153647Z
-DTSTART:20271206T175141Z
-DTEND:20271206T182141Z
+DTSTAMP:20261206T183522Z
+DTSTART:20271206T193000Z
+DTEND:20271206T210000Z
 SUMMARY:Andromedids: possible outburst
-DESCRIPTION:Possible\, predicted by the IMO: dust released in 1649 by 3D/Biela (Wiegert et al. 2013)\, strength not predicted. time known only roughly\; radiant up to 87° high in Kiel that night. Moon 56 % illuminated.
+DESCRIPTION:Possible\, predicted by the IMO: dust released in 1649 by 3D/Biela (Wiegert et al. 2013)\, strength not predicted. time known only roughly\; radiant up to 87° high in Kiel that night. Moon 56 % illuminated.\nDirection S\, 87° high\nLocation: Kiel
+LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2027/en/#e-met-and-ausbruch-1
 END:VEVENT
 BEGIN:VEVENT
 UID:met-gem-kiel-2027@year-in-the-sky.github.io
-DTSTAMP:20261206T153647Z
-DTSTART:20271214T193224Z
-DTEND:20271214T200224Z
+DTSTAMP:20261206T183522Z
+DTSTART:20271215T004000Z
+DTEND:20271215T021000Z
 SUMMARY:Geminids: maximum
-DESCRIPTION:Zenithal hourly rate 150\; with the radiant 69° high under a dark sky at most about 140 per hour. Moon 98 % illuminated.
+DESCRIPTION:Best time: night of 14/15 Dec\, around 2:00\, radiant 69° high. Zenithal hourly rate 150\; under a dark sky then at most about 140 per hour. Moon 98 % illuminated.\nDirection S\, 69° high\nLocation: Kiel
+LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2027/en/#e-met-gem
 END:VEVENT
 END:VCALENDAR

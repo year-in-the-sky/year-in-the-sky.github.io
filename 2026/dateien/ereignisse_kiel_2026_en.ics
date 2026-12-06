@@ -4,210 +4,253 @@ PRODID:-//Year in the Sky//2026//EN
 CALSCALE:GREGORIAN
 X-WR-CALNAME:Sky over Kiel 2026
 BEGIN:VEVENT
+UID:beg-mond-elnath-beta-tau-1-kiel-2026@year-in-the-sky.github.io
+DTSTAMP:20261206T183520Z
+DTSTART:20260102T023706Z
+DTEND:20260102T030706Z
+SUMMARY:Moon near Elnath β Tau
+DESCRIPTION:Closest visible separation 1.1°.\nDirection W\, 34° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2026/en/#e-beg-mond-elnath-beta-tau-1
+END:VEVENT
+BEGIN:VEVENT
 UID:met-qua-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261206T153645Z
-DTSTART:20260103T211236Z
-DTEND:20260103T214236Z
+DTSTAMP:20261206T183520Z
+DTSTART:20260104T053000Z
+DTEND:20260104T070000Z
 SUMMARY:Quadrantids: maximum
-DESCRIPTION:Zenithal hourly rate 80\; with the radiant 68° high under a dark sky at most about 74 per hour. Moon 100 % illuminated.
+DESCRIPTION:Best time: night of 3/4 Jan\, around 7:00\, radiant 73° high. Zenithal hourly rate 80\; under a dark sky then at most about 77 per hour. Moon 100 % illuminated.\nDirection E\, 73° high\nLocation: Kiel
+LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2026/en/#e-met-qua
 END:VEVENT
 BEGIN:VEVENT
 UID:pla-jupiter-opp-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261206T153645Z
-DTSTART:20260110T000000Z
-DTEND:20260110T003000Z
-SUMMARY:Jupiter at opposition (−2.7 mag)
-DESCRIPTION:Jupiter is opposite the Sun\, visible all night and at its brightest.
+DTSTAMP:20261206T183520Z
+DTSTART:20260109T230000Z
+DTEND:20260110T000000Z
+SUMMARY:Jupiter at opposition (−2.7 mag)
+DESCRIPTION:Jupiter is opposite the Sun\, visible all night and at its brightest.\nDirection S\, 58° high\nLocation: Kiel
+LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2026/en/#e-pla-jupiter-opp
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mond-regulus-alpha-leo-1-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261206T153645Z
+DTSTAMP:20261206T183520Z
 DTSTART:20260203T034725Z
 DTEND:20260203T041725Z
 SUMMARY:Moon near Regulus α Leo
-DESCRIPTION:Closest visible separation 0.5°.
+DESCRIPTION:Closest visible separation 0.5°.\nDirection SW\, 33° high\nLocation: Kiel
+LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2026/en/#e-beg-mond-regulus-alpha-leo-1
 END:VEVENT
 BEGIN:VEVENT
+UID:beg-mond-elnath-beta-tau-2-kiel-2026@year-in-the-sky.github.io
+DTSTAMP:20261206T183520Z
+DTSTART:20260225T172929Z
+DTEND:20260225T175929Z
+SUMMARY:Moon near Elnath β Tau
+DESCRIPTION:Closest visible separation 0.8°.\nDirection SE\, 62° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2026/en/#e-beg-mond-elnath-beta-tau-2
+END:VEVENT
+BEGIN:VEVENT
+UID:beg-mond-elnath-beta-tau-3-kiel-2026@year-in-the-sky.github.io
+DTSTAMP:20261206T183520Z
+DTSTART:20260324T232453Z
+DTEND:20260324T235453Z
+SUMMARY:Moon near Elnath β Tau
+DESCRIPTION:Closest visible separation 1.1°.\nDirection NW\, 16° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2026/en/#e-beg-mond-elnath-beta-tau-3
+END:VEVENT
+BEGIN:VEVENT
 UID:bed-mond-regulus-alpha-leo-1-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261206T153645Z
-DTSTART:20260329T182933Z
-DTEND:20260329T192643Z
-SUMMARY:Moon occults Regulus α Leo (1.4 mag)
-DESCRIPTION:The star disappears at the dark limb behind the Moon.
+DTSTAMP:20261206T183520Z
+DTSTART:20260329T181933Z
+DTEND:20260329T193143Z
+SUMMARY:Moon occults Regulus α Leo (1.4 mag)
+DESCRIPTION:The star Regulus α Leo disappears at the dark limb behind the Moon at 20:29 and reappears at the bright limb at 21:26.\nDirection SE\, 38° high\nLocation: Kiel
+LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2026/en/#e-bed-mond-regulus-alpha-leo-1
 END:VEVENT
 BEGIN:VEVENT
+UID:beg-jupiter-wasat-delta-gem-2-kiel-2026@year-in-the-sky.github.io
+DTSTAMP:20261206T183520Z
+DTSTART:20260430T194046Z
+DTEND:20260430T201046Z
+SUMMARY:Jupiter near Wasat δ Gem
+DESCRIPTION:Closest visible separation 0.6°.\nDirection W\, 39° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2026/en/#e-beg-jupiter-wasat-delta-gem-2
+END:VEVENT
+BEGIN:VEVENT
 UID:pla-venus-beste-1-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261206T153645Z
-DTSTART:20260518T120000Z
-DTEND:20260518T123000Z
-SUMMARY:Venus best seen (evening sky)
-DESCRIPTION:Best night of the apparition: 2 h 59 min above the horizon in darkness.
+DTSTAMP:20261206T183520Z
+DTSTART:20260512T193712Z
+DTEND:20260512T203712Z
+SUMMARY:Venus best seen (evening)
+DESCRIPTION:In the evening Venus stays in the sky for 2 h 57 min after sunset. Good time: around 22:07\, with the Sun 7° below the horizon\; Venus is then 14° high.\nDirection NW\, 14° high\nLocation: Kiel
+LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2026/en/#e-pla-venus-beste-1
 END:VEVENT
 BEGIN:VEVENT
-UID:pla-merkur-beste-1-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261206T153645Z
-DTSTART:20260606T120000Z
-DTEND:20260606T123000Z
-SUMMARY:Mercury best seen
-DESCRIPTION:Best night of the apparition: 1 h 59 min above the horizon in darkness.
-URL:https://year-in-the-sky.github.io/2026/en/#e-pla-merkur-beste-1
-END:VEVENT
-BEGIN:VEVENT
 UID:beg-venus-jupiter-1-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261206T153645Z
+DTSTAMP:20261206T183520Z
 DTSTART:20260609T201509Z
 DTEND:20260609T204509Z
 SUMMARY:Venus near Jupiter
-DESCRIPTION:Closest visible separation 1.6°.
+DESCRIPTION:Closest visible separation 1.6°.\nDirection W\, 16° high\nLocation: Kiel
+LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2026/en/#e-beg-venus-jupiter-1
 END:VEVENT
 BEGIN:VEVENT
-UID:pla-merkur-beste-2-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261206T153645Z
-DTSTART:20260805T120000Z
-DTEND:20260805T123000Z
-SUMMARY:Mercury best seen
-DESCRIPTION:Best night of the apparition: 1 h 43 min above the horizon in darkness.
-URL:https://year-in-the-sky.github.io/2026/en/#e-pla-merkur-beste-2
-END:VEVENT
-BEGIN:VEVENT
 UID:sofi-20260812-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261206T153645Z
-DTSTART:20260812T171239Z
-DTEND:20260812T185748Z
+DTSTAMP:20261206T183520Z
+DTSTART:20260812T171257Z
+DTEND:20260812T182757Z
 SUMMARY:Total solar eclipse\, partial from Kiel
-DESCRIPTION:From Kiel the Moon covers up to 88 % of the Sun's diameter. Observe only with a certified solar filter.
+DESCRIPTION:From Kiel the Moon covers up to 88 % of the Sun's diameter (85 % of its area)\, most at 20:06. The Sun sets during the eclipse. Observe only with a certified solar filter.\nDirection W\, 6° high\nLocation: Kiel
+LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2026/en/#e-sofi-20260812
 END:VEVENT
 BEGIN:VEVENT
 UID:met-per-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261206T153645Z
-DTSTART:20260813T014751Z
-DTEND:20260813T021751Z
+DTSTAMP:20261206T183520Z
+DTSTART:20260813T014000Z
+DTEND:20260813T031000Z
 SUMMARY:Perseids: maximum
-DESCRIPTION:Zenithal hourly rate 110\; with the radiant 56° high under a dark sky at most about 91 per hour. Moon 0 % illuminated.
+DESCRIPTION:Best time: night of 12/13 Aug\, around 4:00\, radiant 66° high. Zenithal hourly rate 110\; under a dark sky then at most about 100 per hour. Moon 0 % illuminated.\nDirection NE\, 66° high\nLocation: Kiel
+LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2026/en/#e-met-per
 END:VEVENT
 BEGIN:VEVENT
 UID:mofi-20260828-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261206T153645Z
-DTSTART:20260828T012208Z
-DTEND:20260828T070339Z
+DTSTAMP:20261206T183520Z
+DTSTART:20260828T023318Z
+DTEND:20260828T034118Z
 SUMMARY:Partial lunar eclipse
-DESCRIPTION:Magnitude 0.94\; visible to the naked eye.
+DESCRIPTION:Magnitude 0.94 (fraction of the Moon's diameter in the umbra)\; visible to the naked eye. Visible from Kiel from 04:33 to 05:41.\nDirection SW\, 13° high\nLocation: Kiel
+LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2026/en/#e-mofi-20260828
 END:VEVENT
 BEGIN:VEVENT
+UID:beg-mond-elnath-beta-tau-5-kiel-2026@year-in-the-sky.github.io
+DTSTAMP:20261206T183520Z
+DTSTART:20260905T020206Z
+DTEND:20260905T023206Z
+SUMMARY:Moon near Elnath β Tau
+DESCRIPTION:Closest visible separation 1.1°.\nDirection E\, 41° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2026/en/#e-beg-mond-elnath-beta-tau-5
+END:VEVENT
+BEGIN:VEVENT
+UID:beg-mond-elnath-beta-tau-6-kiel-2026@year-in-the-sky.github.io
+DTSTAMP:20261206T183520Z
+DTSTART:20261002T043935Z
+DTEND:20261002T050935Z
+SUMMARY:Moon near Elnath β Tau
+DESCRIPTION:Closest visible separation 2.4°.\nDirection S\, 62° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2026/en/#e-beg-mond-elnath-beta-tau-6
+END:VEVENT
+BEGIN:VEVENT
 UID:pla-saturn-opp-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261206T153645Z
-DTSTART:20261004T000000Z
-DTEND:20261004T003000Z
-SUMMARY:Saturn at opposition (0.3 mag)
-DESCRIPTION:Saturn is opposite the Sun\, visible all night and at its brightest.
+DTSTAMP:20261206T183520Z
+DTSTART:20261003T224500Z
+DTEND:20261003T234500Z
+SUMMARY:Saturn at opposition (0.3 mag)
+DESCRIPTION:Saturn is opposite the Sun\, visible all night and at its brightest.\nDirection S\, 38° high\nLocation: Kiel
+LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2026/en/#e-pla-saturn-opp
 END:VEVENT
 BEGIN:VEVENT
-UID:beg-mond-mars-2-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261206T153645Z
-DTSTART:20261005T050936Z
-DTEND:20261005T053936Z
-SUMMARY:Moon near Mars
-DESCRIPTION:Closest visible separation 0.7°.
-URL:https://year-in-the-sky.github.io/2026/en/#e-beg-mond-mars-2
-END:VEVENT
-BEGIN:VEVENT
 UID:beg-mond-jupiter-4-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261206T153645Z
+DTSTAMP:20261206T183520Z
 DTSTART:20261006T051105Z
 DTEND:20261006T054105Z
 SUMMARY:Moon near Jupiter
-DESCRIPTION:Closest visible separation 2.4°.
+DESCRIPTION:Closest visible separation 2.4°.\nDirection SE\, 42° high\nLocation: Kiel
+LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2026/en/#e-beg-mond-jupiter-4
 END:VEVENT
 BEGIN:VEVENT
 UID:klp-4-hell-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261206T153645Z
+DTSTAMP:20261206T183520Z
 DTSTART:20261010T234000Z
 DTEND:20261011T001000Z
-SUMMARY:Asteroid 4 Vesta at its brightest (6.4 mag)
-DESCRIPTION:Brightest night of the year.
+SUMMARY:Asteroid 4 Vesta at its brightest (6.4 mag)
+DESCRIPTION:Brightest night of the year.\nDirection S\, 33° high\nLocation: Kiel
+LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2026/en/#e-klp-4-hell
 END:VEVENT
 BEGIN:VEVENT
 UID:klp-53-tyc-1313-2-1-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261206T153645Z
+DTSTAMP:20261206T183520Z
 DTSTART:20261019T004207Z
 DTEND:20261019T011207Z
-SUMMARY:53 Kalypso occults TYC 1313-2-1 (9.4 mag)
-DESCRIPTION:Kiel lies in the predicted shadow path\, up to 11.2 s. Candidate: the path is uncertain by ±100 km.
+SUMMARY:53 Kalypso occults TYC 1313-2-1 (9.4 mag)
+DESCRIPTION:Kiel lies in the predicted shadow path\, up to 11.2 s. Candidate: the path is uncertain by ±100 km.\nLocation: Kiel
+LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2026/en/#e-klp-53-tyc-1313-2-1
 END:VEVENT
 BEGIN:VEVENT
-UID:beg-mond-regulus-alpha-leo-6-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261206T153645Z
-DTSTART:20261103T055941Z
-DTEND:20261103T062941Z
-SUMMARY:Moon near Regulus α Leo
-DESCRIPTION:Closest visible separation 1.8°.
-URL:https://year-in-the-sky.github.io/2026/en/#e-beg-mond-regulus-alpha-leo-6
-END:VEVENT
-BEGIN:VEVENT
 UID:beg-mars-jupiter-1-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261206T153645Z
+DTSTAMP:20261206T183520Z
 DTSTART:20261116T015916Z
 DTEND:20261116T022916Z
 SUMMARY:Mars near Jupiter
-DESCRIPTION:Closest visible separation 1.2°.
+DESCRIPTION:Closest visible separation 1.2°.\nDirection E\, 33° high\nLocation: Kiel
+LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2026/en/#e-beg-mars-jupiter-1
 END:VEVENT
 BEGIN:VEVENT
-UID:pla-merkur-beste-3-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261206T153645Z
-DTSTART:20261119T120000Z
-DTEND:20261119T123000Z
-SUMMARY:Mercury best seen (morning sky)
-DESCRIPTION:Best night of the apparition: 2 h 06 min above the horizon in darkness.
-URL:https://year-in-the-sky.github.io/2026/en/#e-pla-merkur-beste-3
+UID:beg-mond-elnath-beta-tau-7-kiel-2026@year-in-the-sky.github.io
+DTSTAMP:20261206T183520Z
+DTSTART:20261125T232721Z
+DTEND:20261125T235721Z
+SUMMARY:Moon near Elnath β Tau
+DESCRIPTION:Closest visible separation 1.5°.\nDirection SE\, 61° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2026/en/#e-beg-mond-elnath-beta-tau-7
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mond-jupiter-6-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261206T153645Z
+DTSTAMP:20261206T183520Z
 DTSTART:20261130T065557Z
 DTEND:20261130T072557Z
 SUMMARY:Moon near Jupiter
-DESCRIPTION:Closest visible separation 2.0°.
+DESCRIPTION:Closest visible separation 2.0°.\nDirection SW\, 39° high\nLocation: Kiel
+LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2026/en/#e-beg-mond-jupiter-6
 END:VEVENT
 BEGIN:VEVENT
 UID:met-gem-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261206T153645Z
-DTSTART:20261214T132307Z
-DTEND:20261214T135307Z
+DTSTAMP:20261206T183520Z
+DTSTART:20261214T005000Z
+DTEND:20261214T022000Z
 SUMMARY:Geminids: maximum
-DESCRIPTION:Zenithal hourly rate 150\; with the radiant 69° high under a dark sky at most about 140 per hour. Moon 28 % illuminated.
+DESCRIPTION:Best time: night of 13/14 Dec\, around 2:00\, radiant 69° high. Zenithal hourly rate 150\; under a dark sky then at most about 140 per hour. Moon 20 % illuminated.\nDirection S\, 69° high\nLocation: Kiel
+LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2026/en/#e-met-gem
 END:VEVENT
 BEGIN:VEVENT
 UID:pla-venus-beste-2-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261206T153645Z
-DTSTART:20261216T120000Z
-DTEND:20261216T123000Z
-SUMMARY:Venus best seen (morning sky)
-DESCRIPTION:Best night of the apparition: 4 h 26 min above the horizon in darkness.
+DTSTAMP:20261206T183520Z
+DTSTART:20261217T061308Z
+DTEND:20261217T071308Z
+SUMMARY:Venus best seen (morning)
+DESCRIPTION:In the morning Venus rises 4 h 23 min before the Sun. Good time: around 07:43\, with the Sun 7° below the horizon\; Venus is then 21° high.\nDirection SE\, 21° high\nLocation: Kiel
+LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2026/en/#e-pla-venus-beste-2
 END:VEVENT
 BEGIN:VEVENT
 UID:mond-vollmond-12-24-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261206T153645Z
-DTSTART:20261224T015300Z
-DTEND:20261224T022300Z
+DTSTAMP:20261206T183520Z
+DTSTART:20261224T012800Z
+DTEND:20261224T015800Z
 SUMMARY:Full Moon (largest of the year)
-DESCRIPTION:
+DESCRIPTION:\nLocation: Kiel
+LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2026/en/#e-mond-vollmond-12-24
 END:VEVENT
 END:VCALENDAR

@@ -4,282 +4,273 @@ PRODID:-//Year in the Sky//2035//DE
 CALSCALE:GREGORIAN
 X-WR-CALNAME:Himmel über Kiel 2035
 BEGIN:VEVENT
-UID:klp-4-hell-kiel-2035@year-in-the-sky.github.io
-DTSTAMP:20261206T153701Z
-DTSTART:20350101T232000Z
-DTEND:20350101T235000Z
-SUMMARY:Kleinplanet 4 Vesta am hellsten (6\,3 mag)
-DESCRIPTION:Hellste Nacht des Jahres.
-URL:https://year-in-the-sky.github.io/2035/#e-klp-4-hell
-END:VEVENT
-BEGIN:VEVENT
 UID:met-qua-kiel-2035@year-in-the-sky.github.io
-DTSTAMP:20261206T153701Z
-DTSTART:20350104T043627Z
-DTEND:20350104T050627Z
+DTSTAMP:20261206T183539Z
+DTSTART:20350104T053000Z
+DTEND:20350104T070000Z
 SUMMARY:Quadrantiden: Maximum
-DESCRIPTION:Zenitstundenrate 80\; bei 67° Radiantenhöhe unter dunklem Himmel höchstens etwa 74 je Stunde. Mond 27 % beleuchtet.
+DESCRIPTION:Beste Zeit: Nacht 3./4. Jan.\, etwa 7 Uhr\, Radiant 73° hoch. Zenitstundenrate 80\; unter dunklem Himmel dann höchstens etwa 77 je Stunde. Mond 27 % beleuchtet.\nRichtung O\, 73° hoch\nOrt: Kiel
+LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2035/#e-met-qua
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mond-venus-1-kiel-2035@year-in-the-sky.github.io
-DTSTAMP:20261206T153701Z
+DTSTAMP:20261206T183539Z
 DTSTART:20350105T071937Z
 DTEND:20350105T074937Z
 SUMMARY:Mond nahe Venus
-DESCRIPTION:Kleinster sichtbarer Abstand 0\,7°.
+DESCRIPTION:Kleinster sichtbarer Abstand 0\,7°.\nRichtung S\, 19° hoch\nOrt: Kiel
+LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2035/#e-beg-mond-venus-1
 END:VEVENT
 BEGIN:VEVENT
 UID:bed-saturn-tyc-1386-517-1-1-kiel-2035@year-in-the-sky.github.io
-DTSTAMP:20261206T153701Z
-DTSTART:20350110T032457Z
-DTEND:20350110T050750Z
-SUMMARY:Saturn bedeckt TYC 1386-517-1 (8\,8 mag)
-DESCRIPTION:Der Stern verschwindet hinter Saturn.
+DTSTAMP:20261206T183539Z
+DTSTART:20350110T031457Z
+DTEND:20350110T051250Z
+SUMMARY:Saturn bedeckt TYC 1386-517-1 (8\,8 mag)
+DESCRIPTION:Der Stern TYC 1386-517-1 (Katalognummer) verschwindet um 04:24 hinter Saturn und taucht um 06:07 wieder auf.\nRichtung SW\, 41° hoch\nOrt: Kiel
+LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2035/#e-bed-saturn-tyc-1386-517-1-1
 END:VEVENT
 BEGIN:VEVENT
-UID:pla-merkur-beste-1-kiel-2035@year-in-the-sky.github.io
-DTSTAMP:20261206T153701Z
-DTSTART:20350112T120000Z
-DTEND:20350112T123000Z
-SUMMARY:Merkur am besten zu sehen
-DESCRIPTION:Beste Nacht der Sichtbarkeitsperiode: 1 h 47 min über dem Horizont bei Dunkelheit.
-URL:https://year-in-the-sky.github.io/2035/#e-pla-merkur-beste-1
-END:VEVENT
-BEGIN:VEVENT
 UID:beg-mond-jupiter-1-kiel-2035@year-in-the-sky.github.io
-DTSTAMP:20261206T153701Z
+DTSTAMP:20261206T183539Z
 DTSTART:20350115T201401Z
 DTEND:20350115T204401Z
 SUMMARY:Mond nahe Jupiter
-DESCRIPTION:Kleinster sichtbarer Abstand 1\,3°.
+DESCRIPTION:Kleinster sichtbarer Abstand 1\,3°.\nRichtung SW\, 17° hoch\nOrt: Kiel
+LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2035/#e-beg-mond-jupiter-1
 END:VEVENT
 BEGIN:VEVENT
 UID:klp-773-tyc-2914-356-1-kiel-2035@year-in-the-sky.github.io
-DTSTAMP:20261206T153701Z
+DTSTAMP:20261206T183539Z
 DTSTART:20350121T001403Z
 DTEND:20350121T004403Z
-SUMMARY:773 Irmintraud bedeckt TYC 2914-356-1 (10\,3 mag)
-DESCRIPTION:Kiel liegt im vorhergesagten Schattenpfad\, bis 7\,4 s. Kandidat: der Pfad ist auf ±100 km unsicher.
+SUMMARY:773 Irmintraud bedeckt TYC 2914-356-1 (10\,3 mag)
+DESCRIPTION:Kiel liegt im vorhergesagten Schattenpfad\, bis 7\,4 s. Kandidat: der Pfad ist auf ±100 km unsicher.\nOrt: Kiel
+LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2035/#e-klp-773-tyc-2914-356-1
 END:VEVENT
 BEGIN:VEVENT
 UID:pla-saturn-opp-kiel-2035@year-in-the-sky.github.io
-DTSTAMP:20261206T153701Z
-DTSTART:20350122T000000Z
-DTEND:20350122T003000Z
-SUMMARY:Saturn in Opposition (−0\,3 mag)
-DESCRIPTION:Saturn steht der Sonne gegenüber\, ist die ganze Nacht zu sehen und am hellsten.
+DTSTAMP:20261206T183539Z
+DTSTART:20350121T230000Z
+DTEND:20350122T000000Z
+SUMMARY:Saturn in Opposition (−0\,3 mag)
+DESCRIPTION:Saturn steht der Sonne gegenüber\, ist die ganze Nacht zu sehen und am hellsten.\nRichtung S\, 56° hoch\nOrt: Kiel
+LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2035/#e-pla-saturn-opp
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mond-aldebaran-alpha-tau-2-kiel-2035@year-in-the-sky.github.io
-DTSTAMP:20261206T153701Z
+DTSTAMP:20261206T183539Z
 DTSTART:20350216T165307Z
 DTEND:20350216T172307Z
 SUMMARY:Mond nahe Aldebaran α Tau
-DESCRIPTION:Kleinster sichtbarer Abstand 2\,9°.
+DESCRIPTION:Kleinster sichtbarer Abstand 2\,9°.\nRichtung SO\, 48° hoch\nOrt: Kiel
+LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2035/#e-beg-mond-aldebaran-alpha-tau-2
 END:VEVENT
 BEGIN:VEVENT
+UID:beg-mond-alhena-gamma-gem-2-kiel-2035@year-in-the-sky.github.io
+DTSTAMP:20261206T183539Z
+DTSTART:20350218T171132Z
+DTEND:20350218T174132Z
+SUMMARY:Mond nahe Alhena γ Gem
+DESCRIPTION:Kleinster sichtbarer Abstand 3\,1°.\nRichtung SO\, 39° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2035/#e-beg-mond-alhena-gamma-gem-2
+END:VEVENT
+BEGIN:VEVENT
 UID:klp-241-tyc-1308-2121-1-kiel-2035@year-in-the-sky.github.io
-DTSTAMP:20261206T153701Z
+DTSTAMP:20261206T183539Z
 DTSTART:20350314T194628Z
 DTEND:20350314T201628Z
-SUMMARY:241 Germania bedeckt TYC 1308-2121-1 (11\,2 mag)
-DESCRIPTION:Kiel liegt im vorhergesagten Schattenpfad\, bis 8\,1 s. Kandidat: der Pfad ist auf ±100 km unsicher.
+SUMMARY:241 Germania bedeckt TYC 1308-2121-1 (11\,2 mag)
+DESCRIPTION:Kiel liegt im vorhergesagten Schattenpfad\, bis 8\,1 s. Kandidat: der Pfad ist auf ±100 km unsicher.\nOrt: Kiel
+LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2035/#e-klp-241-tyc-1308-2121-1
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mond-aldebaran-alpha-tau-3-kiel-2035@year-in-the-sky.github.io
-DTSTAMP:20261206T153701Z
+DTSTAMP:20261206T183539Z
 DTSTART:20350315T181128Z
 DTEND:20350315T184128Z
 SUMMARY:Mond nahe Aldebaran α Tau
-DESCRIPTION:Kleinster sichtbarer Abstand 0\,4°.
+DESCRIPTION:Kleinster sichtbarer Abstand 0\,4°.\nRichtung SW\, 47° hoch\nOrt: Kiel
+LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2035/#e-beg-mond-aldebaran-alpha-tau-3
 END:VEVENT
 BEGIN:VEVENT
-UID:pla-merkur-beste-2-kiel-2035@year-in-the-sky.github.io
-DTSTAMP:20261206T153701Z
-DTSTART:20350501T120000Z
-DTEND:20350501T123000Z
-SUMMARY:Merkur am besten zu sehen (Abendhimmel)
-DESCRIPTION:Beste Nacht der Sichtbarkeitsperiode: 2 h 19 min über dem Horizont bei Dunkelheit.
-URL:https://year-in-the-sky.github.io/2035/#e-pla-merkur-beste-2
+UID:beg-mond-alhena-gamma-gem-3-kiel-2035@year-in-the-sky.github.io
+DTSTAMP:20261206T183539Z
+DTSTART:20350317T192428Z
+DTEND:20350317T195428Z
+SUMMARY:Mond nahe Alhena γ Gem
+DESCRIPTION:Kleinster sichtbarer Abstand 1\,4°.\nRichtung SW\, 51° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2035/#e-beg-mond-alhena-gamma-gem-3
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mond-mars-1-kiel-2035@year-in-the-sky.github.io
-DTSTAMP:20261206T153701Z
+DTSTAMP:20261206T183539Z
 DTSTART:20350627T011830Z
 DTEND:20350627T014830Z
 SUMMARY:Mond nahe Mars
-DESCRIPTION:Kleinster sichtbarer Abstand 2\,1°.
+DESCRIPTION:Kleinster sichtbarer Abstand 2\,1°.\nRichtung SO\, 19° hoch\nOrt: Kiel
+LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2035/#e-beg-mond-mars-1
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mond-mars-2-kiel-2035@year-in-the-sky.github.io
-DTSTAMP:20261206T153701Z
+DTSTAMP:20261206T183539Z
 DTSTART:20350725T025449Z
 DTEND:20350725T032449Z
 SUMMARY:Mond nahe Mars
-DESCRIPTION:Kleinster sichtbarer Abstand 2\,5°.
+DESCRIPTION:Kleinster sichtbarer Abstand 2\,5°.\nRichtung S\, 31° hoch\nOrt: Kiel
+LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2035/#e-beg-mond-mars-2
 END:VEVENT
 BEGIN:VEVENT
+UID:met-sda-kiel-2035@year-in-the-sky.github.io
+DTSTAMP:20261206T183539Z
+DTSTART:20350801T005000Z
+DTEND:20350801T022000Z
+SUMMARY:Südliche Delta-Aquariiden: Maximum
+DESCRIPTION:Beste Zeit: Nacht 31. Juli/1. Aug.\, etwa 3 Uhr\, Radiant 20° hoch. Zenitstundenrate 25\; unter dunklem Himmel dann höchstens etwa 8 je Stunde. Mond 12 % beleuchtet.\nRichtung S\, 20° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2035/#e-met-sda
+END:VEVENT
+BEGIN:VEVENT
 UID:met-per-kiel-2035@year-in-the-sky.github.io
-DTSTAMP:20261206T153701Z
-DTSTART:20350813T090847Z
-DTEND:20350813T093847Z
+DTSTAMP:20261206T183539Z
+DTSTART:20350813T014000Z
+DTEND:20350813T031000Z
 SUMMARY:Perseiden: Maximum
-DESCRIPTION:Zenitstundenrate 110\; bei 56° Radiantenhöhe unter dunklem Himmel höchstens etwa 91 je Stunde. Mond 77 % beleuchtet.
+DESCRIPTION:Beste Zeit: Nacht 12./13. Aug.\, etwa 4 Uhr\, Radiant 66° hoch. Zenitstundenrate 110\; unter dunklem Himmel dann höchstens etwa 100 je Stunde. Mond 69 % beleuchtet.\nRichtung NO\, 66° hoch\nOrt: Kiel
+LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2035/#e-met-per
 END:VEVENT
 BEGIN:VEVENT
 UID:mofi-20350819-kiel-2035@year-in-the-sky.github.io
-DTSTAMP:20261206T153701Z
-DTSTART:20350818T224356Z
-DTEND:20350819T033818Z
+DTSTAMP:20261206T183539Z
+DTSTART:20350819T003126Z
+DTEND:20350819T014926Z
 SUMMARY:Partielle Mondfinsternis
-DESCRIPTION:Größe 0\,11\; mit bloßem Auge zu sehen.
+DESCRIPTION:Größe 0\,11: nur ein schmaler Rand des Mondes tritt in den Kernschatten\, mit bloßem Auge als kleine dunkle Delle zu sehen.\nRichtung SW\, 19° hoch\nOrt: Kiel
+LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2035/#e-mofi-20350819
 END:VEVENT
 BEGIN:VEVENT
 UID:klp-754-tyc-558-897-1-kiel-2035@year-in-the-sky.github.io
-DTSTAMP:20261206T153701Z
+DTSTAMP:20261206T183539Z
 DTSTART:20350912T234946Z
 DTEND:20350913T001946Z
-SUMMARY:754 Malabar bedeckt TYC 558-897-1 (10\,7 mag)
-DESCRIPTION:Kiel liegt im vorhergesagten Schattenpfad\, bis 2\,8 s. Kandidat: der Pfad ist auf ±100 km unsicher.
+SUMMARY:754 Malabar bedeckt TYC 558-897-1 (10\,7 mag)
+DESCRIPTION:Kiel liegt im vorhergesagten Schattenpfad\, bis 2\,8 s. Kandidat: der Pfad ist auf ±100 km unsicher.\nOrt: Kiel
+LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2035/#e-klp-754-tyc-558-897-1
 END:VEVENT
 BEGIN:VEVENT
 UID:pla-mars-opp-kiel-2035@year-in-the-sky.github.io
-DTSTAMP:20261206T153701Z
-DTSTART:20350916T000000Z
-DTEND:20350916T003000Z
-SUMMARY:Mars in Opposition (−2\,9 mag)
-DESCRIPTION:Mars steht der Sonne gegenüber\, ist die ganze Nacht zu sehen und am hellsten.
+DTSTAMP:20261206T183539Z
+DTSTART:20350915T230000Z
+DTEND:20350916T000000Z
+SUMMARY:Mars in Opposition (−2\,9 mag)
+DESCRIPTION:Mars steht der Sonne gegenüber\, ist die ganze Nacht zu sehen und am hellsten.\nRichtung S\, 28° hoch\nOrt: Kiel
+LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2035/#e-pla-mars-opp
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mond-aldebaran-alpha-tau-7-kiel-2035@year-in-the-sky.github.io
-DTSTAMP:20261206T153701Z
+DTSTAMP:20261206T183539Z
 DTSTART:20350923T025304Z
 DTEND:20350923T032304Z
 SUMMARY:Mond nahe Aldebaran α Tau
-DESCRIPTION:Kleinster sichtbarer Abstand 0\,4°.
+DESCRIPTION:Kleinster sichtbarer Abstand 0\,4°.\nRichtung S\, 50° hoch\nOrt: Kiel
+LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2035/#e-beg-mond-aldebaran-alpha-tau-7
 END:VEVENT
 BEGIN:VEVENT
-UID:pla-merkur-beste-4-kiel-2035@year-in-the-sky.github.io
-DTSTAMP:20261206T153701Z
-DTSTART:20351011T120000Z
-DTEND:20351011T123000Z
-SUMMARY:Merkur am besten zu sehen (Morgenhimmel)
-DESCRIPTION:Beste Nacht der Sichtbarkeitsperiode: 1 h 52 min über dem Horizont bei Dunkelheit.
-URL:https://year-in-the-sky.github.io/2035/#e-pla-merkur-beste-4
-END:VEVENT
-BEGIN:VEVENT
 UID:beg-mond-aldebaran-alpha-tau-8-kiel-2035@year-in-the-sky.github.io
-DTSTAMP:20261206T153701Z
+DTSTAMP:20261206T183539Z
 DTSTART:20351020T053653Z
 DTEND:20351020T060653Z
 SUMMARY:Mond nahe Aldebaran α Tau
-DESCRIPTION:Kleinster sichtbarer Abstand 2\,7°.
+DESCRIPTION:Kleinster sichtbarer Abstand 2\,7°.\nRichtung W\, 32° hoch\nOrt: Kiel
+LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2035/#e-beg-mond-aldebaran-alpha-tau-8
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mond-saturn-1-kiel-2035@year-in-the-sky.github.io
-DTSTAMP:20261206T153701Z
+DTSTAMP:20261206T183539Z
 DTSTART:20351025T025307Z
 DTEND:20351025T032307Z
 SUMMARY:Mond nahe Saturn
-DESCRIPTION:Kleinster sichtbarer Abstand 2\,7°.
+DESCRIPTION:Kleinster sichtbarer Abstand 2\,7°.\nRichtung SO\, 32° hoch\nOrt: Kiel
+LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2035/#e-beg-mond-saturn-1
 END:VEVENT
 BEGIN:VEVENT
 UID:pla-jupiter-opp-kiel-2035@year-in-the-sky.github.io
-DTSTAMP:20261206T153701Z
-DTSTART:20351108T000000Z
-DTEND:20351108T003000Z
-SUMMARY:Jupiter in Opposition (−2\,9 mag)
-DESCRIPTION:Jupiter steht der Sonne gegenüber\, ist die ganze Nacht zu sehen und am hellsten.
+DTSTAMP:20261206T183539Z
+DTSTART:20351107T223000Z
+DTEND:20351107T233000Z
+SUMMARY:Jupiter in Opposition (−2\,9 mag)
+DESCRIPTION:Jupiter steht der Sonne gegenüber\, ist die ganze Nacht zu sehen und am hellsten.\nRichtung S\, 51° hoch\nOrt: Kiel
+LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2035/#e-pla-jupiter-opp
 END:VEVENT
 BEGIN:VEVENT
-UID:klp-471-tyc-1302-287-1-kiel-2035@year-in-the-sky.github.io
-DTSTAMP:20261206T153701Z
-DTSTART:20351117T025047Z
-DTEND:20351117T032047Z
-SUMMARY:471 Papagena bedeckt TYC 1302-287-1 (11\,4 mag)
-DESCRIPTION:Kiel liegt im vorhergesagten Schattenpfad\, bis 9\,0 s. Kandidat: der Pfad ist auf ±100 km unsicher.
-URL:https://year-in-the-sky.github.io/2035/#e-klp-471-tyc-1302-287-1
-END:VEVENT
-BEGIN:VEVENT
 UID:beg-mond-saturn-2-kiel-2035@year-in-the-sky.github.io
-DTSTAMP:20261206T153701Z
+DTSTAMP:20261206T183539Z
 DTSTART:20351121T063359Z
 DTEND:20351121T070359Z
 SUMMARY:Mond nahe Saturn
-DESCRIPTION:Kleinster sichtbarer Abstand 3\,9°.
+DESCRIPTION:Kleinster sichtbarer Abstand 3\,9°.\nRichtung SW\, 43° hoch\nOrt: Kiel
+LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2035/#e-beg-mond-saturn-2
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mond-regulus-alpha-leo-2-kiel-2035@year-in-the-sky.github.io
-DTSTAMP:20261206T153701Z
+DTSTAMP:20261206T183539Z
 DTSTART:20351122T060354Z
 DTEND:20351122T063354Z
 SUMMARY:Mond nahe Regulus α Leo
-DESCRIPTION:Kleinster sichtbarer Abstand 1\,2°.
+DESCRIPTION:Kleinster sichtbarer Abstand 1\,2°.\nRichtung S\, 46° hoch\nOrt: Kiel
+LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2035/#e-beg-mond-regulus-alpha-leo-2
 END:VEVENT
 BEGIN:VEVENT
 UID:bed-mond-porrima-gamma-vir-1-kiel-2035@year-in-the-sky.github.io
-DTSTAMP:20261206T153701Z
-DTSTART:20351125T054527Z
-DTEND:20351125T061538Z
-SUMMARY:Mond bedeckt Porrima γ Vir (2\,7 mag)
-DESCRIPTION:Der Stern verschwindet am hellen Rand hinter dem Mond.
+DTSTAMP:20261206T183539Z
+DTSTART:20351125T053527Z
+DTEND:20351125T062038Z
+SUMMARY:Mond bedeckt Porrima γ Vir (2\,7 mag)
+DESCRIPTION:Der Stern Porrima γ Vir verschwindet um 06:45 am hellen Rand hinter dem Mond und taucht um 07:15 am dunklen Rand wieder auf.\nRichtung SO\, 29° hoch\nOrt: Kiel
+LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2035/#e-bed-mond-porrima-gamma-vir-1
 END:VEVENT
 BEGIN:VEVENT
-UID:bed-mond-aldebaran-alpha-tau-1-kiel-2035@year-in-the-sky.github.io
-DTSTAMP:20261206T153701Z
-DTSTART:20351214T052957Z
-DTEND:20351214T055957Z
-SUMMARY:Mond bedeckt Aldebaran α Tau (0\,9 mag)
-DESCRIPTION:Der Stern verschwindet am hellen Rand hinter dem Mond. Nur der Eintritt ist zu sehen.
-URL:https://year-in-the-sky.github.io/2035/#e-bed-mond-aldebaran-alpha-tau-1
-END:VEVENT
-BEGIN:VEVENT
 UID:met-gem-kiel-2035@year-in-the-sky.github.io
-DTSTAMP:20261206T153701Z
-DTSTART:20351214T204641Z
-DTEND:20351214T211641Z
+DTSTAMP:20261206T183539Z
+DTSTART:20351215T004000Z
+DTEND:20351215T021000Z
 SUMMARY:Geminiden: Maximum
-DESCRIPTION:Zenitstundenrate 150\; bei 69° Radiantenhöhe unter dunklem Himmel höchstens etwa 140 je Stunde. Mond 100 % beleuchtet.
+DESCRIPTION:Beste Zeit: Nacht 14./15. Dez.\, etwa 2 Uhr\, Radiant 69° hoch. Zenitstundenrate 150\; unter dunklem Himmel dann höchstens etwa 140 je Stunde. Mond 100 % beleuchtet.\nRichtung S\, 69° hoch\nOrt: Kiel
+LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2035/#e-met-gem
 END:VEVENT
 BEGIN:VEVENT
 UID:mond-vollmond-12-15-kiel-2035@year-in-the-sky.github.io
-DTSTAMP:20261206T153701Z
-DTSTART:20351215T005100Z
-DTEND:20351215T012100Z
+DTSTAMP:20261206T183539Z
+DTSTART:20351215T003300Z
+DTEND:20351215T010300Z
 SUMMARY:Vollmond (größter des Jahres)
-DESCRIPTION:
+DESCRIPTION:\nOrt: Kiel
+LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2035/#e-mond-vollmond-12-15
-END:VEVENT
-BEGIN:VEVENT
-UID:pla-merkur-beste-5-kiel-2035@year-in-the-sky.github.io
-DTSTAMP:20261206T153701Z
-DTSTART:20351228T120000Z
-DTEND:20351228T123000Z
-SUMMARY:Merkur am besten zu sehen (Abendhimmel)
-DESCRIPTION:Beste Nacht der Sichtbarkeitsperiode: 1 h 35 min über dem Horizont bei Dunkelheit.
-URL:https://year-in-the-sky.github.io/2035/#e-pla-merkur-beste-5
 END:VEVENT
 END:VCALENDAR

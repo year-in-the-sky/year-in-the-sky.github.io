@@ -48,3 +48,29 @@ svg.himmel:active { cursor: grabbing; }
 .himmel .h-bildtext, .himmel .h-dsotext, .himmel .h-sterntext, .himmel .h-bayertext, .himmel .h-koerpertext,
 .himmel .h-objekttext, .himmel .h-spurtext, .himmel .h-netztext, .himmel .h-richtung {
   paint-order: stroke; stroke: rgba(8, 12, 28, 0.6); stroke-width: 2.5px; stroke-linejoin: round; }
+/* Uranus und Neptun: von bloßem Auge kaum oder nicht sichtbar, dezenter beschriftet */
+.himmel .h-koerpertext.h-fern { font-weight: normal; font-size: 11px; fill: #d9cfa8; }
+/* Zoomknöpfe (Mausrad zoomt nur mit Strg) */
+.himmel-zoom { position: absolute; right: 8px; bottom: 8px; z-index: 4; display: flex; flex-direction: column; gap: 4px; }
+.himmel-zoom button { width: 34px; height: 34px; font: bold 18px/1 system-ui, sans-serif; color: #e6ebf5; background: rgba(12, 16, 28, 0.85);
+  border: 1px solid #44557a; border-radius: 6px; cursor: pointer; padding: 0; }
+.himmel-zoom button:hover, .himmel-zoom button:focus-visible { background: #22304f; }
+/* Hinweis in der Ansicht (Jahr ohne Bahndaten, Strg + Mausrad) */
+.himmel-hinweis { position: absolute; left: 50%; top: 8px; transform: translateX(-50%); z-index: 5; max-width: 90%; text-align: center;
+  background: rgba(12, 16, 28, 0.92); color: #ffe8a8; border: 1px solid #7d6a4a; border-radius: 6px; padding: 5px 10px;
+  font: 13px/1.35 system-ui, sans-serif; pointer-events: none; }
+/* Legende unter der Ansicht */
+.himmel-legende { margin: 0.5rem 0 0; font-size: 0.88rem; }
+.himmel-legende summary { cursor: pointer; font-weight: 600; }
+.himmel-legende ul { list-style: none; margin: 0.4rem 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 0.3rem 1rem; }
+.himmel-legende li { display: flex; align-items: center; gap: 0.5rem; }
+.himmel-legende li.breit { grid-column: 1 / -1; flex-wrap: wrap; gap: 0.3rem 0.9rem; }
+.himmel-legende .paar { display: inline-flex; align-items: center; gap: 0.35rem; }
+.himmel-legende svg { flex: none; }
+.himmel-legende p { margin: 0.3rem 0 0; }
+/* Fehlermeldung bei falscher Ortseingabe */
+.himmel-steuerung .himmel-fehler { flex-basis: 100%; margin: 0.2rem 0 0; color: #a61b0d; font-size: 0.9rem; font-weight: 600; }
+@media (prefers-color-scheme: dark) { .himmel-steuerung .himmel-fehler { color: #ff8a7d; } }
+/* Handy: quadratischer Kasten statt Hochkant mit Leerfläche */
+@media (max-width: 600px) { #himmel-box { height: auto; aspect-ratio: 1 / 1; } }
+.himmel .h-zielring { fill: none; stroke: #ff6b5b; stroke-width: 1.5; stroke-dasharray: 4 3; }

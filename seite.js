@@ -11,7 +11,9 @@ const YIS = (() => {
          alleSat: 'Alle Überflüge →', alle: 'alle', karteLaedt: 'Karte wird geladen …',
          karteFehler: 'Die Karte konnte nicht geladen werden.', ganzeNacht: 'ganze Nacht', max: 'max.', im: 'im', schatten: 'verschwindet im Erdschatten', ausSchatten: 'taucht aus dem Erdschatten auf',
          inDaemmerung: 'wird in der Dämmerung sichtbar', verblasst: 'verblasst in der Morgendämmerung',
-         ausr: {auge: 'bloßes Auge', filter: 'Sonnenfilter', fernglas: 'Fernglas', teleskop: 'Teleskop'}},
+         ausr: {auge: 'bloßes Auge', filter: 'Sonnenfilter', fernglas: 'Fernglas', teleskop: 'Teleskop'},
+         zeit: {abend: 'abends', nacht: 'nachts', morgen: 'morgens', ganz: 'die ganze Nacht'}, nacht: 'Nacht',
+         satZeit: 'Uhrzeit: höchster Stand am Himmel', keinePl: 'keine hellen Planeten', ab: 'ab', bis: 'bis', spaeter: 'später'},
     en: {von: 'of', ereignisse: 'events', keine: 'No further events in the computed years.',
          dunkel: 'Astronomically dark', davon: 'of which', ohneMond: 'without Moon', keineDunkel:
          'No astronomical darkness (the Sun stays above −18°)', mond: 'Moon', beleuchtet: 'illuminated',
@@ -19,7 +21,10 @@ const YIS = (() => {
          alleSat: 'All passes →', alle: 'all', karteLaedt: 'Loading map …',
          karteFehler: 'The map could not be loaded.', ganzeNacht: 'all night', max: 'max.', im: 'in the', schatten: 'disappears into Earth’s shadow', ausSchatten: 'emerges from Earth’s shadow',
          inDaemmerung: 'becomes visible in twilight', verblasst: 'fades in the morning twilight',
-         ausr: {auge: 'naked eye', filter: 'solar filter', fernglas: 'binoculars', teleskop: 'telescope'}}}[lang];
+         ausr: {auge: 'naked eye', filter: 'solar filter', fernglas: 'binoculars', teleskop: 'telescope'},
+         zeit: {abend: 'in the evening', nacht: 'around midnight', morgen: 'in the morning', ganz: 'all night'},
+         nacht: 'night', satZeit: 'time: highest point in the sky', keinePl: 'no bright planets', ab: 'from',
+         bis: 'until', spaeter: 'later'}}[lang];
   const loc = lang === 'de' ? 'de-DE' : 'en-GB';
   let TZ = 'Europe/Berlin';
   const fmt = o => new Intl.DateTimeFormat(loc, {timeZone: TZ, ...o});
@@ -47,12 +52,11 @@ const YIS = (() => {
       let n = 0;
       for (const li of lis) {
         const d = li.dataset;
-        const an = ausr.has(d.ausr) && (!art || d.typ === art) && (!nurOrt || d.sicht === 'ja') &&
+        const an = (!d.ausr || ausr.has(d.ausr)) && (!art || d.typ === art) && (!nurOrt || d.sicht === 'ja') &&
           (m >= MAX || d.mag === undefined || +d.mag <= m);
         li.hidden = !an; n += an;
       }
       document.querySelectorAll('.monat').forEach(s => s.hidden = !s.querySelector(':scope > ul > li:not([hidden])'));
-      form.querySelector('#treffer').textContent = `${n} ${L.von} ${lis.length} ${L.ereignisse}`;
       const s = document.getElementById('filter-zahl');
       if (s) s.textContent = `${n} ${L.von} ${lis.length}`;
     };
@@ -128,7 +132,9 @@ const YIS = (() => {
       const box = b.closest('.vorschau');
       const ziel = document.createElement('div');
       ziel.className = 'karte'; ziel.id = 'k-' + b.dataset.id;
-      box.replaceChildren(ziel);
+      const svg = box.querySelector(':scope > svg');   // Vorschau durch die Karte ersetzen, Legende und KML-Link bleiben
+      if (svg) svg.replaceWith(ziel); else box.prepend(ziel);
+      b.remove();
       ziel.textContent = L.karteLaedt;
       ladeLeaflet(JSON.parse(document.getElementById('leaflet-quelle').textContent))
         .then(() => { ziel.textContent = ''; karte(ziel.id, b.dataset.karte); })
@@ -162,9 +168,14 @@ const YIS = (() => {
         const t = new Date(e.t);
         const uhr = e.typ === 'pla' ? '' : ' ' + fZeit.format(t);       // Planeten: Datum genügt
         const x = e['x' + lang] || '';
-        li.innerHTML = `<span class="dat">${fTag.format(t)}<small>${fWt.format(t)}${uhr}</small></span>` +
+        // Meteorstroeme: beste Nacht (Abenddatum n) statt der Uhrzeit des Maximums, die oft am Tag liegt
+        const n1 = e.n && new Date(e.n + 'T12:00:00Z'), n2 = n1 && new Date(+n1 + 86400e3);
+        // ueber den Monatswechsel beide Daten voll: „31. Juli/1. Aug.“
+        const dat = n1 ? `${n1.getUTCMonth() === n2.getUTCMonth() ? n1.getUTCDate() + (lang === 'de' ? '.' : '') : fTag.format(n1)}/${fTag.format(n2)}<small>${L.nacht}</small>`
+          : `${fTag.format(t)}<small>${fWt.format(t)}${uhr}</small>`;
+        li.innerHTML = `<span class="dat">${dat}</span>` +
           `<span><a class="t" href="${pre}${e.jahr}/${lang === 'en' ? 'en/' : ''}#e-${e.id}">${esc(e[lang])}</a>` +
-          `<span class="d"><span class="chip ${esc(e.a)}">${L.ausr[e.a] || ''}</span>${esc(x.length > 140 ?
+          `<span class="d">${e.a ? `<span class="chip ${esc(e.a)}">${L.ausr[e.a] || ''}</span>` : ''}${esc(x.length > 140 ?
             x.slice(0, 137).replace(/\s\S*$/, '') + ' …' : x)}</span></span>`;
         return li;
       }));
@@ -192,8 +203,29 @@ const YIS = (() => {
       if (n.ma) m.push(L.auf.replace('{}', n.ma));
       if (n.mu) m.push(L.unter.replace('{}', n.mu));
       s.push(m.join(', '));
-      const pl = lang === 'en' ? n.pe : n.p;
-      if (pl && pl.length) s.push(`${L.planeten}: ${pl.map(esc).join(', ')}`);
+      if (Array.isArray(n.g)) {                // helle Planeten: wann in dieser Nacht und wo (Richtung in der Fenstermitte)
+        const st = x => { const [a, b] = x.split(':').map(Number); const y = a + b / 60; return y < 12 ? y + 24 : y; };
+        const dunkelAb = n.a ? st(n.a) - 1 : 21, dunkelBis = n.e ? st(n.e) + 1 : 28;
+        // frueheste Fensterbeginne/spaeteste Fensterenden der Nacht = Einbruch bzw. Ende der Beobachtbarkeit
+        // (auch im Sommer ohne astronomische Nacht; die Rechnung beginnt um 17 UTC, daher 18/19 Uhr)
+        const vs = n.g.map(g => st(g.v)).filter(x => x < 24), bs = n.g.map(g => st(g.b)).filter(x => x > 27);
+        const frueh = vs.length ? Math.min(...vs) : dunkelAb, spaet = bs.length ? Math.max(...bs) : dunkelBis;
+        const text = g => {
+          const v = st(g.v), b = st(g.b), wo = `${L.im} ${richt('', g.az)}`, nm = esc(g[lang]);
+          const abends = v <= Math.max(dunkelAb, frueh) + 0.25 || g.v === '18:00' || g.v === '19:00';
+          const morgens = b >= Math.min(dunkelBis, spaet) - 0.25;
+          if (abends && morgens) return `${nm} ${L.zeit.ganz}`;
+          if (abends) return `${nm} ${L.zeit.abend} ${wo} (${L.bis} ${g.b})`;
+          // Richtung gilt fuer die Fenstermitte, nicht fuer den Beginn: „ab 21:58, später im SO“
+          if (morgens && v < 26) return `${nm} ${L.ab} ${g.v}, ${L.spaeter} ${wo}`;
+          if (morgens) return `${nm} ${L.zeit.morgen} ${wo} (${L.ab} ${g.v})`;
+          return `${nm} ${g.v}–${g.b} ${wo}`;
+        };
+        s.push(`${L.planeten}: ` + (n.g.length ? n.g.map(text).join(', ') : L.keinePl));
+      } else {
+        const pl = lang === 'en' ? n.pe : n.p;
+        if (pl && pl.length) s.push(`${L.planeten}: ${pl.map(esc).join(', ')}`);
+      }
       h.querySelector('.text').innerHTML = s.join('. ') + '.';
       leiste(h.querySelector('.leiste'), n);
       h.hidden = false;
@@ -201,7 +233,7 @@ const YIS = (() => {
     } else if (h && cfg.sat) {                // ohne Nachtdaten: nur die Satelliten, solange die Datei gilt
       if (await satelliten(cfg, h, fZeit)) {
         kopfZeile();
-        for (const x of h.querySelectorAll('.text, .leiste, .achse')) x.style.display = 'none';
+        for (const x of h.querySelectorAll('.text, .leiste, .achse, .hilfe')) x.style.display = 'none';
         h.hidden = false;
       }
     }
@@ -249,7 +281,7 @@ const YIS = (() => {
       (u.mag ?? 9) <= 1.5).slice(0, 4);
     if (!hell.length) return false;
     const box = document.createElement('div');
-    box.innerHTML = `<p style="margin:.8rem 0 .2rem"><b>${L.sat}</b>` +
+    box.innerHTML = `<p style="margin:.8rem 0 .2rem"><b>${L.sat}</b> <small class="leise">${L.satZeit}</small>` +
       (d.erzeugt ? ` <span class="chip sat">${L.stand} ${fZeit.format(new Date(d.erzeugt))}</span>` : '') + '</p>' +
       hell.map(u => `<div class="sat-row"><span class="dat">${fZeit.format(new Date(u.max))}</span>` +
         `<span>${esc(u.name)}${u.art === 'kette' ? (lang === 'de' ? ' (Kette)' : ' (train)') : ''} · ` +
@@ -261,4 +293,42 @@ const YIS = (() => {
   }
 
   return {filter, kalender, karten, startseite};
+})();
+
+// Kartenvorschau: Land (Natural Earth 1:110 Mio., land110.json) erst beim Aufklappen einzeichnen,
+// gleiche Plattkarte und gleicher Ausschnitt wie die Pfade (data-box = lon0 lon1 lat0 lat1)
+(() => {
+  const svgs = [...document.querySelectorAll('svg[data-land]')];
+  if (!svgs.length) return;
+  let land = null;
+  const zeichne = async svg => {
+    if (svg.dataset.fertig) return;
+    svg.dataset.fertig = '1';
+    try {
+      land = land || fetch(svg.dataset.land).then(r => r.json());
+      const d = await land;
+      const [x0, x1, y0, y1] = svg.dataset.box.split(' ').map(Number);
+      const W = svg.viewBox.baseVal.width, H = svg.viewBox.baseVal.height;
+      let pfad = '';
+      for (const r of d.ringe) {
+        for (const off of [-360, 0, 360]) {        // Ausschnitte ueber die Datumsgrenze
+          let lo = 1e9, hi = -1e9;
+          for (let i = 0; i < r.length; i += 2) { lo = Math.min(lo, r[i] + off); hi = Math.max(hi, r[i] + off); }
+          if (hi < x0 || lo > x1) continue;
+          for (let i = 0; i < r.length; i += 2)
+            pfad += (i ? 'L' : 'M') + ((r[i] + off - x0) / (x1 - x0) * W).toFixed(1) + ',' +
+                    ((y1 - r[i + 1]) / (y1 - y0) * H).toFixed(1);
+          pfad += 'Z';
+        }
+      }
+      const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      p.setAttribute('d', pfad);
+      svg.querySelector('.land').appendChild(p);
+    } catch (e) { svg.dataset.fertig = ''; }
+  };
+  for (const svg of svgs) {
+    const det = svg.closest('details');
+    if (!det || det.open) zeichne(svg);
+    else det.addEventListener('toggle', () => { if (det.open) zeichne(svg); });
+  }
 })();

@@ -5,218 +5,212 @@ CALSCALE:GREGORIAN
 X-WR-CALNAME:Himmel über Kiel 2040
 BEGIN:VEVENT
 UID:pla-mars-opp-kiel-2040@year-in-the-sky.github.io
-DTSTAMP:20261206T153710Z
-DTSTART:20400103T000000Z
-DTEND:20400103T003000Z
-SUMMARY:Mars in Opposition (−1\,6 mag)
-DESCRIPTION:Mars steht der Sonne gegenüber\, ist die ganze Nacht zu sehen und am hellsten.
+DTSTAMP:20261206T183549Z
+DTSTART:20400102T230000Z
+DTEND:20400103T000000Z
+SUMMARY:Mars in Opposition (−1\,6 mag)
+DESCRIPTION:Mars steht der Sonne gegenüber\, ist die ganze Nacht zu sehen und am hellsten.\nRichtung S\, 62° hoch\nOrt: Kiel
+LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2040/#e-pla-mars-opp
 END:VEVENT
 BEGIN:VEVENT
 UID:met-qua-kiel-2040@year-in-the-sky.github.io
-DTSTAMP:20261206T153710Z
-DTSTART:20400104T112303Z
-DTEND:20400104T115303Z
+DTSTAMP:20261206T183549Z
+DTSTART:20400105T053000Z
+DTEND:20400105T070000Z
 SUMMARY:Quadrantiden: Maximum
-DESCRIPTION:Zenitstundenrate 80\; bei 68° Radiantenhöhe unter dunklem Himmel höchstens etwa 74 je Stunde. Mond 76 % beleuchtet.
+DESCRIPTION:Beste Zeit: Nacht 4./5. Jan.\, etwa 7 Uhr\, Radiant 74° hoch. Zenitstundenrate 80\; unter dunklem Himmel dann höchstens etwa 77 je Stunde. Mond 76 % beleuchtet.\nRichtung O\, 74° hoch\nOrt: Kiel
+LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2040/#e-met-qua
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mond-jupiter-1-kiel-2040@year-in-the-sky.github.io
-DTSTAMP:20261206T153710Z
+DTSTAMP:20261206T183549Z
 DTSTART:20400106T071022Z
 DTEND:20400106T074022Z
 SUMMARY:Mond nahe Jupiter
-DESCRIPTION:Kleinster sichtbarer Abstand 2\,8°.
+DESCRIPTION:Kleinster sichtbarer Abstand 2\,8°.\nRichtung SW\, 29° hoch\nOrt: Kiel
+LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2040/#e-beg-mond-jupiter-1
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mond-saturn-1-kiel-2040@year-in-the-sky.github.io
-DTSTAMP:20261206T153710Z
+DTSTAMP:20261206T183549Z
 DTSTART:20400107T011344Z
 DTEND:20400107T014344Z
 SUMMARY:Mond nahe Saturn
-DESCRIPTION:Kleinster sichtbarer Abstand 1\,6°.
+DESCRIPTION:Kleinster sichtbarer Abstand 1\,6°.\nRichtung SO\, 17° hoch\nOrt: Kiel
+LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2040/#e-beg-mond-saturn-1
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mond-mars-1-kiel-2040@year-in-the-sky.github.io
-DTSTAMP:20261206T153710Z
+DTSTAMP:20261206T183549Z
 DTSTART:20400126T160532Z
 DTEND:20400126T163532Z
 SUMMARY:Mond nahe Mars
-DESCRIPTION:Kleinster sichtbarer Abstand 4\,1°.
+DESCRIPTION:Kleinster sichtbarer Abstand 4\,1°.\nRichtung O\, 25° hoch\nOrt: Kiel
+LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2040/#e-beg-mond-mars-1
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mond-jupiter-2-kiel-2040@year-in-the-sky.github.io
-DTSTAMP:20261206T153710Z
+DTSTAMP:20261206T183549Z
 DTSTART:20400202T064935Z
 DTEND:20400202T071935Z
 SUMMARY:Mond nahe Jupiter
-DESCRIPTION:Kleinster sichtbarer Abstand 4\,1°.
+DESCRIPTION:Kleinster sichtbarer Abstand 4\,1°.\nRichtung W\, 18° hoch\nOrt: Kiel
+LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2040/#e-beg-mond-jupiter-2
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mond-saturn-2-kiel-2040@year-in-the-sky.github.io
-DTSTAMP:20261206T153710Z
+DTSTAMP:20261206T183549Z
 DTSTART:20400203T064555Z
 DTEND:20400203T071555Z
 SUMMARY:Mond nahe Saturn
-DESCRIPTION:Kleinster sichtbarer Abstand 1\,2°.
+DESCRIPTION:Kleinster sichtbarer Abstand 1\,2°.\nRichtung SW\, 19° hoch\nOrt: Kiel
+LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2040/#e-beg-mond-saturn-2
 END:VEVENT
 BEGIN:VEVENT
-UID:pla-merkur-beste-1-kiel-2040@year-in-the-sky.github.io
-DTSTAMP:20261206T153710Z
-DTSTART:20400207T120000Z
-DTEND:20400207T123000Z
-SUMMARY:Merkur am besten zu sehen
-DESCRIPTION:Beste Nacht der Sichtbarkeitsperiode: 1 h 51 min über dem Horizont bei Dunkelheit.
-URL:https://year-in-the-sky.github.io/2040/#e-pla-merkur-beste-1
-END:VEVENT
-BEGIN:VEVENT
 UID:beg-mond-mars-2-kiel-2040@year-in-the-sky.github.io
-DTSTAMP:20261206T153710Z
+DTSTAMP:20261206T183549Z
 DTSTART:20400222T165701Z
 DTEND:20400222T172701Z
 SUMMARY:Mond nahe Mars
-DESCRIPTION:Kleinster sichtbarer Abstand 1\,6°.
+DESCRIPTION:Kleinster sichtbarer Abstand 1\,6°.\nRichtung SO\, 49° hoch\nOrt: Kiel
+LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2040/#e-beg-mond-mars-2
 END:VEVENT
 BEGIN:VEVENT
+UID:beg-saturn-porrima-gamma-vir-1-kiel-2040@year-in-the-sky.github.io
+DTSTAMP:20261206T183549Z
+DTSTART:20400301T005353Z
+DTEND:20400301T012353Z
+SUMMARY:Saturn nahe Porrima γ Vir
+DESCRIPTION:Kleinster sichtbarer Abstand 0\,2°.\nRichtung S\, 34° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2040/#e-beg-saturn-porrima-gamma-vir-1
+END:VEVENT
+BEGIN:VEVENT
 UID:pla-jupiter-opp-kiel-2040@year-in-the-sky.github.io
-DTSTAMP:20261206T153710Z
-DTSTART:20400317T000000Z
-DTEND:20400317T003000Z
-SUMMARY:Jupiter in Opposition (−2\,5 mag)
-DESCRIPTION:Jupiter steht der Sonne gegenüber\, ist die ganze Nacht zu sehen und am hellsten.
+DTSTAMP:20261206T183549Z
+DTSTART:20400316T230000Z
+DTEND:20400317T000000Z
+SUMMARY:Jupiter in Opposition (−2\,5 mag)
+DESCRIPTION:Jupiter steht der Sonne gegenüber\, ist die ganze Nacht zu sehen und am hellsten.\nRichtung S\, 38° hoch\nOrt: Kiel
+LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2040/#e-pla-jupiter-opp
 END:VEVENT
 BEGIN:VEVENT
+UID:beg-mars-mebsuta-epsilon-gem-1-kiel-2040@year-in-the-sky.github.io
+DTSTAMP:20261206T183549Z
+DTSTART:20400318T223730Z
+DTEND:20400318T230730Z
+SUMMARY:Mars nahe Mebsuta ε Gem
+DESCRIPTION:Kleinster sichtbarer Abstand 0\,6°.\nRichtung W\, 35° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2040/#e-beg-mars-mebsuta-epsilon-gem-1
+END:VEVENT
+BEGIN:VEVENT
 UID:pla-saturn-opp-kiel-2040@year-in-the-sky.github.io
-DTSTAMP:20261206T153710Z
-DTSTART:20400329T000000Z
-DTEND:20400329T003000Z
-SUMMARY:Saturn in Opposition (0\,4 mag)
-DESCRIPTION:Saturn steht der Sonne gegenüber\, ist die ganze Nacht zu sehen und am hellsten.
+DTSTAMP:20261206T183549Z
+DTSTART:20400328T230000Z
+DTEND:20400329T000000Z
+SUMMARY:Saturn in Opposition (0\,4 mag)
+DESCRIPTION:Saturn steht der Sonne gegenüber\, ist die ganze Nacht zu sehen und am hellsten.\nRichtung S\, 35° hoch\nOrt: Kiel
+LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2040/#e-pla-saturn-opp
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mond-jupiter-4-kiel-2040@year-in-the-sky.github.io
-DTSTAMP:20261206T153710Z
+DTSTAMP:20261206T183549Z
 DTSTART:20400423T195305Z
 DTEND:20400423T202305Z
 SUMMARY:Mond nahe Jupiter
-DESCRIPTION:Kleinster sichtbarer Abstand 2\,9°.
+DESCRIPTION:Kleinster sichtbarer Abstand 2\,9°.\nRichtung S\, 41° hoch\nOrt: Kiel
+LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2040/#e-beg-mond-jupiter-4
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mond-saturn-5-kiel-2040@year-in-the-sky.github.io
-DTSTAMP:20261206T153710Z
+DTSTAMP:20261206T183549Z
 DTSTART:20400424T204027Z
 DTEND:20400424T211027Z
 SUMMARY:Mond nahe Saturn
-DESCRIPTION:Kleinster sichtbarer Abstand 1\,1°.
+DESCRIPTION:Kleinster sichtbarer Abstand 1\,1°.\nRichtung S\, 35° hoch\nOrt: Kiel
+LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2040/#e-beg-mond-saturn-5
 END:VEVENT
 BEGIN:VEVENT
-UID:beg-mars-uranus-1-kiel-2040@year-in-the-sky.github.io
-DTSTAMP:20261206T153710Z
-DTSTART:20400501T191434Z
-DTEND:20400501T194434Z
-SUMMARY:Mars nahe Uranus
-DESCRIPTION:Kleinster sichtbarer Abstand 1\,3°.
-URL:https://year-in-the-sky.github.io/2040/#e-beg-mars-uranus-1
-END:VEVENT
-BEGIN:VEVENT
-UID:pla-merkur-beste-2-kiel-2040@year-in-the-sky.github.io
-DTSTAMP:20261206T153710Z
-DTSTART:20400525T120000Z
-DTEND:20400525T123000Z
-SUMMARY:Merkur am besten zu sehen (Abendhimmel)
-DESCRIPTION:Beste Nacht der Sichtbarkeitsperiode: 2 h 13 min über dem Horizont bei Dunkelheit.
-URL:https://year-in-the-sky.github.io/2040/#e-pla-merkur-beste-2
-END:VEVENT
-BEGIN:VEVENT
-UID:pla-merkur-beste-3-kiel-2040@year-in-the-sky.github.io
-DTSTAMP:20261206T153710Z
-DTSTART:20400723T120000Z
-DTEND:20400723T123000Z
-SUMMARY:Merkur am besten zu sehen
-DESCRIPTION:Beste Nacht der Sichtbarkeitsperiode: 1 h 36 min über dem Horizont bei Dunkelheit.
-URL:https://year-in-the-sky.github.io/2040/#e-pla-merkur-beste-3
-END:VEVENT
-BEGIN:VEVENT
 UID:mond-vollmond-07-24-kiel-2040@year-in-the-sky.github.io
-DTSTAMP:20261206T153710Z
-DTSTART:20400724T014500Z
-DTEND:20400724T021500Z
+DTSTAMP:20261206T183549Z
+DTSTART:20400724T020600Z
+DTEND:20400724T023600Z
 SUMMARY:Vollmond (größter des Jahres)
-DESCRIPTION:
+DESCRIPTION:\nOrt: Kiel
+LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2040/#e-mond-vollmond-07-24
 END:VEVENT
 BEGIN:VEVENT
 UID:klp-4-hell-kiel-2040@year-in-the-sky.github.io
-DTSTAMP:20261206T153710Z
+DTSTAMP:20261206T183549Z
 DTSTART:20400728T234000Z
 DTEND:20400729T001000Z
-SUMMARY:Kleinplanet 4 Vesta am hellsten (5\,6 mag)
-DESCRIPTION:Hellste Nacht des Jahres.
+SUMMARY:Kleinplanet 4 Vesta am hellsten (5\,6 mag)
+DESCRIPTION:Hellste Nacht des Jahres.\nRichtung S\, 12° hoch\nOrt: Kiel
+LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2040/#e-klp-4-hell
 END:VEVENT
 BEGIN:VEVENT
 UID:met-per-kiel-2040@year-in-the-sky.github.io
-DTSTAMP:20261206T153710Z
-DTSTART:20400812T155344Z
-DTEND:20400812T162344Z
+DTSTAMP:20261206T183549Z
+DTSTART:20400813T014000Z
+DTEND:20400813T031000Z
 SUMMARY:Perseiden: Maximum
-DESCRIPTION:Zenitstundenrate 110\; bei 57° Radiantenhöhe unter dunklem Himmel höchstens etwa 93 je Stunde. Mond 21 % beleuchtet.
+DESCRIPTION:Beste Zeit: Nacht 12./13. Aug.\, etwa 4 Uhr\, Radiant 66° hoch. Zenitstundenrate 110\; unter dunklem Himmel dann höchstens etwa 101 je Stunde. Mond 21 % beleuchtet.\nRichtung NO\, 66° hoch\nOrt: Kiel
+LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2040/#e-met-per
 END:VEVENT
 BEGIN:VEVENT
 UID:bed-mond-merkur-1-kiel-2040@year-in-the-sky.github.io
-DTSTAMP:20261206T153710Z
-DTSTART:20401103T055627Z
-DTEND:20401103T062627Z
+DTSTAMP:20261206T183549Z
+DTSTART:20401103T054627Z
+DTEND:20401103T060127Z
 SUMMARY:Mond bedeckt Merkur
-DESCRIPTION:Der Planet verschwindet am hellen Rand hinter dem Mond. Nur der Eintritt ist zu sehen.
+DESCRIPTION:Der Planet Merkur verschwindet um 06:56 am hellen Rand hinter dem Mond\; der Austritt ist nicht zu sehen.\nRichtung SO\, 11° hoch\nOrt: Kiel
+LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2040/#e-bed-mond-merkur-1
 END:VEVENT
 BEGIN:VEVENT
-UID:pla-merkur-beste-4-kiel-2040@year-in-the-sky.github.io
-DTSTAMP:20261206T153710Z
-DTSTART:20401105T120000Z
-DTEND:20401105T123000Z
-SUMMARY:Merkur am besten zu sehen (Morgenhimmel)
-DESCRIPTION:Beste Nacht der Sichtbarkeitsperiode: 2 h 01 min über dem Horizont bei Dunkelheit.
-URL:https://year-in-the-sky.github.io/2040/#e-pla-merkur-beste-4
-END:VEVENT
-BEGIN:VEVENT
 UID:mofi-20401118-kiel-2040@year-in-the-sky.github.io
-DTSTAMP:20261206T153710Z
-DTSTART:20401118T160458Z
-DTEND:20401118T220211Z
+DTSTAMP:20261206T183549Z
+DTSTART:20401118T171246Z
+DTEND:20401118T205246Z
 SUMMARY:Totale Mondfinsternis
-DESCRIPTION:Größe 1\,41\; mit bloßem Auge zu sehen.
+DESCRIPTION:Größe 1\,41 (Anteil des Monddurchmessers im Kernschatten)\; mit bloßem Auge zu sehen. Totalität 19:18–20:48.\nRichtung O\, 32° hoch\nOrt: Kiel
+LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2040/#e-mofi-20401118
 END:VEVENT
 BEGIN:VEVENT
 UID:klp-37-tyc-1230-771-1-kiel-2040@year-in-the-sky.github.io
-DTSTAMP:20261206T153710Z
+DTSTAMP:20261206T183549Z
 DTSTART:20401214T015424Z
 DTEND:20401214T022424Z
-SUMMARY:37 Fides bedeckt TYC 1230-771-1 (11\,4 mag)
-DESCRIPTION:Kiel liegt im vorhergesagten Schattenpfad\, bis 26\,8 s. Kandidat: der Pfad ist auf ±100 km unsicher.
+SUMMARY:37 Fides bedeckt TYC 1230-771-1 (11\,4 mag)
+DESCRIPTION:Kiel liegt im vorhergesagten Schattenpfad\, bis 26\,8 s. Kandidat: der Pfad ist auf ±100 km unsicher.\nOrt: Kiel
+LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2040/#e-klp-37-tyc-1230-771-1
 END:VEVENT
 BEGIN:VEVENT
 UID:met-gem-kiel-2040@year-in-the-sky.github.io
-DTSTAMP:20261206T153710Z
-DTSTART:20401214T033306Z
-DTEND:20401214T040306Z
+DTSTAMP:20261206T183549Z
+DTSTART:20401214T004000Z
+DTEND:20401214T021000Z
 SUMMARY:Geminiden: Maximum
-DESCRIPTION:Zenitstundenrate 150\; bei 69° Radiantenhöhe unter dunklem Himmel höchstens etwa 140 je Stunde. Mond 80 % beleuchtet.
+DESCRIPTION:Beste Zeit: Nacht 13./14. Dez.\, etwa 2 Uhr\, Radiant 69° hoch. Zenitstundenrate 150\; unter dunklem Himmel dann höchstens etwa 140 je Stunde. Mond 80 % beleuchtet.\nRichtung S\, 69° hoch\nOrt: Kiel
+LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2040/#e-met-gem
 END:VEVENT
 END:VCALENDAR

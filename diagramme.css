@@ -50,3 +50,18 @@
 @media (max-width:600px){.hb-tab .hb-lang{display:none}}
 /* Dunkelmodus: Kalendersymbol im Datumsfeld hell */
 @media (prefers-color-scheme:dark){.hb-datum{color-scheme:dark}}
+/* Mondkurve: Super-/Minimond und Apsiden-Zahlen, mit hellem Rand gegen die Kurve; gruen = Auswahl */
+.hb-super{color:#c02020;fill:#c02020}.hb-minim{color:#1d5fb8;fill:#1d5fb8}
+.hb-ring-super{stroke:#ff2d2d}.hb-ring-mini{stroke:#2d8cff}
+.hb-apsis{fill:var(--leise,#5c6475)}
+.hb-halo{paint-order:stroke;stroke:var(--flaeche,#fff);stroke-width:3px;stroke-linejoin:round}
+.hb-chip.hb-fokus{outline:2px solid var(--text,#1d2330);outline-offset:1px;font-weight:600}
+.hb-tip-zu{display:none;float:right;margin:0 0 .2rem .5rem;font:inherit;font-size:1.1rem;line-height:1;padding:.1rem .45rem;border:1px solid var(--rand,#ccd3e2);border-radius:4px;background:var(--flaeche,#fff);color:var(--text,#1d2330)}
+@media (max-width:700px){.hb-tip-zu{display:inline-block}}
+@media (prefers-color-scheme:dark){.hb-super{color:#ff8080;fill:#ff8080}.hb-minim{color:#80b8ff;fill:#80b8ff}.hb-ring-super{stroke:#ff6060}.hb-ring-mini{stroke:#60a8ff}}
+/* Infokasten Mond: lange Zeilen (Perigaeum mit km) am Handy umbrechen */
+.hb-mondinfo{overflow-wrap:anywhere}
+/* Hinweis auf seitliches Wischen bei breiten Diagrammen am Handy */
+.hb-breit::before{display:none;position:sticky;left:0;font-size:.78rem;color:var(--leise,#555);padding:.1rem 0 .2rem}
+@media (max-width:899px){.hb-breit::before{display:block;content:"\2190  seitlich wischen: ganzes Diagramm  \2192"}
+html[lang=en] .hb-breit::before{content:"\2190  swipe sideways for the whole chart  \2192"}}

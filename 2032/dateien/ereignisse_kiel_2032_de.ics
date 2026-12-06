@@ -5,173 +5,222 @@ CALSCALE:GREGORIAN
 X-WR-CALNAME:Himmel über Kiel 2032
 BEGIN:VEVENT
 UID:met-qua-kiel-2032@year-in-the-sky.github.io
-DTSTAMP:20261206T153656Z
-DTSTART:20320104T100830Z
-DTEND:20320104T103830Z
+DTSTAMP:20261206T183532Z
+DTSTART:20320104T053000Z
+DTEND:20320104T070000Z
 SUMMARY:Quadrantiden: Maximum
-DESCRIPTION:Zenitstundenrate 80\; bei 67° Radiantenhöhe unter dunklem Himmel höchstens etwa 74 je Stunde. Mond 60 % beleuchtet.
+DESCRIPTION:Beste Zeit: Nacht 3./4. Jan.\, etwa 7 Uhr\, Radiant 73° hoch. Zenitstundenrate 80\; unter dunklem Himmel dann höchstens etwa 76 je Stunde. Mond 70 % beleuchtet.\nRichtung O\, 73° hoch\nOrt: Kiel
+LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2032/#e-met-qua
 END:VEVENT
 BEGIN:VEVENT
 UID:bed-mond-venus-1-kiel-2032@year-in-the-sky.github.io
-DTSTAMP:20261206T153656Z
-DTSTART:20320110T064724Z
-DTEND:20320110T071724Z
+DTSTAMP:20261206T183532Z
+DTSTART:20320110T063724Z
+DTEND:20320110T065224Z
 SUMMARY:Mond bedeckt Venus
-DESCRIPTION:Der Planet verschwindet am hellen Rand hinter dem Mond. Nur der Eintritt ist zu sehen.
+DESCRIPTION:Der Planet Venus verschwindet um 07:47 am hellen Rand hinter dem Mond\; der Austritt ist nicht zu sehen.\nRichtung SO\, 10° hoch\nOrt: Kiel
+LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2032/#e-bed-mond-venus-1
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mond-saturn-2-kiel-2032@year-in-the-sky.github.io
-DTSTAMP:20261206T153656Z
+DTSTAMP:20261206T183532Z
 DTSTART:20320219T165818Z
 DTEND:20320219T172818Z
 SUMMARY:Mond nahe Saturn
-DESCRIPTION:Kleinster sichtbarer Abstand 3\,2°.
+DESCRIPTION:Kleinster sichtbarer Abstand 3\,2°.\nRichtung SO\, 51° hoch\nOrt: Kiel
+LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2032/#e-beg-mond-saturn-2
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mond-spica-alpha-vir-1-kiel-2032@year-in-the-sky.github.io
-DTSTAMP:20261206T153656Z
+DTSTAMP:20261206T183532Z
 DTSTART:20320301T035435Z
 DTEND:20320301T042435Z
 SUMMARY:Mond nahe Spica α Vir
-DESCRIPTION:Kleinster sichtbarer Abstand 0\,3°.
+DESCRIPTION:Kleinster sichtbarer Abstand 0\,3°.\nRichtung SW\, 20° hoch\nOrt: Kiel
+LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2032/#e-beg-mond-spica-alpha-vir-1
 END:VEVENT
 BEGIN:VEVENT
-UID:pla-merkur-beste-1-kiel-2032@year-in-the-sky.github.io
-DTSTAMP:20261206T153656Z
-DTSTART:20320301T120000Z
-DTEND:20320301T123000Z
-SUMMARY:Merkur am besten zu sehen
-DESCRIPTION:Beste Nacht der Sichtbarkeitsperiode: 1 h 53 min über dem Horizont bei Dunkelheit.
-URL:https://year-in-the-sky.github.io/2032/#e-pla-merkur-beste-1
-END:VEVENT
-BEGIN:VEVENT
 UID:bed-mond-acrab-beta-1-sco-1-kiel-2032@year-in-the-sky.github.io
-DTSTAMP:20261206T153656Z
-DTSTART:20320304T044051Z
-DTEND:20320304T051051Z
-SUMMARY:Mond bedeckt Acrab β1 Sco (2\,6 mag)
-DESCRIPTION:Der Stern verschwindet am hellen Rand hinter dem Mond. Nur der Eintritt ist zu sehen.
+DTSTAMP:20261206T183532Z
+DTSTART:20320304T043051Z
+DTEND:20320304T044551Z
+SUMMARY:Mond bedeckt Acrab β1 Sco (2\,6 mag)
+DESCRIPTION:Der Stern Acrab β1 Sco verschwindet um 05:40 am hellen Rand hinter dem Mond\; der Austritt ist nicht zu sehen.\nRichtung S\, 16° hoch\nOrt: Kiel
+LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2032/#e-bed-mond-acrab-beta-1-sco-1
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mond-saturn-3-kiel-2032@year-in-the-sky.github.io
-DTSTAMP:20261206T153656Z
+DTSTAMP:20261206T183532Z
 DTSTART:20320317T220743Z
 DTEND:20320317T223743Z
 SUMMARY:Mond nahe Saturn
-DESCRIPTION:Kleinster sichtbarer Abstand 2\,5°.
+DESCRIPTION:Kleinster sichtbarer Abstand 2\,5°.\nRichtung W\, 20° hoch\nOrt: Kiel
+LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2032/#e-beg-mond-saturn-3
 END:VEVENT
 BEGIN:VEVENT
 UID:klp-4-hell-kiel-2032@year-in-the-sky.github.io
-DTSTAMP:20261206T153656Z
+DTSTAMP:20261206T183532Z
 DTSTART:20320320T234000Z
 DTEND:20320321T001000Z
-SUMMARY:Kleinplanet 4 Vesta am hellsten (6\,0 mag)
-DESCRIPTION:Hellste Nacht des Jahres.
+SUMMARY:Kleinplanet 4 Vesta am hellsten (6\,0 mag)
+DESCRIPTION:Hellste Nacht des Jahres.\nRichtung S\, 47° hoch\nOrt: Kiel
+LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2032/#e-klp-4-hell
 END:VEVENT
 BEGIN:VEVENT
 UID:klp-596-tyc-5621-136-1-kiel-2032@year-in-the-sky.github.io
-DTSTAMP:20261206T153656Z
+DTSTAMP:20261206T183532Z
 DTSTART:20320414T225446Z
 DTEND:20320414T232446Z
-SUMMARY:596 Scheila bedeckt TYC 5621-136-1 (10\,7 mag)
-DESCRIPTION:Kiel liegt im vorhergesagten Schattenpfad\, bis 34\,2 s. Kandidat: der Pfad ist auf ±100 km unsicher.
+SUMMARY:596 Scheila bedeckt TYC 5621-136-1 (10\,7 mag)
+DESCRIPTION:Kiel liegt im vorhergesagten Schattenpfad\, bis 34\,2 s. Kandidat: der Pfad ist auf ±100 km unsicher.\nOrt: Kiel
+LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2032/#e-klp-596-tyc-5621-136-1
 END:VEVENT
 BEGIN:VEVENT
 UID:pla-jupiter-opp-kiel-2032@year-in-the-sky.github.io
-DTSTAMP:20261206T153656Z
-DTSTART:20320719T000000Z
-DTEND:20320719T003000Z
-SUMMARY:Jupiter in Opposition (−2\,8 mag)
-DESCRIPTION:Jupiter steht der Sonne gegenüber\, ist die ganze Nacht zu sehen und am hellsten.
+DTSTAMP:20261206T183532Z
+DTSTART:20320718T230000Z
+DTEND:20320719T000000Z
+SUMMARY:Jupiter in Opposition (−2\,8 mag)
+DESCRIPTION:Jupiter steht der Sonne gegenüber\, ist die ganze Nacht zu sehen und am hellsten.\nRichtung S\, 14° hoch\nOrt: Kiel
+LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2032/#e-pla-jupiter-opp
 END:VEVENT
 BEGIN:VEVENT
+UID:met-sda-kiel-2032@year-in-the-sky.github.io
+DTSTAMP:20261206T183532Z
+DTSTART:20320731T005000Z
+DTEND:20320731T022000Z
+SUMMARY:Südliche Delta-Aquariiden: Maximum
+DESCRIPTION:Beste Zeit: Nacht 30./31. Juli\, etwa 3 Uhr\, Radiant 20° hoch. Zenitstundenrate 25\; unter dunklem Himmel dann höchstens etwa 8 je Stunde. Mond 35 % beleuchtet.\nRichtung S\, 20° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2032/#e-met-sda
+END:VEVENT
+BEGIN:VEVENT
 UID:met-per-kiel-2032@year-in-the-sky.github.io
-DTSTAMP:20261206T153656Z
-DTSTART:20320812T144148Z
-DTEND:20320812T151148Z
+DTSTAMP:20261206T183532Z
+DTSTART:20320813T014000Z
+DTEND:20320813T031000Z
 SUMMARY:Perseiden: Maximum
-DESCRIPTION:Zenitstundenrate 110\; bei 57° Radiantenhöhe unter dunklem Himmel höchstens etwa 93 je Stunde. Mond 36 % beleuchtet.
+DESCRIPTION:Beste Zeit: Nacht 12./13. Aug.\, etwa 4 Uhr\, Radiant 66° hoch. Zenitstundenrate 110\; unter dunklem Himmel dann höchstens etwa 101 je Stunde. Mond 36 % beleuchtet.\nRichtung NO\, 66° hoch\nOrt: Kiel
+LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2032/#e-met-per
 END:VEVENT
 BEGIN:VEVENT
 UID:mond-vollmond-08-21-kiel-2032@year-in-the-sky.github.io
-DTSTAMP:20261206T153656Z
-DTSTART:20320821T020600Z
-DTEND:20320821T023600Z
+DTSTAMP:20261206T183532Z
+DTSTART:20320821T014700Z
+DTEND:20320821T021700Z
 SUMMARY:Vollmond (größter des Jahres)
-DESCRIPTION:
+DESCRIPTION:\nOrt: Kiel
+LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2032/#e-mond-vollmond-08-21
 END:VEVENT
 BEGIN:VEVENT
-UID:beg-merkur-mars-1-kiel-2032@year-in-the-sky.github.io
-DTSTAMP:20261206T153656Z
-DTSTART:20320823T035316Z
-DTEND:20320823T042316Z
-SUMMARY:Merkur nahe Mars
-DESCRIPTION:Kleinster sichtbarer Abstand 0\,0°.
-URL:https://year-in-the-sky.github.io/2032/#e-beg-merkur-mars-1
+UID:beg-saturn-tejat-mu-gem-1-kiel-2032@year-in-the-sky.github.io
+DTSTAMP:20261206T183532Z
+DTSTART:20320909T012128Z
+DTEND:20320909T015128Z
+SUMMARY:Saturn nahe Tejat μ Gem
+DESCRIPTION:Kleinster sichtbarer Abstand 0\,2°.\nRichtung O\, 25° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2032/#e-beg-saturn-tejat-mu-gem-1
 END:VEVENT
 BEGIN:VEVENT
 UID:mofi-20321018-kiel-2032@year-in-the-sky.github.io
-DTSTAMP:20261206T153656Z
-DTSTART:20321018T162309Z
-DTEND:20321018T214157Z
+DTSTAMP:20261206T183532Z
+DTSTART:20321018T172358Z
+DTEND:20321018T203958Z
 SUMMARY:Totale Mondfinsternis
-DESCRIPTION:Größe 1\,11\; mit bloßem Auge zu sehen.
+DESCRIPTION:Größe 1\,11 (Anteil des Monddurchmessers im Kernschatten)\; mit bloßem Auge zu sehen. Totalität 20:37–21:27.\nRichtung O\, 24° hoch\nOrt: Kiel
+LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2032/#e-mofi-20321018
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mond-aldebaran-alpha-tau-1-kiel-2032@year-in-the-sky.github.io
-DTSTAMP:20261206T153656Z
+DTSTAMP:20261206T183532Z
 DTSTART:20321021T214133Z
 DTEND:20321021T221133Z
 SUMMARY:Mond nahe Aldebaran α Tau
-DESCRIPTION:Kleinster sichtbarer Abstand 1\,4°.
+DESCRIPTION:Kleinster sichtbarer Abstand 1\,4°.\nRichtung O\, 30° hoch\nOrt: Kiel
+LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2032/#e-beg-mond-aldebaran-alpha-tau-1
 END:VEVENT
 BEGIN:VEVENT
-UID:pla-merkur-beste-2-kiel-2032@year-in-the-sky.github.io
-DTSTAMP:20261206T153656Z
-DTSTART:20321128T120000Z
-DTEND:20321128T123000Z
-SUMMARY:Merkur am besten zu sehen
-DESCRIPTION:Beste Nacht der Sichtbarkeitsperiode: 2 h 08 min über dem Horizont bei Dunkelheit.
-URL:https://year-in-the-sky.github.io/2032/#e-pla-merkur-beste-2
+UID:beg-mond-alhena-gamma-gem-3-kiel-2032@year-in-the-sky.github.io
+DTSTAMP:20261206T183532Z
+DTSTART:20321024T045351Z
+DTEND:20321024T052351Z
+SUMMARY:Mond nahe Alhena γ Gem
+DESCRIPTION:Kleinster sichtbarer Abstand 1\,2°.\nRichtung SW\, 51° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2032/#e-beg-mond-alhena-gamma-gem-3
+END:VEVENT
+BEGIN:VEVENT
+UID:beg-saturn-tejat-mu-gem-2-kiel-2032@year-in-the-sky.github.io
+DTSTAMP:20261206T183532Z
+DTSTART:20321128T005551Z
+DTEND:20321128T012551Z
+SUMMARY:Saturn nahe Tejat μ Gem
+DESCRIPTION:Kleinster sichtbarer Abstand 0\,2°.\nRichtung S\, 58° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2032/#e-beg-saturn-tejat-mu-gem-2
 END:VEVENT
 BEGIN:VEVENT
 UID:met-gem-kiel-2032@year-in-the-sky.github.io
-DTSTAMP:20261206T153656Z
-DTSTART:20321214T021849Z
-DTEND:20321214T024849Z
+DTSTAMP:20261206T183532Z
+DTSTART:20321214T004000Z
+DTEND:20321214T021000Z
 SUMMARY:Geminiden: Maximum
-DESCRIPTION:Zenitstundenrate 150\; bei 69° Radiantenhöhe unter dunklem Himmel höchstens etwa 140 je Stunde. Mond 90 % beleuchtet.
+DESCRIPTION:Beste Zeit: Nacht 13./14. Dez.\, etwa 2 Uhr\, Radiant 69° hoch. Zenitstundenrate 150\; unter dunklem Himmel dann höchstens etwa 140 je Stunde. Mond 90 % beleuchtet.\nRichtung S\, 69° hoch\nOrt: Kiel
+LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2032/#e-met-gem
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mond-aldebaran-alpha-tau-3-kiel-2032@year-in-the-sky.github.io
-DTSTAMP:20261206T153656Z
+DTSTAMP:20261206T183532Z
 DTSTART:20321215T163140Z
 DTEND:20321215T170140Z
 SUMMARY:Mond nahe Aldebaran α Tau
-DESCRIPTION:Kleinster sichtbarer Abstand 1\,4°.
+DESCRIPTION:Kleinster sichtbarer Abstand 1\,4°.\nRichtung O\, 17° hoch\nOrt: Kiel
+LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2032/#e-beg-mond-aldebaran-alpha-tau-3
 END:VEVENT
 BEGIN:VEVENT
+UID:beg-mond-alhena-gamma-gem-5-kiel-2032@year-in-the-sky.github.io
+DTSTAMP:20261206T183532Z
+DTSTART:20321217T221641Z
+DTEND:20321217T224641Z
+SUMMARY:Mond nahe Alhena γ Gem
+DESCRIPTION:Kleinster sichtbarer Abstand 1\,4°.\nRichtung SO\, 47° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2032/#e-beg-mond-alhena-gamma-gem-5
+END:VEVENT
+BEGIN:VEVENT
 UID:pla-saturn-opp-kiel-2032@year-in-the-sky.github.io
-DTSTAMP:20261206T153656Z
-DTSTART:20321225T000000Z
-DTEND:20321225T003000Z
-SUMMARY:Saturn in Opposition (−0\,6 mag)
-DESCRIPTION:Saturn steht der Sonne gegenüber\, ist die ganze Nacht zu sehen und am hellsten.
+DTSTAMP:20261206T183532Z
+DTSTART:20321224T224500Z
+DTEND:20321224T234500Z
+SUMMARY:Saturn in Opposition (−0\,6 mag)
+DESCRIPTION:Saturn steht der Sonne gegenüber\, ist die ganze Nacht zu sehen und am hellsten.\nRichtung S\, 58° hoch\nOrt: Kiel
+LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2032/#e-pla-saturn-opp
+END:VEVENT
+BEGIN:VEVENT
+UID:beg-venus-deneb-delta-cap-1-kiel-2032@year-in-the-sky.github.io
+DTSTAMP:20261206T183532Z
+DTSTART:20321228T154644Z
+DTEND:20321228T161644Z
+SUMMARY:Venus nahe Deneb δ Cap
+DESCRIPTION:Kleinster sichtbarer Abstand 1\,1°.\nRichtung S\, 19° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2032/#e-beg-venus-deneb-delta-cap-1
 END:VEVENT
 END:VCALENDAR

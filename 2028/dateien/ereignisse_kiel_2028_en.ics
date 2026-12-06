@@ -5,200 +5,182 @@ CALSCALE:GREGORIAN
 X-WR-CALNAME:Sky over Kiel 2028
 BEGIN:VEVENT
 UID:met-qua-kiel-2028@year-in-the-sky.github.io
-DTSTAMP:20261206T153649Z
-DTSTART:20280104T093114Z
-DTEND:20280104T100114Z
+DTSTAMP:20261206T183524Z
+DTSTART:20280104T053000Z
+DTEND:20280104T070000Z
 SUMMARY:Quadrantids: maximum
-DESCRIPTION:Zenithal hourly rate 80\; with the radiant 67° high under a dark sky at most about 74 per hour. Moon 48 % illuminated.
+DESCRIPTION:Best time: night of 3/4 Jan\, around 7:00\, radiant 73° high. Zenithal hourly rate 80\; under a dark sky then at most about 76 per hour. Moon 39 % illuminated.\nDirection E\, 73° high\nLocation: Kiel
+LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2028/en/#e-met-qua
 END:VEVENT
 BEGIN:VEVENT
+UID:beg-venus-deneb-delta-cap-1-kiel-2028@year-in-the-sky.github.io
+DTSTAMP:20261206T183524Z
+DTSTART:20280108T160444Z
+DTEND:20280108T163444Z
+SUMMARY:Venus near Deneb δ Cap
+DESCRIPTION:Closest visible separation 1.0°.\nDirection SW\, 16° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2028/en/#e-beg-venus-deneb-delta-cap-1
+END:VEVENT
+BEGIN:VEVENT
 UID:mofi-20280112-kiel-2028@year-in-the-sky.github.io
-DTSTAMP:20261206T153649Z
-DTSTART:20280112T020541Z
-DTEND:20280112T062030Z
+DTSTAMP:20261206T183524Z
+DTSTART:20280112T034319Z
+DTEND:20280112T044119Z
 SUMMARY:Partial lunar eclipse
-DESCRIPTION:Magnitude 0.07\; visible to the naked eye.
+DESCRIPTION:Magnitude 0.07: only a thin edge of the Moon enters the umbra\, visible to the naked eye as a small dark notch.\nDirection W\, 28° high\nLocation: Kiel
+LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2028/en/#e-mofi-20280112
 END:VEVENT
 BEGIN:VEVENT
-UID:pla-merkur-beste-1-kiel-2028@year-in-the-sky.github.io
-DTSTAMP:20261206T153649Z
-DTSTART:20280119T120000Z
-DTEND:20280119T123000Z
-SUMMARY:Mercury best seen
-DESCRIPTION:Best night of the apparition: 1 h 49 min above the horizon in darkness.
-URL:https://year-in-the-sky.github.io/2028/en/#e-pla-merkur-beste-1
-END:VEVENT
-BEGIN:VEVENT
-UID:sofi-20280126-kiel-2028@year-in-the-sky.github.io
-DTSTAMP:20261206T153649Z
-DTSTART:20280126T153758Z
-DTEND:20280126T175030Z
-SUMMARY:Annular solar eclipse\, partial from Kiel
-DESCRIPTION:From Kiel the Moon covers up to 68 % of the Sun's diameter. Observe only with a certified solar filter.
-URL:https://year-in-the-sky.github.io/2028/en/#e-sofi-20280126
-END:VEVENT
-BEGIN:VEVENT
 UID:klp-4-hell-kiel-2028@year-in-the-sky.github.io
-DTSTAMP:20261206T153649Z
+DTSTAMP:20261206T183524Z
 DTSTART:20280130T234000Z
 DTEND:20280131T001000Z
-SUMMARY:Asteroid 4 Vesta at its brightest (6.3 mag)
-DESCRIPTION:Brightest night of the year.
+SUMMARY:Asteroid 4 Vesta at its brightest (6.3 mag)
+DESCRIPTION:Brightest night of the year.\nDirection S\, 58° high\nLocation: Kiel
+LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2028/en/#e-klp-4-hell
 END:VEVENT
 BEGIN:VEVENT
 UID:mond-vollmond-02-10-kiel-2028@year-in-the-sky.github.io
-DTSTAMP:20261206T153649Z
-DTSTART:20280210T144800Z
-DTEND:20280210T151800Z
+DTSTAMP:20261206T183524Z
+DTSTART:20280210T150400Z
+DTEND:20280210T153400Z
 SUMMARY:Full Moon (largest of the year)
-DESCRIPTION:
+DESCRIPTION:\nLocation: Kiel
+LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2028/en/#e-mond-vollmond-02-10
 END:VEVENT
 BEGIN:VEVENT
-UID:beg-venus-neptun-1-kiel-2028@year-in-the-sky.github.io
-DTSTAMP:20261206T153649Z
-DTSTART:20280211T164220Z
-DTEND:20280211T171220Z
-SUMMARY:Venus near Neptune
-DESCRIPTION:Closest visible separation 1.2°.
-URL:https://year-in-the-sky.github.io/2028/en/#e-beg-venus-neptun-1
-END:VEVENT
-BEGIN:VEVENT
 UID:klp-78-tyc-2390-723-1-kiel-2028@year-in-the-sky.github.io
-DTSTAMP:20261206T153649Z
+DTSTAMP:20261206T183524Z
 DTSTART:20280301T233535Z
 DTEND:20280302T000535Z
-SUMMARY:78 Diana occults TYC 2390-723-1 (11.2 mag)
-DESCRIPTION:Kiel lies in the predicted shadow path\, up to 7.2 s. Candidate: the path is uncertain by ±100 km.
+SUMMARY:78 Diana occults TYC 2390-723-1 (11.2 mag)
+DESCRIPTION:Kiel lies in the predicted shadow path\, up to 7.2 s. Candidate: the path is uncertain by ±100 km.\nLocation: Kiel
+LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2028/en/#e-klp-78-tyc-2390-723-1
 END:VEVENT
 BEGIN:VEVENT
 UID:pla-jupiter-opp-kiel-2028@year-in-the-sky.github.io
-DTSTAMP:20261206T153649Z
-DTSTART:20280313T000000Z
-DTEND:20280313T003000Z
-SUMMARY:Jupiter at opposition (−2.5 mag)
-DESCRIPTION:Jupiter is opposite the Sun\, visible all night and at its brightest.
+DTSTAMP:20261206T183524Z
+DTSTART:20280312T230000Z
+DTEND:20280313T000000Z
+SUMMARY:Jupiter at opposition (−2.5 mag)
+DESCRIPTION:Jupiter is opposite the Sun\, visible all night and at its brightest.\nDirection S\, 40° high\nLocation: Kiel
+LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2028/en/#e-pla-jupiter-opp
 END:VEVENT
 BEGIN:VEVENT
 UID:pla-venus-beste-1-kiel-2028@year-in-the-sky.github.io
-DTSTAMP:20261206T153649Z
-DTSTART:20280403T120000Z
-DTEND:20280403T123000Z
-SUMMARY:Venus best seen
-DESCRIPTION:Best night of the apparition: 4 h 55 min above the horizon in darkness.
+DTSTAMP:20261206T183524Z
+DTSTART:20280330T180607Z
+DTEND:20280330T190607Z
+SUMMARY:Venus best seen (evening)
+DESCRIPTION:In the evening Venus stays in the sky for 4 h 54 min after sunset. Good time: around 20:36\, with the Sun 7° below the horizon\; Venus is then 33° high.\nDirection W\, 33° high\nLocation: Kiel
+LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2028/en/#e-pla-venus-beste-1
 END:VEVENT
 BEGIN:VEVENT
-UID:pla-merkur-beste-2-kiel-2028@year-in-the-sky.github.io
-DTSTAMP:20261206T153649Z
-DTSTART:20280508T120000Z
-DTEND:20280508T123000Z
-SUMMARY:Mercury best seen (evening sky)
-DESCRIPTION:Best night of the apparition: 2 h 21 min above the horizon in darkness.
-URL:https://year-in-the-sky.github.io/2028/en/#e-pla-merkur-beste-2
-END:VEVENT
-BEGIN:VEVENT
 UID:kom-22p-kopff-hell-kiel-2028@year-in-the-sky.github.io
-DTSTAMP:20261206T153649Z
+DTSTAMP:20261206T183524Z
 DTSTART:20280701T000000Z
 DTEND:20280701T003000Z
-SUMMARY:Comet 22P/Kopff at its brightest (4.0 mag)
-DESCRIPTION:Predicted with current orbital elements\; comet brightness is uncertain.
+SUMMARY:Comet 22P/Kopff visible 3/10–10/21\, up to 4.0 mag
+DESCRIPTION:Predicted with current orbital elements. Brightness uncertain (± 2 mag)\; a comet is spread out and therefore looks fainter than the number suggests.\nDirection SE\, 19° high\nLocation: Kiel
+LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2028/en/#e-kom-22p-kopff-hell
 END:VEVENT
 BEGIN:VEVENT
-UID:mofi-20280706-kiel-2028@year-in-the-sky.github.io
-DTSTAMP:20261206T153649Z
-DTSTART:20280706T154224Z
-DTEND:20280706T205712Z
-SUMMARY:Partial lunar eclipse
-DESCRIPTION:Magnitude 0.40\; visible to the naked eye. At maximum the Moon is still below the horizon.
-URL:https://year-in-the-sky.github.io/2028/en/#e-mofi-20280706
-END:VEVENT
-BEGIN:VEVENT
 UID:met-per-kiel-2028@year-in-the-sky.github.io
-DTSTAMP:20261206T153649Z
-DTSTART:20280812T140550Z
-DTEND:20280812T143550Z
+DTSTAMP:20261206T183524Z
+DTSTART:20280813T014000Z
+DTEND:20280813T031000Z
 SUMMARY:Perseids: maximum
-DESCRIPTION:Zenithal hourly rate 110\; with the radiant 57° high under a dark sky at most about 93 per hour. Moon 56 % illuminated.
+DESCRIPTION:Best time: night of 12/13 Aug\, around 4:00\, radiant 66° high. Zenithal hourly rate 110\; under a dark sky then at most about 101 per hour. Moon 56 % illuminated.\nDirection NE\, 66° high\nLocation: Kiel
+LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2028/en/#e-met-per
 END:VEVENT
 BEGIN:VEVENT
-UID:beg-venus-regulus-alpha-leo-1-kiel-2028@year-in-the-sky.github.io
-DTSTAMP:20261206T153649Z
-DTSTART:20281002T050430Z
-DTEND:20281002T053430Z
-SUMMARY:Venus near Regulus α Leo
-DESCRIPTION:Closest visible separation 0.5°.
-URL:https://year-in-the-sky.github.io/2028/en/#e-beg-venus-regulus-alpha-leo-1
+UID:beg-mars-wasat-delta-gem-1-kiel-2028@year-in-the-sky.github.io
+DTSTAMP:20261206T183524Z
+DTSTART:20280818T031357Z
+DTEND:20280818T034357Z
+SUMMARY:Mars near Wasat δ Gem
+DESCRIPTION:Closest visible separation 0.9°.\nDirection E\, 21° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2028/en/#e-beg-mars-wasat-delta-gem-1
 END:VEVENT
 BEGIN:VEVENT
-UID:pla-merkur-beste-4-kiel-2028@year-in-the-sky.github.io
-DTSTAMP:20261206T153649Z
-DTSTART:20281017T120000Z
-DTEND:20281017T123000Z
-SUMMARY:Mercury best seen (morning sky)
-DESCRIPTION:Best night of the apparition: 1 h 54 min above the horizon in darkness.
-URL:https://year-in-the-sky.github.io/2028/en/#e-pla-merkur-beste-4
+UID:pla-venus-beste-2-kiel-2028@year-in-the-sky.github.io
+DTSTAMP:20261206T183524Z
+DTSTART:20280910T033012Z
+DTEND:20280910T043012Z
+SUMMARY:Venus best seen (morning)
+DESCRIPTION:In the morning Venus rises 4 h 09 min before the Sun. Good time: around 06:00\, with the Sun 7° below the horizon\; Venus is then 28° high.\nDirection E\, 28° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2028/en/#e-pla-venus-beste-2
 END:VEVENT
 BEGIN:VEVENT
 UID:met-ori-kiel-2028@year-in-the-sky.github.io
-DTSTAMP:20261206T153649Z
-DTSTART:20281021T062548Z
-DTEND:20281021T065548Z
+DTSTAMP:20261206T183524Z
+DTSTART:20281021T031000Z
+DTEND:20281021T044000Z
 SUMMARY:Orionids: maximum
-DESCRIPTION:Zenithal hourly rate 20\; with the radiant 52° high under a dark sky at most about 16 per hour. Moon 11 % illuminated.
+DESCRIPTION:Best time: night of 20/21 Oct\, around 6:00\, radiant 52° high. Zenithal hourly rate 20\; under a dark sky then at most about 16 per hour. Moon 11 % illuminated.\nDirection S\, 52° high\nLocation: Kiel
+LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2028/en/#e-met-ori
 END:VEVENT
 BEGIN:VEVENT
 UID:pla-saturn-opp-kiel-2028@year-in-the-sky.github.io
-DTSTAMP:20261206T153649Z
-DTSTART:20281031T000000Z
-DTEND:20281031T003000Z
-SUMMARY:Saturn at opposition (−0.1 mag)
-DESCRIPTION:Saturn is opposite the Sun\, visible all night and at its brightest.
+DTSTAMP:20261206T183524Z
+DTSTART:20281030T223000Z
+DTEND:20281030T233000Z
+SUMMARY:Saturn at opposition (−0.1 mag)
+DESCRIPTION:Saturn is opposite the Sun\, visible all night and at its brightest.\nDirection S\, 47° high\nLocation: Kiel
+LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2028/en/#e-pla-saturn-opp
 END:VEVENT
 BEGIN:VEVENT
 UID:kom-c-2026-c1-tsuchinshan-hell-kiel-2028@year-in-the-sky.github.io
-DTSTAMP:20261206T153649Z
+DTSTAMP:20261206T183524Z
 DTSTART:20281212T164000Z
 DTEND:20281212T171000Z
-SUMMARY:Comet C/2026 C1 (Tsuchinshan) at its brightest (6.2 mag)
-DESCRIPTION:Predicted with current orbital elements\; comet brightness is uncertain.
+SUMMARY:Comet C/2026 C1 (Tsuchinshan) visible 12/12–12/31\, up to 6.2 mag
+DESCRIPTION:Predicted with current orbital elements. Brightness uncertain (± 2 mag)\; a comet is spread out and therefore looks fainter than the number suggests.\nDirection S\, 11° high\nLocation: Kiel
+LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2028/en/#e-kom-c-2026-c1-tsuchinshan-hell
 END:VEVENT
 BEGIN:VEVENT
 UID:met-gem-kiel-2028@year-in-the-sky.github.io
-DTSTAMP:20261206T153649Z
-DTSTART:20281214T014141Z
-DTEND:20281214T021141Z
+DTSTAMP:20261206T183524Z
+DTSTART:20281214T004000Z
+DTEND:20281214T021000Z
 SUMMARY:Geminids: maximum
-DESCRIPTION:Zenithal hourly rate 150\; with the radiant 69° high under a dark sky at most about 140 per hour. Moon 6 % illuminated.
+DESCRIPTION:Best time: night of 13/14 Dec\, around 2:00\, radiant 69° high. Zenithal hourly rate 150\; under a dark sky then at most about 140 per hour. Moon 6 % illuminated.\nDirection S\, 69° high\nLocation: Kiel
+LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2028/en/#e-met-gem
 END:VEVENT
 BEGIN:VEVENT
 UID:klp-654-tyc-1138-47-1-kiel-2028@year-in-the-sky.github.io
-DTSTAMP:20261206T153649Z
+DTSTAMP:20261206T183524Z
 DTSTART:20281224T200146Z
 DTEND:20281224T203146Z
-SUMMARY:654 Zelinda occults TYC 1138-47-1 (10.6 mag)
-DESCRIPTION:Kiel lies in the predicted shadow path\, up to 6.0 s. Candidate: the path is uncertain by ±100 km.
+SUMMARY:654 Zelinda occults TYC 1138-47-1 (10.6 mag)
+DESCRIPTION:Kiel lies in the predicted shadow path\, up to 6.0 s. Candidate: the path is uncertain by ±100 km.\nLocation: Kiel
+LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2028/en/#e-klp-654-tyc-1138-47-1
 END:VEVENT
 BEGIN:VEVENT
 UID:mofi-20281231-kiel-2028@year-in-the-sky.github.io
-DTSTAMP:20261206T153649Z
-DTSTART:20281231T140210Z
-DTEND:20281231T194156Z
+DTSTAMP:20261206T183524Z
+DTSTART:20281231T154511Z
+DTEND:20281231T183511Z
 SUMMARY:Total lunar eclipse
-DESCRIPTION:Magnitude 1.25\; visible to the naked eye.
+DESCRIPTION:Magnitude 1.25 (fraction of the Moon's diameter in the umbra)\; visible to the naked eye. Totality 17:15–18:28. Visible from Kiel from 16:45 to 19:35.\nDirection E\, 13° high\nLocation: Kiel
+LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2028/en/#e-mofi-20281231
 END:VEVENT
 END:VCALENDAR

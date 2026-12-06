@@ -4,210 +4,253 @@ PRODID:-//Year in the Sky//2026//DE
 CALSCALE:GREGORIAN
 X-WR-CALNAME:Himmel über Kiel 2026
 BEGIN:VEVENT
+UID:beg-mond-elnath-beta-tau-1-kiel-2026@year-in-the-sky.github.io
+DTSTAMP:20261206T183520Z
+DTSTART:20260102T023706Z
+DTEND:20260102T030706Z
+SUMMARY:Mond nahe Elnath β Tau
+DESCRIPTION:Kleinster sichtbarer Abstand 1\,1°.\nRichtung W\, 34° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2026/#e-beg-mond-elnath-beta-tau-1
+END:VEVENT
+BEGIN:VEVENT
 UID:met-qua-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261206T153645Z
-DTSTART:20260103T211236Z
-DTEND:20260103T214236Z
+DTSTAMP:20261206T183520Z
+DTSTART:20260104T053000Z
+DTEND:20260104T070000Z
 SUMMARY:Quadrantiden: Maximum
-DESCRIPTION:Zenitstundenrate 80\; bei 68° Radiantenhöhe unter dunklem Himmel höchstens etwa 74 je Stunde. Mond 100 % beleuchtet.
+DESCRIPTION:Beste Zeit: Nacht 3./4. Jan.\, etwa 7 Uhr\, Radiant 73° hoch. Zenitstundenrate 80\; unter dunklem Himmel dann höchstens etwa 77 je Stunde. Mond 100 % beleuchtet.\nRichtung O\, 73° hoch\nOrt: Kiel
+LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2026/#e-met-qua
 END:VEVENT
 BEGIN:VEVENT
 UID:pla-jupiter-opp-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261206T153645Z
-DTSTART:20260110T000000Z
-DTEND:20260110T003000Z
-SUMMARY:Jupiter in Opposition (−2\,7 mag)
-DESCRIPTION:Jupiter steht der Sonne gegenüber\, ist die ganze Nacht zu sehen und am hellsten.
+DTSTAMP:20261206T183520Z
+DTSTART:20260109T230000Z
+DTEND:20260110T000000Z
+SUMMARY:Jupiter in Opposition (−2\,7 mag)
+DESCRIPTION:Jupiter steht der Sonne gegenüber\, ist die ganze Nacht zu sehen und am hellsten.\nRichtung S\, 58° hoch\nOrt: Kiel
+LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2026/#e-pla-jupiter-opp
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mond-regulus-alpha-leo-1-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261206T153645Z
+DTSTAMP:20261206T183520Z
 DTSTART:20260203T034725Z
 DTEND:20260203T041725Z
 SUMMARY:Mond nahe Regulus α Leo
-DESCRIPTION:Kleinster sichtbarer Abstand 0\,5°.
+DESCRIPTION:Kleinster sichtbarer Abstand 0\,5°.\nRichtung SW\, 33° hoch\nOrt: Kiel
+LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2026/#e-beg-mond-regulus-alpha-leo-1
 END:VEVENT
 BEGIN:VEVENT
+UID:beg-mond-elnath-beta-tau-2-kiel-2026@year-in-the-sky.github.io
+DTSTAMP:20261206T183520Z
+DTSTART:20260225T172929Z
+DTEND:20260225T175929Z
+SUMMARY:Mond nahe Elnath β Tau
+DESCRIPTION:Kleinster sichtbarer Abstand 0\,8°.\nRichtung SO\, 62° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2026/#e-beg-mond-elnath-beta-tau-2
+END:VEVENT
+BEGIN:VEVENT
+UID:beg-mond-elnath-beta-tau-3-kiel-2026@year-in-the-sky.github.io
+DTSTAMP:20261206T183520Z
+DTSTART:20260324T232453Z
+DTEND:20260324T235453Z
+SUMMARY:Mond nahe Elnath β Tau
+DESCRIPTION:Kleinster sichtbarer Abstand 1\,1°.\nRichtung NW\, 16° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2026/#e-beg-mond-elnath-beta-tau-3
+END:VEVENT
+BEGIN:VEVENT
 UID:bed-mond-regulus-alpha-leo-1-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261206T153645Z
-DTSTART:20260329T182933Z
-DTEND:20260329T192643Z
-SUMMARY:Mond bedeckt Regulus α Leo (1\,4 mag)
-DESCRIPTION:Der Stern verschwindet am dunklen Rand hinter dem Mond.
+DTSTAMP:20261206T183520Z
+DTSTART:20260329T181933Z
+DTEND:20260329T193143Z
+SUMMARY:Mond bedeckt Regulus α Leo (1\,4 mag)
+DESCRIPTION:Der Stern Regulus α Leo verschwindet um 20:29 am dunklen Rand hinter dem Mond und taucht um 21:26 am hellen Rand wieder auf.\nRichtung SO\, 38° hoch\nOrt: Kiel
+LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2026/#e-bed-mond-regulus-alpha-leo-1
 END:VEVENT
 BEGIN:VEVENT
+UID:beg-jupiter-wasat-delta-gem-2-kiel-2026@year-in-the-sky.github.io
+DTSTAMP:20261206T183520Z
+DTSTART:20260430T194046Z
+DTEND:20260430T201046Z
+SUMMARY:Jupiter nahe Wasat δ Gem
+DESCRIPTION:Kleinster sichtbarer Abstand 0\,6°.\nRichtung W\, 39° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2026/#e-beg-jupiter-wasat-delta-gem-2
+END:VEVENT
+BEGIN:VEVENT
 UID:pla-venus-beste-1-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261206T153645Z
-DTSTART:20260518T120000Z
-DTEND:20260518T123000Z
-SUMMARY:Venus am besten zu sehen (Abendhimmel)
-DESCRIPTION:Beste Nacht der Sichtbarkeitsperiode: 2 h 59 min über dem Horizont bei Dunkelheit.
+DTSTAMP:20261206T183520Z
+DTSTART:20260512T193712Z
+DTEND:20260512T203712Z
+SUMMARY:Venus am besten zu sehen (abends)
+DESCRIPTION:Venus steht abends nach Sonnenuntergang noch 2 h 57 min am Himmel. Gute Zeit: gegen 22:07\, wenn die Sonne 7° unter dem Horizont steht\; Venus dann 14° hoch.\nRichtung NW\, 14° hoch\nOrt: Kiel
+LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2026/#e-pla-venus-beste-1
 END:VEVENT
 BEGIN:VEVENT
-UID:pla-merkur-beste-1-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261206T153645Z
-DTSTART:20260606T120000Z
-DTEND:20260606T123000Z
-SUMMARY:Merkur am besten zu sehen
-DESCRIPTION:Beste Nacht der Sichtbarkeitsperiode: 1 h 59 min über dem Horizont bei Dunkelheit.
-URL:https://year-in-the-sky.github.io/2026/#e-pla-merkur-beste-1
-END:VEVENT
-BEGIN:VEVENT
 UID:beg-venus-jupiter-1-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261206T153645Z
+DTSTAMP:20261206T183520Z
 DTSTART:20260609T201509Z
 DTEND:20260609T204509Z
 SUMMARY:Venus nahe Jupiter
-DESCRIPTION:Kleinster sichtbarer Abstand 1\,6°.
+DESCRIPTION:Kleinster sichtbarer Abstand 1\,6°.\nRichtung W\, 16° hoch\nOrt: Kiel
+LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2026/#e-beg-venus-jupiter-1
 END:VEVENT
 BEGIN:VEVENT
-UID:pla-merkur-beste-2-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261206T153645Z
-DTSTART:20260805T120000Z
-DTEND:20260805T123000Z
-SUMMARY:Merkur am besten zu sehen
-DESCRIPTION:Beste Nacht der Sichtbarkeitsperiode: 1 h 43 min über dem Horizont bei Dunkelheit.
-URL:https://year-in-the-sky.github.io/2026/#e-pla-merkur-beste-2
-END:VEVENT
-BEGIN:VEVENT
 UID:sofi-20260812-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261206T153645Z
-DTSTART:20260812T171239Z
-DTEND:20260812T185748Z
+DTSTAMP:20261206T183520Z
+DTSTART:20260812T171257Z
+DTEND:20260812T182757Z
 SUMMARY:Totale Sonnenfinsternis\, in Kiel partiell
-DESCRIPTION:In Kiel bedeckt der Mond bis zu 88 % des Sonnendurchmessers. Nur mit zertifiziertem Sonnenfilter beobachten.
+DESCRIPTION:In Kiel bedeckt der Mond bis zu 88 % des Sonnendurchmessers (85 % der Sonnenfläche)\, am meisten um 20:06. Die Sonne geht während der Finsternis unter. Nur mit zertifiziertem Sonnenfilter beobachten.\nRichtung W\, 6° hoch\nOrt: Kiel
+LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2026/#e-sofi-20260812
 END:VEVENT
 BEGIN:VEVENT
 UID:met-per-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261206T153645Z
-DTSTART:20260813T014751Z
-DTEND:20260813T021751Z
+DTSTAMP:20261206T183520Z
+DTSTART:20260813T014000Z
+DTEND:20260813T031000Z
 SUMMARY:Perseiden: Maximum
-DESCRIPTION:Zenitstundenrate 110\; bei 56° Radiantenhöhe unter dunklem Himmel höchstens etwa 91 je Stunde. Mond 0 % beleuchtet.
+DESCRIPTION:Beste Zeit: Nacht 12./13. Aug.\, etwa 4 Uhr\, Radiant 66° hoch. Zenitstundenrate 110\; unter dunklem Himmel dann höchstens etwa 100 je Stunde. Mond 0 % beleuchtet.\nRichtung NO\, 66° hoch\nOrt: Kiel
+LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2026/#e-met-per
 END:VEVENT
 BEGIN:VEVENT
 UID:mofi-20260828-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261206T153645Z
-DTSTART:20260828T012208Z
-DTEND:20260828T070339Z
+DTSTAMP:20261206T183520Z
+DTSTART:20260828T023318Z
+DTEND:20260828T034118Z
 SUMMARY:Partielle Mondfinsternis
-DESCRIPTION:Größe 0\,94\; mit bloßem Auge zu sehen.
+DESCRIPTION:Größe 0\,94 (Anteil des Monddurchmessers im Kernschatten)\; mit bloßem Auge zu sehen. In Kiel zu sehen von 04:33 bis 05:41.\nRichtung SW\, 13° hoch\nOrt: Kiel
+LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2026/#e-mofi-20260828
 END:VEVENT
 BEGIN:VEVENT
+UID:beg-mond-elnath-beta-tau-5-kiel-2026@year-in-the-sky.github.io
+DTSTAMP:20261206T183520Z
+DTSTART:20260905T020206Z
+DTEND:20260905T023206Z
+SUMMARY:Mond nahe Elnath β Tau
+DESCRIPTION:Kleinster sichtbarer Abstand 1\,1°.\nRichtung O\, 41° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2026/#e-beg-mond-elnath-beta-tau-5
+END:VEVENT
+BEGIN:VEVENT
+UID:beg-mond-elnath-beta-tau-6-kiel-2026@year-in-the-sky.github.io
+DTSTAMP:20261206T183520Z
+DTSTART:20261002T043935Z
+DTEND:20261002T050935Z
+SUMMARY:Mond nahe Elnath β Tau
+DESCRIPTION:Kleinster sichtbarer Abstand 2\,4°.\nRichtung S\, 62° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2026/#e-beg-mond-elnath-beta-tau-6
+END:VEVENT
+BEGIN:VEVENT
 UID:pla-saturn-opp-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261206T153645Z
-DTSTART:20261004T000000Z
-DTEND:20261004T003000Z
-SUMMARY:Saturn in Opposition (0\,3 mag)
-DESCRIPTION:Saturn steht der Sonne gegenüber\, ist die ganze Nacht zu sehen und am hellsten.
+DTSTAMP:20261206T183520Z
+DTSTART:20261003T224500Z
+DTEND:20261003T234500Z
+SUMMARY:Saturn in Opposition (0\,3 mag)
+DESCRIPTION:Saturn steht der Sonne gegenüber\, ist die ganze Nacht zu sehen und am hellsten.\nRichtung S\, 38° hoch\nOrt: Kiel
+LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2026/#e-pla-saturn-opp
 END:VEVENT
 BEGIN:VEVENT
-UID:beg-mond-mars-2-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261206T153645Z
-DTSTART:20261005T050936Z
-DTEND:20261005T053936Z
-SUMMARY:Mond nahe Mars
-DESCRIPTION:Kleinster sichtbarer Abstand 0\,7°.
-URL:https://year-in-the-sky.github.io/2026/#e-beg-mond-mars-2
-END:VEVENT
-BEGIN:VEVENT
 UID:beg-mond-jupiter-4-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261206T153645Z
+DTSTAMP:20261206T183520Z
 DTSTART:20261006T051105Z
 DTEND:20261006T054105Z
 SUMMARY:Mond nahe Jupiter
-DESCRIPTION:Kleinster sichtbarer Abstand 2\,4°.
+DESCRIPTION:Kleinster sichtbarer Abstand 2\,4°.\nRichtung SO\, 42° hoch\nOrt: Kiel
+LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2026/#e-beg-mond-jupiter-4
 END:VEVENT
 BEGIN:VEVENT
 UID:klp-4-hell-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261206T153645Z
+DTSTAMP:20261206T183520Z
 DTSTART:20261010T234000Z
 DTEND:20261011T001000Z
-SUMMARY:Kleinplanet 4 Vesta am hellsten (6\,4 mag)
-DESCRIPTION:Hellste Nacht des Jahres.
+SUMMARY:Kleinplanet 4 Vesta am hellsten (6\,4 mag)
+DESCRIPTION:Hellste Nacht des Jahres.\nRichtung S\, 33° hoch\nOrt: Kiel
+LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2026/#e-klp-4-hell
 END:VEVENT
 BEGIN:VEVENT
 UID:klp-53-tyc-1313-2-1-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261206T153645Z
+DTSTAMP:20261206T183520Z
 DTSTART:20261019T004207Z
 DTEND:20261019T011207Z
-SUMMARY:53 Kalypso bedeckt TYC 1313-2-1 (9\,4 mag)
-DESCRIPTION:Kiel liegt im vorhergesagten Schattenpfad\, bis 11\,2 s. Kandidat: der Pfad ist auf ±100 km unsicher.
+SUMMARY:53 Kalypso bedeckt TYC 1313-2-1 (9\,4 mag)
+DESCRIPTION:Kiel liegt im vorhergesagten Schattenpfad\, bis 11\,2 s. Kandidat: der Pfad ist auf ±100 km unsicher.\nOrt: Kiel
+LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2026/#e-klp-53-tyc-1313-2-1
 END:VEVENT
 BEGIN:VEVENT
-UID:beg-mond-regulus-alpha-leo-6-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261206T153645Z
-DTSTART:20261103T055941Z
-DTEND:20261103T062941Z
-SUMMARY:Mond nahe Regulus α Leo
-DESCRIPTION:Kleinster sichtbarer Abstand 1\,8°.
-URL:https://year-in-the-sky.github.io/2026/#e-beg-mond-regulus-alpha-leo-6
-END:VEVENT
-BEGIN:VEVENT
 UID:beg-mars-jupiter-1-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261206T153645Z
+DTSTAMP:20261206T183520Z
 DTSTART:20261116T015916Z
 DTEND:20261116T022916Z
 SUMMARY:Mars nahe Jupiter
-DESCRIPTION:Kleinster sichtbarer Abstand 1\,2°.
+DESCRIPTION:Kleinster sichtbarer Abstand 1\,2°.\nRichtung O\, 33° hoch\nOrt: Kiel
+LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2026/#e-beg-mars-jupiter-1
 END:VEVENT
 BEGIN:VEVENT
-UID:pla-merkur-beste-3-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261206T153645Z
-DTSTART:20261119T120000Z
-DTEND:20261119T123000Z
-SUMMARY:Merkur am besten zu sehen (Morgenhimmel)
-DESCRIPTION:Beste Nacht der Sichtbarkeitsperiode: 2 h 06 min über dem Horizont bei Dunkelheit.
-URL:https://year-in-the-sky.github.io/2026/#e-pla-merkur-beste-3
+UID:beg-mond-elnath-beta-tau-7-kiel-2026@year-in-the-sky.github.io
+DTSTAMP:20261206T183520Z
+DTSTART:20261125T232721Z
+DTEND:20261125T235721Z
+SUMMARY:Mond nahe Elnath β Tau
+DESCRIPTION:Kleinster sichtbarer Abstand 1\,5°.\nRichtung SO\, 61° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2026/#e-beg-mond-elnath-beta-tau-7
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mond-jupiter-6-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261206T153645Z
+DTSTAMP:20261206T183520Z
 DTSTART:20261130T065557Z
 DTEND:20261130T072557Z
 SUMMARY:Mond nahe Jupiter
-DESCRIPTION:Kleinster sichtbarer Abstand 2\,0°.
+DESCRIPTION:Kleinster sichtbarer Abstand 2\,0°.\nRichtung SW\, 39° hoch\nOrt: Kiel
+LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2026/#e-beg-mond-jupiter-6
 END:VEVENT
 BEGIN:VEVENT
 UID:met-gem-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261206T153645Z
-DTSTART:20261214T132307Z
-DTEND:20261214T135307Z
+DTSTAMP:20261206T183520Z
+DTSTART:20261214T005000Z
+DTEND:20261214T022000Z
 SUMMARY:Geminiden: Maximum
-DESCRIPTION:Zenitstundenrate 150\; bei 69° Radiantenhöhe unter dunklem Himmel höchstens etwa 140 je Stunde. Mond 28 % beleuchtet.
+DESCRIPTION:Beste Zeit: Nacht 13./14. Dez.\, etwa 2 Uhr\, Radiant 69° hoch. Zenitstundenrate 150\; unter dunklem Himmel dann höchstens etwa 140 je Stunde. Mond 20 % beleuchtet.\nRichtung S\, 69° hoch\nOrt: Kiel
+LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2026/#e-met-gem
 END:VEVENT
 BEGIN:VEVENT
 UID:pla-venus-beste-2-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261206T153645Z
-DTSTART:20261216T120000Z
-DTEND:20261216T123000Z
-SUMMARY:Venus am besten zu sehen (Morgenhimmel)
-DESCRIPTION:Beste Nacht der Sichtbarkeitsperiode: 4 h 26 min über dem Horizont bei Dunkelheit.
+DTSTAMP:20261206T183520Z
+DTSTART:20261217T061308Z
+DTEND:20261217T071308Z
+SUMMARY:Venus am besten zu sehen (morgens)
+DESCRIPTION:Venus geht morgens 4 h 23 min vor der Sonne auf. Gute Zeit: gegen 07:43\, wenn die Sonne 7° unter dem Horizont steht\; Venus dann 21° hoch.\nRichtung SO\, 21° hoch\nOrt: Kiel
+LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2026/#e-pla-venus-beste-2
 END:VEVENT
 BEGIN:VEVENT
 UID:mond-vollmond-12-24-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261206T153645Z
-DTSTART:20261224T015300Z
-DTEND:20261224T022300Z
+DTSTAMP:20261206T183520Z
+DTSTART:20261224T012800Z
+DTEND:20261224T015800Z
 SUMMARY:Vollmond (größter des Jahres)
-DESCRIPTION:
+DESCRIPTION:\nOrt: Kiel
+LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2026/#e-mond-vollmond-12-24
 END:VEVENT
 END:VCALENDAR

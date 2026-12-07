@@ -16,6 +16,8 @@
  *   HimmelAnsicht.laden({katalog, bahnen, orte})     -> Promise der Daten (fetch der Kompaktdateien)
  *   HimmelAnsicht.steuerung(container, h)  baut Ort-, Datums- und Zeitregler (lokale Zeit der gewaehlten Zone)
  *   HimmelAnsicht.lokalNachUtc(j, m, t, std, min, tz)  Wandzeit -> ms UTC (Sommerzeit ueber Intl)
+ *   HimmelAnsicht.orteZusammen(orte, weltorte)       orte.json + weltorte.json (Ortssuche in der Steuerung)
+ *   HimmelAnsicht.zonenUrl = ".../zonenpunkte.json"; await HimmelAnsicht.zoneErgaenzen(opt)  Zone fuer freie Koordinaten
  *
  * daten, eine von zwei Formen:
  *   kompakt {katalog, bahnen[, orte]}: sternkatalog.json (sternkatalog.py, J2000; hier auf das Datum der Jahresmitte
@@ -39,30 +41,46 @@
     for (const x of _fmt[tz].formatToParts(new Date(ms))) p[x.type] = x.value;
     return Math.round((Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour, +p.minute, +p.second) - ms) / 60000);
   }
+  // Wandzeit -> UTC. Doppelte Stunde (Ende der Sommerzeit): die erste, also noch Sommerzeit, in jeder Zone gleich
+  // (wie referenz.py). Fehlende Stunde (Beginn): mit dem Versatz davor gelesen, 02:30 MEZ -> 03:30 MESZ.
   function lokalNachUtc(j, m, t, std, min, tz) {
-    const w = Date.UTC(j, m - 1, t, std, min);
-    const o1 = versatzMin(w, tz);
-    let u = w - o1 * 60000;
-    const o2 = versatzMin(u, tz);
-    if (o2 !== o1) u = w - o2 * 60000;
-    return u;
+    const w = Date.UTC(j, m - 1, t, std, min), tag = 86400000;
+    const vor = versatzMin(w - tag, tz), offs = [vor, versatzMin(w, tz), versatzMin(w + tag, tz)];
+    const gut = offs.map(o => w - o * 60000).filter((u, i) => versatzMin(u, tz) === offs[i]);
+    return gut.length ? Math.min(...gut) : w - vor * 60000;
   }
   function wandzeit(ms, tz) {             // {j, m, t, std, min} in der Zone
     const d = new Date(ms + versatzMin(ms, tz) * 60000);
     return { j: d.getUTCFullYear(), m: d.getUTCMonth() + 1, t: d.getUTCDate(), std: d.getUTCHours(),
       min: d.getUTCMinutes() };
   }
+  function utcText(min) {                // 540 -> "UTC+9", -210 -> "UTC−3:30", 0 -> "UTC"
+    if (!min) return "UTC";
+    const a = Math.abs(min), m = a % 60;
+    return `UTC${min < 0 ? "−" : "+"}${Math.floor(a / 60)}${m ? ":" + String(m).padStart(2, "0") : ""}`;
+  }
+  function sommerzeit(ms, tz) {          // gilt gerade Sommerzeit? (Versatz groesser als der kleinere von Jan./Juli)
+    const j = new Date(ms).getUTCFullYear();
+    return versatzMin(ms, tz) > Math.min(versatzMin(Date.UTC(j, 0, 1), tz), versatzMin(Date.UTC(j, 6, 1), tz));
+  }
+  // Zonenkuerzel fuer die Anzeige: in Europa das gewohnte Kuerzel (MEZ, MESZ, BST); sonst Kuerzel mit UTC-Versatz
+  // (JST gibt es nicht in allen Browsern, daher nur lateinische Kuerzel aus englischen Formaten: "HST (UTC−10)"),
+  // ohne Kuerzel nur der Versatz, bei Sommerzeit mit Hinweis ("UTC−3 Sommerzeit")
   function zonenKuerzel(ms, tz, sprache) {
-    let best = tz;
-    for (const loc of sprache === "de" ? ["de-DE", "en-US"] : ["en-US", "en-GB"]) {
-      try {
-        const p = new Intl.DateTimeFormat(loc, { timeZone: tz, timeZoneName: "short" })
+    let ab = null;
+    const loc = (sprache === "de" ? ["de-DE"] : []).concat(["en-US", "en-GB", "en-AU", "en-NZ", "en-IN", "en-ZA"]);
+    try {
+      for (const l of loc) {
+        const p = new Intl.DateTimeFormat(l, { timeZone: tz, timeZoneName: "short" })
           .formatToParts(new Date(ms)).find(x => x.type === "timeZoneName");
-        if (p && !/^(GMT|UTC)[+-−]/.test(p.value)) return p.value;      // MEZ, CEST, EST ...
-        if (p && best === tz) best = p.value;
-      } catch (e) { return tz; }
-    }
-    return best;
+        if (p && /^[A-Z]{2,5}$/.test(p.value) && p.value !== "GMT" && p.value !== "UTC") { ab = p.value; break; }
+        if (p && /^(GMT|UTC)$/.test(p.value) && /^(Europe|Atlantic)\//.test(tz)) { ab = "GMT"; break; }
+      }
+    } catch (e) { return tz; }
+    const v = utcText(versatzMin(ms, tz));
+    if (ab && /^(Europe|Atlantic)\//.test(tz)) return ab;
+    if (ab) return `${ab} (${v})`;
+    return sommerzeit(ms, tz) ? `${v} ${sprache === "de" ? "Sommerzeit" : "DST"}` : v;
   }
   function zonenListe() {                // alle IANA-Zonen des Browsers, sonst eine Auswahl
     try { if (Intl.supportedValuesOf) return Intl.supportedValuesOf("timeZone").concat(["UTC"]); } catch (e) { /* alt */ }
@@ -70,6 +88,37 @@
       "America/New_York", "America/Chicago", "America/Denver", "America/Los_Angeles", "Asia/Tokyo", "Australia/Sydney", "UTC"];
   }
   function zoneGueltig(tz) { try { new Intl.DateTimeFormat("en", { timeZone: tz }); return true; } catch (e) { return false; } }
+  // Zone fuer freie Koordinaten: naechste Stadt aus zonenpunkte.json (weltorte_bauen.py, GeoNames: je 0,5 Grad die
+  // groesste Stadt ab 15 000 Einwohnern, {zonen, p: [lat*10, lon*10, zone, ...]}); weiter als 600 km von jeder Stadt
+  // (offene See, Antarktis) die nautische Zone Etc/GMT nach der Laenge. -> {tz, km, see}
+  function zoneAus(lat, lon, zp) {
+    let best = -1, bd = Infinity;
+    const p = zp && zp.p || [], cl = Math.cos(lat * D2R);
+    for (let i = 0; i + 2 < p.length; i += 3) {
+      let dl = Math.abs(p[i + 1] / 10 - lon); if (dl > 180) dl = 360 - dl;
+      const db = p[i] / 10 - lat, c = (cl + Math.cos(p[i] / 10 * D2R)) / 2, d = db * db + dl * dl * c * c;
+      if (d < bd) { bd = d; best = i; }
+    }
+    const km = best < 0 ? Infinity : Math.sqrt(bd) * 111.2;
+    if (km <= 600) return { tz: zp.zonen[p[best + 2]], km: Math.round(km), see: false };
+    const h = Math.round(lon / 15);
+    return { tz: h === 0 ? "UTC" : `Etc/GMT${h > 0 ? "-" : "+"}${Math.abs(h)}`, km: Math.round(km), see: true };
+  }
+  let _zonenpunkte = null;
+  async function zoneFuer(lat, lon, url) {   // laedt zonenpunkte.json einmal (HimmelAnsicht.zonenUrl)
+    url = url || HimmelAnsicht.zonenUrl;
+    if (!url) return null;
+    if (!_zonenpunkte) _zonenpunkte = fetch(url).then(r => r.ok ? r.json() : null).catch(() => null);
+    const zp = await _zonenpunkte;
+    if (!zp) { _zonenpunkte = null; return null; }
+    const z = zoneAus(lat, lon, zp);
+    return zoneGueltig(z.tz) ? z : null;
+  }
+  // Suchtext vergleichbar machen: klein, ohne Akzente, ß -> ss, ä -> a (auch "ae" wird gefunden, siehe suchSchluessel)
+  function suchNorm(s) {
+    return String(s || "").toLowerCase().replace(/ß/g, "ss").normalize("NFD").replace(/[̀-ͯ]/g, "")
+      .replace(/[^a-z0-9]+/g, " ").trim();
+  }
 
   // ------------------------------------------------------------ Astronomie
   function gast(jd) {                    // scheinbare Sternzeit Greenwich in Grad
@@ -176,6 +225,11 @@
     const a = d1 * D2R, b = d2 * D2R, c = (ra2 - ra1) * D2R;
     return Math.acos(Math.min(1, Math.sin(a) * Math.sin(b) + Math.cos(a) * Math.cos(b) * Math.cos(c))) * R2D;
   }
+  const MONDNAMEN = {                    // Planetenmonde (tools/monde, NAIF-Namen)
+    de: { IO: "Io", EUROPA: "Europa", GANYMEDE: "Ganymed", CALLISTO: "Kallisto", TETHYS: "Tethys", DIONE: "Dione",
+      RHEA: "Rhea", TITAN: "Titan", IAPETUS: "Iapetus" },
+    en: { IO: "Io", EUROPA: "Europa", GANYMEDE: "Ganymede", CALLISTO: "Callisto", TETHYS: "Tethys", DIONE: "Dione",
+      RHEA: "Rhea", TITAN: "Titan", IAPETUS: "Iapetus" } };
   function lagrange4(y0, y1, y2, y3, f) {  // kubisch durch Stuetzstellen -1, 0, 1, 2; f relativ zu Stelle 0
     return (-f * (f - 1) * (f - 2) * y0 + 3 * (f + 1) * (f - 1) * (f - 2) * y1
       - 3 * (f + 1) * f * (f - 2) * y2 + (f + 1) * f * (f - 1) * y3) / 6;
@@ -237,13 +291,15 @@
       richtung: "Richtung", ueber: "über dem Horizont", hell: "Helligkeit", heller: "je kleiner, desto heller",
       koord: "Himmelskoordinaten", aeL: "Astronomische Einheiten", radiant: "Radiant der {n}", aktiv: "aktiv",
       zhr: "bis zu {z} Meteore je Stunde (ZHR, ideale Bedingungen)", ausbruch: "möglicher Ausbruch (Vorhersage)",
-      radiantL: "Von diesem Punkt scheinen die Sternschnuppen des Stroms auszugehen; sie leuchten überall am Himmel auf." },
+      radiantL: "Von diesem Punkt scheinen die Sternschnuppen des Stroms auszugehen; sie leuchten überall am Himmel auf.",
+      mondVon: { JUPITER: "Mond des Jupiter", SATURN: "Mond des Saturn" }, vorScheibe: "zieht gerade vor der Planetenscheibe vorbei" },
     en: { N: "N", NO: "NE", O: "E", SO: "SE", S: "S", SW: "SW", W: "W", NW: "NW", mag: "mag", hoehe: "Altitude",
       az: "Azimuth", abstand: "Distance", ae: "au", unter: "below the horizon", stern: "Star", ekl: "Ecliptic",
       richtung: "Direction", ueber: "above the horizon", hell: "Brightness", heller: "smaller is brighter",
       koord: "Sky coordinates", aeL: "astronomical units", radiant: "{n} radiant", aktiv: "active",
       zhr: "up to {z} meteors per hour (ZHR, ideal conditions)", ausbruch: "possible outburst (prediction)",
-      radiantL: "The shower's meteors seem to come from this point; they appear all over the sky." }
+      radiantL: "The shower's meteors seem to come from this point; they appear all over the sky.",
+      mondVon: { JUPITER: "Moon of Jupiter", SATURN: "Moon of Saturn" }, vorScheibe: "now passing in front of the planet's disk" }
   };
   const DSO_TXT = {                     // Deep-Sky-Typen wie kataloge.DSO_TYP (export.py: deepsky)
     de: { G: "Galaxie", OC: "offener Sternhaufen", GC: "Kugelsternhaufen", NB: "Nebel", CN: "Sternhaufen mit Nebel",
@@ -262,6 +318,7 @@
       karte: "Aufsuchkarte: Ausschnitt um das gewählte Objekt, Norden oben, Osten links (wie am Himmel gesehen).", ziel: "gewähltes Objekt der Aufsuchkarte", linien: "Sternbildfiguren", grenzen: "Sternbildgrenzen",
       milch: "Milchstraße (nur bei dunklem Himmel)", radiant: "Radiant eines gerade aktiven Meteorstroms: von hier scheinen die Sternschnuppen zu kommen",
       huegel: "Landschaft am Horizont (nur angedeutet, nicht ortsgetreu)",
+      monde: "Monde von Jupiter und Saturn: erscheinen beim Heranzoomen an den Planeten, Abstände maßstabsgerecht; schwarzer Punkt = Schatten eines Mondes auf der Scheibe",
       messier: "Messier-Objekte:", klick: "Klick oder Tipp auf ein Objekt zeigt Helligkeit, Richtung (Azimut) und Höhe über dem Horizont. Ziehen verschiebt, Strg + Mausrad, zwei Finger oder + / − zoomen.",
       dso: { G: "Galaxie", OC: "offener Sternhaufen", GC: "Kugelsternhaufen", NB: "Nebel", PN: "planetarischer Nebel" } },
     en: { laedt: "Loading orbit data for {j} …", fehlt: "No orbit data for {j}: Sun, Moon and planets are missing (available 2026–2040).",
@@ -274,6 +331,7 @@
       karte: "Finder chart: field around the selected object, north up, east left (as seen in the sky).", ziel: "selected object of the finder chart", linien: "Constellation figures", grenzen: "Constellation boundaries",
       milch: "Milky Way (dark sky only)", radiant: "Radiant of an active meteor shower: the meteors seem to come from here",
       huegel: "Horizon landscape (schematic, not the real view from this place)",
+      monde: "Moons of Jupiter and Saturn: appear when you zoom in on the planet, distances to scale; black dot = shadow of a moon on the disk",
       messier: "Messier objects:", klick: "Click or tap an object for its brightness, direction (azimuth) and altitude above the horizon. Drag to pan; Ctrl + mouse wheel, two fingers or + / − to zoom.",
       dso: { G: "galaxy", OC: "open cluster", GC: "globular cluster", NB: "nebula", PN: "planetary nebula" } }
   };
@@ -305,8 +363,20 @@
     // Anzeige: name_* aus orte.json ("Kiel"; "STW Kiel" war fuer Besucher unverstaendlich), sonst kurz_*, lang_*
     const de = o.name_de || o.kurz_de || o.lang_de || (nm ? nm.de : o.name) || o.kurz || o.id || "";
     const en = o.name_en || o.kurz_en || o.lang_en || (nm ? nm.en : "") || de;
+    const tz = o.tz || o.zeitzone || "Europe/Berlin";
+    // land (ISO) und gruppe (de, stw, eu, as, af, na, sa, oc) aus weltorte.json; Orte aus orte.json ohne Angabe:
+    // Zone Europe/Berlin -> Deutschland
+    const land = o.land || (tz === "Europe/Berlin" ? "DE" : "");
     return { id: String(o.id || de).toLowerCase(), kuerzel: o.kuerzel || "", name: { de: de, en: en },
-      lat: +(o.lat ?? o.breite), lon: +(o.lon ?? o.laenge), h: +(o.hoehe ?? o.h ?? 0), tz: o.tz || o.zeitzone || "Europe/Berlin" };
+      lat: +(o.lat ?? o.breite), lon: +(o.lon ?? o.laenge), h: +(o.hoehe ?? o.h ?? 0), tz: tz,
+      land: land, gruppe: o.gruppe || (land === "DE" ? "de" : "") };
+  }
+  // orte.json ({standard, orte}) und weltorte.json ({orte}) zu einer Liste; Eintraege aus orte.json gehen vor
+  function orteZusammen(orte, welt) {
+    const a = orte ? (Array.isArray(orte) ? orte : orte.orte || []) : [], ids = new Set(a.map(o => String(o.id || "").toLowerCase()));
+    const b = welt ? (Array.isArray(welt) ? welt : welt.orte || []) : [];
+    return { standard: orte && !Array.isArray(orte) ? orte.standard : undefined,
+      orte: a.concat(b.filter(o => !ids.has(String(o.id || "").toLowerCase()))) };
   }
   function orteNorm(q) {                  // orte.json ({standard, orte}) oder Liste -> {liste, standard}
     if (!q) return { liste: [KIEL], standard: KIEL };
@@ -417,6 +487,7 @@
         (this.ansicht === "karte" ? zeile(ic('<circle cx="17" cy="9" r="6.5" class="h-zielring"/>'), T.ziel) : "") +
         zeile(ic('<circle cx="6" cy="9" r="3.2" class="h-stern h-bv1"/><circle cx="15" cy="9" r="2.2" class="h-stern h-bv1"/><circle cx="23" cy="9" r="1.4" class="h-stern h-bv1"/><circle cx="29.5" cy="9" r="0.8" class="h-stern h-bv1"/>'), T.sterne) +
         zeile(ic('<circle cx="7" cy="9" r="4.5" class="h-sonne"/><circle cx="18" cy="9" r="4.5" class="h-mond-hell"/><circle cx="28" cy="9" r="3" class="h-planet"/>'), T.planet) +
+        zeile(ic('<ellipse cx="17" cy="9" rx="9" ry="2.5" class="h-ring"/><circle cx="17" cy="9" r="4" class="h-planet"/><circle cx="16" cy="9" r="1.1" class="h-mondschatten"/><circle cx="3" cy="9" r="1.8" class="h-trabant"/><circle cx="31" cy="8" r="1.8" class="h-trabant"/>'), T.monde) +
         zeile(ic('<path d="M2 13L32 5" class="h-ekliptik"/>'), T.ekl) +
         zeile(ic('<path d="M2 13Q17 3 32 13M17 1V17" class="h-netz" fill="none"/>'), this.ansicht === "karte" ? T.netzA : T.netzH) +
         zeile(ic('<path d="M4 12L12 6L22 10L30 4" class="h-linie"/><circle cx="4" cy="12" r="1.5" class="h-stern h-bv1"/><circle cx="12" cy="6" r="1.5" class="h-stern h-bv1"/><circle cx="22" cy="10" r="1.5" class="h-stern h-bv1"/><circle cx="30" cy="4" r="1.5" class="h-stern h-bv1"/>'), T.linien) +
@@ -630,7 +701,7 @@
     _zoom(e) {
       const r = this.svg.getBoundingClientRect();
       const mx = e.clientX == null ? 0 : e.clientX - r.left - this.W / 2, my = e.clientX == null ? 0 : e.clientY - r.top - this.H / 2;
-      const f = e.faktor || Math.exp(-e.deltaY * 0.0015), z = Math.max(0.5, Math.min(40, this.zoomf * f)), g = z / this.zoomf;
+      const f = e.faktor || Math.exp(-e.deltaY * 0.0015), z = Math.max(0.5, Math.min(160, this.zoomf * f)), g = z / this.zoomf;
       this.zoomf = z;
       this.tx = mx - (mx - this.tx) * g; this.ty = my - (my - this.ty) * g;
       this.zeichne();
@@ -679,6 +750,7 @@
       if (this.optionen.deepsky && this.d.deepsky) this._deepsky();
       this._sterne();
       this._koerper();
+      this._monde();
       this._objekte();
       if (this.d.meteore && this.rahmen === "hor" && this.optionen.radianten !== false) this._radianten();
       if (this.ansicht === "karte") this._zielMarke();
@@ -1087,6 +1159,85 @@
         this.treffer.push({ x: x, y: y, r: rpx, info() { return ans._koerperInfo(e[sp] || e.de, p, q, rw); } });
       }
     }
+    // Planetenmonde (monde_<J>.json aus tools/monde): beim Heranzoomen um Jupiter und Saturn, massstabsgerecht;
+    // Monde hinter der Scheibe oder im Planetenschatten fehlen, Mondschatten auf der Scheibe als schwarzer Punkt
+    _monde() {
+      const d = this.d;
+      if (!d.koerper || !(d.koerper.JUPITER || d.koerper.SATURN)) return;
+      const M = d.monde && d.monde.jahr === d.jahr ? d.monde : null;
+      const sp = this.sprache, ans = this;
+      for (const n of ["JUPITER", "SATURN"]) {
+        if (!d.koerper[n]) continue;
+        const p = this._koerperStelle(n);
+        if (!p) continue;
+        const q = this._radec(p.ra, p.dec);
+        if (!this._sichtbar(q)) continue;
+        const rw = Math.asin(Math.min(1, d.koerper[n].r / p.d)) * R2D;        // Aequatorradius in Grad
+        // Pixel je Planetenradius ueber einen Punkt 10 Radien noerdlich (Projektion, Ansicht und Zoom eingerechnet)
+        const qn = this._radec(p.ra, p.dec + 10 * rw);
+        if (!qn.p) continue;
+        const pxr = Math.hypot(qn.p[0] - q.p[0], qn.p[1] - q.p[1]) / 10;
+        if (pxr * 8 < 12) continue;                    // noch zu eng: Monde wuerden im Planetenpunkt verschwinden
+        if (!M) { this._mondeLaden(); continue; }
+        const P = M.planeten[n];
+        if (!P) continue;
+        const min = (this.zeit - Date.UTC(M.jahr, 0, 1)) / 60000, x = (min - M.t0) / M.dt;
+        if (!(x >= 1 && x <= M.n - 3)) continue;
+        const i = Math.floor(x), f = x - i;
+        const tx = (min - M.tag_t0) / 1440, ti = Math.max(0, Math.min(P.tag.r.length - 2, Math.floor(tx))), tf = tx - ti;
+        const tag = k => P.tag[k][ti] + tf * (P.tag[k][ti + 1] - P.tag[k][ti]);
+        const pa = tag("pa") * D2R, B = tag("b") * D2R, s = [0, 1, 2].map(j => P.tag.s[3 * ti + j] + tf * (P.tag.s[3 * ti + 3 + j] - P.tag.s[3 * ti + j]));
+        const flach = n === "JUPITER" ? 0.0649 : 0.098, bp = Math.sqrt((1 - flach) ** 2 * Math.cos(B) ** 2 + Math.sin(B) ** 2);
+        const rg = rw, cd = Math.cos(p.dec * D2R);
+        // Himmelsrahmen (x Ost, y Nord, Planetenradien) -> Bildschirm
+        const bild = (bx, by) => this._radec(p.ra + bx * rg / cd, p.dec + by * rg);
+        const [X0, Y0] = q.p;
+        // Saturnring (Aequatorebene): grosse Achse quer zum Pol, kleine Achse |sin B|
+        if (n === "SATURN" && pxr >= 2) {
+          const pol = bild(Math.sin(pa), Math.cos(pa));
+          if (pol.p) {
+            const w = Math.atan2(pol.p[1] - Y0, pol.p[0] - X0) * R2D + 90;
+            el("ellipse", { cx: X0, cy: Y0, rx: 2.27 * pxr, ry: Math.max(0.5, 2.27 * pxr * Math.abs(Math.sin(B))),
+              transform: `rotate(${w.toFixed(1)} ${X0.toFixed(1)} ${Y0.toFixed(1)})`, class: "h-ring" }, this.g.koerper);
+          }
+        }
+        P.monde.forEach((name, k) => {
+          const a = P.xyz[k], w = j => lagrange4(a[3 * (i - 1) + j], a[3 * i + j], a[3 * (i + 1) + j], a[3 * (i + 2) + j], f);
+          const mx = w(0) / 100, my = w(1) / 100, mz = w(2) / 10;
+          const u = mx * Math.cos(pa) - my * Math.sin(pa), v = mx * Math.sin(pa) + my * Math.cos(pa);
+          const auf = u * u + (v / bp) ** 2 < 1;
+          const ms = mx * s[0] + my * s[1] + mz * s[2], r2 = mx * mx + my * my + mz * mz;
+          const zust = auf && mz > 0 ? "vor" : auf ? "hinter" : ms < 0 && Math.sqrt(Math.max(0, r2 - ms * ms)) < 1 ? "finster" : "";
+          // Schatten des Mondes auf der Scheibe
+          const disk = ms * ms - r2 + 1;
+          if (ms > 0 && disk >= 0 && pxr >= 3) {
+            const tt = ms - Math.sqrt(disk);
+            if (tt > 0 && mz - tt * s[2] > 0) {
+              const sq = bild(mx - tt * s[0], my - tt * s[1]);
+              if (sq.p) el("circle", { cx: sq.p[0], cy: sq.p[1], r: Math.max(1.2, 0.08 * pxr), class: "h-mondschatten" }, this.g.koerper);
+            }
+          }
+          if (zust === "hinter" || zust === "finster") return;
+          const mq = bild(mx, my);
+          if (!mq.p || !this._drin(mq.p, 2)) return;
+          const nm = (MONDNAMEN[sp] || MONDNAMEN.de)[name] || name;
+          el("circle", { cx: mq.p[0], cy: mq.p[1], r: 2, class: "h-trabant" + (zust === "vor" ? " h-vor" : "") }, this.g.koerper);
+          if (pxr >= 1.5 && zust !== "vor") this._marke(mq.p[0], mq.p[1], 3, nm, "h-trabanttext", false);
+          const T = TXT[sp];
+          this.treffer.push({ x: mq.p[0], y: mq.p[1], r: 3, info() {
+            return `<b>${nm}</b><br>${T.mondVon[n]}${zust === "vor" ? `<br>${T.vorScheibe}` : ""}`; } });
+        });
+      }
+    }
+    _mondeLaden() {                      // monde_<J>.json neben bahnen_<J>.json, einmal je Jahr
+      const d = this.d, j = d.jahr;
+      if (!d._bahnenUrl || this._mondeLaedt === j || (this._mondeFehlt && this._mondeFehlt.has(j))) return;
+      this._mondeLaedt = j;
+      fetch(d._bahnenUrl.replace(/bahnen_\d{4}\.json/, `monde_${j}.json`))
+        .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .then(m => { this._mondeLaedt = null; if (m.jahr === this.d.jahr) { this.d.monde = m; this.zeichne(); } })
+        .catch(() => { this._mondeLaedt = null; (this._mondeFehlt = this._mondeFehlt || new Set()).add(j); });
+    }
     _koerperInfo(name, p, q, rw) {
       const sp = this.sprache, t = TXT[sp];
       let s = `<b>${name}</b>${this._infoLage(q)}`;
@@ -1312,32 +1463,58 @@
   // ------------------------------------------------------------ Steuerung (Ort, Datum, Zeit)
   HimmelAnsicht.steuerung = function (box, h) {
     const sp = () => h.sprache;
-    const T = { de: { ort: "Ort", eigen: "eigener Ort", br: "Breite", la: "Länge", hoehe: "Höhe m", zone: "Zeitzone",
+    const T = { de: { ort: "Ort suchen", eigen: "eigener Ort", br: "Breite", la: "Länge", hoehe: "Höhe m", zone: "Zeitzone",
       datum: "Datum", zeit: "Ortszeit", jetzt: "jetzt", ansicht: "Ansicht", ganz: "ganzer Himmel", hor: "Horizont",
       karte: "Aufsuchkarte", objekt: "Objekt", linien: "Sternbilder", grenzen: "Grenzen", namen: "Namen", spiel: "▶",
       deepsky: "Messier", tagR: "Tag im Jahr", minR: "Uhrzeit", spielL: "Zeit laufen lassen", jetztL: "Zeit auf jetzt setzen",
       fBr: "Breite: Zahl von −90 bis 90 (Nord positiv), z. B. 54,33", fLa: "Länge: Zahl von −180 bis 180 (Ost positiv), z. B. 10,18",
       fTz: "Zeitzone unbekannt: IANA-Name wie Europe/Berlin oder America/New_York", fH: "Höhe: Zahl in Metern",
-      letzt: ". Die Karte zeigt weiter den letzten gültigen Ort mit dessen Zeitzone." },
-      en: { ort: "Place", eigen: "custom place", br: "Latitude", la: "Longitude", hoehe: "Height m", zone: "Time zone",
+      letzt: ". Die Karte zeigt weiter den letzten gültigen Ort mit dessen Zeitzone.",
+      suche: "Stadt, Land oder Sternwarte", sucheL: "Ort suchen", keine: "Kein Ort gefunden. Oder Breite und Länge eingeben, die Zeitzone ergibt sich dann von selbst.",
+      zoneAb: "Zeitzone automatisch ermittelt (nächste größere Stadt)", zoneSee: "Weit von jeder Stadt: Zeitzone nach der Länge",
+      zoneAend: "Bei Bedarf im Feld Zeitzone ändern.",
+      g_de: "Deutschland", g_stw: "Sternwarten und Dark-Sky-Orte", g_eu: "Europa", g_as: "Asien", g_af: "Afrika",
+      g_na: "Nord- und Mittelamerika", g_sa: "Südamerika", g_oc: "Ozeanien", g_an: "Antarktis", g_: "weitere Orte" },
+      en: { ort: "Find place", eigen: "custom place", br: "Latitude", la: "Longitude", hoehe: "Height m", zone: "Time zone",
       datum: "Date", zeit: "Local time", jetzt: "now", ansicht: "View", ganz: "whole sky", hor: "horizon",
       karte: "finder chart", objekt: "Object", linien: "Constellations", grenzen: "Boundaries", namen: "Names", spiel: "▶",
       deepsky: "Messier", tagR: "Day of the year", minR: "Time of day", spielL: "Run time", jetztL: "Set time to now",
       fBr: "Latitude: number from −90 to 90 (north positive), e.g. 54.33", fLa: "Longitude: number from −180 to 180 (east positive), e.g. 10.18",
       fTz: "Unknown time zone: IANA name such as Europe/Berlin or America/New_York", fH: "Height: number in metres",
-      letzt: ". The map still shows the last valid place and its time zone." } };
+      letzt: ". The map still shows the last valid place and its time zone.",
+      suche: "City, country or observatory", sucheL: "Search place", keine: "No place found. Or enter latitude and longitude; the time zone is then set automatically.",
+      zoneAb: "Time zone set automatically (nearest larger town)", zoneSee: "Far from any city: time zone from the longitude",
+      zoneAend: "Change it in the time zone field if needed.",
+      g_de: "Germany", g_stw: "Observatories and dark-sky sites", g_eu: "Europe", g_as: "Asia", g_af: "Africa",
+      g_na: "North and Central America", g_sa: "South America", g_oc: "Oceania", g_an: "Antarctica", g_: "other places" } };
+    const GRUPPEN = ["de", "stw", "eu", "as", "af", "na", "sa", "oc", "an", ""];
+    const landNamen = {};                                  // ISO-Code -> Laendername der Sprache (Intl.DisplayNames)
+    const landName = cc => {
+      if (!cc) return "";
+      const k = sp() + cc;
+      if (!(k in landNamen)) {
+        try { landNamen[k] = new Intl.DisplayNames([sp() === "de" ? "de-DE" : "en-GB"], { type: "region" }).of(cc) || cc; }
+        catch (e) { landNamen[k] = cc; }
+      }
+      return landNamen[k];
+    };
     const t = k => T[sp()][k];
     box.classList.add("himmel-steuerung");
     const orte = h.orte || [];
     box.innerHTML = `
       <div class="zeile">
-        <label><span data-t="ort"></span> <select name="ort">${orte.map((o, i) => `<option value="${i}">${o.name[sp()] || o.name.de}</option>`).join("")}<option value="x" data-t="eigen"></option></select></label>
+        <div class="h-ortwahl"><label for="himmel-ortsuche" data-t="ort"></label>
+          <input id="himmel-ortsuche" name="ort" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false"
+            aria-controls="himmel-ortliste" autocomplete="off" autocapitalize="off" spellcheck="false" size="22" data-a="sucheL">
+          <ul id="himmel-ortliste" class="h-ortliste" role="listbox" hidden></ul></div>
         <label><span data-t="br"></span> <input name="lat" type="text" inputmode="decimal" size="8"></label>
         <label><span data-t="la"></span> <input name="lon" type="text" inputmode="decimal" size="8"></label>
         <label><span data-t="hoehe"></span> <input name="h" type="text" inputmode="numeric" size="5"></label>
         <label><span data-t="zone"></span> <input name="tz" list="himmel-zonen" size="18" autocomplete="off"></label>
         <datalist id="himmel-zonen">${zonenListe().map(z => `<option value="${z}">`).join("")}</datalist>
         <p class="himmel-fehler" role="alert" hidden></p>
+        <p class="himmel-suchhinweis" aria-live="polite" hidden></p>
+        <p class="himmel-zonhinweis" aria-live="polite" hidden></p>
       </div>
       <div class="zeile">
         <label><span data-t="datum"></span> <input name="datum" type="date"></label>
@@ -1365,7 +1542,7 @@
     const texte = () => {
       box.querySelectorAll("[data-t]").forEach(e => { e.textContent = t(e.dataset.t); });
       box.querySelectorAll("[data-a]").forEach(e => { e.setAttribute("aria-label", t(e.dataset.a)); e.title = t(e.dataset.a); });
-      orte.forEach((o, i) => { const e = q("ort").options[i]; if (e) e.textContent = o.name[sp()] || o.name.de; });
+      q("ort").placeholder = t("suche");
       ziele();
     };
     const fehler = (n, k) => {                             // Eingabe am Feld als falsch markieren und erklaeren
@@ -1380,8 +1557,94 @@
     const zeigeOrt = () => {
       q("lat").value = zahlFeld(h.ort.lat); q("lon").value = zahlFeld(h.ort.lon); q("h").value = Math.round(h.ort.h || 0);
       q("tz").value = h.ort.tz;
-      const i = orte.findIndex(o => o.lat === h.ort.lat && o.lon === h.ort.lon && o.tz === h.ort.tz);
-      q("ort").value = i >= 0 ? String(i) : "x";
+      const o = orte.find(o => o.lat === h.ort.lat && o.lon === h.ort.lon && o.tz === h.ort.tz);
+      q("ort").value = o ? o.name[sp()] || o.name.de : h.ort.name || t("eigen");
+    };
+    // ---- Ortssuche (Combobox): Treffer nach Gruppe (Deutschland, Sternwarten, Kontinente), je Zeile Ort · Land
+    const liste = box.querySelector(".h-ortliste");
+    const schluessel = o => o._s || (o._s = [o.name.de, o.name.en, o.id, o.kuerzel].map(suchNorm).join(" | "));
+    let treffer = [], aktiv = -1;
+    const suchen = text => {
+      const s = suchNorm(text), ae = s.replace(/ae/g, "a").replace(/oe/g, "o").replace(/ue/g, "u");
+      const r = [];
+      for (const o of orte) {
+        const k = schluessel(o), l = suchNorm(landName(o.land) + " " + o.land);
+        let p = 9;
+        if (!s) p = 0;
+        else for (const x of [s, ae]) {
+          if (k.startsWith(x) || k.includes("| " + x)) p = Math.min(p, 0);              // Namensanfang
+          else if (k.includes(" " + x)) p = Math.min(p, 1);                           // Wortanfang
+          else if (x.length > 2 && k.includes(x)) p = Math.min(p, 2);
+          else if (l.startsWith(x) || l.includes(" " + x)) p = Math.min(p, 3);        // Land
+        }
+        if (p < 9) r.push([p, o]);
+      }
+      const gi = o => { const i = GRUPPEN.indexOf(o.gruppe || ""); return i < 0 ? GRUPPEN.length : i; };
+      const nm = o => o.name[sp()] || o.name.de;
+      // ohne Suchtext in Europa, Asien ... nach Land, mit Suchtext nach Treffergüte und Name (wie angezeigt)
+      r.sort((a, b) => gi(a[1]) - gi(b[1]) || (s ? a[0] - b[0] : 0) ||
+        (s || a[1].gruppe === "de" || a[1].gruppe === "stw" ? 0 : landName(a[1].land).localeCompare(landName(b[1].land), sp())) ||
+        nm(a[1]).localeCompare(nm(b[1]), sp()));
+      return r.map(x => x[1]);
+    };
+    const zeigeListe = text => {
+      treffer = suchen(text); aktiv = -1;
+      const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+      let html = "", g = null;
+      treffer.forEach((o, i) => {
+        if (o.gruppe !== g) {
+          g = o.gruppe;
+          html += `<li class="h-gruppe" role="presentation">${esc(t("g_" + (GRUPPEN.includes(g) ? g : "")))}</li>`;
+        }
+        const land = o.gruppe === "de" ? "" : landName(o.land);
+        html += `<li id="himmel-ort-${i}" role="option" aria-selected="false" data-i="${i}"><span>${esc(o.name[sp()] || o.name.de)}</span>` +
+          (land ? ` <span class="h-land">${esc(land)}</span>` : "") + "</li>";
+      });
+      // keine Treffer: Liste zu, Hinweis unter den Feldern (die Liste verdeckte sonst gerade die Koordinatenfelder)
+      sucheLeer(!treffer.length);
+      if (!treffer.length) { schliesse(); return; }
+      liste.innerHTML = html; liste.hidden = false; liste.scrollTop = 0;
+      q("ort").setAttribute("aria-expanded", "true"); q("ort").removeAttribute("aria-activedescendant");
+    };
+    const sucheLeer = an => { const p = box.querySelector(".himmel-suchhinweis"); p.textContent = an ? t("keine") : ""; p.hidden = !an; };
+    const schliesse = () => { liste.hidden = true; q("ort").setAttribute("aria-expanded", "false"); q("ort").removeAttribute("aria-activedescendant"); };
+    const markiere = i => {
+      const alt = liste.querySelector('[aria-selected="true"]');
+      if (alt) alt.setAttribute("aria-selected", "false");
+      aktiv = Math.max(-1, Math.min(treffer.length - 1, i));
+      const e = aktiv >= 0 && liste.querySelector(`#himmel-ort-${aktiv}`);
+      if (e) { e.setAttribute("aria-selected", "true"); q("ort").setAttribute("aria-activedescendant", e.id); e.scrollIntoView({ block: "nearest" }); }
+      else q("ort").removeAttribute("aria-activedescendant");
+    };
+    const nimm = o => {
+      schliesse();
+      h.waehleOrt(o.id);                   // gleiche Wandzeit am neuen Ort, Zone des Orts
+      fehler(null, null); zonHinweis(null); zeigeOrt(); zeigeZeit();
+    };
+    q("ort").addEventListener("focus", () => { q("ort").select(); zeigeListe(""); });
+    q("ort").addEventListener("input", () => zeigeListe(q("ort").value));
+    q("ort").addEventListener("keydown", e => {
+      if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+        if (liste.hidden) zeigeListe(q("ort").value);
+        markiere(aktiv + (e.key === "ArrowDown" ? 1 : -1)); e.preventDefault();
+      } else if (e.key === "Enter") {
+        const o = treffer[aktiv >= 0 ? aktiv : 0];
+        if (!liste.hidden && o && (aktiv >= 0 || q("ort").value.trim())) { nimm(o); e.preventDefault(); }
+      } else if (e.key === "Escape") { schliesse(); sucheLeer(false); zeigeOrt(); }
+    });
+    q("ort").addEventListener("blur", () => setTimeout(() => {
+      if (box.contains(document.activeElement) && document.activeElement === q("ort")) return;
+      schliesse(); sucheLeer(false); zeigeOrt();
+    }, 150));
+    liste.addEventListener("pointerdown", e => e.preventDefault());   // Fokus bleibt im Feld
+    liste.addEventListener("click", e => {
+      const li = e.target.closest("[data-i]");
+      if (li) nimm(treffer[+li.dataset.i]);
+    });
+    const zonHinweis = z => {                              // abgeleitete Zeitzone erklaeren
+      const p = box.querySelector(".himmel-zonhinweis");
+      p.textContent = z ? `${z.see ? t("zoneSee") : t("zoneAb")}: ${z.tz}, ${utcText(versatzMin(h.zeit, z.tz))}. ${t("zoneAend")}` : "";
+      p.hidden = !z;
     };
     const zeigeZeit = () => {
       const w = wandzeit(h.zeit, h.ort.tz);
@@ -1416,22 +1679,30 @@
       q("spiel").textContent = "❚❚";
       lauf = setInterval(() => { h.setzeZeit(h.zeit + 5 * 60000); zeigeZeit(); }, 80);
     });
-    q("ort").addEventListener("change", () => {
-      const v = q("ort").value;
-      if (v === "x") return;
-      h.waehleOrt(orte[+v].id);           // gleiche Wandzeit am neuen Ort
-      fehler(null, null); zeigeOrt(); zeigeZeit();
-    });
-    const eigen = () => {                                  // falsche Eingaben melden, nicht stumm aendern
-      const tz = q("tz").value.trim(), la = liesZahl(q("lat").value), lo = liesZahl(q("lon").value);
+    // freie Koordinaten: falsche Eingaben melden, nicht stumm aendern. Nach Breite/Laenge wird die Zeitzone aus der
+    // naechsten Stadt abgeleitet (zonenpunkte.json); wer die Zone selbst eintraegt, behaelt sie.
+    let eigenLauf = 0;
+    const eigen = async e => {
+      const feld = e && e.target ? e.target.name : "";
+      let tz = q("tz").value.trim();
+      const la = liesZahl(q("lat").value), lo = liesZahl(q("lon").value);
       const hs = q("h").value.trim(), hh = hs === "" ? 0 : liesZahl(hs);
       if (!isFinite(la) || la < -90 || la > 90) return fehler("lat", "fBr");
       if (!isFinite(lo) || lo < -180 || lo > 180) return fehler("lon", "fLa");
       if (!isFinite(hh)) return fehler("h", "fH");
+      let z = null;
+      if (feld === "lat" || feld === "lon") {
+        const n = ++eigenLauf;
+        z = await zoneFuer(la, lo);
+        if (n !== eigenLauf) return;                       // inzwischen neue Eingabe
+        if (z) { tz = z.tz; q("tz").value = tz; }
+      }
       if (!zoneGueltig(tz)) return fehler("tz", "fTz");
-      fehler(null, null);
-      q("ort").value = "x";
+      fehler(null, null); zonHinweis(z);
+      const w = wandzeit(h.zeit, h.ort.tz), neueZone = tz !== h.ort.tz;     // wie waehleOrt: gleiche Wandzeit
       h.setzeOrt({ id: "", name: "", lat: la, lon: lo, h: hh, tz: tz });
+      if (neueZone) h.setzeZeit(lokalNachUtc(w.j, w.m, w.t, w.std, w.min, tz));
+      q("ort").value = t("eigen");
       zeigeZeit();
     };
     ["lat", "lon", "h", "tz"].forEach(n => q(n).addEventListener("change", eigen));
@@ -1449,23 +1720,27 @@
   // ?t=2027-02-16T21:20 (Wandzeit am Ort; mit Z oder +01:00 als absolute Zeit; nur Datum: 21:00)
   //  &ort=kiel (id oder Kuerzel aus orte.json) oder &lat=&lon=[&tz=][&h=][&name=]  &az=[&alt=] (Horizontansicht)
   //  &ansicht=ganzhimmel|horizont|karte  -> Optionen fuer new HimmelAnsicht(svg, daten, opt)
+  function zeitAus(t, tz) {              // "2027-02-16T21:20" Wandzeit in tz (nur Datum: 21 Uhr), sonst Date.parse
+    const m = /^(\d{4})-(\d{2})-(\d{2})(?:[T ](\d{1,2}):(\d{2}))?$/.exec(t);
+    return m ? lokalNachUtc(+m[1], +m[2], +m[3], m[4] != null ? +m[4] : 21, m[5] != null ? +m[5] : 0, tz) : Date.parse(t);
+  }
   HimmelAnsicht.ausAdresse = function (suche, orte) {
     const q = new URLSearchParams(suche || ""), opt = {}, ol = orteNorm(orte);
     if (orte) opt.orte = orte;
     let o = findeOrt(ol.liste, q.get("ort"));
     const lat = parseFloat(q.get("lat")), lon = parseFloat(q.get("lon"));
     if (isFinite(lat) && isFinite(lon)) {
-      const tz = q.get("tz") && zoneGueltig(q.get("tz")) ? q.get("tz") : (o || ol.standard).tz;
+      const tzOk = !!q.get("tz") && zoneGueltig(q.get("tz")), tz = tzOk ? q.get("tz") : (o || ol.standard).tz;
       opt.ort = { id: "", name: q.get("name") || (o ? o.name.de : q.get("ort")) || "", lat: Math.max(-90, Math.min(90, lat)),
         lon: lon > 180 ? lon - 360 : lon < -180 ? lon + 360 : lon, h: parseFloat(q.get("h")) || 0, tz: tz };
+      if (!tzOk) opt.zoneOffen = true;                    // HimmelAnsicht.zoneErgaenzen(opt) leitet sie ab
       o = null;
     } else if (o) opt.ort = o.id;
     const tz = opt.ort && typeof opt.ort === "object" ? opt.ort.tz : (o || ol.standard).tz;
     const t = (q.get("t") || "").trim();
     if (t) {
-      const m = /^(\d{4})-(\d{2})-(\d{2})(?:[T ](\d{1,2}):(\d{2}))?$/.exec(t);
-      const ms = m ? lokalNachUtc(+m[1], +m[2], +m[3], m[4] != null ? +m[4] : 21, m[5] != null ? +m[5] : 0, tz) : Date.parse(t);
-      if (isFinite(ms)) opt.zeit = ms;
+      const ms = zeitAus(t, tz);
+      if (isFinite(ms)) { opt.zeit = ms; opt.zeitText = t; }
     }
     const az = parseFloat(q.get("az")), alt = parseFloat(q.get("alt"));
     if (isFinite(az)) opt.az = az;
@@ -1474,20 +1749,38 @@
     if (a === "ganzhimmel" || a === "horizont" || a === "karte") opt.ansicht = a;
     return opt;
   };
+  // ?lat=&lon= ohne tz: Zone aus der naechsten Stadt (zonenpunkte.json unter HimmelAnsicht.zonenUrl), Zeit neu lesen
+  HimmelAnsicht.zoneErgaenzen = async function (opt) {
+    if (!opt.zoneOffen || !opt.ort || typeof opt.ort !== "object") return opt;
+    const z = await zoneFuer(opt.ort.lat, opt.ort.lon);
+    if (z) {
+      opt.ort.tz = z.tz; opt.zone = z;
+      if (opt.zeitText) { const ms = zeitAus(opt.zeitText, z.tz); if (isFinite(ms)) opt.zeit = ms; }
+    }
+    delete opt.zoneOffen;
+    return opt;
+  };
   // Kompaktdaten holen: HimmelAnsicht.laden({katalog: "/sternkatalog.json", bahnen: "/himmel/bahnen_2027.json",
   //   orte: "/himmel/orte.json"}) -> Promise der Daten fuer new HimmelAnsicht (fetch, also ueber http)
   //   oder HimmelAnsicht.laden(W, jahr) mit W = Pfad zur Wurzel der Seite: W+"sternkatalog.json",
   //   W+"himmel/bahnen_<jahr>.json", W+"himmel/orte.json" (Ortsliste optional)
+  //   welt: "/himmel/weltorte.json" (optional, weltorte_bauen.py) wird hinter orte.json angehaengt
   HimmelAnsicht.laden = async function (u, jahr) {
     if (typeof u === "string") u = { katalog: u + "sternkatalog.json", bahnen: `${u}himmel/bahnen_${jahr}.json`, orte: u + "himmel/orte.json" };
     const hol = async p => { if (!p) return null; const r = await fetch(p); if (!r.ok) throw new Error(`${p}: ${r.status}`); return r.json(); };
-    const [k, b, o] = await Promise.all([hol(u.katalog), hol(u.bahnen), u.orte ? hol(u.orte).catch(() => null) : null]);
-    const d = datenAus(k, b, o);
+    const [k, b, o, w] = await Promise.all([hol(u.katalog), hol(u.bahnen), u.orte ? hol(u.orte).catch(() => null) : null,
+      u.welt ? hol(u.welt).catch(() => null) : null]);
+    const d = datenAus(k, b, w ? orteZusammen(o, w) : o);
     d._bahnenUrl = u.bahnen;            // Vorlage fuer andere Jahre (bahnen_<J>.json), siehe _jahr()
     return d;
   };
   HimmelAnsicht.datenAus = datenAus;
   HimmelAnsicht.orteNorm = orteNorm;
+  HimmelAnsicht.orteZusammen = orteZusammen;
+  HimmelAnsicht.zoneFuer = zoneFuer;
+  HimmelAnsicht.zoneAus = zoneAus;
+  HimmelAnsicht.zonenKuerzel = zonenKuerzel;
+  HimmelAnsicht.zonenUrl = null;        // z. B. "/himmel/zonenpunkte.json"
   HimmelAnsicht.lokalNachUtc = lokalNachUtc;
   HimmelAnsicht.wandzeit = wandzeit;
   HimmelAnsicht.rechne = { gast: gast, azalt: azalt, refraktion: refraktion, stelle: stelle, topo: topo, jdAusMs: jdAusMs,

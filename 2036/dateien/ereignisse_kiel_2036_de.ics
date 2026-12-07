@@ -4,8 +4,18 @@ PRODID:-//Year in the Sky//2036//DE
 CALSCALE:GREGORIAN
 X-WR-CALNAME:Himmel über Kiel 2036
 BEGIN:VEVENT
+UID:trab-jupiter-20360102-kiel-2036@year-in-the-sky.github.io
+DTSTAMP:20261207T134950Z
+DTSTART:20360102T155936Z
+DTEND:20360102T195522Z
+SUMMARY:Jupitermonde: zwei Schatten auf Jupiter und 6 weitere Ereignisse
+DESCRIPTION:16:59 Schatten von Europa erscheint auf der Scheibe\; 17:13 Europa verlässt die Scheibe\; 18:27 Io leuchtet aus dem Jupiterschatten wieder auf\; 19:24 Schatten von Ganymed erscheint auf der Scheibe\; 19:24 Schatten von Europa und Ganymed gleichzeitig auf der Scheibe\, bis 19:30\; 19:30 Schatten von Europa verlässt die Scheibe\; 20:55 Schatten von Ganymed verlässt die Scheibe. Zeiten für die Mitte des Mondes am Rand der Scheibe bzw. des Schattens. Schatten auf der Scheibe sieht man schon im kleinen Teleskop (ab etwa 80 mm) als schwarzen Punkt\; einen Mond vor der Scheibe zu erkennen ist schwerer.\nRichtung S\, 49° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2036/#e-trab-jupiter-20360102
+END:VEVENT
+BEGIN:VEVENT
 UID:met-qua-kiel-2036@year-in-the-sky.github.io
-DTSTAMP:20261206T185751Z
+DTSTAMP:20261207T134950Z
 DTSTART:20360104T053000Z
 DTEND:20360104T070000Z
 SUMMARY:Quadrantiden: Maximum
@@ -15,7 +25,7 @@ URL:https://year-in-the-sky.github.io/2036/#e-met-qua
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mond-aldebaran-alpha-tau-1-kiel-2036@year-in-the-sky.github.io
-DTSTAMP:20261206T185751Z
+DTSTAMP:20261207T134950Z
 DTSTART:20360110T153826Z
 DTEND:20360110T160826Z
 SUMMARY:Mond nahe Aldebaran α Tau
@@ -25,7 +35,7 @@ URL:https://year-in-the-sky.github.io/2036/#e-beg-mond-aldebaran-alpha-tau-1
 END:VEVENT
 BEGIN:VEVENT
 UID:mond-vollmond-01-13-kiel-2036@year-in-the-sky.github.io
-DTSTAMP:20261206T185751Z
+DTSTAMP:20261207T134950Z
 DTSTART:20360113T111600Z
 DTEND:20360113T114600Z
 SUMMARY:Vollmond (größter des Jahres)
@@ -35,7 +45,7 @@ URL:https://year-in-the-sky.github.io/2036/#e-mond-vollmond-01-13
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mond-saturn-1-kiel-2036@year-in-the-sky.github.io
-DTSTAMP:20261206T185751Z
+DTSTAMP:20261207T134950Z
 DTSTART:20360115T020710Z
 DTEND:20360115T023710Z
 SUMMARY:Mond nahe Saturn
@@ -45,7 +55,7 @@ URL:https://year-in-the-sky.github.io/2036/#e-beg-mond-saturn-1
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mond-regulus-alpha-leo-1-kiel-2036@year-in-the-sky.github.io
-DTSTAMP:20261206T185751Z
+DTSTAMP:20261207T134950Z
 DTSTART:20360115T215325Z
 DTEND:20360115T222325Z
 SUMMARY:Mond nahe Regulus α Leo
@@ -55,7 +65,7 @@ URL:https://year-in-the-sky.github.io/2036/#e-beg-mond-regulus-alpha-leo-1
 END:VEVENT
 BEGIN:VEVENT
 UID:pla-saturn-opp-kiel-2036@year-in-the-sky.github.io
-DTSTAMP:20261206T185751Z
+DTSTAMP:20261207T134950Z
 DTSTART:20360204T230000Z
 DTEND:20360205T000000Z
 SUMMARY:Saturn in Opposition (−0\,1 mag)
@@ -65,7 +75,7 @@ URL:https://year-in-the-sky.github.io/2036/#e-pla-saturn-opp
 END:VEVENT
 BEGIN:VEVENT
 UID:mofi-20360211-kiel-2036@year-in-the-sky.github.io
-DTSTAMP:20261206T185751Z
+DTSTAMP:20261207T134950Z
 DTSTART:20360211T203027Z
 DTEND:20360211T235227Z
 SUMMARY:Totale Mondfinsternis
@@ -75,7 +85,7 @@ URL:https://year-in-the-sky.github.io/2036/#e-mofi-20360211
 END:VEVENT
 BEGIN:VEVENT
 UID:bed-mond-porrima-gamma-vir-1-kiel-2036@year-in-the-sky.github.io
-DTSTAMP:20261206T185751Z
+DTSTAMP:20261207T134950Z
 DTSTART:20360215T044141Z
 DTEND:20360215T060237Z
 SUMMARY:Mond bedeckt Porrima γ Vir (2\,7 mag)
@@ -85,7 +95,7 @@ URL:https://year-in-the-sky.github.io/2036/#e-bed-mond-porrima-gamma-vir-1
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mond-saturn-3-kiel-2036@year-in-the-sky.github.io
-DTSTAMP:20261206T185751Z
+DTSTAMP:20261207T134950Z
 DTSTART:20360309T173218Z
 DTEND:20360309T180218Z
 SUMMARY:Mond nahe Saturn
@@ -95,7 +105,7 @@ URL:https://year-in-the-sky.github.io/2036/#e-beg-mond-saturn-3
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mond-regulus-alpha-leo-2-kiel-2036@year-in-the-sky.github.io
-DTSTAMP:20261206T185751Z
+DTSTAMP:20261207T134950Z
 DTSTART:20360310T200255Z
 DTEND:20360310T203255Z
 SUMMARY:Mond nahe Regulus α Leo
@@ -105,7 +115,7 @@ URL:https://year-in-the-sky.github.io/2036/#e-beg-mond-regulus-alpha-leo-2
 END:VEVENT
 BEGIN:VEVENT
 UID:pla-venus-beste-1-kiel-2036@year-in-the-sky.github.io
-DTSTAMP:20261206T185751Z
+DTSTAMP:20261207T134950Z
 DTSTART:20360328T180210Z
 DTEND:20360328T190210Z
 SUMMARY:Venus am besten zu sehen (abends)
@@ -115,7 +125,7 @@ URL:https://year-in-the-sky.github.io/2036/#e-pla-venus-beste-1
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-venus-alcyone-eta-tau-1-kiel-2036@year-in-the-sky.github.io
-DTSTAMP:20261206T185751Z
+DTSTAMP:20261207T134950Z
 DTSTART:20360404T184627Z
 DTEND:20360404T191627Z
 SUMMARY:Venus nahe Alcyone η Tau
@@ -125,7 +135,7 @@ URL:https://year-in-the-sky.github.io/2036/#e-beg-venus-alcyone-eta-tau-1
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mond-saturn-4-kiel-2036@year-in-the-sky.github.io
-DTSTAMP:20261206T185751Z
+DTSTAMP:20261207T134950Z
 DTSTART:20360405T230936Z
 DTEND:20360405T233936Z
 SUMMARY:Mond nahe Saturn
@@ -135,7 +145,7 @@ URL:https://year-in-the-sky.github.io/2036/#e-beg-mond-saturn-4
 END:VEVENT
 BEGIN:VEVENT
 UID:bed-mond-porrima-gamma-vir-2-kiel-2036@year-in-the-sky.github.io
-DTSTAMP:20261206T185751Z
+DTSTAMP:20261207T134950Z
 DTSTART:20360410T004821Z
 DTEND:20360410T021032Z
 SUMMARY:Mond bedeckt Porrima γ Vir (2\,7 mag)
@@ -145,7 +155,7 @@ URL:https://year-in-the-sky.github.io/2036/#e-bed-mond-porrima-gamma-vir-2
 END:VEVENT
 BEGIN:VEVENT
 UID:bed-mond-aldebaran-alpha-tau-1-kiel-2036@year-in-the-sky.github.io
-DTSTAMP:20261206T185751Z
+DTSTAMP:20261207T134950Z
 DTSTART:20360428T194920Z
 DTEND:20360428T200420Z
 SUMMARY:Mond bedeckt Aldebaran α Tau (0\,9 mag)
@@ -155,7 +165,7 @@ URL:https://year-in-the-sky.github.io/2036/#e-bed-mond-aldebaran-alpha-tau-1
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mars-mebsuta-epsilon-gem-1-kiel-2036@year-in-the-sky.github.io
-DTSTAMP:20261206T185751Z
+DTSTAMP:20261207T134950Z
 DTSTART:20360518T202050Z
 DTEND:20360518T205050Z
 SUMMARY:Mars nahe Mebsuta ε Gem
@@ -165,7 +175,7 @@ URL:https://year-in-the-sky.github.io/2036/#e-beg-mars-mebsuta-epsilon-gem-1
 END:VEVENT
 BEGIN:VEVENT
 UID:klp-4-hell-kiel-2036@year-in-the-sky.github.io
-DTSTAMP:20261206T185751Z
+DTSTAMP:20261207T134950Z
 DTSTART:20360521T232000Z
 DTEND:20360521T235000Z
 SUMMARY:Kleinplanet 4 Vesta am hellsten (5\,5 mag)
@@ -175,7 +185,7 @@ URL:https://year-in-the-sky.github.io/2036/#e-klp-4-hell
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mond-venus-2-kiel-2036@year-in-the-sky.github.io
-DTSTAMP:20261206T185751Z
+DTSTAMP:20261207T134950Z
 DTSTART:20360720T024940Z
 DTEND:20360720T031940Z
 SUMMARY:Mond nahe Venus
@@ -185,7 +195,7 @@ URL:https://year-in-the-sky.github.io/2036/#e-beg-mond-venus-2
 END:VEVENT
 BEGIN:VEVENT
 UID:mofi-20360807-kiel-2036@year-in-the-sky.github.io
-DTSTAMP:20261206T185751Z
+DTSTAMP:20261207T134950Z
 DTSTART:20360807T005512Z
 DTEND:20360807T030112Z
 SUMMARY:Totale Mondfinsternis
@@ -194,8 +204,18 @@ LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2036/#e-mofi-20360807
 END:VEVENT
 BEGIN:VEVENT
+UID:trab-jupiter-20360809-kiel-2036@year-in-the-sky.github.io
+DTSTAMP:20261207T134950Z
+DTSTART:20360810T010011Z
+DTEND:20360810T020704Z
+SUMMARY:Jupitermonde: zwei Schatten auf Jupiter und 3 weitere Ereignisse
+DESCRIPTION:03:00 Schatten von Europa erscheint auf der Scheibe\; 03:00 Schatten von Europa und Io gleichzeitig auf der Scheibe\, bis 04:07\; 03:05 Io tritt vor die Scheibe\; 04:07 Schatten von Io verlässt die Scheibe. Zeiten für die Mitte des Mondes am Rand der Scheibe bzw. des Schattens. Schatten auf der Scheibe sieht man schon im kleinen Teleskop (ab etwa 80 mm) als schwarzen Punkt\; einen Mond vor der Scheibe zu erkennen ist schwerer.\nRichtung O\, 25° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2036/#e-trab-jupiter-20360809
+END:VEVENT
+BEGIN:VEVENT
 UID:met-per-kiel-2036@year-in-the-sky.github.io
-DTSTAMP:20261206T185751Z
+DTSTAMP:20261207T134950Z
 DTSTART:20360813T014000Z
 DTEND:20360813T031000Z
 SUMMARY:Perseiden: Maximum
@@ -205,7 +225,7 @@ URL:https://year-in-the-sky.github.io/2036/#e-met-per
 END:VEVENT
 BEGIN:VEVENT
 UID:sofi-20360821-kiel-2036@year-in-the-sky.github.io
-DTSTAMP:20261206T185751Z
+DTSTAMP:20261207T134950Z
 DTSTART:20360821T171036Z
 DTEND:20360821T180736Z
 SUMMARY:Partielle Sonnenfinsternis
@@ -215,7 +235,7 @@ URL:https://year-in-the-sky.github.io/2036/#e-sofi-20360821
 END:VEVENT
 BEGIN:VEVENT
 UID:pla-venus-beste-2-kiel-2036@year-in-the-sky.github.io
-DTSTAMP:20261206T185751Z
+DTSTAMP:20261207T134950Z
 DTSTART:20360909T032823Z
 DTEND:20360909T042823Z
 SUMMARY:Venus am besten zu sehen (morgens)
@@ -225,7 +245,7 @@ URL:https://year-in-the-sky.github.io/2036/#e-pla-venus-beste-2
 END:VEVENT
 BEGIN:VEVENT
 UID:bed-mond-regulus-alpha-leo-1-kiel-2036@year-in-the-sky.github.io
-DTSTAMP:20261206T185751Z
+DTSTAMP:20261207T134950Z
 DTSTART:20360918T035209Z
 DTEND:20360918T040709Z
 SUMMARY:Mond bedeckt Regulus α Leo (1\,4 mag)
@@ -235,7 +255,7 @@ URL:https://year-in-the-sky.github.io/2036/#e-bed-mond-regulus-alpha-leo-1
 END:VEVENT
 BEGIN:VEVENT
 UID:bed-mond-aldebaran-alpha-tau-2-kiel-2036@year-in-the-sky.github.io
-DTSTAMP:20261206T185751Z
+DTSTAMP:20261207T134950Z
 DTSTART:20361009T200559Z
 DTEND:20361009T202059Z
 SUMMARY:Mond bedeckt Aldebaran α Tau (0\,9 mag)
@@ -245,7 +265,7 @@ URL:https://year-in-the-sky.github.io/2036/#e-bed-mond-aldebaran-alpha-tau-2
 END:VEVENT
 BEGIN:VEVENT
 UID:klp-26-tyc-4666-562-1-kiel-2036@year-in-the-sky.github.io
-DTSTAMP:20261206T185751Z
+DTSTAMP:20261207T134950Z
 DTSTART:20361010T005043Z
 DTEND:20361010T012043Z
 SUMMARY:26 Proserpina bedeckt TYC 4666-562-1 (9\,2 mag)
@@ -255,7 +275,7 @@ URL:https://year-in-the-sky.github.io/2036/#e-klp-26-tyc-4666-562-1
 END:VEVENT
 BEGIN:VEVENT
 UID:met-ori-kiel-2036@year-in-the-sky.github.io
-DTSTAMP:20261206T185751Z
+DTSTAMP:20261207T134950Z
 DTSTART:20361021T031000Z
 DTEND:20361021T044000Z
 SUMMARY:Orioniden: Maximum
@@ -265,7 +285,7 @@ URL:https://year-in-the-sky.github.io/2036/#e-met-ori
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mond-aldebaran-alpha-tau-4-kiel-2036@year-in-the-sky.github.io
-DTSTAMP:20261206T185751Z
+DTSTAMP:20261207T134950Z
 DTSTART:20361106T033457Z
 DTEND:20361106T040457Z
 SUMMARY:Mond nahe Aldebaran α Tau
@@ -275,7 +295,7 @@ URL:https://year-in-the-sky.github.io/2036/#e-beg-mond-aldebaran-alpha-tau-4
 END:VEVENT
 BEGIN:VEVENT
 UID:kom-141p-machholz-hell-kiel-2036@year-in-the-sky.github.io
-DTSTAMP:20261206T185751Z
+DTSTAMP:20261207T134950Z
 DTSTART:20361122T164000Z
 DTEND:20361122T171000Z
 SUMMARY:Komet 141P/Machholz sichtbar 17.10.–22.11.\, bis 6\,0 mag
@@ -285,7 +305,7 @@ URL:https://year-in-the-sky.github.io/2036/#e-kom-141p-machholz-hell
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mond-regulus-alpha-leo-6-kiel-2036@year-in-the-sky.github.io
-DTSTAMP:20261206T185751Z
+DTSTAMP:20261207T134950Z
 DTSTART:20361209T002656Z
 DTEND:20361209T005656Z
 SUMMARY:Mond nahe Regulus α Leo
@@ -295,7 +315,7 @@ URL:https://year-in-the-sky.github.io/2036/#e-beg-mond-regulus-alpha-leo-6
 END:VEVENT
 BEGIN:VEVENT
 UID:bed-mond-saturn-1-kiel-2036@year-in-the-sky.github.io
-DTSTAMP:20261206T185751Z
+DTSTAMP:20261207T134950Z
 DTSTART:20361209T051548Z
 DTEND:20361209T063932Z
 SUMMARY:Mond bedeckt Saturn
@@ -305,7 +325,7 @@ URL:https://year-in-the-sky.github.io/2036/#e-bed-mond-saturn-1
 END:VEVENT
 BEGIN:VEVENT
 UID:pla-jupiter-opp-kiel-2036@year-in-the-sky.github.io
-DTSTAMP:20261206T185751Z
+DTSTAMP:20261207T134950Z
 DTSTART:20361212T224500Z
 DTEND:20361212T234500Z
 SUMMARY:Jupiter in Opposition (−2\,8 mag)
@@ -315,7 +335,7 @@ URL:https://year-in-the-sky.github.io/2036/#e-pla-jupiter-opp
 END:VEVENT
 BEGIN:VEVENT
 UID:met-gem-kiel-2036@year-in-the-sky.github.io
-DTSTAMP:20261206T185751Z
+DTSTAMP:20261207T134950Z
 DTSTART:20361214T004000Z
 DTEND:20361214T021000Z
 SUMMARY:Geminiden: Maximum
@@ -324,8 +344,28 @@ LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2036/#e-met-gem
 END:VEVENT
 BEGIN:VEVENT
+UID:trab-jupiter-20361218-kiel-2036@year-in-the-sky.github.io
+DTSTAMP:20261207T134950Z
+DTSTART:20361218T215312Z
+DTEND:20361219T011417Z
+SUMMARY:Jupitermonde: zwei Schatten auf Jupiter und 8 weitere Ereignisse
+DESCRIPTION:22:53 Ganymed tritt vor die Scheibe\; 23:29 Schatten von Ganymed erscheint auf der Scheibe\; 23:51 Io tritt vor die Scheibe\; 19.12. 00:01 Schatten von Io erscheint auf der Scheibe\; 19.12. 00:01 Schatten von Ganymed und Io gleichzeitig auf der Scheibe\, bis 01:53\; 19.12. 01:08 Ganymed verlässt die Scheibe\; 19.12. 01:53 Schatten von Ganymed verlässt die Scheibe\; 19.12. 02:03 Io verlässt die Scheibe\; 19.12. 02:14 Schatten von Io verlässt die Scheibe. Zeiten für die Mitte des Mondes am Rand der Scheibe bzw. des Schattens. Schatten auf der Scheibe sieht man schon im kleinen Teleskop (ab etwa 80 mm) als schwarzen Punkt\; einen Mond vor der Scheibe zu erkennen ist schwerer.\nRichtung S\, 58° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2036/#e-trab-jupiter-20361218
+END:VEVENT
+BEGIN:VEVENT
+UID:trab-jupiter-20361225-kiel-2036@year-in-the-sky.github.io
+DTSTAMP:20261207T134950Z
+DTSTART:20361226T003552Z
+DTEND:20361226T045443Z
+SUMMARY:Jupitermonde: zwei Schatten auf Jupiter und 8 weitere Ereignisse
+DESCRIPTION:01:35 Io tritt vor die Scheibe\; 01:56 Schatten von Io erscheint auf der Scheibe\; 02:08 Ganymed tritt vor die Scheibe\; 03:28 Schatten von Ganymed erscheint auf der Scheibe\; 03:28 Schatten von Ganymed und Io gleichzeitig auf der Scheibe\, bis 04:09\; 03:47 Io verlässt die Scheibe\; 04:09 Schatten von Io verlässt die Scheibe\; 04:24 Ganymed verlässt die Scheibe\; 05:54 Schatten von Ganymed verlässt die Scheibe. Zeiten für die Mitte des Mondes am Rand der Scheibe bzw. des Schattens. Schatten auf der Scheibe sieht man schon im kleinen Teleskop (ab etwa 80 mm) als schwarzen Punkt\; einen Mond vor der Scheibe zu erkennen ist schwerer.\nRichtung SW\, 48° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2036/#e-trab-jupiter-20361225
+END:VEVENT
+BEGIN:VEVENT
 UID:beg-mond-aldebaran-alpha-tau-5-kiel-2036@year-in-the-sky.github.io
-DTSTAMP:20261206T185751Z
+DTSTAMP:20261207T134950Z
 DTSTART:20361230T214539Z
 DTEND:20361230T221539Z
 SUMMARY:Mond nahe Aldebaran α Tau

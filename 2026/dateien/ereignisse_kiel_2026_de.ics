@@ -5,7 +5,7 @@ CALSCALE:GREGORIAN
 X-WR-CALNAME:Himmel über Kiel 2026
 BEGIN:VEVENT
 UID:beg-mond-elnath-beta-tau-1-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261206T185730Z
+DTSTAMP:20261207T134923Z
 DTSTART:20260102T023706Z
 DTEND:20260102T030706Z
 SUMMARY:Mond nahe Elnath β Tau
@@ -15,7 +15,7 @@ URL:https://year-in-the-sky.github.io/2026/#e-beg-mond-elnath-beta-tau-1
 END:VEVENT
 BEGIN:VEVENT
 UID:met-qua-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261206T185730Z
+DTSTAMP:20261207T134923Z
 DTSTART:20260104T053000Z
 DTEND:20260104T070000Z
 SUMMARY:Quadrantiden: Maximum
@@ -24,8 +24,18 @@ LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2026/#e-met-qua
 END:VEVENT
 BEGIN:VEVENT
+UID:trab-titan-20260109-kiel-2026@year-in-the-sky.github.io
+DTSTAMP:20261207T134923Z
+DTSTART:20260109T170506Z
+DTEND:20260109T171506Z
+SUMMARY:Saturnmond Titan: Titan vor Saturn
+DESCRIPTION:18:05 Titan tritt vor die Scheibe. Zeiten für die Mitte des Mondes am Rand der Scheibe bzw. des Schattens. Schatten auf der Scheibe sieht man schon im kleinen Teleskop (ab etwa 100 mm) als schwarzen Punkt\; einen Mond vor der Scheibe zu erkennen ist schwerer. Titan zieht nur um die Zeit der Kantenstellung der Saturnringe vor der Scheibe vorbei.\nRichtung S\, 30° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2026/#e-trab-titan-20260109
+END:VEVENT
+BEGIN:VEVENT
 UID:pla-jupiter-opp-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261206T185730Z
+DTSTAMP:20261207T134923Z
 DTSTART:20260109T230000Z
 DTEND:20260110T000000Z
 SUMMARY:Jupiter in Opposition (−2\,7 mag)
@@ -34,8 +44,18 @@ LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2026/#e-pla-jupiter-opp
 END:VEVENT
 BEGIN:VEVENT
+UID:trab-titan-20260125-kiel-2026@year-in-the-sky.github.io
+DTSTAMP:20261207T134923Z
+DTSTART:20260125T175355Z
+DTEND:20260125T180355Z
+SUMMARY:Saturnmond Titan: Titan vor Saturn
+DESCRIPTION:18:53 Titan tritt vor die Scheibe. Zeiten für die Mitte des Mondes am Rand der Scheibe bzw. des Schattens. Schatten auf der Scheibe sieht man schon im kleinen Teleskop (ab etwa 100 mm) als schwarzen Punkt\; einen Mond vor der Scheibe zu erkennen ist schwerer. Titan zieht nur um die Zeit der Kantenstellung der Saturnringe vor der Scheibe vorbei.\nRichtung SW\, 22° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2026/#e-trab-titan-20260125
+END:VEVENT
+BEGIN:VEVENT
 UID:beg-mond-regulus-alpha-leo-1-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261206T185730Z
+DTSTAMP:20261207T134923Z
 DTSTART:20260203T034725Z
 DTEND:20260203T041725Z
 SUMMARY:Mond nahe Regulus α Leo
@@ -44,8 +64,18 @@ LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2026/#e-beg-mond-regulus-alpha-leo-1
 END:VEVENT
 BEGIN:VEVENT
+UID:trab-jupiter-20260212-kiel-2026@year-in-the-sky.github.io
+DTSTAMP:20261207T134923Z
+DTSTART:20260212T173745Z
+DTEND:20260213T022540Z
+SUMMARY:Jupitermonde: zwei Schatten auf Jupiter und 6 weitere Ereignisse
+DESCRIPTION:18:37 Schatten von Europa erscheint auf der Scheibe\; 19:54 Europa verlässt die Scheibe\; 20:05 Schatten von Kallisto erscheint auf der Scheibe\; 20:05 Schatten von Kallisto und Europa gleichzeitig auf der Scheibe\, bis 21:28\; 21:28 Schatten von Europa verlässt die Scheibe\; 13.2. 00:10 Schatten von Kallisto verlässt die Scheibe\; 13.2. 03:25 Io verschwindet hinter Jupiter. Zeiten für die Mitte des Mondes am Rand der Scheibe bzw. des Schattens. Schatten auf der Scheibe sieht man schon im kleinen Teleskop (ab etwa 80 mm) als schwarzen Punkt\; einen Mond vor der Scheibe zu erkennen ist schwerer.\nRichtung S\, 58° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2026/#e-trab-jupiter-20260212
+END:VEVENT
+BEGIN:VEVENT
 UID:beg-mond-elnath-beta-tau-2-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261206T185730Z
+DTSTAMP:20261207T134923Z
 DTSTART:20260225T172929Z
 DTEND:20260225T175929Z
 SUMMARY:Mond nahe Elnath β Tau
@@ -55,7 +85,7 @@ URL:https://year-in-the-sky.github.io/2026/#e-beg-mond-elnath-beta-tau-2
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mond-elnath-beta-tau-3-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261206T185730Z
+DTSTAMP:20261207T134923Z
 DTSTART:20260324T232453Z
 DTEND:20260324T235453Z
 SUMMARY:Mond nahe Elnath β Tau
@@ -65,7 +95,7 @@ URL:https://year-in-the-sky.github.io/2026/#e-beg-mond-elnath-beta-tau-3
 END:VEVENT
 BEGIN:VEVENT
 UID:bed-mond-regulus-alpha-leo-1-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261206T185730Z
+DTSTAMP:20261207T134923Z
 DTSTART:20260329T181933Z
 DTEND:20260329T193143Z
 SUMMARY:Mond bedeckt Regulus α Leo (1\,4 mag)
@@ -75,7 +105,7 @@ URL:https://year-in-the-sky.github.io/2026/#e-bed-mond-regulus-alpha-leo-1
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-jupiter-wasat-delta-gem-2-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261206T185730Z
+DTSTAMP:20261207T134923Z
 DTSTART:20260430T194046Z
 DTEND:20260430T201046Z
 SUMMARY:Jupiter nahe Wasat δ Gem
@@ -85,7 +115,7 @@ URL:https://year-in-the-sky.github.io/2026/#e-beg-jupiter-wasat-delta-gem-2
 END:VEVENT
 BEGIN:VEVENT
 UID:pla-venus-beste-1-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261206T185730Z
+DTSTAMP:20261207T134923Z
 DTSTART:20260512T193712Z
 DTEND:20260512T203712Z
 SUMMARY:Venus am besten zu sehen (abends)
@@ -94,8 +124,18 @@ LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2026/#e-pla-venus-beste-1
 END:VEVENT
 BEGIN:VEVENT
+UID:trab-jupiter-20260521-kiel-2026@year-in-the-sky.github.io
+DTSTAMP:20261207T134923Z
+DTSTART:20260521T214155Z
+DTEND:20260521T215155Z
+SUMMARY:Jupitermonde: Io verfinstert Europa
+DESCRIPTION:23:41 Mitte: Io verfinstert mit seinem Schatten Europa\, Europa wird um 49 % dunkler\, Dauer 17 min. Zeiten für die Mitte des Mondes am Rand der Scheibe bzw. des Schattens. Schatten auf der Scheibe sieht man schon im kleinen Teleskop (ab etwa 80 mm) als schwarzen Punkt\; einen Mond vor der Scheibe zu erkennen ist schwerer. Gegenseitige Bedeckungen und Verfinsterungen der Monde gibt es nur alle sechs Jahre\, wenn Erde und Sonne in der Bahnebene der Monde stehen\; den Helligkeitsabfall erkennt man am besten im Vergleich mit den anderen Monden.\nRichtung W\, 12° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2026/#e-trab-jupiter-20260521
+END:VEVENT
+BEGIN:VEVENT
 UID:beg-venus-jupiter-1-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261206T185730Z
+DTSTAMP:20261207T134923Z
 DTSTART:20260609T201509Z
 DTEND:20260609T204509Z
 SUMMARY:Venus nahe Jupiter
@@ -105,7 +145,7 @@ URL:https://year-in-the-sky.github.io/2026/#e-beg-venus-jupiter-1
 END:VEVENT
 BEGIN:VEVENT
 UID:sofi-20260812-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261206T185730Z
+DTSTAMP:20261207T134923Z
 DTSTART:20260812T171257Z
 DTEND:20260812T182757Z
 SUMMARY:Totale Sonnenfinsternis\, in Kiel partiell
@@ -115,7 +155,7 @@ URL:https://year-in-the-sky.github.io/2026/#e-sofi-20260812
 END:VEVENT
 BEGIN:VEVENT
 UID:met-per-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261206T185730Z
+DTSTAMP:20261207T134923Z
 DTSTART:20260813T014000Z
 DTEND:20260813T031000Z
 SUMMARY:Perseiden: Maximum
@@ -125,7 +165,7 @@ URL:https://year-in-the-sky.github.io/2026/#e-met-per
 END:VEVENT
 BEGIN:VEVENT
 UID:mofi-20260828-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261206T185730Z
+DTSTAMP:20261207T134923Z
 DTSTART:20260828T023318Z
 DTEND:20260828T034118Z
 SUMMARY:Partielle Mondfinsternis
@@ -135,7 +175,7 @@ URL:https://year-in-the-sky.github.io/2026/#e-mofi-20260828
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mond-elnath-beta-tau-5-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261206T185730Z
+DTSTAMP:20261207T134923Z
 DTSTART:20260905T020206Z
 DTEND:20260905T023206Z
 SUMMARY:Mond nahe Elnath β Tau
@@ -144,8 +184,18 @@ LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2026/#e-beg-mond-elnath-beta-tau-5
 END:VEVENT
 BEGIN:VEVENT
+UID:trab-jupiter-20260922-kiel-2026@year-in-the-sky.github.io
+DTSTAMP:20261207T134923Z
+DTSTART:20260923T031605Z
+DTEND:20260923T032605Z
+SUMMARY:Jupitermonde: Io verfinstert Europa
+DESCRIPTION:05:16 Mitte: Io verfinstert mit seinem Schatten Europa\, Europa wird um 62 % dunkler\, Dauer 5 min. Zeiten für die Mitte des Mondes am Rand der Scheibe bzw. des Schattens. Schatten auf der Scheibe sieht man schon im kleinen Teleskop (ab etwa 80 mm) als schwarzen Punkt\; einen Mond vor der Scheibe zu erkennen ist schwerer. Gegenseitige Bedeckungen und Verfinsterungen der Monde gibt es nur alle sechs Jahre\, wenn Erde und Sonne in der Bahnebene der Monde stehen\; den Helligkeitsabfall erkennt man am besten im Vergleich mit den anderen Monden.\nRichtung O\, 19° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2026/#e-trab-jupiter-20260922
+END:VEVENT
+BEGIN:VEVENT
 UID:beg-mond-elnath-beta-tau-6-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261206T185730Z
+DTSTAMP:20261207T134923Z
 DTSTART:20261002T043935Z
 DTEND:20261002T050935Z
 SUMMARY:Mond nahe Elnath β Tau
@@ -155,7 +205,7 @@ URL:https://year-in-the-sky.github.io/2026/#e-beg-mond-elnath-beta-tau-6
 END:VEVENT
 BEGIN:VEVENT
 UID:pla-saturn-opp-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261206T185730Z
+DTSTAMP:20261207T134923Z
 DTSTART:20261003T224500Z
 DTEND:20261003T234500Z
 SUMMARY:Saturn in Opposition (0\,3 mag)
@@ -165,7 +215,7 @@ URL:https://year-in-the-sky.github.io/2026/#e-pla-saturn-opp
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mond-jupiter-4-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261206T185730Z
+DTSTAMP:20261207T134923Z
 DTSTART:20261006T051105Z
 DTEND:20261006T054105Z
 SUMMARY:Mond nahe Jupiter
@@ -175,7 +225,7 @@ URL:https://year-in-the-sky.github.io/2026/#e-beg-mond-jupiter-4
 END:VEVENT
 BEGIN:VEVENT
 UID:klp-4-hell-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261206T185730Z
+DTSTAMP:20261207T134923Z
 DTSTART:20261010T234000Z
 DTEND:20261011T001000Z
 SUMMARY:Kleinplanet 4 Vesta am hellsten (6\,4 mag)
@@ -184,8 +234,28 @@ LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2026/#e-klp-4-hell
 END:VEVENT
 BEGIN:VEVENT
+UID:trab-jupiter-20261011-kiel-2026@year-in-the-sky.github.io
+DTSTAMP:20261207T134923Z
+DTSTART:20261012T033758Z
+DTEND:20261012T034758Z
+SUMMARY:Jupitermonde: Europa verfinstert Io
+DESCRIPTION:05:37 Mitte: Europa verfinstert mit seinem Schatten Io\, Io wird um 71 % dunkler\, Dauer 6 min. Zeiten für die Mitte des Mondes am Rand der Scheibe bzw. des Schattens. Schatten auf der Scheibe sieht man schon im kleinen Teleskop (ab etwa 80 mm) als schwarzen Punkt\; einen Mond vor der Scheibe zu erkennen ist schwerer. Gegenseitige Bedeckungen und Verfinsterungen der Monde gibt es nur alle sechs Jahre\, wenn Erde und Sonne in der Bahnebene der Monde stehen\; den Helligkeitsabfall erkennt man am besten im Vergleich mit den anderen Monden.\nRichtung O\, 30° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2026/#e-trab-jupiter-20261011
+END:VEVENT
+BEGIN:VEVENT
+UID:trab-jupiter-20261014-kiel-2026@year-in-the-sky.github.io
+DTSTAMP:20261207T134923Z
+DTSTART:20261015T023442Z
+DTEND:20261015T024442Z
+SUMMARY:Jupitermonde: Europa bedeckt Kallisto
+DESCRIPTION:04:34 Mitte: Europa bedeckt Kallisto\, Kallisto wird um 42 % dunkler\, Dauer 27 min. Zeiten für die Mitte des Mondes am Rand der Scheibe bzw. des Schattens. Schatten auf der Scheibe sieht man schon im kleinen Teleskop (ab etwa 80 mm) als schwarzen Punkt\; einen Mond vor der Scheibe zu erkennen ist schwerer. Gegenseitige Bedeckungen und Verfinsterungen der Monde gibt es nur alle sechs Jahre\, wenn Erde und Sonne in der Bahnebene der Monde stehen\; den Helligkeitsabfall erkennt man am besten im Vergleich mit den anderen Monden.\nRichtung O\, 22° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2026/#e-trab-jupiter-20261014
+END:VEVENT
+BEGIN:VEVENT
 UID:klp-53-tyc-1313-2-1-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261206T185730Z
+DTSTAMP:20261207T134923Z
 DTSTART:20261019T004207Z
 DTEND:20261019T011207Z
 SUMMARY:53 Kalypso bedeckt TYC 1313-2-1 (9\,4 mag)
@@ -194,8 +264,48 @@ LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2026/#e-klp-53-tyc-1313-2-1
 END:VEVENT
 BEGIN:VEVENT
+UID:trab-jupiter-20261028-kiel-2026@year-in-the-sky.github.io
+DTSTAMP:20261207T134923Z
+DTSTART:20261029T025327Z
+DTEND:20261029T030327Z
+SUMMARY:Jupitermonde: Ganymed verfinstert Kallisto
+DESCRIPTION:03:53 Mitte: Ganymed verfinstert mit seinem Schatten Kallisto\, Kallisto wird um 77 % dunkler\, Dauer 18 min. Zeiten für die Mitte des Mondes am Rand der Scheibe bzw. des Schattens. Schatten auf der Scheibe sieht man schon im kleinen Teleskop (ab etwa 80 mm) als schwarzen Punkt\; einen Mond vor der Scheibe zu erkennen ist schwerer. Gegenseitige Bedeckungen und Verfinsterungen der Monde gibt es nur alle sechs Jahre\, wenn Erde und Sonne in der Bahnebene der Monde stehen\; den Helligkeitsabfall erkennt man am besten im Vergleich mit den anderen Monden.\nRichtung O\, 31° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2026/#e-trab-jupiter-20261028
+END:VEVENT
+BEGIN:VEVENT
+UID:trab-jupiter-20261030-kiel-2026@year-in-the-sky.github.io
+DTSTAMP:20261207T134923Z
+DTSTART:20261031T004040Z
+DTEND:20261031T011731Z
+SUMMARY:Jupitermonde: Europa bedeckt Ganymed und 1 weiteres Ereignis
+DESCRIPTION:01:40 Mitte: Europa bedeckt Ganymed\, Ganymed wird um 33 % dunkler\, Dauer 10 min\; 02:17 Kallisto taucht hinter Jupiter wieder auf. Zeiten für die Mitte des Mondes am Rand der Scheibe bzw. des Schattens. Schatten auf der Scheibe sieht man schon im kleinen Teleskop (ab etwa 80 mm) als schwarzen Punkt\; einen Mond vor der Scheibe zu erkennen ist schwerer. Gegenseitige Bedeckungen und Verfinsterungen der Monde gibt es nur alle sechs Jahre\, wenn Erde und Sonne in der Bahnebene der Monde stehen\; den Helligkeitsabfall erkennt man am besten im Vergleich mit den anderen Monden.\nRichtung O\, 18° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2026/#e-trab-jupiter-20261030
+END:VEVENT
+BEGIN:VEVENT
+UID:trab-jupiter-20261103-kiel-2026@year-in-the-sky.github.io
+DTSTAMP:20261207T134923Z
+DTSTART:20261104T012854Z
+DTEND:20261104T050511Z
+SUMMARY:Jupitermonde: Ganymed bedeckt Io und 2 weitere Ereignisse
+DESCRIPTION:02:28 Schatten von Ganymed erscheint auf der Scheibe\; 03:26 Mitte: Ganymed bedeckt Io\, Io wird um 49 % dunkler\, Dauer 5 min\; 06:05 Schatten von Ganymed verlässt die Scheibe. Zeiten für die Mitte des Mondes am Rand der Scheibe bzw. des Schattens. Schatten auf der Scheibe sieht man schon im kleinen Teleskop (ab etwa 80 mm) als schwarzen Punkt\; einen Mond vor der Scheibe zu erkennen ist schwerer. Gegenseitige Bedeckungen und Verfinsterungen der Monde gibt es nur alle sechs Jahre\, wenn Erde und Sonne in der Bahnebene der Monde stehen\; den Helligkeitsabfall erkennt man am besten im Vergleich mit den anderen Monden.\nRichtung SO\, 47° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2026/#e-trab-jupiter-20261103
+END:VEVENT
+BEGIN:VEVENT
+UID:trab-jupiter-20261107-kiel-2026@year-in-the-sky.github.io
+DTSTAMP:20261207T134923Z
+DTSTART:20261108T000124Z
+DTEND:20261108T013231Z
+SUMMARY:Jupitermonde: Kallisto verfinstert Europa und 3 weitere Ereignisse
+DESCRIPTION:01:01 Ganymed taucht hinter Jupiter wieder auf\; 01:11 Schatten von Kallisto verlässt die Scheibe\; 02:02 Mitte: Kallisto verfinstert mit seinem Schatten Europa\, Europa wird um 48 % dunkler\, Dauer 9 min\; 02:32 Europa verschwindet im Jupiterschatten. Zeiten für die Mitte des Mondes am Rand der Scheibe bzw. des Schattens. Schatten auf der Scheibe sieht man schon im kleinen Teleskop (ab etwa 80 mm) als schwarzen Punkt\; einen Mond vor der Scheibe zu erkennen ist schwerer. Gegenseitige Bedeckungen und Verfinsterungen der Monde gibt es nur alle sechs Jahre\, wenn Erde und Sonne in der Bahnebene der Monde stehen\; den Helligkeitsabfall erkennt man am besten im Vergleich mit den anderen Monden.\nRichtung O\, 24° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2026/#e-trab-jupiter-20261107
+END:VEVENT
+BEGIN:VEVENT
 UID:beg-mars-jupiter-1-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261206T185730Z
+DTSTAMP:20261207T134923Z
 DTSTART:20261116T015916Z
 DTEND:20261116T022916Z
 SUMMARY:Mars nahe Jupiter
@@ -204,8 +314,18 @@ LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2026/#e-beg-mars-jupiter-1
 END:VEVENT
 BEGIN:VEVENT
+UID:trab-jupiter-20261124-kiel-2026@year-in-the-sky.github.io
+DTSTAMP:20261207T134923Z
+DTSTART:20261124T231541Z
+DTEND:20261125T054743Z
+SUMMARY:Jupitermonde: Kallisto verfinstert Io und 4 weitere Ereignisse
+DESCRIPTION:00:15 Mitte: Kallisto verfinstert mit seinem Schatten Io\, Io wird um 80 % dunkler\, Dauer 9 min\; 02:07 Kallisto tritt vor die Scheibe\; 02:52 Io verschwindet im Jupiterschatten\; 06:26 Io taucht hinter Jupiter wieder auf\; 06:47 Kallisto verlässt die Scheibe. Zeiten für die Mitte des Mondes am Rand der Scheibe bzw. des Schattens. Schatten auf der Scheibe sieht man schon im kleinen Teleskop (ab etwa 80 mm) als schwarzen Punkt\; einen Mond vor der Scheibe zu erkennen ist schwerer. Gegenseitige Bedeckungen und Verfinsterungen der Monde gibt es nur alle sechs Jahre\, wenn Erde und Sonne in der Bahnebene der Monde stehen\; den Helligkeitsabfall erkennt man am besten im Vergleich mit den anderen Monden.\nRichtung S\, 49° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2026/#e-trab-jupiter-20261124
+END:VEVENT
+BEGIN:VEVENT
 UID:beg-mond-elnath-beta-tau-7-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261206T185730Z
+DTSTAMP:20261207T134923Z
 DTSTART:20261125T232721Z
 DTEND:20261125T235721Z
 SUMMARY:Mond nahe Elnath β Tau
@@ -215,7 +335,7 @@ URL:https://year-in-the-sky.github.io/2026/#e-beg-mond-elnath-beta-tau-7
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mond-jupiter-6-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261206T185730Z
+DTSTAMP:20261207T134923Z
 DTSTART:20261130T065557Z
 DTEND:20261130T072557Z
 SUMMARY:Mond nahe Jupiter
@@ -224,8 +344,58 @@ LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2026/#e-beg-mond-jupiter-6
 END:VEVENT
 BEGIN:VEVENT
+UID:trab-jupiter-20261203-kiel-2026@year-in-the-sky.github.io
+DTSTAMP:20261207T134923Z
+DTSTART:20261203T222825Z
+DTEND:20261204T014636Z
+SUMMARY:Jupitermonde: Europa verfinstert Kallisto und 1 weiteres Ereignis
+DESCRIPTION:23:28 Mitte: Europa verfinstert mit seinem Schatten Kallisto\, Kallisto wird um 41 % dunkler\, Dauer 20 min\; 4.12. 02:46 Io taucht hinter Jupiter wieder auf. Zeiten für die Mitte des Mondes am Rand der Scheibe bzw. des Schattens. Schatten auf der Scheibe sieht man schon im kleinen Teleskop (ab etwa 80 mm) als schwarzen Punkt\; einen Mond vor der Scheibe zu erkennen ist schwerer. Gegenseitige Bedeckungen und Verfinsterungen der Monde gibt es nur alle sechs Jahre\, wenn Erde und Sonne in der Bahnebene der Monde stehen\; den Helligkeitsabfall erkennt man am besten im Vergleich mit den anderen Monden.\nRichtung SO\, 39° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2026/#e-trab-jupiter-20261203
+END:VEVENT
+BEGIN:VEVENT
+UID:trab-jupiter-20261206-kiel-2026@year-in-the-sky.github.io
+DTSTAMP:20261207T134923Z
+DTSTART:20261206T222650Z
+DTEND:20261207T052717Z
+SUMMARY:Jupitermonde: Europa bedeckt Ganymed und 1 weiteres Ereignis
+DESCRIPTION:23:26 Mitte: Europa bedeckt Ganymed\, Ganymed wird um 32 % dunkler\, Dauer 76 min\; 7.12. 06:27 Mitte: Europa bedeckt Ganymed\, Ganymed wird um 18 % dunkler\, Dauer 55 min. Zeiten für die Mitte des Mondes am Rand der Scheibe bzw. des Schattens. Schatten auf der Scheibe sieht man schon im kleinen Teleskop (ab etwa 80 mm) als schwarzen Punkt\; einen Mond vor der Scheibe zu erkennen ist schwerer. Gegenseitige Bedeckungen und Verfinsterungen der Monde gibt es nur alle sechs Jahre\, wenn Erde und Sonne in der Bahnebene der Monde stehen\; den Helligkeitsabfall erkennt man am besten im Vergleich mit den anderen Monden.\nRichtung SW\, 46° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2026/#e-trab-jupiter-20261206
+END:VEVENT
+BEGIN:VEVENT
+UID:trab-jupiter-20261209-kiel-2026@year-in-the-sky.github.io
+DTSTAMP:20261207T134923Z
+DTSTART:20261210T005330Z
+DTEND:20261210T062210Z
+SUMMARY:Jupitermonde: Ganymed verfinstert Europa und 9 weitere Ereignisse
+DESCRIPTION:01:53 Schatten von Ganymed verlässt die Scheibe\; 01:57 Mitte: Ganymed verfinstert mit seinem Schatten Europa\, Europa wird um 36 % dunkler\, Dauer 7 min\; 02:01 Europa verschwindet im Jupiterschatten\; 02:58 Ganymed tritt vor die Scheibe\; 03:57 Schatten von Io erscheint auf der Scheibe\; 05:05 Io tritt vor die Scheibe\; 06:13 Schatten von Io verlässt die Scheibe\; 06:34 Ganymed verlässt die Scheibe\; 07:11 Europa taucht hinter Jupiter wieder auf\; 07:22 Io verlässt die Scheibe. Zeiten für die Mitte des Mondes am Rand der Scheibe bzw. des Schattens. Schatten auf der Scheibe sieht man schon im kleinen Teleskop (ab etwa 80 mm) als schwarzen Punkt\; einen Mond vor der Scheibe zu erkennen ist schwerer. Gegenseitige Bedeckungen und Verfinsterungen der Monde gibt es nur alle sechs Jahre\, wenn Erde und Sonne in der Bahnebene der Monde stehen\; den Helligkeitsabfall erkennt man am besten im Vergleich mit den anderen Monden.\nRichtung S\, 49° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2026/#e-trab-jupiter-20261209
+END:VEVENT
+BEGIN:VEVENT
+UID:trab-jupiter-20261211-kiel-2026@year-in-the-sky.github.io
+DTSTAMP:20261207T134923Z
+DTSTART:20261211T215024Z
+DTEND:20261212T004931Z
+SUMMARY:Jupitermonde: zwei Schatten auf Jupiter und 7 weitere Ereignisse
+DESCRIPTION:22:50 Schatten von Europa und Io gleichzeitig auf der Scheibe\, bis 23:26\; 22:54 Europa tritt vor die Scheibe\; 23:26 Schatten von Europa verlässt die Scheibe\; 23:33 Io tritt vor die Scheibe\; 23:50 Kallisto verlässt die Scheibe\; 12.12. 00:41 Schatten von Io verlässt die Scheibe\; 12.12. 01:45 Europa verlässt die Scheibe\; 12.12. 01:49 Io verlässt die Scheibe. Zeiten für die Mitte des Mondes am Rand der Scheibe bzw. des Schattens. Schatten auf der Scheibe sieht man schon im kleinen Teleskop (ab etwa 80 mm) als schwarzen Punkt\; einen Mond vor der Scheibe zu erkennen ist schwerer.\nRichtung SO\, 35° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2026/#e-trab-jupiter-20261211
+END:VEVENT
+BEGIN:VEVENT
+UID:trab-jupiter-20261212-kiel-2026@year-in-the-sky.github.io
+DTSTAMP:20261207T134923Z
+DTSTART:20261212T220438Z
+DTEND:20261212T232545Z
+SUMMARY:Jupitermonde: Europa bedeckt Ganymed und 1 weiteres Ereignis
+DESCRIPTION:23:04 Io taucht hinter Jupiter wieder auf\; 13.12. 00:25 Mitte: Europa bedeckt Ganymed\, Ganymed wird um 35 % dunkler\, Dauer 24 min. Zeiten für die Mitte des Mondes am Rand der Scheibe bzw. des Schattens. Schatten auf der Scheibe sieht man schon im kleinen Teleskop (ab etwa 80 mm) als schwarzen Punkt\; einen Mond vor der Scheibe zu erkennen ist schwerer. Gegenseitige Bedeckungen und Verfinsterungen der Monde gibt es nur alle sechs Jahre\, wenn Erde und Sonne in der Bahnebene der Monde stehen\; den Helligkeitsabfall erkennt man am besten im Vergleich mit den anderen Monden.\nRichtung O\, 25° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2026/#e-trab-jupiter-20261212
+END:VEVENT
+BEGIN:VEVENT
 UID:met-gem-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261206T185730Z
+DTSTAMP:20261207T134923Z
 DTSTART:20261214T005000Z
 DTEND:20261214T022000Z
 SUMMARY:Geminiden: Maximum
@@ -234,8 +404,18 @@ LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2026/#e-met-gem
 END:VEVENT
 BEGIN:VEVENT
+UID:trab-jupiter-20261216-kiel-2026@year-in-the-sky.github.io
+DTSTAMP:20261207T134923Z
+DTSTART:20261217T011355Z
+DTEND:20261217T062200Z
+SUMMARY:Jupitermonde: zwei Schatten auf Jupiter und 7 weitere Ereignisse
+DESCRIPTION:02:13 Schatten von Ganymed erscheint auf der Scheibe\; 04:34 Europa verschwindet im Jupiterschatten\; 05:50 Schatten von Io erscheint auf der Scheibe\; 05:50 Schatten von Ganymed und Io gleichzeitig auf der Scheibe\, bis 05:51\; 05:51 Schatten von Ganymed verlässt die Scheibe\; 06:39 Ganymed tritt vor die Scheibe\; 06:54 Io tritt vor die Scheibe\; 07:22 Mitte: Ganymed bedeckt Io\, Io wird um 12 % dunkler\, Dauer 13 min. Zeiten für die Mitte des Mondes am Rand der Scheibe bzw. des Schattens. Schatten auf der Scheibe sieht man schon im kleinen Teleskop (ab etwa 80 mm) als schwarzen Punkt\; einen Mond vor der Scheibe zu erkennen ist schwerer. Gegenseitige Bedeckungen und Verfinsterungen der Monde gibt es nur alle sechs Jahre\, wenn Erde und Sonne in der Bahnebene der Monde stehen\; den Helligkeitsabfall erkennt man am besten im Vergleich mit den anderen Monden.\nRichtung S\, 49° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2026/#e-trab-jupiter-20261216
+END:VEVENT
+BEGIN:VEVENT
 UID:pla-venus-beste-2-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261206T185730Z
+DTSTAMP:20261207T134923Z
 DTSTART:20261217T061308Z
 DTEND:20261217T071308Z
 SUMMARY:Venus am besten zu sehen (morgens)
@@ -244,13 +424,73 @@ LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2026/#e-pla-venus-beste-2
 END:VEVENT
 BEGIN:VEVENT
+UID:trab-jupiter-20261218-kiel-2026@year-in-the-sky.github.io
+DTSTAMP:20261207T134923Z
+DTSTART:20261218T220838Z
+DTEND:20261219T031300Z
+SUMMARY:Jupitermonde: zwei Schatten auf Jupiter und 8 weitere Ereignisse
+DESCRIPTION:23:08 Schatten von Europa erscheint auf der Scheibe\; 19.12. 00:18 Schatten von Io erscheint auf der Scheibe\; 19.12. 00:18 Schatten von Europa und Io gleichzeitig auf der Scheibe\, bis 02:02\; 19.12. 01:21 Europa tritt vor die Scheibe\; 19.12. 01:21 Io tritt vor die Scheibe\; 19.12. 02:02 Schatten von Europa verlässt die Scheibe\; 19.12. 02:34 Schatten von Io verlässt die Scheibe\; 19.12. 03:38 Io verlässt die Scheibe\; 19.12. 04:13 Europa verlässt die Scheibe. Zeiten für die Mitte des Mondes am Rand der Scheibe bzw. des Schattens. Schatten auf der Scheibe sieht man schon im kleinen Teleskop (ab etwa 80 mm) als schwarzen Punkt\; einen Mond vor der Scheibe zu erkennen ist schwerer.\nRichtung S\, 49° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2026/#e-trab-jupiter-20261218
+END:VEVENT
+BEGIN:VEVENT
+UID:trab-jupiter-20261219-kiel-2026@year-in-the-sky.github.io
+DTSTAMP:20261207T134923Z
+DTSTART:20261219T235346Z
+DTEND:20261220T054649Z
+SUMMARY:Jupitermonde: Europa bedeckt Ganymed und 3 weitere Ereignisse
+DESCRIPTION:00:53 Io taucht hinter Jupiter wieder auf\; 02:04 Kallisto verschwindet hinter Jupiter\; 05:04 Mitte: Europa bedeckt Ganymed\, Ganymed wird um 35 % dunkler\, Dauer 35 min\; 06:46 Kallisto taucht hinter Jupiter wieder auf. Zeiten für die Mitte des Mondes am Rand der Scheibe bzw. des Schattens. Schatten auf der Scheibe sieht man schon im kleinen Teleskop (ab etwa 80 mm) als schwarzen Punkt\; einen Mond vor der Scheibe zu erkennen ist schwerer. Gegenseitige Bedeckungen und Verfinsterungen der Monde gibt es nur alle sechs Jahre\, wenn Erde und Sonne in der Bahnebene der Monde stehen\; den Helligkeitsabfall erkennt man am besten im Vergleich mit den anderen Monden.\nRichtung S\, 48° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2026/#e-trab-jupiter-20261219
+END:VEVENT
+BEGIN:VEVENT
 UID:mond-vollmond-12-24-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261206T185730Z
+DTSTAMP:20261207T134923Z
 DTSTART:20261224T012800Z
 DTEND:20261224T015800Z
 SUMMARY:Vollmond (größter des Jahres)
 DESCRIPTION:\nOrt: Kiel
 LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2026/#e-mond-vollmond-12-24
+END:VEVENT
+BEGIN:VEVENT
+UID:trab-jupiter-20261223-kiel-2026@year-in-the-sky.github.io
+DTSTAMP:20261207T134923Z
+DTSTART:20261224T051201Z
+DTEND:20261224T064301Z
+SUMMARY:Jupitermonde: zwei Schatten auf Jupiter und 3 weitere Ereignisse
+DESCRIPTION:06:12 Schatten von Ganymed erscheint auf der Scheibe\; 07:07 Europa verschwindet im Jupiterschatten\; 07:43 Schatten von Io erscheint auf der Scheibe\; 07:43 Schatten von Ganymed und Io gleichzeitig auf der Scheibe\, bis 09:49. Zeiten für die Mitte des Mondes am Rand der Scheibe bzw. des Schattens. Schatten auf der Scheibe sieht man schon im kleinen Teleskop (ab etwa 80 mm) als schwarzen Punkt\; einen Mond vor der Scheibe zu erkennen ist schwerer.\nRichtung SW\, 42° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2026/#e-trab-jupiter-20261223
+END:VEVENT
+BEGIN:VEVENT
+UID:trab-jupiter-20261225-kiel-2026@year-in-the-sky.github.io
+DTSTAMP:20261207T134923Z
+DTSTART:20261226T004430Z
+DTEND:20261226T053748Z
+SUMMARY:Jupitermonde: zwei Schatten auf Jupiter und 8 weitere Ereignisse
+DESCRIPTION:01:44 Schatten von Europa erscheint auf der Scheibe\; 02:11 Schatten von Io erscheint auf der Scheibe\; 02:11 Schatten von Europa und Io gleichzeitig auf der Scheibe\, bis 04:28\; 03:09 Io tritt vor die Scheibe\; 03:45 Europa tritt vor die Scheibe\; 04:28 Schatten von Io verlässt die Scheibe\; 04:38 Schatten von Europa verlässt die Scheibe\; 05:26 Io verlässt die Scheibe\; 06:37 Europa verlässt die Scheibe. Zeiten für die Mitte des Mondes am Rand der Scheibe bzw. des Schattens. Schatten auf der Scheibe sieht man schon im kleinen Teleskop (ab etwa 80 mm) als schwarzen Punkt\; einen Mond vor der Scheibe zu erkennen ist schwerer.\nRichtung S\, 49° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2026/#e-trab-jupiter-20261225
+END:VEVENT
+BEGIN:VEVENT
+UID:trab-jupiter-20261230-kiel-2026@year-in-the-sky.github.io
+DTSTAMP:20261207T134923Z
+DTSTART:20261231T000116Z
+DTEND:20261231T001116Z
+SUMMARY:Jupitermonde: Ganymed verfinstert Io
+DESCRIPTION:01:01 Mitte: Ganymed verfinstert mit seinem Schatten Io\, Io wird um 88 % dunkler\, Dauer 22 min. Zeiten für die Mitte des Mondes am Rand der Scheibe bzw. des Schattens. Schatten auf der Scheibe sieht man schon im kleinen Teleskop (ab etwa 80 mm) als schwarzen Punkt\; einen Mond vor der Scheibe zu erkennen ist schwerer. Gegenseitige Bedeckungen und Verfinsterungen der Monde gibt es nur alle sechs Jahre\, wenn Erde und Sonne in der Bahnebene der Monde stehen\; den Helligkeitsabfall erkennt man am besten im Vergleich mit den anderen Monden.\nRichtung SO\, 39° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2026/#e-trab-jupiter-20261230
+END:VEVENT
+BEGIN:VEVENT
+UID:trab-jupiter-20261231-kiel-2026@year-in-the-sky.github.io
+DTSTAMP:20261207T134923Z
+DTSTART:20261231T214517Z
+DTEND:20270101T054917Z
+SUMMARY:Jupitermonde: Ganymed verfinstert Io und 1 weiteres Ereignis
+DESCRIPTION:22:45 Mitte: Ganymed verfinstert mit seinem Schatten Io\, Io wird um 99 % dunkler\, Dauer 13 min\; 1.1. 06:49 Io verschwindet im Jupiterschatten. Zeiten für die Mitte des Mondes am Rand der Scheibe bzw. des Schattens. Schatten auf der Scheibe sieht man schon im kleinen Teleskop (ab etwa 80 mm) als schwarzen Punkt\; einen Mond vor der Scheibe zu erkennen ist schwerer. Gegenseitige Bedeckungen und Verfinsterungen der Monde gibt es nur alle sechs Jahre\, wenn Erde und Sonne in der Bahnebene der Monde stehen\; den Helligkeitsabfall erkennt man am besten im Vergleich mit den anderen Monden.\nRichtung SW\, 34° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2026/#e-trab-jupiter-20261231
 END:VEVENT
 END:VCALENDAR

@@ -4,8 +4,18 @@ PRODID:-//Year in the Sky//2027//EN
 CALSCALE:GREGORIAN
 X-WR-CALNAME:Sky over Kiel 2027
 BEGIN:VEVENT
+UID:trab-jupiter-20270101-kiel-2027@year-in-the-sky.github.io
+DTSTAMP:20261207T134926Z
+DTSTART:20270102T030414Z
+DTEND:20270102T061415Z
+SUMMARY:Jupiter's moons: two shadows on Jupiter + 7 more events
+DESCRIPTION:04:04 Io's shadow appears on the disk\; 04:20 Europa's shadow appears on the disk\; 04:20 shadows of Europa and Io on the disk together until 06:21\; 04:56 Io begins its transit across the disk\; 06:08 Europa begins its transit across the disk\; 06:21 Io's shadow leaves the disk\; 07:12 Io leaves the disk\; 07:14 Europa's shadow leaves the disk. Times refer to the centre of the moon at the edge of the disk or of the shadow. A shadow on the disk shows as a black dot even in a small telescope (from about 80 mm)\; a moon in front of the disk is harder to make out.\nDirection S\, 49° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2027/en/#e-trab-jupiter-20270101
+END:VEVENT
+BEGIN:VEVENT
 UID:met-qua-kiel-2027@year-in-the-sky.github.io
-DTSTAMP:20261206T185732Z
+DTSTAMP:20261207T134926Z
 DTSTART:20270104T053000Z
 DTEND:20270104T070000Z
 SUMMARY:Quadrantids: maximum
@@ -14,8 +24,78 @@ LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2027/en/#e-met-qua
 END:VEVENT
 BEGIN:VEVENT
+UID:trab-jupiter-20270107-kiel-2027@year-in-the-sky.github.io
+DTSTAMP:20261207T134926Z
+DTSTART:20270108T010052Z
+DTEND:20270108T011052Z
+SUMMARY:Jupiter's moons: Ganymede eclipses Io
+DESCRIPTION:02:00 mid-event: Ganymede eclipses Io\, Io dims by 91 %\, lasting 10 min. Times refer to the centre of the moon at the edge of the disk or of the shadow. A shadow on the disk shows as a black dot even in a small telescope (from about 80 mm)\; a moon in front of the disk is harder to make out. Mutual occultations and eclipses of the moons only happen every six years\, when Earth and Sun lie in the moons' orbital plane\; the dimming is best judged against the other moons.\nDirection SE\, 48° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2027/en/#e-trab-jupiter-20270107
+END:VEVENT
+BEGIN:VEVENT
+UID:trab-jupiter-20270108-kiel-2027@year-in-the-sky.github.io
+DTSTAMP:20261207T134926Z
+DTSTART:20270109T045719Z
+DTEND:20270109T055629Z
+SUMMARY:Jupiter's moons: two shadows on Jupiter + 3 more events
+DESCRIPTION:05:57 Io's shadow appears on the disk\; 06:41 Io begins its transit across the disk\; 06:56 Europa's shadow appears on the disk\; 06:56 shadows of Europa and Io on the disk together until 08:14. Times refer to the centre of the moon at the edge of the disk or of the shadow. A shadow on the disk shows as a black dot even in a small telescope (from about 80 mm)\; a moon in front of the disk is harder to make out.\nDirection SW\, 37° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2027/en/#e-trab-jupiter-20270108
+END:VEVENT
+BEGIN:VEVENT
+UID:trab-jupiter-20270110-kiel-2027@year-in-the-sky.github.io
+DTSTAMP:20261207T134926Z
+DTSTART:20270110T232536Z
+DTEND:20270111T044544Z
+SUMMARY:Jupiter's moons: Io eclipses Ganymede + 7 more events
+DESCRIPTION:00:25 Io's shadow appears on the disk\; 01:07 Io begins its transit across the disk\; 01:30 Europa vanishes into Jupiter's shadow\; 02:42 Io's shadow leaves the disk\; 03:12 mid-event: Io eclipses Ganymede\, Ganymede dims by 47 %\, lasting 7 min\; 03:24 Io leaves the disk\; 03:59 Ganymede vanishes into Jupiter's shadow\; 05:45 Europa reappears from behind Jupiter. Times refer to the centre of the moon at the edge of the disk or of the shadow. A shadow on the disk shows as a black dot even in a small telescope (from about 80 mm)\; a moon in front of the disk is harder to make out. Mutual occultations and eclipses of the moons only happen every six years\, when Earth and Sun lie in the moons' orbital plane\; the dimming is best judged against the other moons.\nDirection S\, 50° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2027/en/#e-trab-jupiter-20270110
+END:VEVENT
+BEGIN:VEVENT
+UID:trab-jupiter-20270112-kiel-2027@year-in-the-sky.github.io
+DTSTAMP:20261207T134926Z
+DTSTART:20270112T193458Z
+DTEND:20270112T233048Z
+SUMMARY:Jupiter's moons: two shadows on Jupiter + 5 more events
+DESCRIPTION:20:34 shadows of Europa and Io on the disk together until 21:11\; 21:11 Io's shadow leaves the disk\; 21:38 Europa begins its transit across the disk\; 21:51 Io leaves the disk\; 23:08 Europa's shadow leaves the disk\; Jan 13\, 00:30 Europa leaves the disk. Times refer to the centre of the moon at the edge of the disk or of the shadow. A shadow on the disk shows as a black dot even in a small telescope (from about 80 mm)\; a moon in front of the disk is harder to make out.\nDirection SE\, 42° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2027/en/#e-trab-jupiter-20270112
+END:VEVENT
+BEGIN:VEVENT
+UID:trab-jupiter-20270114-kiel-2027@year-in-the-sky.github.io
+DTSTAMP:20261207T134926Z
+DTSTART:20270114T194000Z
+DTEND:20270115T040324Z
+SUMMARY:Jupiter's moons: Ganymede eclipses Io + 3 more events
+DESCRIPTION:20:40 Ganymede begins its transit across the disk\; 21:43 Ganymede's shadow leaves the disk\; Jan 15\, 00:15 Ganymede leaves the disk\; Jan 15\, 05:03 mid-event: Ganymede eclipses Io\, Io dims by 74 %\, lasting 9 min. Times refer to the centre of the moon at the edge of the disk or of the shadow. A shadow on the disk shows as a black dot even in a small telescope (from about 80 mm)\; a moon in front of the disk is harder to make out. Mutual occultations and eclipses of the moons only happen every six years\, when Earth and Sun lie in the moons' orbital plane\; the dimming is best judged against the other moons.\nDirection SE\, 42° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2027/en/#e-trab-jupiter-20270114
+END:VEVENT
+BEGIN:VEVENT
+UID:trab-jupiter-20270117-kiel-2027@year-in-the-sky.github.io
+DTSTAMP:20261207T134926Z
+DTSTART:20270118T011849Z
+DTEND:20270118T045536Z
+SUMMARY:Jupiter's moons: Io eclipses Ganymede + 5 more events
+DESCRIPTION:02:18 Io's shadow appears on the disk\; 02:52 Io begins its transit across the disk\; 04:03 Europa vanishes into Jupiter's shadow\; 04:36 Io's shadow leaves the disk\; 05:09 Io leaves the disk\; 05:55 mid-event: Io eclipses Ganymede\, Ganymede dims by 38 %\, lasting 7 min. Times refer to the centre of the moon at the edge of the disk or of the shadow. A shadow on the disk shows as a black dot even in a small telescope (from about 80 mm)\; a moon in front of the disk is harder to make out. Mutual occultations and eclipses of the moons only happen every six years\, when Earth and Sun lie in the moons' orbital plane\; the dimming is best judged against the other moons.\nDirection S\, 50° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2027/en/#e-trab-jupiter-20270117
+END:VEVENT
+BEGIN:VEVENT
+UID:trab-jupiter-20270119-kiel-2027@year-in-the-sky.github.io
+DTSTAMP:20261207T134926Z
+DTSTART:20270119T194710Z
+DTEND:20270120T014835Z
+SUMMARY:Jupiter's moons: two shadows on Jupiter + 8 more events
+DESCRIPTION:20:47 Io's shadow appears on the disk\; 21:18 Io begins its transit across the disk\; 22:51 Europa's shadow appears on the disk\; 22:51 shadows of Europa and Io on the disk together until 23:04\; 23:04 Io's shadow leaves the disk\; 23:35 Io leaves the disk\; 23:56 Europa begins its transit across the disk\; Jan 20\, 01:45 Europa's shadow leaves the disk\; Jan 20\, 02:48 Europa leaves the disk. Times refer to the centre of the moon at the edge of the disk or of the shadow. A shadow on the disk shows as a black dot even in a small telescope (from about 80 mm)\; a moon in front of the disk is harder to make out.\nDirection S\, 50° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2027/en/#e-trab-jupiter-20270119
+END:VEVENT
+BEGIN:VEVENT
 UID:beg-mond-elnath-beta-tau-1-kiel-2027@year-in-the-sky.github.io
-DTSTAMP:20261206T185732Z
+DTSTAMP:20261207T134926Z
 DTSTART:20270119T221459Z
 DTEND:20270119T224459Z
 SUMMARY:Moon near Elnath β Tau
@@ -25,7 +105,7 @@ URL:https://year-in-the-sky.github.io/2027/en/#e-beg-mond-elnath-beta-tau-1
 END:VEVENT
 BEGIN:VEVENT
 UID:mond-vollmond-01-22-kiel-2027@year-in-the-sky.github.io
-DTSTAMP:20261206T185732Z
+DTSTAMP:20261207T134926Z
 DTSTART:20270122T121700Z
 DTEND:20270122T124700Z
 SUMMARY:Full Moon (largest of the year)
@@ -35,7 +115,7 @@ URL:https://year-in-the-sky.github.io/2027/en/#e-mond-vollmond-01-22
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mond-jupiter-1-kiel-2027@year-in-the-sky.github.io
-DTSTAMP:20261206T185732Z
+DTSTAMP:20261207T134926Z
 DTSTART:20270123T221031Z
 DTEND:20270123T224031Z
 SUMMARY:Moon near Jupiter
@@ -45,7 +125,7 @@ URL:https://year-in-the-sky.github.io/2027/en/#e-beg-mond-jupiter-1
 END:VEVENT
 BEGIN:VEVENT
 UID:pla-jupiter-opp-kiel-2027@year-in-the-sky.github.io
-DTSTAMP:20261206T185732Z
+DTSTAMP:20261207T134926Z
 DTSTART:20270210T230000Z
 DTEND:20270211T000000Z
 SUMMARY:Jupiter at opposition (−2.6 mag)
@@ -55,7 +135,7 @@ URL:https://year-in-the-sky.github.io/2027/en/#e-pla-jupiter-opp
 END:VEVENT
 BEGIN:VEVENT
 UID:pla-mars-opp-kiel-2027@year-in-the-sky.github.io
-DTSTAMP:20261206T185732Z
+DTSTAMP:20261207T134926Z
 DTSTART:20270219T231500Z
 DTEND:20270220T001500Z
 SUMMARY:Mars at opposition (−1.3 mag)
@@ -65,7 +145,7 @@ URL:https://year-in-the-sky.github.io/2027/en/#e-pla-mars-opp
 END:VEVENT
 BEGIN:VEVENT
 UID:mofi-20270220-kiel-2027@year-in-the-sky.github.io
-DTSTAMP:20261206T185732Z
+DTSTAMP:20261207T134926Z
 DTSTART:20270220T223200Z
 DTEND:20270220T235200Z
 SUMMARY:Penumbral lunar eclipse
@@ -75,7 +155,7 @@ URL:https://year-in-the-sky.github.io/2027/en/#e-mofi-20270220
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mars-eta-leo-1-kiel-2027@year-in-the-sky.github.io
-DTSTAMP:20261206T185732Z
+DTSTAMP:20261207T134926Z
 DTSTART:20270225T212638Z
 DTEND:20270225T215638Z
 SUMMARY:Mars near η Leo
@@ -84,8 +164,18 @@ LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2027/en/#e-beg-mars-eta-leo-1
 END:VEVENT
 BEGIN:VEVENT
+UID:trab-jupiter-20270304-kiel-2027@year-in-the-sky.github.io
+DTSTAMP:20261207T134926Z
+DTSTART:20270304T201929Z
+DTEND:20270305T035614Z
+SUMMARY:Jupiter's moons: two shadows on Jupiter + 7 more events
+DESCRIPTION:21:19 Callisto begins its transit across the disk\; Mar 5\, 01:58 Callisto leaves the disk\; Mar 5\, 02:07 Io begins its transit across the disk\; Mar 5\, 02:13 Callisto's shadow appears on the disk\; Mar 5\, 02:38 Io's shadow appears on the disk\; Mar 5\, 02:38 shadows of Callisto and Io on the disk together until 04:56\; Mar 5\, 04:24 Io leaves the disk\; Mar 5\, 04:56 Io's shadow leaves the disk. Times refer to the centre of the moon at the edge of the disk or of the shadow. A shadow on the disk shows as a black dot even in a small telescope (from about 80 mm)\; a moon in front of the disk is harder to make out.\nDirection SE\, 47° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2027/en/#e-trab-jupiter-20270304
+END:VEVENT
+BEGIN:VEVENT
 UID:beg-mond-jupiter-4-kiel-2027@year-in-the-sky.github.io
-DTSTAMP:20261206T185732Z
+DTSTAMP:20261207T134926Z
 DTSTART:20270415T184356Z
 DTEND:20270415T191356Z
 SUMMARY:Moon near Jupiter
@@ -94,8 +184,18 @@ LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2027/en/#e-beg-mond-jupiter-4
 END:VEVENT
 BEGIN:VEVENT
+UID:trab-jupiter-20270508-kiel-2027@year-in-the-sky.github.io
+DTSTAMP:20261207T134926Z
+DTSTART:20270508T213328Z
+DTEND:20270508T214328Z
+SUMMARY:Jupiter's moons: Ganymede occults Io
+DESCRIPTION:23:33 mid-event: Ganymede occults Io\, Io dims by 34 %\, lasting 5 min. Times refer to the centre of the moon at the edge of the disk or of the shadow. A shadow on the disk shows as a black dot even in a small telescope (from about 80 mm)\; a moon in front of the disk is harder to make out. Mutual occultations and eclipses of the moons only happen every six years\, when Earth and Sun lie in the moons' orbital plane\; the dimming is best judged against the other moons.\nDirection W\, 31° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2027/en/#e-trab-jupiter-20270508
+END:VEVENT
+BEGIN:VEVENT
 UID:beg-mond-jupiter-5-kiel-2027@year-in-the-sky.github.io
-DTSTAMP:20261206T185732Z
+DTSTAMP:20261207T134926Z
 DTSTART:20270512T215341Z
 DTEND:20270512T222341Z
 SUMMARY:Moon near Jupiter
@@ -104,8 +204,28 @@ LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2027/en/#e-beg-mond-jupiter-5
 END:VEVENT
 BEGIN:VEVENT
+UID:trab-jupiter-20270527-kiel-2027@year-in-the-sky.github.io
+DTSTAMP:20261207T134926Z
+DTSTART:20270527T204500Z
+DTEND:20270527T210909Z
+SUMMARY:Jupiter's moons: two shadows on Jupiter + 2 more events
+DESCRIPTION:22:45 Europa's shadow appears on the disk\; 22:45 shadows of Callisto and Europa on the disk together until 01:33\; 23:09 Europa leaves the disk. Times refer to the centre of the moon at the edge of the disk or of the shadow. A shadow on the disk shows as a black dot even in a small telescope (from about 80 mm)\; a moon in front of the disk is harder to make out.\nDirection W\, 28° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2027/en/#e-trab-jupiter-20270527
+END:VEVENT
+BEGIN:VEVENT
+UID:trab-jupiter-20270530-kiel-2027@year-in-the-sky.github.io
+DTSTAMP:20261207T134926Z
+DTSTART:20270530T204621Z
+DTEND:20270530T212857Z
+SUMMARY:Jupiter's moons: two shadows on Jupiter + 3 more events
+DESCRIPTION:22:46 Ganymede's shadow appears on the disk\; 22:46 shadows of Ganymede and Io on the disk together until 23:23\; 23:23 Io's shadow leaves the disk\; 23:28 mid-event: Ganymede occults Io\, Io dims by 68 %\, lasting 25 min. Times refer to the centre of the moon at the edge of the disk or of the shadow. A shadow on the disk shows as a black dot even in a small telescope (from about 80 mm)\; a moon in front of the disk is harder to make out. Mutual occultations and eclipses of the moons only happen every six years\, when Earth and Sun lie in the moons' orbital plane\; the dimming is best judged against the other moons.\nDirection W\, 26° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2027/en/#e-trab-jupiter-20270530
+END:VEVENT
+BEGIN:VEVENT
 UID:met-sda-kiel-2027@year-in-the-sky.github.io
-DTSTAMP:20261206T185732Z
+DTSTAMP:20261207T134926Z
 DTSTART:20270801T005000Z
 DTEND:20270801T022000Z
 SUMMARY:Southern Delta Aquariids: maximum
@@ -115,7 +235,7 @@ URL:https://year-in-the-sky.github.io/2027/en/#e-met-sda
 END:VEVENT
 BEGIN:VEVENT
 UID:sofi-20270802-kiel-2027@year-in-the-sky.github.io
-DTSTAMP:20261206T185732Z
+DTSTAMP:20261207T134926Z
 DTSTART:20270802T081841Z
 DTEND:20270802T100541Z
 SUMMARY:Total solar eclipse\, partial from Kiel
@@ -125,7 +245,7 @@ URL:https://year-in-the-sky.github.io/2027/en/#e-sofi-20270802
 END:VEVENT
 BEGIN:VEVENT
 UID:met-per-ausbruch-1-kiel-2027@year-in-the-sky.github.io
-DTSTAMP:20261206T185732Z
+DTSTAMP:20261207T134926Z
 DTSTART:20270812T234600Z
 DTEND:20270813T001600Z
 SUMMARY:Perseids: possible outburst
@@ -135,7 +255,7 @@ URL:https://year-in-the-sky.github.io/2027/en/#e-met-per-ausbruch-1
 END:VEVENT
 BEGIN:VEVENT
 UID:met-per-kiel-2027@year-in-the-sky.github.io
-DTSTAMP:20261206T185732Z
+DTSTAMP:20261207T134926Z
 DTSTART:20270813T014000Z
 DTEND:20270813T031000Z
 SUMMARY:Perseids: maximum
@@ -145,7 +265,7 @@ URL:https://year-in-the-sky.github.io/2027/en/#e-met-per
 END:VEVENT
 BEGIN:VEVENT
 UID:bed-mond-alcyone-eta-tau-1-kiel-2027@year-in-the-sky.github.io
-DTSTAMP:20261206T185732Z
+DTSTAMP:20261207T134926Z
 DTSTART:20270824T225023Z
 DTEND:20270824T235211Z
 SUMMARY:Moon occults Alcyone η Tau (2.9 mag)
@@ -154,8 +274,18 @@ LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2027/en/#e-bed-mond-alcyone-eta-tau-1
 END:VEVENT
 BEGIN:VEVENT
+UID:trab-jupiter-20271013-kiel-2027@year-in-the-sky.github.io
+DTSTAMP:20261207T134926Z
+DTSTART:20271014T033918Z
+DTEND:20271014T045219Z
+SUMMARY:Jupiter's moons: two shadows on Jupiter + 3 more events
+DESCRIPTION:05:39 shadows of Ganymede and Io on the disk together until 05:51\; 05:51 Ganymede's shadow leaves the disk\; 06:11 Io's shadow leaves the disk\; 06:52 Io leaves the disk. Times refer to the centre of the moon at the edge of the disk or of the shadow. A shadow on the disk shows as a black dot even in a small telescope (from about 80 mm)\; a moon in front of the disk is harder to make out.\nDirection E\, 21° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2027/en/#e-trab-jupiter-20271013
+END:VEVENT
+BEGIN:VEVENT
 UID:pla-saturn-opp-kiel-2027@year-in-the-sky.github.io
-DTSTAMP:20261206T185732Z
+DTSTAMP:20261207T134926Z
 DTSTART:20271017T224500Z
 DTEND:20271017T234500Z
 SUMMARY:Saturn at opposition (0.1 mag)
@@ -164,8 +294,18 @@ LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2027/en/#e-pla-saturn-opp
 END:VEVENT
 BEGIN:VEVENT
+UID:trab-jupiter-20271020-kiel-2027@year-in-the-sky.github.io
+DTSTAMP:20261207T134926Z
+DTSTART:20271021T034809Z
+DTEND:20271021T043521Z
+SUMMARY:Jupiter's moons: two shadows on Jupiter + 3 more events
+DESCRIPTION:05:48 Io's shadow appears on the disk\; 06:25 Ganymede's shadow appears on the disk\; 06:25 shadows of Ganymede and Io on the disk together until 08:04\; 06:35 Io begins its transit across the disk. Times refer to the centre of the moon at the edge of the disk or of the shadow. A shadow on the disk shows as a black dot even in a small telescope (from about 80 mm)\; a moon in front of the disk is harder to make out.\nDirection E\, 21° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2027/en/#e-trab-jupiter-20271020
+END:VEVENT
+BEGIN:VEVENT
 UID:met-and-ausbruch-1-kiel-2027@year-in-the-sky.github.io
-DTSTAMP:20261206T185732Z
+DTSTAMP:20261207T134926Z
 DTSTART:20271206T193000Z
 DTEND:20271206T210000Z
 SUMMARY:Andromedids: possible outburst
@@ -175,7 +315,7 @@ URL:https://year-in-the-sky.github.io/2027/en/#e-met-and-ausbruch-1
 END:VEVENT
 BEGIN:VEVENT
 UID:met-gem-kiel-2027@year-in-the-sky.github.io
-DTSTAMP:20261206T185732Z
+DTSTAMP:20261207T134926Z
 DTSTART:20271215T004000Z
 DTEND:20271215T021000Z
 SUMMARY:Geminids: maximum

@@ -5,7 +5,7 @@ CALSCALE:GREGORIAN
 X-WR-CALNAME:Himmel über Kiel 2040
 BEGIN:VEVENT
 UID:pla-mars-opp-kiel-2040@year-in-the-sky.github.io
-DTSTAMP:20261206T185759Z
+DTSTAMP:20261207T135000Z
 DTSTART:20400102T230000Z
 DTEND:20400103T000000Z
 SUMMARY:Mars in Opposition (−1\,6 mag)
@@ -15,7 +15,7 @@ URL:https://year-in-the-sky.github.io/2040/#e-pla-mars-opp
 END:VEVENT
 BEGIN:VEVENT
 UID:met-qua-kiel-2040@year-in-the-sky.github.io
-DTSTAMP:20261206T185759Z
+DTSTAMP:20261207T135000Z
 DTSTART:20400105T053000Z
 DTEND:20400105T070000Z
 SUMMARY:Quadrantiden: Maximum
@@ -25,7 +25,7 @@ URL:https://year-in-the-sky.github.io/2040/#e-met-qua
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mond-jupiter-1-kiel-2040@year-in-the-sky.github.io
-DTSTAMP:20261206T185759Z
+DTSTAMP:20261207T135000Z
 DTSTART:20400106T071022Z
 DTEND:20400106T074022Z
 SUMMARY:Mond nahe Jupiter
@@ -35,7 +35,7 @@ URL:https://year-in-the-sky.github.io/2040/#e-beg-mond-jupiter-1
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mond-saturn-1-kiel-2040@year-in-the-sky.github.io
-DTSTAMP:20261206T185759Z
+DTSTAMP:20261207T135000Z
 DTSTART:20400107T011344Z
 DTEND:20400107T014344Z
 SUMMARY:Mond nahe Saturn
@@ -45,7 +45,7 @@ URL:https://year-in-the-sky.github.io/2040/#e-beg-mond-saturn-1
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mond-mars-1-kiel-2040@year-in-the-sky.github.io
-DTSTAMP:20261206T185759Z
+DTSTAMP:20261207T135000Z
 DTSTART:20400126T160532Z
 DTEND:20400126T163532Z
 SUMMARY:Mond nahe Mars
@@ -55,7 +55,7 @@ URL:https://year-in-the-sky.github.io/2040/#e-beg-mond-mars-1
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mond-jupiter-2-kiel-2040@year-in-the-sky.github.io
-DTSTAMP:20261206T185759Z
+DTSTAMP:20261207T135000Z
 DTSTART:20400202T064935Z
 DTEND:20400202T071935Z
 SUMMARY:Mond nahe Jupiter
@@ -65,7 +65,7 @@ URL:https://year-in-the-sky.github.io/2040/#e-beg-mond-jupiter-2
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mond-saturn-2-kiel-2040@year-in-the-sky.github.io
-DTSTAMP:20261206T185759Z
+DTSTAMP:20261207T135000Z
 DTSTART:20400203T064555Z
 DTEND:20400203T071555Z
 SUMMARY:Mond nahe Saturn
@@ -74,8 +74,28 @@ LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2040/#e-beg-mond-saturn-2
 END:VEVENT
 BEGIN:VEVENT
+UID:trab-jupiter-20400213-kiel-2040@year-in-the-sky.github.io
+DTSTAMP:20261207T135000Z
+DTSTART:20400214T004244Z
+DTEND:20400214T060055Z
+SUMMARY:Jupitermonde: zwei Schatten auf Jupiter und 8 weitere Ereignisse
+DESCRIPTION:01:42 Schatten von Europa erscheint auf der Scheibe\; 03:12 Europa tritt vor die Scheibe\; 04:05 Schatten von Io erscheint auf der Scheibe\; 04:05 Schatten von Europa und Io gleichzeitig auf der Scheibe\, bis 04:31\; 04:31 Schatten von Europa verlässt die Scheibe\; 04:48 Io tritt vor die Scheibe\; 05:56 Europa verlässt die Scheibe\; 06:19 Schatten von Io verlässt die Scheibe\; 07:00 Io verlässt die Scheibe. Zeiten für die Mitte des Mondes am Rand der Scheibe bzw. des Schattens. Schatten auf der Scheibe sieht man schon im kleinen Teleskop (ab etwa 80 mm) als schwarzen Punkt\; einen Mond vor der Scheibe zu erkennen ist schwerer.\nRichtung S\, 37° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2040/#e-trab-jupiter-20400213
+END:VEVENT
+BEGIN:VEVENT
+UID:trab-jupiter-20400220-kiel-2040@year-in-the-sky.github.io
+DTSTAMP:20261207T135000Z
+DTSTART:20400221T031839Z
+DTEND:20400221T053252Z
+SUMMARY:Jupitermonde: zwei Schatten auf Jupiter und 4 weitere Ereignisse
+DESCRIPTION:04:18 Schatten von Europa erscheint auf der Scheibe\; 05:30 Europa tritt vor die Scheibe\; 05:58 Schatten von Io erscheint auf der Scheibe\; 05:58 Schatten von Europa und Io gleichzeitig auf der Scheibe\, bis 07:07\; 06:32 Io tritt vor die Scheibe. Zeiten für die Mitte des Mondes am Rand der Scheibe bzw. des Schattens. Schatten auf der Scheibe sieht man schon im kleinen Teleskop (ab etwa 80 mm) als schwarzen Punkt\; einen Mond vor der Scheibe zu erkennen ist schwerer.\nRichtung SW\, 32° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2040/#e-trab-jupiter-20400220
+END:VEVENT
+BEGIN:VEVENT
 UID:beg-mond-mars-2-kiel-2040@year-in-the-sky.github.io
-DTSTAMP:20261206T185759Z
+DTSTAMP:20261207T135000Z
 DTSTART:20400222T165701Z
 DTEND:20400222T172701Z
 SUMMARY:Mond nahe Mars
@@ -84,8 +104,18 @@ LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2040/#e-beg-mond-mars-2
 END:VEVENT
 BEGIN:VEVENT
+UID:trab-jupiter-20400229-kiel-2040@year-in-the-sky.github.io
+DTSTAMP:20261207T135000Z
+DTSTART:20400229T233446Z
+DTEND:20400301T040538Z
+SUMMARY:Jupitermonde: zwei Schatten auf Jupiter und 10 weitere Ereignisse
+DESCRIPTION:00:34 Schatten von Ganymed erscheint auf der Scheibe\; 01:36 Europa verschwindet im Jupiterschatten\; 02:15 Ganymed tritt vor die Scheibe\; 02:19 Schatten von Io erscheint auf der Scheibe\; 02:19 Schatten von Ganymed und Io gleichzeitig auf der Scheibe\, bis 03:34\; 02:42 Io tritt vor die Scheibe\; 03:34 Schatten von Ganymed verlässt die Scheibe\; 04:34 Schatten von Io verlässt die Scheibe\; 04:55 Ganymed verlässt die Scheibe\; 04:55 Io verlässt die Scheibe\; 05:05 Europa taucht hinter Jupiter wieder auf. Zeiten für die Mitte des Mondes am Rand der Scheibe bzw. des Schattens. Schatten auf der Scheibe sieht man schon im kleinen Teleskop (ab etwa 80 mm) als schwarzen Punkt\; einen Mond vor der Scheibe zu erkennen ist schwerer.\nRichtung S\, 38° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2040/#e-trab-jupiter-20400229
+END:VEVENT
+BEGIN:VEVENT
 UID:beg-saturn-porrima-gamma-vir-1-kiel-2040@year-in-the-sky.github.io
-DTSTAMP:20261206T185759Z
+DTSTAMP:20261207T135000Z
 DTSTART:20400301T005353Z
 DTEND:20400301T012353Z
 SUMMARY:Saturn nahe Porrima γ Vir
@@ -94,8 +124,48 @@ LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2040/#e-beg-saturn-porrima-gamma-vir-1
 END:VEVENT
 BEGIN:VEVENT
+UID:trab-jupiter-20400302-kiel-2040@year-in-the-sky.github.io
+DTSTAMP:20261207T135000Z
+DTSTART:20400302T194818Z
+DTEND:20400302T224007Z
+SUMMARY:Jupitermonde: zwei Schatten auf Jupiter und 7 weitere Ereignisse
+DESCRIPTION:20:48 Schatten von Io erscheint auf der Scheibe\; 20:48 Schatten von Europa und Io gleichzeitig auf der Scheibe\, bis 23:01\; 20:55 Europa tritt vor die Scheibe\; 21:08 Io tritt vor die Scheibe\; 23:01 Schatten von Europa verlässt die Scheibe\; 23:02 Schatten von Io verlässt die Scheibe\; 23:21 Io verlässt die Scheibe\; 23:40 Europa verlässt die Scheibe. Zeiten für die Mitte des Mondes am Rand der Scheibe bzw. des Schattens. Schatten auf der Scheibe sieht man schon im kleinen Teleskop (ab etwa 80 mm) als schwarzen Punkt\; einen Mond vor der Scheibe zu erkennen ist schwerer.\nRichtung SO\, 33° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2040/#e-trab-jupiter-20400302
+END:VEVENT
+BEGIN:VEVENT
+UID:trab-jupiter-20400307-kiel-2040@year-in-the-sky.github.io
+DTSTAMP:20261207T135000Z
+DTSTART:20400308T030950Z
+DTEND:20400308T043225Z
+SUMMARY:Jupitermonde: zwei Schatten auf Jupiter und 5 weitere Ereignisse
+DESCRIPTION:04:09 Europa verschwindet im Jupiterschatten\; 04:13 Schatten von Io erscheint auf der Scheibe\; 04:26 Io tritt vor die Scheibe\; 04:33 Schatten von Ganymed erscheint auf der Scheibe\; 04:33 Schatten von Ganymed und Io gleichzeitig auf der Scheibe\, bis 06:27\; 05:32 Ganymed tritt vor die Scheibe. Zeiten für die Mitte des Mondes am Rand der Scheibe bzw. des Schattens. Schatten auf der Scheibe sieht man schon im kleinen Teleskop (ab etwa 80 mm) als schwarzen Punkt\; einen Mond vor der Scheibe zu erkennen ist schwerer.\nRichtung SW\, 26° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2040/#e-trab-jupiter-20400307
+END:VEVENT
+BEGIN:VEVENT
+UID:trab-jupiter-20400309-kiel-2040@year-in-the-sky.github.io
+DTSTAMP:20261207T135000Z
+DTSTART:20400309T214147Z
+DTEND:20400310T005604Z
+SUMMARY:Jupitermonde: zwei Schatten auf Jupiter und 8 weitere Ereignisse
+DESCRIPTION:22:41 Schatten von Io erscheint auf der Scheibe\; 22:48 Schatten von Europa erscheint auf der Scheibe\; 22:48 Schatten von Europa und Io gleichzeitig auf der Scheibe\, bis 00:56\; 22:52 Io tritt vor die Scheibe\; 23:10 Europa tritt vor die Scheibe\; 10.3. 00:56 Schatten von Io verlässt die Scheibe\; 10.3. 01:05 Io verlässt die Scheibe\; 10.3. 01:37 Schatten von Europa verlässt die Scheibe\; 10.3. 01:56 Europa verlässt die Scheibe. Zeiten für die Mitte des Mondes am Rand der Scheibe bzw. des Schattens. Schatten auf der Scheibe sieht man schon im kleinen Teleskop (ab etwa 80 mm) als schwarzen Punkt\; einen Mond vor der Scheibe zu erkennen ist schwerer.\nRichtung S\, 38° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2040/#e-trab-jupiter-20400309
+END:VEVENT
+BEGIN:VEVENT
+UID:trab-jupiter-20400316-kiel-2040@year-in-the-sky.github.io
+DTSTAMP:20261207T135000Z
+DTSTART:20400316T233526Z
+DTEND:20400317T031350Z
+SUMMARY:Jupitermonde: zwei Schatten auf Jupiter und 8 weitere Ereignisse
+DESCRIPTION:00:35 Schatten von Io erscheint auf der Scheibe\; 00:35 Io tritt vor die Scheibe\; 01:25 Schatten von Europa erscheint auf der Scheibe\; 01:25 Schatten von Europa und Io gleichzeitig auf der Scheibe\, bis 02:49\; 01:26 Europa tritt vor die Scheibe\; 02:49 Io verlässt die Scheibe\; 02:49 Schatten von Io verlässt die Scheibe\; 04:11 Europa verlässt die Scheibe\; 04:13 Schatten von Europa verlässt die Scheibe. Zeiten für die Mitte des Mondes am Rand der Scheibe bzw. des Schattens. Schatten auf der Scheibe sieht man schon im kleinen Teleskop (ab etwa 80 mm) als schwarzen Punkt\; einen Mond vor der Scheibe zu erkennen ist schwerer.\nRichtung S\, 38° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2040/#e-trab-jupiter-20400316
+END:VEVENT
+BEGIN:VEVENT
 UID:pla-jupiter-opp-kiel-2040@year-in-the-sky.github.io
-DTSTAMP:20261206T185759Z
+DTSTAMP:20261207T135000Z
 DTSTART:20400316T230000Z
 DTEND:20400317T000000Z
 SUMMARY:Jupiter in Opposition (−2\,5 mag)
@@ -105,7 +175,7 @@ URL:https://year-in-the-sky.github.io/2040/#e-pla-jupiter-opp
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mars-mebsuta-epsilon-gem-1-kiel-2040@year-in-the-sky.github.io
-DTSTAMP:20261206T185759Z
+DTSTAMP:20261207T135000Z
 DTSTART:20400318T223730Z
 DTEND:20400318T230730Z
 SUMMARY:Mars nahe Mebsuta ε Gem
@@ -114,8 +184,18 @@ LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2040/#e-beg-mars-mebsuta-epsilon-gem-1
 END:VEVENT
 BEGIN:VEVENT
+UID:trab-jupiter-20400323-kiel-2040@year-in-the-sky.github.io
+DTSTAMP:20261207T135000Z
+DTSTART:20400324T011918Z
+DTEND:20400324T034339Z
+SUMMARY:Jupitermonde: zwei Schatten auf Jupiter und 6 weitere Ereignisse
+DESCRIPTION:02:19 Io tritt vor die Scheibe\; 02:29 Schatten von Io erscheint auf der Scheibe\; 03:41 Europa tritt vor die Scheibe\; 04:01 Schatten von Europa erscheint auf der Scheibe\; 04:01 Schatten von Europa und Io gleichzeitig auf der Scheibe\, bis 04:43\; 04:32 Io verlässt die Scheibe\; 04:43 Schatten von Io verlässt die Scheibe. Zeiten für die Mitte des Mondes am Rand der Scheibe bzw. des Schattens. Schatten auf der Scheibe sieht man schon im kleinen Teleskop (ab etwa 80 mm) als schwarzen Punkt\; einen Mond vor der Scheibe zu erkennen ist schwerer.\nRichtung SW\, 31° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2040/#e-trab-jupiter-20400323
+END:VEVENT
+BEGIN:VEVENT
 UID:pla-saturn-opp-kiel-2040@year-in-the-sky.github.io
-DTSTAMP:20261206T185759Z
+DTSTAMP:20261207T135000Z
 DTSTART:20400328T230000Z
 DTEND:20400329T000000Z
 SUMMARY:Saturn in Opposition (0\,4 mag)
@@ -125,7 +205,7 @@ URL:https://year-in-the-sky.github.io/2040/#e-pla-saturn-opp
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mond-jupiter-4-kiel-2040@year-in-the-sky.github.io
-DTSTAMP:20261206T185759Z
+DTSTAMP:20261207T135000Z
 DTSTART:20400423T195305Z
 DTEND:20400423T202305Z
 SUMMARY:Mond nahe Jupiter
@@ -135,7 +215,7 @@ URL:https://year-in-the-sky.github.io/2040/#e-beg-mond-jupiter-4
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mond-saturn-5-kiel-2040@year-in-the-sky.github.io
-DTSTAMP:20261206T185759Z
+DTSTAMP:20261207T135000Z
 DTSTART:20400424T204027Z
 DTEND:20400424T211027Z
 SUMMARY:Mond nahe Saturn
@@ -145,7 +225,7 @@ URL:https://year-in-the-sky.github.io/2040/#e-beg-mond-saturn-5
 END:VEVENT
 BEGIN:VEVENT
 UID:mond-vollmond-07-24-kiel-2040@year-in-the-sky.github.io
-DTSTAMP:20261206T185759Z
+DTSTAMP:20261207T135000Z
 DTSTART:20400724T020600Z
 DTEND:20400724T023600Z
 SUMMARY:Vollmond (größter des Jahres)
@@ -155,7 +235,7 @@ URL:https://year-in-the-sky.github.io/2040/#e-mond-vollmond-07-24
 END:VEVENT
 BEGIN:VEVENT
 UID:klp-4-hell-kiel-2040@year-in-the-sky.github.io
-DTSTAMP:20261206T185759Z
+DTSTAMP:20261207T135000Z
 DTSTART:20400728T234000Z
 DTEND:20400729T001000Z
 SUMMARY:Kleinplanet 4 Vesta am hellsten (5\,6 mag)
@@ -165,7 +245,7 @@ URL:https://year-in-the-sky.github.io/2040/#e-klp-4-hell
 END:VEVENT
 BEGIN:VEVENT
 UID:met-per-kiel-2040@year-in-the-sky.github.io
-DTSTAMP:20261206T185759Z
+DTSTAMP:20261207T135000Z
 DTSTART:20400813T014000Z
 DTEND:20400813T031000Z
 SUMMARY:Perseiden: Maximum
@@ -175,7 +255,7 @@ URL:https://year-in-the-sky.github.io/2040/#e-met-per
 END:VEVENT
 BEGIN:VEVENT
 UID:bed-mond-merkur-1-kiel-2040@year-in-the-sky.github.io
-DTSTAMP:20261206T185759Z
+DTSTAMP:20261207T135000Z
 DTSTART:20401103T054627Z
 DTEND:20401103T060127Z
 SUMMARY:Mond bedeckt Merkur
@@ -185,7 +265,7 @@ URL:https://year-in-the-sky.github.io/2040/#e-bed-mond-merkur-1
 END:VEVENT
 BEGIN:VEVENT
 UID:mofi-20401118-kiel-2040@year-in-the-sky.github.io
-DTSTAMP:20261206T185759Z
+DTSTAMP:20261207T135000Z
 DTSTART:20401118T171246Z
 DTEND:20401118T205246Z
 SUMMARY:Totale Mondfinsternis
@@ -195,7 +275,7 @@ URL:https://year-in-the-sky.github.io/2040/#e-mofi-20401118
 END:VEVENT
 BEGIN:VEVENT
 UID:klp-37-tyc-1230-771-1-kiel-2040@year-in-the-sky.github.io
-DTSTAMP:20261206T185759Z
+DTSTAMP:20261207T135000Z
 DTSTART:20401214T015424Z
 DTEND:20401214T022424Z
 SUMMARY:37 Fides bedeckt TYC 1230-771-1 (11\,4 mag)
@@ -205,7 +285,7 @@ URL:https://year-in-the-sky.github.io/2040/#e-klp-37-tyc-1230-771-1
 END:VEVENT
 BEGIN:VEVENT
 UID:met-gem-kiel-2040@year-in-the-sky.github.io
-DTSTAMP:20261206T185759Z
+DTSTAMP:20261207T135000Z
 DTSTART:20401214T004000Z
 DTEND:20401214T021000Z
 SUMMARY:Geminiden: Maximum

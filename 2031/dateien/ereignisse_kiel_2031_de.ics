@@ -5,7 +5,7 @@ CALSCALE:GREGORIAN
 X-WR-CALNAME:Himmel über Kiel 2031
 BEGIN:VEVENT
 UID:met-qua-kiel-2031@year-in-the-sky.github.io
-DTSTAMP:20261206T185740Z
+DTSTAMP:20261207T134936Z
 DTSTART:20310104T053000Z
 DTEND:20310104T070000Z
 SUMMARY:Quadrantiden: Maximum
@@ -15,7 +15,7 @@ URL:https://year-in-the-sky.github.io/2031/#e-met-qua
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mond-saturn-1-kiel-2031@year-in-the-sky.github.io
-DTSTAMP:20261206T185740Z
+DTSTAMP:20261207T134936Z
 DTSTART:20310104T233427Z
 DTEND:20310105T000427Z
 SUMMARY:Mond nahe Saturn
@@ -25,7 +25,7 @@ URL:https://year-in-the-sky.github.io/2031/#e-beg-mond-saturn-1
 END:VEVENT
 BEGIN:VEVENT
 UID:bed-mond-tianguan-zeta-tau-1-kiel-2031@year-in-the-sky.github.io
-DTSTAMP:20261206T185740Z
+DTSTAMP:20261207T134936Z
 DTSTART:20310106T182343Z
 DTEND:20310106T195329Z
 SUMMARY:Mond bedeckt Tianguan ζ Tau (3\,0 mag)
@@ -35,7 +35,7 @@ URL:https://year-in-the-sky.github.io/2031/#e-bed-mond-tianguan-zeta-tau-1
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mond-saturn-3-kiel-2031@year-in-the-sky.github.io
-DTSTAMP:20261206T185740Z
+DTSTAMP:20261207T134936Z
 DTSTART:20310228T171015Z
 DTEND:20310228T174015Z
 SUMMARY:Mond nahe Saturn
@@ -44,8 +44,18 @@ LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2031/#e-beg-mond-saturn-3
 END:VEVENT
 BEGIN:VEVENT
+UID:trab-jupiter-20310327-kiel-2031@year-in-the-sky.github.io
+DTSTAMP:20261207T134936Z
+DTSTART:20310328T034344Z
+DTEND:20310328T042425Z
+SUMMARY:Jupitermonde: zwei Schatten auf Jupiter und 2 weitere Ereignisse
+DESCRIPTION:04:43 Schatten von Ganymed erscheint auf der Scheibe\; 04:43 Schatten von Europa und Ganymed gleichzeitig auf der Scheibe\, bis 05:33\; 05:24 Europa tritt vor die Scheibe. Zeiten für die Mitte des Mondes am Rand der Scheibe bzw. des Schattens. Schatten auf der Scheibe sieht man schon im kleinen Teleskop (ab etwa 80 mm) als schwarzen Punkt\; einen Mond vor der Scheibe zu erkennen ist schwerer.\nRichtung S\, 13° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2031/#e-trab-jupiter-20310327
+END:VEVENT
+BEGIN:VEVENT
 UID:pla-venus-beste-1-kiel-2031@year-in-the-sky.github.io
-DTSTAMP:20261206T185740Z
+DTSTAMP:20261207T134936Z
 DTSTART:20310426T190126Z
 DTEND:20310426T200126Z
 SUMMARY:Venus am besten zu sehen (abends)
@@ -55,7 +65,7 @@ URL:https://year-in-the-sky.github.io/2031/#e-pla-venus-beste-1
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mars-zubenelgenubi-alpha-2-lib-1-kiel-2031@year-in-the-sky.github.io
-DTSTAMP:20261206T185740Z
+DTSTAMP:20261207T134936Z
 DTSTART:20310429T231609Z
 DTEND:20310429T234609Z
 SUMMARY:Mars nahe Zubenelgenubi α2 Lib
@@ -65,7 +75,7 @@ URL:https://year-in-the-sky.github.io/2031/#e-beg-mars-zubenelgenubi-alpha-2-lib
 END:VEVENT
 BEGIN:VEVENT
 UID:pla-mars-opp-kiel-2031@year-in-the-sky.github.io
-DTSTAMP:20261206T185740Z
+DTSTAMP:20261207T134936Z
 DTSTART:20310504T224500Z
 DTEND:20310504T234500Z
 SUMMARY:Mars in Opposition (−1\,9 mag)
@@ -75,7 +85,7 @@ URL:https://year-in-the-sky.github.io/2031/#e-pla-mars-opp
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mond-mars-2-kiel-2031@year-in-the-sky.github.io
-DTSTAMP:20261206T185740Z
+DTSTAMP:20261207T134936Z
 DTSTART:20310602T200654Z
 DTEND:20310602T203654Z
 SUMMARY:Mond nahe Mars
@@ -85,7 +95,7 @@ URL:https://year-in-the-sky.github.io/2031/#e-beg-mond-mars-2
 END:VEVENT
 BEGIN:VEVENT
 UID:pla-jupiter-opp-kiel-2031@year-in-the-sky.github.io
-DTSTAMP:20261206T185740Z
+DTSTAMP:20261207T134936Z
 DTSTART:20310614T224500Z
 DTEND:20310614T234500Z
 SUMMARY:Jupiter in Opposition (−2\,6 mag)
@@ -95,7 +105,7 @@ URL:https://year-in-the-sky.github.io/2031/#e-pla-jupiter-opp
 END:VEVENT
 BEGIN:VEVENT
 UID:mond-vollmond-07-04-kiel-2031@year-in-the-sky.github.io
-DTSTAMP:20261206T185740Z
+DTSTAMP:20261207T134936Z
 DTSTART:20310704T190100Z
 DTEND:20310704T193100Z
 SUMMARY:Vollmond (größter des Jahres)
@@ -105,7 +115,7 @@ URL:https://year-in-the-sky.github.io/2031/#e-mond-vollmond-07-04
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mond-saturn-5-kiel-2031@year-in-the-sky.github.io
-DTSTAMP:20261206T185740Z
+DTSTAMP:20261207T134936Z
 DTSTART:20310716T024255Z
 DTEND:20310716T031255Z
 SUMMARY:Mond nahe Saturn
@@ -115,7 +125,7 @@ URL:https://year-in-the-sky.github.io/2031/#e-beg-mond-saturn-5
 END:VEVENT
 BEGIN:VEVENT
 UID:met-per-kiel-2031@year-in-the-sky.github.io
-DTSTAMP:20261206T185740Z
+DTSTAMP:20261207T134936Z
 DTSTART:20310813T014000Z
 DTEND:20310813T031000Z
 SUMMARY:Perseiden: Maximum
@@ -125,7 +135,7 @@ URL:https://year-in-the-sky.github.io/2031/#e-met-per
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mond-saturn-7-kiel-2031@year-in-the-sky.github.io
-DTSTAMP:20261206T185740Z
+DTSTAMP:20261207T134936Z
 DTSTART:20310909T041713Z
 DTEND:20310909T044713Z
 SUMMARY:Mond nahe Saturn
@@ -135,7 +145,7 @@ URL:https://year-in-the-sky.github.io/2031/#e-beg-mond-saturn-7
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mond-venus-1-kiel-2031@year-in-the-sky.github.io
-DTSTAMP:20261206T185740Z
+DTSTAMP:20261207T134936Z
 DTSTART:20310913T043229Z
 DTEND:20310913T050229Z
 SUMMARY:Mond nahe Venus
@@ -145,7 +155,7 @@ URL:https://year-in-the-sky.github.io/2031/#e-beg-mond-venus-1
 END:VEVENT
 BEGIN:VEVENT
 UID:met-ori-kiel-2031@year-in-the-sky.github.io
-DTSTAMP:20261206T185740Z
+DTSTAMP:20261207T134936Z
 DTSTART:20311022T031000Z
 DTEND:20311022T044000Z
 SUMMARY:Orioniden: Maximum
@@ -155,7 +165,7 @@ URL:https://year-in-the-sky.github.io/2031/#e-met-ori
 END:VEVENT
 BEGIN:VEVENT
 UID:pla-venus-beste-2-kiel-2031@year-in-the-sky.github.io
-DTSTAMP:20261206T185740Z
+DTSTAMP:20261207T134936Z
 DTSTART:20311028T045800Z
 DTEND:20311028T055800Z
 SUMMARY:Venus am besten zu sehen (morgens)
@@ -165,7 +175,7 @@ URL:https://year-in-the-sky.github.io/2031/#e-pla-venus-beste-2
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mond-saturn-9-kiel-2031@year-in-the-sky.github.io
-DTSTAMP:20261206T185740Z
+DTSTAMP:20261207T134936Z
 DTSTART:20311102T210356Z
 DTEND:20311102T213356Z
 SUMMARY:Mond nahe Saturn
@@ -175,7 +185,7 @@ URL:https://year-in-the-sky.github.io/2031/#e-beg-mond-saturn-9
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mond-saturn-10-kiel-2031@year-in-the-sky.github.io
-DTSTAMP:20261206T185740Z
+DTSTAMP:20261207T134936Z
 DTSTART:20311130T023739Z
 DTEND:20311130T030739Z
 SUMMARY:Mond nahe Saturn
@@ -185,7 +195,7 @@ URL:https://year-in-the-sky.github.io/2031/#e-beg-mond-saturn-10
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mond-spica-alpha-vir-4-kiel-2031@year-in-the-sky.github.io
-DTSTAMP:20261206T185740Z
+DTSTAMP:20261207T134936Z
 DTSTART:20311210T051511Z
 DTEND:20311210T054511Z
 SUMMARY:Mond nahe Spica α Vir
@@ -195,7 +205,7 @@ URL:https://year-in-the-sky.github.io/2031/#e-beg-mond-spica-alpha-vir-4
 END:VEVENT
 BEGIN:VEVENT
 UID:pla-saturn-opp-kiel-2031@year-in-the-sky.github.io
-DTSTAMP:20261206T185740Z
+DTSTAMP:20261207T134936Z
 DTSTART:20311211T224500Z
 DTEND:20311211T234500Z
 SUMMARY:Saturn in Opposition (−0\,5 mag)
@@ -205,7 +215,7 @@ URL:https://year-in-the-sky.github.io/2031/#e-pla-saturn-opp
 END:VEVENT
 BEGIN:VEVENT
 UID:met-gem-kiel-2031@year-in-the-sky.github.io
-DTSTAMP:20261206T185740Z
+DTSTAMP:20261207T134936Z
 DTSTART:20311215T004000Z
 DTEND:20311215T021000Z
 SUMMARY:Geminiden: Maximum

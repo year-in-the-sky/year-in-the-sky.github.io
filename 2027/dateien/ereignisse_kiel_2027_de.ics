@@ -4,8 +4,18 @@ PRODID:-//Year in the Sky//2027//DE
 CALSCALE:GREGORIAN
 X-WR-CALNAME:Himmel über Kiel 2027
 BEGIN:VEVENT
+UID:trab-jupiter-20270101-kiel-2027@year-in-the-sky.github.io
+DTSTAMP:20261207T134926Z
+DTSTART:20270102T030414Z
+DTEND:20270102T061415Z
+SUMMARY:Jupitermonde: zwei Schatten auf Jupiter und 7 weitere Ereignisse
+DESCRIPTION:04:04 Schatten von Io erscheint auf der Scheibe\; 04:20 Schatten von Europa erscheint auf der Scheibe\; 04:20 Schatten von Europa und Io gleichzeitig auf der Scheibe\, bis 06:21\; 04:56 Io tritt vor die Scheibe\; 06:08 Europa tritt vor die Scheibe\; 06:21 Schatten von Io verlässt die Scheibe\; 07:12 Io verlässt die Scheibe\; 07:14 Schatten von Europa verlässt die Scheibe. Zeiten für die Mitte des Mondes am Rand der Scheibe bzw. des Schattens. Schatten auf der Scheibe sieht man schon im kleinen Teleskop (ab etwa 80 mm) als schwarzen Punkt\; einen Mond vor der Scheibe zu erkennen ist schwerer.\nRichtung S\, 49° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2027/#e-trab-jupiter-20270101
+END:VEVENT
+BEGIN:VEVENT
 UID:met-qua-kiel-2027@year-in-the-sky.github.io
-DTSTAMP:20261206T185732Z
+DTSTAMP:20261207T134926Z
 DTSTART:20270104T053000Z
 DTEND:20270104T070000Z
 SUMMARY:Quadrantiden: Maximum
@@ -14,8 +24,78 @@ LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2027/#e-met-qua
 END:VEVENT
 BEGIN:VEVENT
+UID:trab-jupiter-20270107-kiel-2027@year-in-the-sky.github.io
+DTSTAMP:20261207T134926Z
+DTSTART:20270108T010052Z
+DTEND:20270108T011052Z
+SUMMARY:Jupitermonde: Ganymed verfinstert Io
+DESCRIPTION:02:00 Mitte: Ganymed verfinstert mit seinem Schatten Io\, Io wird um 91 % dunkler\, Dauer 10 min. Zeiten für die Mitte des Mondes am Rand der Scheibe bzw. des Schattens. Schatten auf der Scheibe sieht man schon im kleinen Teleskop (ab etwa 80 mm) als schwarzen Punkt\; einen Mond vor der Scheibe zu erkennen ist schwerer. Gegenseitige Bedeckungen und Verfinsterungen der Monde gibt es nur alle sechs Jahre\, wenn Erde und Sonne in der Bahnebene der Monde stehen\; den Helligkeitsabfall erkennt man am besten im Vergleich mit den anderen Monden.\nRichtung SO\, 48° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2027/#e-trab-jupiter-20270107
+END:VEVENT
+BEGIN:VEVENT
+UID:trab-jupiter-20270108-kiel-2027@year-in-the-sky.github.io
+DTSTAMP:20261207T134926Z
+DTSTART:20270109T045719Z
+DTEND:20270109T055629Z
+SUMMARY:Jupitermonde: zwei Schatten auf Jupiter und 3 weitere Ereignisse
+DESCRIPTION:05:57 Schatten von Io erscheint auf der Scheibe\; 06:41 Io tritt vor die Scheibe\; 06:56 Schatten von Europa erscheint auf der Scheibe\; 06:56 Schatten von Europa und Io gleichzeitig auf der Scheibe\, bis 08:14. Zeiten für die Mitte des Mondes am Rand der Scheibe bzw. des Schattens. Schatten auf der Scheibe sieht man schon im kleinen Teleskop (ab etwa 80 mm) als schwarzen Punkt\; einen Mond vor der Scheibe zu erkennen ist schwerer.\nRichtung SW\, 37° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2027/#e-trab-jupiter-20270108
+END:VEVENT
+BEGIN:VEVENT
+UID:trab-jupiter-20270110-kiel-2027@year-in-the-sky.github.io
+DTSTAMP:20261207T134926Z
+DTSTART:20270110T232536Z
+DTEND:20270111T044544Z
+SUMMARY:Jupitermonde: Io verfinstert Ganymed und 7 weitere Ereignisse
+DESCRIPTION:00:25 Schatten von Io erscheint auf der Scheibe\; 01:07 Io tritt vor die Scheibe\; 01:30 Europa verschwindet im Jupiterschatten\; 02:42 Schatten von Io verlässt die Scheibe\; 03:12 Mitte: Io verfinstert mit seinem Schatten Ganymed\, Ganymed wird um 47 % dunkler\, Dauer 7 min\; 03:24 Io verlässt die Scheibe\; 03:59 Ganymed verschwindet im Jupiterschatten\; 05:45 Europa taucht hinter Jupiter wieder auf. Zeiten für die Mitte des Mondes am Rand der Scheibe bzw. des Schattens. Schatten auf der Scheibe sieht man schon im kleinen Teleskop (ab etwa 80 mm) als schwarzen Punkt\; einen Mond vor der Scheibe zu erkennen ist schwerer. Gegenseitige Bedeckungen und Verfinsterungen der Monde gibt es nur alle sechs Jahre\, wenn Erde und Sonne in der Bahnebene der Monde stehen\; den Helligkeitsabfall erkennt man am besten im Vergleich mit den anderen Monden.\nRichtung S\, 50° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2027/#e-trab-jupiter-20270110
+END:VEVENT
+BEGIN:VEVENT
+UID:trab-jupiter-20270112-kiel-2027@year-in-the-sky.github.io
+DTSTAMP:20261207T134926Z
+DTSTART:20270112T193458Z
+DTEND:20270112T233048Z
+SUMMARY:Jupitermonde: zwei Schatten auf Jupiter und 5 weitere Ereignisse
+DESCRIPTION:20:34 Schatten von Europa und Io gleichzeitig auf der Scheibe\, bis 21:11\; 21:11 Schatten von Io verlässt die Scheibe\; 21:38 Europa tritt vor die Scheibe\; 21:51 Io verlässt die Scheibe\; 23:08 Schatten von Europa verlässt die Scheibe\; 13.1. 00:30 Europa verlässt die Scheibe. Zeiten für die Mitte des Mondes am Rand der Scheibe bzw. des Schattens. Schatten auf der Scheibe sieht man schon im kleinen Teleskop (ab etwa 80 mm) als schwarzen Punkt\; einen Mond vor der Scheibe zu erkennen ist schwerer.\nRichtung SO\, 42° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2027/#e-trab-jupiter-20270112
+END:VEVENT
+BEGIN:VEVENT
+UID:trab-jupiter-20270114-kiel-2027@year-in-the-sky.github.io
+DTSTAMP:20261207T134926Z
+DTSTART:20270114T194000Z
+DTEND:20270115T040324Z
+SUMMARY:Jupitermonde: Ganymed verfinstert Io und 3 weitere Ereignisse
+DESCRIPTION:20:40 Ganymed tritt vor die Scheibe\; 21:43 Schatten von Ganymed verlässt die Scheibe\; 15.1. 00:15 Ganymed verlässt die Scheibe\; 15.1. 05:03 Mitte: Ganymed verfinstert mit seinem Schatten Io\, Io wird um 74 % dunkler\, Dauer 9 min. Zeiten für die Mitte des Mondes am Rand der Scheibe bzw. des Schattens. Schatten auf der Scheibe sieht man schon im kleinen Teleskop (ab etwa 80 mm) als schwarzen Punkt\; einen Mond vor der Scheibe zu erkennen ist schwerer. Gegenseitige Bedeckungen und Verfinsterungen der Monde gibt es nur alle sechs Jahre\, wenn Erde und Sonne in der Bahnebene der Monde stehen\; den Helligkeitsabfall erkennt man am besten im Vergleich mit den anderen Monden.\nRichtung SO\, 42° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2027/#e-trab-jupiter-20270114
+END:VEVENT
+BEGIN:VEVENT
+UID:trab-jupiter-20270117-kiel-2027@year-in-the-sky.github.io
+DTSTAMP:20261207T134926Z
+DTSTART:20270118T011849Z
+DTEND:20270118T045536Z
+SUMMARY:Jupitermonde: Io verfinstert Ganymed und 5 weitere Ereignisse
+DESCRIPTION:02:18 Schatten von Io erscheint auf der Scheibe\; 02:52 Io tritt vor die Scheibe\; 04:03 Europa verschwindet im Jupiterschatten\; 04:36 Schatten von Io verlässt die Scheibe\; 05:09 Io verlässt die Scheibe\; 05:55 Mitte: Io verfinstert mit seinem Schatten Ganymed\, Ganymed wird um 38 % dunkler\, Dauer 7 min. Zeiten für die Mitte des Mondes am Rand der Scheibe bzw. des Schattens. Schatten auf der Scheibe sieht man schon im kleinen Teleskop (ab etwa 80 mm) als schwarzen Punkt\; einen Mond vor der Scheibe zu erkennen ist schwerer. Gegenseitige Bedeckungen und Verfinsterungen der Monde gibt es nur alle sechs Jahre\, wenn Erde und Sonne in der Bahnebene der Monde stehen\; den Helligkeitsabfall erkennt man am besten im Vergleich mit den anderen Monden.\nRichtung S\, 50° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2027/#e-trab-jupiter-20270117
+END:VEVENT
+BEGIN:VEVENT
+UID:trab-jupiter-20270119-kiel-2027@year-in-the-sky.github.io
+DTSTAMP:20261207T134926Z
+DTSTART:20270119T194710Z
+DTEND:20270120T014835Z
+SUMMARY:Jupitermonde: zwei Schatten auf Jupiter und 8 weitere Ereignisse
+DESCRIPTION:20:47 Schatten von Io erscheint auf der Scheibe\; 21:18 Io tritt vor die Scheibe\; 22:51 Schatten von Europa erscheint auf der Scheibe\; 22:51 Schatten von Europa und Io gleichzeitig auf der Scheibe\, bis 23:04\; 23:04 Schatten von Io verlässt die Scheibe\; 23:35 Io verlässt die Scheibe\; 23:56 Europa tritt vor die Scheibe\; 20.1. 01:45 Schatten von Europa verlässt die Scheibe\; 20.1. 02:48 Europa verlässt die Scheibe. Zeiten für die Mitte des Mondes am Rand der Scheibe bzw. des Schattens. Schatten auf der Scheibe sieht man schon im kleinen Teleskop (ab etwa 80 mm) als schwarzen Punkt\; einen Mond vor der Scheibe zu erkennen ist schwerer.\nRichtung S\, 50° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2027/#e-trab-jupiter-20270119
+END:VEVENT
+BEGIN:VEVENT
 UID:beg-mond-elnath-beta-tau-1-kiel-2027@year-in-the-sky.github.io
-DTSTAMP:20261206T185732Z
+DTSTAMP:20261207T134926Z
 DTSTART:20270119T221459Z
 DTEND:20270119T224459Z
 SUMMARY:Mond nahe Elnath β Tau
@@ -25,7 +105,7 @@ URL:https://year-in-the-sky.github.io/2027/#e-beg-mond-elnath-beta-tau-1
 END:VEVENT
 BEGIN:VEVENT
 UID:mond-vollmond-01-22-kiel-2027@year-in-the-sky.github.io
-DTSTAMP:20261206T185732Z
+DTSTAMP:20261207T134926Z
 DTSTART:20270122T121700Z
 DTEND:20270122T124700Z
 SUMMARY:Vollmond (größter des Jahres)
@@ -35,7 +115,7 @@ URL:https://year-in-the-sky.github.io/2027/#e-mond-vollmond-01-22
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mond-jupiter-1-kiel-2027@year-in-the-sky.github.io
-DTSTAMP:20261206T185732Z
+DTSTAMP:20261207T134926Z
 DTSTART:20270123T221031Z
 DTEND:20270123T224031Z
 SUMMARY:Mond nahe Jupiter
@@ -45,7 +125,7 @@ URL:https://year-in-the-sky.github.io/2027/#e-beg-mond-jupiter-1
 END:VEVENT
 BEGIN:VEVENT
 UID:pla-jupiter-opp-kiel-2027@year-in-the-sky.github.io
-DTSTAMP:20261206T185732Z
+DTSTAMP:20261207T134926Z
 DTSTART:20270210T230000Z
 DTEND:20270211T000000Z
 SUMMARY:Jupiter in Opposition (−2\,6 mag)
@@ -55,7 +135,7 @@ URL:https://year-in-the-sky.github.io/2027/#e-pla-jupiter-opp
 END:VEVENT
 BEGIN:VEVENT
 UID:pla-mars-opp-kiel-2027@year-in-the-sky.github.io
-DTSTAMP:20261206T185732Z
+DTSTAMP:20261207T134926Z
 DTSTART:20270219T231500Z
 DTEND:20270220T001500Z
 SUMMARY:Mars in Opposition (−1\,3 mag)
@@ -65,7 +145,7 @@ URL:https://year-in-the-sky.github.io/2027/#e-pla-mars-opp
 END:VEVENT
 BEGIN:VEVENT
 UID:mofi-20270220-kiel-2027@year-in-the-sky.github.io
-DTSTAMP:20261206T185732Z
+DTSTAMP:20261207T134926Z
 DTSTART:20270220T223200Z
 DTEND:20270220T235200Z
 SUMMARY:Halbschatten-Mondfinsternis
@@ -75,7 +155,7 @@ URL:https://year-in-the-sky.github.io/2027/#e-mofi-20270220
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mars-eta-leo-1-kiel-2027@year-in-the-sky.github.io
-DTSTAMP:20261206T185732Z
+DTSTAMP:20261207T134926Z
 DTSTART:20270225T212638Z
 DTEND:20270225T215638Z
 SUMMARY:Mars nahe η Leo
@@ -84,8 +164,18 @@ LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2027/#e-beg-mars-eta-leo-1
 END:VEVENT
 BEGIN:VEVENT
+UID:trab-jupiter-20270304-kiel-2027@year-in-the-sky.github.io
+DTSTAMP:20261207T134926Z
+DTSTART:20270304T201929Z
+DTEND:20270305T035614Z
+SUMMARY:Jupitermonde: zwei Schatten auf Jupiter und 7 weitere Ereignisse
+DESCRIPTION:21:19 Kallisto tritt vor die Scheibe\; 5.3. 01:58 Kallisto verlässt die Scheibe\; 5.3. 02:07 Io tritt vor die Scheibe\; 5.3. 02:13 Schatten von Kallisto erscheint auf der Scheibe\; 5.3. 02:38 Schatten von Io erscheint auf der Scheibe\; 5.3. 02:38 Schatten von Kallisto und Io gleichzeitig auf der Scheibe\, bis 04:56\; 5.3. 04:24 Io verlässt die Scheibe\; 5.3. 04:56 Schatten von Io verlässt die Scheibe. Zeiten für die Mitte des Mondes am Rand der Scheibe bzw. des Schattens. Schatten auf der Scheibe sieht man schon im kleinen Teleskop (ab etwa 80 mm) als schwarzen Punkt\; einen Mond vor der Scheibe zu erkennen ist schwerer.\nRichtung SO\, 47° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2027/#e-trab-jupiter-20270304
+END:VEVENT
+BEGIN:VEVENT
 UID:beg-mond-jupiter-4-kiel-2027@year-in-the-sky.github.io
-DTSTAMP:20261206T185732Z
+DTSTAMP:20261207T134926Z
 DTSTART:20270415T184356Z
 DTEND:20270415T191356Z
 SUMMARY:Mond nahe Jupiter
@@ -94,8 +184,18 @@ LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2027/#e-beg-mond-jupiter-4
 END:VEVENT
 BEGIN:VEVENT
+UID:trab-jupiter-20270508-kiel-2027@year-in-the-sky.github.io
+DTSTAMP:20261207T134926Z
+DTSTART:20270508T213328Z
+DTEND:20270508T214328Z
+SUMMARY:Jupitermonde: Ganymed bedeckt Io
+DESCRIPTION:23:33 Mitte: Ganymed bedeckt Io\, Io wird um 34 % dunkler\, Dauer 5 min. Zeiten für die Mitte des Mondes am Rand der Scheibe bzw. des Schattens. Schatten auf der Scheibe sieht man schon im kleinen Teleskop (ab etwa 80 mm) als schwarzen Punkt\; einen Mond vor der Scheibe zu erkennen ist schwerer. Gegenseitige Bedeckungen und Verfinsterungen der Monde gibt es nur alle sechs Jahre\, wenn Erde und Sonne in der Bahnebene der Monde stehen\; den Helligkeitsabfall erkennt man am besten im Vergleich mit den anderen Monden.\nRichtung W\, 31° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2027/#e-trab-jupiter-20270508
+END:VEVENT
+BEGIN:VEVENT
 UID:beg-mond-jupiter-5-kiel-2027@year-in-the-sky.github.io
-DTSTAMP:20261206T185732Z
+DTSTAMP:20261207T134926Z
 DTSTART:20270512T215341Z
 DTEND:20270512T222341Z
 SUMMARY:Mond nahe Jupiter
@@ -104,8 +204,28 @@ LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2027/#e-beg-mond-jupiter-5
 END:VEVENT
 BEGIN:VEVENT
+UID:trab-jupiter-20270527-kiel-2027@year-in-the-sky.github.io
+DTSTAMP:20261207T134926Z
+DTSTART:20270527T204500Z
+DTEND:20270527T210909Z
+SUMMARY:Jupitermonde: zwei Schatten auf Jupiter und 2 weitere Ereignisse
+DESCRIPTION:22:45 Schatten von Europa erscheint auf der Scheibe\; 22:45 Schatten von Kallisto und Europa gleichzeitig auf der Scheibe\, bis 01:33\; 23:09 Europa verlässt die Scheibe. Zeiten für die Mitte des Mondes am Rand der Scheibe bzw. des Schattens. Schatten auf der Scheibe sieht man schon im kleinen Teleskop (ab etwa 80 mm) als schwarzen Punkt\; einen Mond vor der Scheibe zu erkennen ist schwerer.\nRichtung W\, 28° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2027/#e-trab-jupiter-20270527
+END:VEVENT
+BEGIN:VEVENT
+UID:trab-jupiter-20270530-kiel-2027@year-in-the-sky.github.io
+DTSTAMP:20261207T134926Z
+DTSTART:20270530T204621Z
+DTEND:20270530T212857Z
+SUMMARY:Jupitermonde: zwei Schatten auf Jupiter und 3 weitere Ereignisse
+DESCRIPTION:22:46 Schatten von Ganymed erscheint auf der Scheibe\; 22:46 Schatten von Ganymed und Io gleichzeitig auf der Scheibe\, bis 23:23\; 23:23 Schatten von Io verlässt die Scheibe\; 23:28 Mitte: Ganymed bedeckt Io\, Io wird um 68 % dunkler\, Dauer 25 min. Zeiten für die Mitte des Mondes am Rand der Scheibe bzw. des Schattens. Schatten auf der Scheibe sieht man schon im kleinen Teleskop (ab etwa 80 mm) als schwarzen Punkt\; einen Mond vor der Scheibe zu erkennen ist schwerer. Gegenseitige Bedeckungen und Verfinsterungen der Monde gibt es nur alle sechs Jahre\, wenn Erde und Sonne in der Bahnebene der Monde stehen\; den Helligkeitsabfall erkennt man am besten im Vergleich mit den anderen Monden.\nRichtung W\, 26° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2027/#e-trab-jupiter-20270530
+END:VEVENT
+BEGIN:VEVENT
 UID:met-sda-kiel-2027@year-in-the-sky.github.io
-DTSTAMP:20261206T185732Z
+DTSTAMP:20261207T134926Z
 DTSTART:20270801T005000Z
 DTEND:20270801T022000Z
 SUMMARY:Südliche Delta-Aquariiden: Maximum
@@ -115,7 +235,7 @@ URL:https://year-in-the-sky.github.io/2027/#e-met-sda
 END:VEVENT
 BEGIN:VEVENT
 UID:sofi-20270802-kiel-2027@year-in-the-sky.github.io
-DTSTAMP:20261206T185732Z
+DTSTAMP:20261207T134926Z
 DTSTART:20270802T081841Z
 DTEND:20270802T100541Z
 SUMMARY:Totale Sonnenfinsternis\, in Kiel partiell
@@ -125,7 +245,7 @@ URL:https://year-in-the-sky.github.io/2027/#e-sofi-20270802
 END:VEVENT
 BEGIN:VEVENT
 UID:met-per-ausbruch-1-kiel-2027@year-in-the-sky.github.io
-DTSTAMP:20261206T185732Z
+DTSTAMP:20261207T134926Z
 DTSTART:20270812T234600Z
 DTEND:20270813T001600Z
 SUMMARY:Perseiden: möglicher Ausbruch
@@ -135,7 +255,7 @@ URL:https://year-in-the-sky.github.io/2027/#e-met-per-ausbruch-1
 END:VEVENT
 BEGIN:VEVENT
 UID:met-per-kiel-2027@year-in-the-sky.github.io
-DTSTAMP:20261206T185732Z
+DTSTAMP:20261207T134926Z
 DTSTART:20270813T014000Z
 DTEND:20270813T031000Z
 SUMMARY:Perseiden: Maximum
@@ -145,7 +265,7 @@ URL:https://year-in-the-sky.github.io/2027/#e-met-per
 END:VEVENT
 BEGIN:VEVENT
 UID:bed-mond-alcyone-eta-tau-1-kiel-2027@year-in-the-sky.github.io
-DTSTAMP:20261206T185732Z
+DTSTAMP:20261207T134926Z
 DTSTART:20270824T225023Z
 DTEND:20270824T235211Z
 SUMMARY:Mond bedeckt Alcyone η Tau (2\,9 mag)
@@ -154,8 +274,18 @@ LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2027/#e-bed-mond-alcyone-eta-tau-1
 END:VEVENT
 BEGIN:VEVENT
+UID:trab-jupiter-20271013-kiel-2027@year-in-the-sky.github.io
+DTSTAMP:20261207T134926Z
+DTSTART:20271014T033918Z
+DTEND:20271014T045219Z
+SUMMARY:Jupitermonde: zwei Schatten auf Jupiter und 3 weitere Ereignisse
+DESCRIPTION:05:39 Schatten von Ganymed und Io gleichzeitig auf der Scheibe\, bis 05:51\; 05:51 Schatten von Ganymed verlässt die Scheibe\; 06:11 Schatten von Io verlässt die Scheibe\; 06:52 Io verlässt die Scheibe. Zeiten für die Mitte des Mondes am Rand der Scheibe bzw. des Schattens. Schatten auf der Scheibe sieht man schon im kleinen Teleskop (ab etwa 80 mm) als schwarzen Punkt\; einen Mond vor der Scheibe zu erkennen ist schwerer.\nRichtung O\, 21° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2027/#e-trab-jupiter-20271013
+END:VEVENT
+BEGIN:VEVENT
 UID:pla-saturn-opp-kiel-2027@year-in-the-sky.github.io
-DTSTAMP:20261206T185732Z
+DTSTAMP:20261207T134926Z
 DTSTART:20271017T224500Z
 DTEND:20271017T234500Z
 SUMMARY:Saturn in Opposition (0\,1 mag)
@@ -164,8 +294,18 @@ LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2027/#e-pla-saturn-opp
 END:VEVENT
 BEGIN:VEVENT
+UID:trab-jupiter-20271020-kiel-2027@year-in-the-sky.github.io
+DTSTAMP:20261207T134926Z
+DTSTART:20271021T034809Z
+DTEND:20271021T043521Z
+SUMMARY:Jupitermonde: zwei Schatten auf Jupiter und 3 weitere Ereignisse
+DESCRIPTION:05:48 Schatten von Io erscheint auf der Scheibe\; 06:25 Schatten von Ganymed erscheint auf der Scheibe\; 06:25 Schatten von Ganymed und Io gleichzeitig auf der Scheibe\, bis 08:04\; 06:35 Io tritt vor die Scheibe. Zeiten für die Mitte des Mondes am Rand der Scheibe bzw. des Schattens. Schatten auf der Scheibe sieht man schon im kleinen Teleskop (ab etwa 80 mm) als schwarzen Punkt\; einen Mond vor der Scheibe zu erkennen ist schwerer.\nRichtung O\, 21° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2027/#e-trab-jupiter-20271020
+END:VEVENT
+BEGIN:VEVENT
 UID:met-and-ausbruch-1-kiel-2027@year-in-the-sky.github.io
-DTSTAMP:20261206T185732Z
+DTSTAMP:20261207T134926Z
 DTSTART:20271206T193000Z
 DTEND:20271206T210000Z
 SUMMARY:Andromediden: möglicher Ausbruch
@@ -175,7 +315,7 @@ URL:https://year-in-the-sky.github.io/2027/#e-met-and-ausbruch-1
 END:VEVENT
 BEGIN:VEVENT
 UID:met-gem-kiel-2027@year-in-the-sky.github.io
-DTSTAMP:20261206T185732Z
+DTSTAMP:20261207T134926Z
 DTSTART:20271215T004000Z
 DTEND:20271215T021000Z
 SUMMARY:Geminiden: Maximum

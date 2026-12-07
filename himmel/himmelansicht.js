@@ -225,6 +225,11 @@
     const a = d1 * D2R, b = d2 * D2R, c = (ra2 - ra1) * D2R;
     return Math.acos(Math.min(1, Math.sin(a) * Math.sin(b) + Math.cos(a) * Math.cos(b) * Math.cos(c))) * R2D;
   }
+  const MONDNAMEN = {                    // Planetenmonde (tools/monde, NAIF-Namen)
+    de: { IO: "Io", EUROPA: "Europa", GANYMEDE: "Ganymed", CALLISTO: "Kallisto", TETHYS: "Tethys", DIONE: "Dione",
+      RHEA: "Rhea", TITAN: "Titan", IAPETUS: "Iapetus" },
+    en: { IO: "Io", EUROPA: "Europa", GANYMEDE: "Ganymede", CALLISTO: "Callisto", TETHYS: "Tethys", DIONE: "Dione",
+      RHEA: "Rhea", TITAN: "Titan", IAPETUS: "Iapetus" } };
   function lagrange4(y0, y1, y2, y3, f) {  // kubisch durch Stuetzstellen -1, 0, 1, 2; f relativ zu Stelle 0
     return (-f * (f - 1) * (f - 2) * y0 + 3 * (f + 1) * (f - 1) * (f - 2) * y1
       - 3 * (f + 1) * f * (f - 2) * y2 + (f + 1) * f * (f - 1) * y3) / 6;
@@ -286,13 +291,15 @@
       richtung: "Richtung", ueber: "über dem Horizont", hell: "Helligkeit", heller: "je kleiner, desto heller",
       koord: "Himmelskoordinaten", aeL: "Astronomische Einheiten", radiant: "Radiant der {n}", aktiv: "aktiv",
       zhr: "bis zu {z} Meteore je Stunde (ZHR, ideale Bedingungen)", ausbruch: "möglicher Ausbruch (Vorhersage)",
-      radiantL: "Von diesem Punkt scheinen die Sternschnuppen des Stroms auszugehen; sie leuchten überall am Himmel auf." },
+      radiantL: "Von diesem Punkt scheinen die Sternschnuppen des Stroms auszugehen; sie leuchten überall am Himmel auf.",
+      mondVon: { JUPITER: "Mond des Jupiter", SATURN: "Mond des Saturn" }, vorScheibe: "zieht gerade vor der Planetenscheibe vorbei" },
     en: { N: "N", NO: "NE", O: "E", SO: "SE", S: "S", SW: "SW", W: "W", NW: "NW", mag: "mag", hoehe: "Altitude",
       az: "Azimuth", abstand: "Distance", ae: "au", unter: "below the horizon", stern: "Star", ekl: "Ecliptic",
       richtung: "Direction", ueber: "above the horizon", hell: "Brightness", heller: "smaller is brighter",
       koord: "Sky coordinates", aeL: "astronomical units", radiant: "{n} radiant", aktiv: "active",
       zhr: "up to {z} meteors per hour (ZHR, ideal conditions)", ausbruch: "possible outburst (prediction)",
-      radiantL: "The shower's meteors seem to come from this point; they appear all over the sky." }
+      radiantL: "The shower's meteors seem to come from this point; they appear all over the sky.",
+      mondVon: { JUPITER: "Moon of Jupiter", SATURN: "Moon of Saturn" }, vorScheibe: "now passing in front of the planet's disk" }
   };
   const DSO_TXT = {                     // Deep-Sky-Typen wie kataloge.DSO_TYP (export.py: deepsky)
     de: { G: "Galaxie", OC: "offener Sternhaufen", GC: "Kugelsternhaufen", NB: "Nebel", CN: "Sternhaufen mit Nebel",
@@ -311,6 +318,7 @@
       karte: "Aufsuchkarte: Ausschnitt um das gewählte Objekt, Norden oben, Osten links (wie am Himmel gesehen).", ziel: "gewähltes Objekt der Aufsuchkarte", linien: "Sternbildfiguren", grenzen: "Sternbildgrenzen",
       milch: "Milchstraße (nur bei dunklem Himmel)", radiant: "Radiant eines gerade aktiven Meteorstroms: von hier scheinen die Sternschnuppen zu kommen",
       huegel: "Landschaft am Horizont (nur angedeutet, nicht ortsgetreu)",
+      monde: "Monde von Jupiter und Saturn: erscheinen beim Heranzoomen an den Planeten, Abstände maßstabsgerecht; schwarzer Punkt = Schatten eines Mondes auf der Scheibe",
       messier: "Messier-Objekte:", klick: "Klick oder Tipp auf ein Objekt zeigt Helligkeit, Richtung (Azimut) und Höhe über dem Horizont. Ziehen verschiebt, Strg + Mausrad, zwei Finger oder + / − zoomen.",
       dso: { G: "Galaxie", OC: "offener Sternhaufen", GC: "Kugelsternhaufen", NB: "Nebel", PN: "planetarischer Nebel" } },
     en: { laedt: "Loading orbit data for {j} …", fehlt: "No orbit data for {j}: Sun, Moon and planets are missing (available 2026–2040).",
@@ -323,6 +331,7 @@
       karte: "Finder chart: field around the selected object, north up, east left (as seen in the sky).", ziel: "selected object of the finder chart", linien: "Constellation figures", grenzen: "Constellation boundaries",
       milch: "Milky Way (dark sky only)", radiant: "Radiant of an active meteor shower: the meteors seem to come from here",
       huegel: "Horizon landscape (schematic, not the real view from this place)",
+      monde: "Moons of Jupiter and Saturn: appear when you zoom in on the planet, distances to scale; black dot = shadow of a moon on the disk",
       messier: "Messier objects:", klick: "Click or tap an object for its brightness, direction (azimuth) and altitude above the horizon. Drag to pan; Ctrl + mouse wheel, two fingers or + / − to zoom.",
       dso: { G: "galaxy", OC: "open cluster", GC: "globular cluster", NB: "nebula", PN: "planetary nebula" } }
   };
@@ -478,6 +487,7 @@
         (this.ansicht === "karte" ? zeile(ic('<circle cx="17" cy="9" r="6.5" class="h-zielring"/>'), T.ziel) : "") +
         zeile(ic('<circle cx="6" cy="9" r="3.2" class="h-stern h-bv1"/><circle cx="15" cy="9" r="2.2" class="h-stern h-bv1"/><circle cx="23" cy="9" r="1.4" class="h-stern h-bv1"/><circle cx="29.5" cy="9" r="0.8" class="h-stern h-bv1"/>'), T.sterne) +
         zeile(ic('<circle cx="7" cy="9" r="4.5" class="h-sonne"/><circle cx="18" cy="9" r="4.5" class="h-mond-hell"/><circle cx="28" cy="9" r="3" class="h-planet"/>'), T.planet) +
+        zeile(ic('<ellipse cx="17" cy="9" rx="9" ry="2.5" class="h-ring"/><circle cx="17" cy="9" r="4" class="h-planet"/><circle cx="16" cy="9" r="1.1" class="h-mondschatten"/><circle cx="3" cy="9" r="1.8" class="h-trabant"/><circle cx="31" cy="8" r="1.8" class="h-trabant"/>'), T.monde) +
         zeile(ic('<path d="M2 13L32 5" class="h-ekliptik"/>'), T.ekl) +
         zeile(ic('<path d="M2 13Q17 3 32 13M17 1V17" class="h-netz" fill="none"/>'), this.ansicht === "karte" ? T.netzA : T.netzH) +
         zeile(ic('<path d="M4 12L12 6L22 10L30 4" class="h-linie"/><circle cx="4" cy="12" r="1.5" class="h-stern h-bv1"/><circle cx="12" cy="6" r="1.5" class="h-stern h-bv1"/><circle cx="22" cy="10" r="1.5" class="h-stern h-bv1"/><circle cx="30" cy="4" r="1.5" class="h-stern h-bv1"/>'), T.linien) +
@@ -691,7 +701,7 @@
     _zoom(e) {
       const r = this.svg.getBoundingClientRect();
       const mx = e.clientX == null ? 0 : e.clientX - r.left - this.W / 2, my = e.clientX == null ? 0 : e.clientY - r.top - this.H / 2;
-      const f = e.faktor || Math.exp(-e.deltaY * 0.0015), z = Math.max(0.5, Math.min(40, this.zoomf * f)), g = z / this.zoomf;
+      const f = e.faktor || Math.exp(-e.deltaY * 0.0015), z = Math.max(0.5, Math.min(160, this.zoomf * f)), g = z / this.zoomf;
       this.zoomf = z;
       this.tx = mx - (mx - this.tx) * g; this.ty = my - (my - this.ty) * g;
       this.zeichne();
@@ -740,6 +750,7 @@
       if (this.optionen.deepsky && this.d.deepsky) this._deepsky();
       this._sterne();
       this._koerper();
+      this._monde();
       this._objekte();
       if (this.d.meteore && this.rahmen === "hor" && this.optionen.radianten !== false) this._radianten();
       if (this.ansicht === "karte") this._zielMarke();
@@ -1147,6 +1158,85 @@
         const ans = this;
         this.treffer.push({ x: x, y: y, r: rpx, info() { return ans._koerperInfo(e[sp] || e.de, p, q, rw); } });
       }
+    }
+    // Planetenmonde (monde_<J>.json aus tools/monde): beim Heranzoomen um Jupiter und Saturn, massstabsgerecht;
+    // Monde hinter der Scheibe oder im Planetenschatten fehlen, Mondschatten auf der Scheibe als schwarzer Punkt
+    _monde() {
+      const d = this.d;
+      if (!d.koerper || !(d.koerper.JUPITER || d.koerper.SATURN)) return;
+      const M = d.monde && d.monde.jahr === d.jahr ? d.monde : null;
+      const sp = this.sprache, ans = this;
+      for (const n of ["JUPITER", "SATURN"]) {
+        if (!d.koerper[n]) continue;
+        const p = this._koerperStelle(n);
+        if (!p) continue;
+        const q = this._radec(p.ra, p.dec);
+        if (!this._sichtbar(q)) continue;
+        const rw = Math.asin(Math.min(1, d.koerper[n].r / p.d)) * R2D;        // Aequatorradius in Grad
+        // Pixel je Planetenradius ueber einen Punkt 10 Radien noerdlich (Projektion, Ansicht und Zoom eingerechnet)
+        const qn = this._radec(p.ra, p.dec + 10 * rw);
+        if (!qn.p) continue;
+        const pxr = Math.hypot(qn.p[0] - q.p[0], qn.p[1] - q.p[1]) / 10;
+        if (pxr * 8 < 12) continue;                    // noch zu eng: Monde wuerden im Planetenpunkt verschwinden
+        if (!M) { this._mondeLaden(); continue; }
+        const P = M.planeten[n];
+        if (!P) continue;
+        const min = (this.zeit - Date.UTC(M.jahr, 0, 1)) / 60000, x = (min - M.t0) / M.dt;
+        if (!(x >= 1 && x <= M.n - 3)) continue;
+        const i = Math.floor(x), f = x - i;
+        const tx = (min - M.tag_t0) / 1440, ti = Math.max(0, Math.min(P.tag.r.length - 2, Math.floor(tx))), tf = tx - ti;
+        const tag = k => P.tag[k][ti] + tf * (P.tag[k][ti + 1] - P.tag[k][ti]);
+        const pa = tag("pa") * D2R, B = tag("b") * D2R, s = [0, 1, 2].map(j => P.tag.s[3 * ti + j] + tf * (P.tag.s[3 * ti + 3 + j] - P.tag.s[3 * ti + j]));
+        const flach = n === "JUPITER" ? 0.0649 : 0.098, bp = Math.sqrt((1 - flach) ** 2 * Math.cos(B) ** 2 + Math.sin(B) ** 2);
+        const rg = rw, cd = Math.cos(p.dec * D2R);
+        // Himmelsrahmen (x Ost, y Nord, Planetenradien) -> Bildschirm
+        const bild = (bx, by) => this._radec(p.ra + bx * rg / cd, p.dec + by * rg);
+        const [X0, Y0] = q.p;
+        // Saturnring (Aequatorebene): grosse Achse quer zum Pol, kleine Achse |sin B|
+        if (n === "SATURN" && pxr >= 2) {
+          const pol = bild(Math.sin(pa), Math.cos(pa));
+          if (pol.p) {
+            const w = Math.atan2(pol.p[1] - Y0, pol.p[0] - X0) * R2D + 90;
+            el("ellipse", { cx: X0, cy: Y0, rx: 2.27 * pxr, ry: Math.max(0.5, 2.27 * pxr * Math.abs(Math.sin(B))),
+              transform: `rotate(${w.toFixed(1)} ${X0.toFixed(1)} ${Y0.toFixed(1)})`, class: "h-ring" }, this.g.koerper);
+          }
+        }
+        P.monde.forEach((name, k) => {
+          const a = P.xyz[k], w = j => lagrange4(a[3 * (i - 1) + j], a[3 * i + j], a[3 * (i + 1) + j], a[3 * (i + 2) + j], f);
+          const mx = w(0) / 100, my = w(1) / 100, mz = w(2) / 10;
+          const u = mx * Math.cos(pa) - my * Math.sin(pa), v = mx * Math.sin(pa) + my * Math.cos(pa);
+          const auf = u * u + (v / bp) ** 2 < 1;
+          const ms = mx * s[0] + my * s[1] + mz * s[2], r2 = mx * mx + my * my + mz * mz;
+          const zust = auf && mz > 0 ? "vor" : auf ? "hinter" : ms < 0 && Math.sqrt(Math.max(0, r2 - ms * ms)) < 1 ? "finster" : "";
+          // Schatten des Mondes auf der Scheibe
+          const disk = ms * ms - r2 + 1;
+          if (ms > 0 && disk >= 0 && pxr >= 3) {
+            const tt = ms - Math.sqrt(disk);
+            if (tt > 0 && mz - tt * s[2] > 0) {
+              const sq = bild(mx - tt * s[0], my - tt * s[1]);
+              if (sq.p) el("circle", { cx: sq.p[0], cy: sq.p[1], r: Math.max(1.2, 0.08 * pxr), class: "h-mondschatten" }, this.g.koerper);
+            }
+          }
+          if (zust === "hinter" || zust === "finster") return;
+          const mq = bild(mx, my);
+          if (!mq.p || !this._drin(mq.p, 2)) return;
+          const nm = (MONDNAMEN[sp] || MONDNAMEN.de)[name] || name;
+          el("circle", { cx: mq.p[0], cy: mq.p[1], r: 2, class: "h-trabant" + (zust === "vor" ? " h-vor" : "") }, this.g.koerper);
+          if (pxr >= 1.5 && zust !== "vor") this._marke(mq.p[0], mq.p[1], 3, nm, "h-trabanttext", false);
+          const T = TXT[sp];
+          this.treffer.push({ x: mq.p[0], y: mq.p[1], r: 3, info() {
+            return `<b>${nm}</b><br>${T.mondVon[n]}${zust === "vor" ? `<br>${T.vorScheibe}` : ""}`; } });
+        });
+      }
+    }
+    _mondeLaden() {                      // monde_<J>.json neben bahnen_<J>.json, einmal je Jahr
+      const d = this.d, j = d.jahr;
+      if (!d._bahnenUrl || this._mondeLaedt === j || (this._mondeFehlt && this._mondeFehlt.has(j))) return;
+      this._mondeLaedt = j;
+      fetch(d._bahnenUrl.replace(/bahnen_\d{4}\.json/, `monde_${j}.json`))
+        .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .then(m => { this._mondeLaedt = null; if (m.jahr === this.d.jahr) { this.d.monde = m; this.zeichne(); } })
+        .catch(() => { this._mondeLaedt = null; (this._mondeFehlt = this._mondeFehlt || new Set()).add(j); });
     }
     _koerperInfo(name, p, q, rw) {
       const sp = this.sprache, t = TXT[sp];

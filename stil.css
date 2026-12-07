@@ -173,3 +173,24 @@ form.filter legend{float:left;margin-right:.5rem;color:var(--leise)}
 #himmel-box{position:relative;height:min(78vh,900px);border-radius:6px;overflow:hidden;border:1px solid var(--rand)}
 body>footer,footer.fuss{font-size:.8rem;color:var(--leise);max-width:1100px;margin:0 auto;padding:0 1.2rem 2rem}
 footer.fuss a{color:var(--link)}
+/* Planetenmonde: Monatsschema /<J>/monde/ */
+.ms-rahmen{overflow-x:auto}
+.mschema{width:100%;height:auto;display:block;font:11px system-ui,sans-serif}
+.ms-schmal{display:none;font-size:12px}.ms-schmal .ms-uhr{font-size:10px}
+@media(max-width:600px){.ms-breit{display:none}.ms-schmal{display:block}}
+.ms-zeile{fill:var(--tabkopf);opacity:.55}
+.ms-dat{fill:var(--text)}.ms-uhr{fill:var(--leise)}.ms-ow{fill:var(--leise);font-size:12px}
+.ms-planet{fill:#e8c98f;stroke:#a5814a;stroke-width:.6}.ms-ring{fill:none;stroke:#b99b62;stroke-width:1.6}
+.ms-schatten{fill:#111}
+.ms-mond{stroke:var(--flaeche);stroke-width:.8}.ms-vor{stroke:#5a4520;stroke-width:1}
+.ms-finster{fill:none;stroke:var(--text);stroke-opacity:.75;stroke-width:1.4;stroke-dasharray:2.5 1.5}
+.mschema .ms-fgrp circle{stroke:var(--text);stroke-opacity:.75;stroke-width:1.4;fill:none}
+.mschema .ms-fgrp text{fill:var(--leise)}
+.ms-mtext,.mschema g g text{font-size:10px;font-weight:700;text-anchor:middle;paint-order:stroke;stroke:var(--flaeche);stroke-width:2.6px;stroke-linejoin:round}
+.mschema g g circle{stroke:var(--flaeche);stroke-width:.8;paint-order:normal}.mschema g.ms-vor circle{stroke:#5a4520;stroke-width:1}
+.ms-m0{fill:#c2410c}.ms-m1{fill:#1d4ed8}.ms-m2{fill:#15803d}.ms-m3{fill:#7e22ce}.ms-m4{fill:#a16207}
+@media(prefers-color-scheme:dark){.ms-m0{fill:#fb923c}.ms-m1{fill:#7fa6ff}.ms-m2{fill:#6cc47a}.ms-m3{fill:#c4a1f2}
+  .ms-m4{fill:#e0b84f}.ms-planet{fill:#c9a86a;stroke:#e8c98f}.ms-schatten{fill:#000}}
+.ms-legende{display:flex;flex-wrap:wrap;gap:.3rem 1rem;font-size:.9rem;color:var(--leise)}
+.ms-legende svg{vertical-align:-1px}
+.ms-hinweise li{margin:.5rem 0}

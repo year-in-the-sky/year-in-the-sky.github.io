@@ -260,8 +260,7 @@
         const d = band(n => (nacht[n] && nacht[n][k]) || null, n0, n1);
         if (p === fok) el('path', {d, fill: FARBE[p], 'fill-opacity': 0.3, stroke: FARBE[p], 'stroke-width': 1.4, 'stroke-opacity': 0.95}, g);
         else {
-          el('path', {d, fill: 'none', stroke: '#000', 'stroke-opacity': 0.3, 'stroke-width': 2.6}, g);
-          el('path', {d, fill: 'none', stroke: FARBE[p], 'stroke-width': 1.3, 'stroke-dasharray': '1.5 2.5'}, g);
+          el('path', {d, fill: 'none', stroke: FARBE[p], 'stroke-width': 1.6, 'stroke-dasharray': '2 2.5', 'stroke-opacity': 0.95}, g);
         }
       }
     }
@@ -274,12 +273,14 @@
         el('path', {d: linie(D.mond[k], n0, n1), fill: 'none', stroke: '#f2f2f2', 'stroke-width': 1, 'stroke-dasharray': k === 'auf' ? null : '3 2', opacity: 0.8}, g);
       }
     }
-    for (const p of PL) {
+    // Auf-/Untergaenge: der hervorgehobene Planet kraeftig und zuletzt, die anderen duenner und blasser
+    for (const p of PL.filter(q => q !== fok).concat(fok ? [fok] : [])) {
       if (!V.an[p]) continue;
+      const leise = fok && p !== fok;
       for (const k of ['auf', 'ab']) {
         const d = linie(D.planeten[p][k], n0, n1);
-        el('path', {d, fill: 'none', stroke: '#000', 'stroke-opacity': 0.35, 'stroke-width': 3}, g);
-        el('path', {d, fill: 'none', stroke: FARBE[p], 'stroke-width': 1.6, 'stroke-dasharray': k === 'ab' ? '5 3' : null}, g);
+        if (!leise) el('path', {d, fill: 'none', stroke: '#000', 'stroke-opacity': 0.35, 'stroke-width': 3}, g);
+        el('path', {d, fill: 'none', stroke: FARBE[p], 'stroke-width': leise ? 1.1 : 1.8, 'stroke-opacity': leise ? 0.55 : 1, 'stroke-dasharray': k === 'ab' ? '5 3' : null}, g);
       }
       for (const [n, y0, y1, min] of D.planeten[p].beste) {
         const x = vx(n + 0.5), ym = (Math.max(y0, YMIN) + Math.min(y1, YMAX)) / 2;
@@ -432,7 +433,7 @@
       'Linien in Planetenfarbe: Aufgang (durchgezogen) und Untergang (gestrichelt). Gelb strichpunktiert: Sonnenuntergang und -aufgang. ' +
       'Weiß (nach Einschalten von „Mond auf/unter“): Mondaufgang (durchgezogen) und -untergang (gestrichelt). ' +
       'Fläche in Planetenfarbe: Beobachtungsfenster, der Planet steht mindestens 5° hoch (Merkur, Venus 3°) und die Sonne unter −6°. ' +
-      'Als Fläche nur der hervorgehobene Planet (umrandet; Maus über den Namen oder neu einschalten), die anderen eingeschalteten als gepunkteter Umriss. ' +
+      'Als Fläche nur der hervorgehobene Planet (umrandet; Maus über den Namen oder neu einschalten), die anderen eingeschalteten als gepunkteter Umriss, ihre Auf- und Untergangslinien blasser. ' +
       'Hintergrund: Tag, Dämmerung bis −6°, −12°, −18°, Nacht. Balken mit Punkt: beste Nacht der Sichtbarkeitsperiode (längstes Fenster). ' +
       'Punkte über dem Diagramm: Vollmond (gelb), Neumond (schwarz). Grüner Rahmen: gewählte Nacht (im Himmel unten gezeigt). ' +
       'Auf- und Untergänge mit Refraktion, Sonne und Mond für den oberen Rand, wie in den PDFs.',
@@ -440,7 +441,7 @@
       'Lines in planet colour: rise (solid) and set (dashed). Yellow dash-dot: sunset and sunrise. ' +
       'White (after ticking “Moon rise/set”): moonrise (solid) and moonset (dashed). ' +
       'Shaded in planet colour: observing window, the planet at least 5° high (Mercury, Venus 3°) and the Sun below −6°. ' +
-      'Shaded only for the highlighted planet (outlined; hover over its name or switch it on again), the other planets switched on as a dotted outline. ' +
+      'Shaded only for the highlighted planet (outlined; hover over its name or switch it on again), the other planets switched on as a dotted outline with paler rise and set lines. ' +
       'Background: day, twilight to −6°, −12°, −18°, night. Bar with dot: best night of the visibility period (longest window). ' +
       'Dots above the chart: Full Moon (yellow), New Moon (black). Green frame: selected night (shown in the sky view below). ' +
       'Rise and set with refraction, Sun and Moon for the upper limb, as in the PDFs.');

@@ -331,6 +331,17 @@ const YIS = (() => {
   return {filter, kalender, karten, startseite};
 })();
 
+// Sprung auf eine Karte (#karte-…, z. B. Link „Karte“ in der Ereignisliste): deren <details> aufklappen
+(() => {
+  const oeffne = () => {
+    const id = decodeURIComponent(location.hash.slice(1));
+    const z = id.startsWith('karte-') && document.getElementById(id);
+    if (z && z.tagName === 'DETAILS' && !z.open) { z.open = true; z.scrollIntoView(); }
+  };
+  addEventListener('hashchange', oeffne);
+  oeffne();
+})();
+
 // Kartenvorschau: Land (Natural Earth 1:110 Mio., land110.json) erst beim Aufklappen einzeichnen,
 // gleiche Plattkarte und gleicher Ausschnitt wie die Pfade (data-box = lon0 lon1 lat0 lat1)
 (() => {
@@ -365,21 +376,38 @@ const YIS = (() => {
   // Beschriftungen nach dem Rendern pruefen: make_site setzt sie mit Desktop-Schriftgroesse frei, am Handy ist die
   // Schrift ~2,2x so gross. Vorrang: Ort, dann Werte (Dauer vor Bedeckung), dann geografische Namen; was ein schon
   // gesetztes Feld beruehrt, wird ausgeblendet.
+  // Werte, deren erste Stelle kollidiert, duerfen an ihrer zweiten Stelle (Klasse zwei, am Handy sonst ausgeblendet)
+  // erscheinen, wenn dort Platz ist.
   const pruefe = svg => {
     const texte = [...svg.querySelectorAll('.ort text, text.wert, text.geo')];
-    for (const t of texte) t.style.visibility = '';
+    for (const t of texte) { t.style.visibility = ''; if (t.classList.contains('zwei')) t.style.display = ''; }
     const rang = t => t.closest('.ort') ? 0 : t.classList.contains('dauer') ? 1 : t.classList.contains('wert') ? 2 : 3;
     texte.sort((a, b) => rang(a) - rang(b));
-    const fest = [];
-    for (const t of texte) {
-      if (getComputedStyle(t).display === 'none') continue;
+    const fest = [], fehlt = new Set(), da = new Set();
+    const passt = t => {
       let b;
-      try { b = t.getBBox(); } catch (e) { continue; }
-      if (!b.width) continue;
-      const rand = b.height * .25;
-      const k = {x0: b.x - rand, x1: b.x + b.width + rand, y0: b.y - rand * .5, y1: b.y + b.height + rand * .5};
-      if (fest.some(f => k.x0 < f.x1 && k.x1 > f.x0 && k.y0 < f.y1 && k.y1 > f.y0)) t.style.visibility = 'hidden';
-      else fest.push(k);
+      try { b = t.getBBox(); } catch (e) { return true; }
+      if (!b.width) return true;
+      const rand = b.height * .12;
+      const k = {x0: b.x - rand, x1: b.x + b.width + rand, y0: b.y, y1: b.y + b.height};
+      if (fest.some(f => k.x0 < f.x1 && k.x1 > f.x0 && k.y0 < f.y1 && k.y1 > f.y0)) return false;
+      fest.push(k);
+      return true;
+    };
+    const reserve = [];
+    for (const t of texte) {
+      if (getComputedStyle(t).display === 'none') { if (t.classList.contains('wert')) reserve.push(t); continue; }
+      if (passt(t)) da.add(t.textContent);
+      else { t.style.visibility = 'hidden'; fehlt.add(t.textContent); }
+    }
+    // zuerst Ersatz fuer ausgeblendete Werte, dann die am Handy weggelassenen geraden Minuten, wo Platz ist
+    for (const nur of [t => fehlt.has(t.textContent), t => t.classList.contains('dauer')]) {
+      for (const t of reserve) {
+        const n = t.textContent;
+        if (da.has(n) || !nur(t)) continue;
+        t.style.display = 'inline';
+        if (passt(t)) da.add(n); else t.style.display = '';
+      }
     }
   };
   const handy = matchMedia('(max-width:600px)');

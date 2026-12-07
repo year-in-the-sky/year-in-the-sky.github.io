@@ -38,6 +38,9 @@ svg.himmel:active { cursor: grabbing; }
 .himmel .h-kopfgrund { fill: rgba(8, 12, 28, 0.72); }
 .himmel-tip { position: absolute; z-index: 5; pointer-events: none; background: rgba(12, 16, 28, 0.93); color: #e6ebf5;
   border: 1px solid #44557a; border-radius: 4px; padding: 5px 8px; font: 12px/1.4 system-ui, sans-serif; white-space: nowrap; }
+.himmel-tip .h-tip-zu { display: none; float: right; margin: 0 0 3px 8px; font: inherit; font-size: 17px; line-height: 1; padding: 2px 7px;
+  border: 1px solid #44557a; border-radius: 4px; background: #1c2438; color: #e6ebf5; pointer-events: auto; cursor: pointer; }
+@media (max-width: 700px) { .himmel-tip .h-tip-zu { display: inline-block; } .himmel-tip { pointer-events: auto; } }
 .himmel-steuerung { font: 13px system-ui, sans-serif; display: flex; flex-direction: column; gap: 6px; margin: 8px 0; }
 .himmel-steuerung .zeile { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; }
 .himmel-steuerung input[type=number] { width: 6em; }

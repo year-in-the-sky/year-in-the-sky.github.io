@@ -571,6 +571,7 @@
       this.tip.className = "himmel-tip";
       this.tip.style.display = "none";
       (s.parentNode || document.body).appendChild(this.tip);
+      this.tip.addEventListener("click", e => { if (e.target.classList.contains("h-tip-zu")) this.tip.style.display = "none"; });   // Schliessen am Handy
       if (s.parentNode && getComputedStyle(s.parentNode).position === "static") s.parentNode.style.position = "relative";
       // Maus: ziehen, Rad, Hover, Doppelklick
       const box = s.parentNode || document.body, T = () => HTXT[this.sprache];
@@ -942,7 +943,7 @@
         if (dd < bd) { bd = dd; best = t; }
       }
       if (!best) { this.tip.style.display = "none"; return null; }
-      this.tip.innerHTML = best.info();
+      this.tip.innerHTML = `<button type="button" class="h-tip-zu" aria-label="${this.sprache === "en" ? "Close" : "Schließen"}">×</button>` + best.info();
       this.tip.style.display = "block";
       const pr = this.svg.parentNode.getBoundingClientRect();
       // im Kasten halten und nicht ueber die Zoomknoepfe rechts legen

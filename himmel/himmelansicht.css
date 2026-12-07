@@ -132,3 +132,9 @@ svg.himmel:active { cursor: grabbing; }
     radial-gradient(farthest-side at 50% 100%, rgba(159, 193, 255, 0.55), transparent) center bottom / 100% 14px no-repeat scroll,
     var(--flaeche, #151d31); }
 }
+/* Mondfinsternis: Halbschatten leicht gedämpft, Kernschatten dunkel kupferrot (Rand weich) */
+.himmel .h-halbschatten { fill: #000; }
+.himmel .h-kernschatten { fill: #5a1f12; fill-opacity: 0.86; }
+.himmel .h-kernschatten.h-kernrand { fill-opacity: 0.35; }
+/* Sterne am hellen Himmel, die man mit bloßem Auge nicht mehr sähe */
+.himmel .h-blass { opacity: 0.4; }

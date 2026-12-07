@@ -295,14 +295,16 @@
       koord: "Himmelskoordinaten", aeL: "Astronomische Einheiten", radiant: "Radiant der {n}", aktiv: "aktiv",
       zhr: "bis zu {z} Meteore je Stunde (ZHR, ideale Bedingungen)", ausbruch: "möglicher Ausbruch (Vorhersage)",
       radiantL: "Von diesem Punkt scheinen die Sternschnuppen des Stroms auszugehen; sie leuchten überall am Himmel auf.",
-      mondVon: { JUPITER: "Mond des Jupiter", SATURN: "Mond des Saturn" }, vorScheibe: "zieht gerade vor der Planetenscheibe vorbei" },
+      mondVon: { JUPITER: "Mond des Jupiter", SATURN: "Mond des Saturn" }, vorScheibe: "zieht gerade vor der Planetenscheibe vorbei",
+      bedeckt: "steht gerade hinter dem Mond (Bedeckung)" },
     en: { N: "N", NO: "NE", O: "E", SO: "SE", S: "S", SW: "SW", W: "W", NW: "NW", mag: "mag", hoehe: "Altitude",
       az: "Azimuth", abstand: "Distance", ae: "au", unter: "below the horizon", stern: "Star", ekl: "Ecliptic",
       richtung: "Direction", ueber: "above the horizon", hell: "Brightness", heller: "smaller is brighter",
       koord: "Sky coordinates", aeL: "astronomical units", radiant: "{n} radiant", aktiv: "active",
       zhr: "up to {z} meteors per hour (ZHR, ideal conditions)", ausbruch: "possible outburst (prediction)",
       radiantL: "The shower's meteors seem to come from this point; they appear all over the sky.",
-      mondVon: { JUPITER: "Moon of Jupiter", SATURN: "Moon of Saturn" }, vorScheibe: "now passing in front of the planet's disk" }
+      mondVon: { JUPITER: "Moon of Jupiter", SATURN: "Moon of Saturn" }, vorScheibe: "now passing in front of the planet's disk",
+      bedeckt: "currently hidden behind the Moon (occultation)" }
   };
   const DSO_TXT = {                     // Deep-Sky-Typen wie kataloge.DSO_TYP (export.py: deepsky)
     de: { G: "Galaxie", OC: "offener Sternhaufen", GC: "Kugelsternhaufen", NB: "Nebel", CN: "Sternhaufen mit Nebel",
@@ -904,15 +906,69 @@
       return g ? topo(g, this.ort, this.lst) : null;
     }
 
-    _grund() {
-      let farbe = "#0a1022";
-      if (this.rahmen === "hor" && this.sonne) {
-        const a = azalt(this.sonne.ra, this.sonne.dec, this.lst, this.ort.lat)[1];
-        farbe = a > 0 ? "#5d82bd" : a > -6 ? "#34507f" : a > -12 ? "#1d2c4d" : a > -18 ? "#121b33" : "#0a1022";
+    // Himmelshelligkeit 0 (Nacht) ... 1 (Tag) aus der Sonnenhoehe, fliessend durch die Daemmerung; bei einer
+    // Sonnenfinsternis nach dem bedeckten Anteil der Sonnenscheibe gedaempft (total: wie tiefe buergerliche Daemmerung)
+    _tageslicht() {
+      if (!this.sonne) return 0;
+      const a = azalt(this.sonne.ra, this.sonne.dec, this.lst, this.ort.lat)[1];
+      const st = [[-18, 0], [-12, 0.1], [-6, 0.32], [0, 0.68], [8, 0.92], [20, 1]];
+      let t = a <= -18 ? 0 : 1;
+      if (a > -18) for (let i = 1; i < st.length; i++) if (a < st[i][0]) { const [a0, t0] = st[i - 1], [a1, t1] = st[i]; t = t0 + (t1 - t0) * (a - a0) / (a1 - a0); break; }
+      const K = this.d.koerper;
+      if (t > 0 && K.MOND) {                            // bedeckter Anteil der Sonnenscheibe (Kreisflaechen-Schnitt)
+        const m = this._koerperStelle("MOND");
+        if (m) {
+          const R = Math.asin(K.SONNE.r / this.sonne.d), r = Math.asin(K.MOND.r / m.d), d = winkel(m.ra, m.dec, this.sonne.ra, this.sonne.dec) * D2R;
+          let f = 0;
+          if (d < R + r) {
+            if (d <= r - R) f = 1;
+            else if (d <= R - r) f = (r * r) / (R * R);
+            else {
+              const a1 = Math.acos((d * d + R * R - r * r) / (2 * d * R)), a2 = Math.acos((d * d + r * r - R * R) / (2 * d * r));
+              f = (R * R * (a1 - Math.sin(2 * a1) / 2) + r * r * (a2 - Math.sin(2 * a2) / 2)) / (Math.PI * R * R);
+            }
+          }
+          // das Auge merkt erst ab etwa 90 % Bedeckung etwas, die Totalitaet ist dann schlagartig dunkel
+          this.bedeckung = f;
+          t *= f >= 1 ? 0.18 : 1 - 0.75 * Math.pow(Math.max(0, f - 0.6) / 0.4, 3);
+        }
       }
+      return t;
+    }
+    _grund() {
+      // Nacht #0a1022, Daemmerung #34507f, Tag #5b80bb: dezent, damit weisse Sterne und Beschriftungen lesbar bleiben
+      const st = [[0, [10, 16, 34]], [0.1, [18, 27, 51]], [0.32, [33, 49, 86]], [0.68, [62, 92, 146]], [1, [86, 121, 180]]];
+      // Aufsuchkarte bleibt eine Nachtkarte (Ausschnitt zum Aufsuchen, nicht der Anblick)
+      this.bedeckung = 0;
+      const hell = this.rahmen === "hor" ? this._tageslicht() : 0;
+      let c = st[0][1];
+      for (let i = 1; i < st.length; i++) if (hell <= st[i][0]) {
+        const [t0, c0] = st[i - 1], [t1, c1] = st[i], f = (hell - t0) / (t1 - t0);
+        c = c0.map((v, j) => Math.round(v + (c1[j] - v) * f)); break;
+      }
+      const farbe = `rgb(${c.join(",")})`;
+      this.hell = hell;
       this.svg.style.background = this.ansicht === "ganzhimmel" ? "#0c0f16" : farbe;
-      if (this.ansicht === "ganzhimmel")
-        el("circle", { cx: this.W / 2 + this.tx, cy: this.H / 2 + this.ty, r: this.s * 2, fill: farbe }, this.g.grund);
+      if (this.ansicht === "ganzhimmel") {
+        const cx = this.W / 2 + this.tx, cy = this.H / 2 + this.ty, R = this.s * 2;
+        el("circle", { cx: cx, cy: cy, r: R, fill: farbe }, this.g.grund);
+        // am Tag zum Horizont hin heller (Dunst), nachts nichts
+        if (hell > 0.2) {
+          const gid = "h-dunst" + (this._clipNr = (this._clipNr || 0) + 1), gr = el("radialGradient", { id: gid }, this.g.grund);
+          el("stop", { offset: "0.55", "stop-color": "#b9cbe6", "stop-opacity": 0 }, gr);
+          el("stop", { offset: "1", "stop-color": "#b9cbe6", "stop-opacity": (0.28 * hell).toFixed(2) }, gr);
+          el("circle", { cx: cx, cy: cy, r: R, fill: `url(#${gid})` }, this.g.grund);
+        }
+      } else if (this.rahmen === "hor" && hell > 0.2) {   // Horizontansicht: Dunststreifen ueber dem Horizont
+        const p0 = this._p(this.lon0, 0), p1 = this._p(this.lon0, 12);
+        if (p0 && p1 && p0[1] > p1[1]) {
+          const gid = "h-dunst" + (this._clipNr = (this._clipNr || 0) + 1);
+          const gr = el("linearGradient", { id: gid, x1: 0, y1: p1[1].toFixed(1), x2: 0, y2: p0[1].toFixed(1), gradientUnits: "userSpaceOnUse" }, this.g.grund);
+          el("stop", { offset: "0", "stop-color": "#b9cbe6", "stop-opacity": 0 }, gr);
+          el("stop", { offset: "1", "stop-color": "#b9cbe6", "stop-opacity": (0.3 * hell).toFixed(2) }, gr);
+          el("rect", { x: 0, y: 0, width: this.W, height: this.H, fill: `url(#${gid})` }, this.g.grund);
+        }
+      }
       this.himmelFarbe = farbe;
     }
 
@@ -1109,7 +1165,9 @@
     _sternradius(v, vg) { return Math.max(0.45, 0.6 + 2.6 * Math.pow(Math.max(0, (vg + 0.8 - v) / (vg + 2.2)), 1.5) * (1 + 0.15 * Math.log2(this.zoomf))); }
 
     _sterne() {
-      const vg = this._vgrenze(), pf = { 0: "", 1: "", 2: "", 3: "" };
+      const vg = this._vgrenze(), pf = {};
+      // am hellen Himmel blasser zeichnen, was man mit blossem Auge nicht mehr saehe (bleibt zum Orientieren da)
+      const vblass = this.rahmen === "hor" && this.hell > 0.05 ? 6 - 7.5 * this.hell : 99;
       this.sichtSterne = [];
       const zeichne = (ra, dec, v, bv, id, hip) => {
         if (v > vg) return;
@@ -1117,7 +1175,8 @@
         if (!this._sichtbar(q)) return;
         const r = this._sternradius(v, vg), k = bv == null ? 1 : bv < 0.0 ? 0 : bv < 0.6 ? 1 : bv < 1.2 ? 2 : 3;
         const [x, y] = q.p;
-        pf[k] += `M${(x - r).toFixed(1)} ${y.toFixed(1)}a${r.toFixed(2)} ${r.toFixed(2)} 0 1 0 ${(2 * r).toFixed(2)} 0a${r.toFixed(2)} ${r.toFixed(2)} 0 1 0 ${(-2 * r).toFixed(2)} 0`;
+        const kk = k + (v > vblass ? "b" : "");
+        pf[kk] = (pf[kk] || "") + `M${(x - r).toFixed(1)} ${y.toFixed(1)}a${r.toFixed(2)} ${r.toFixed(2)} 0 1 0 ${(2 * r).toFixed(2)} 0a${r.toFixed(2)} ${r.toFixed(2)} 0 1 0 ${(-2 * r).toFixed(2)} 0`;
         const ans = this;
         this.treffer.push({ x: x, y: y, r: r, info() { return ans._sternInfo(ra, dec, v, id, hip, q); } });
         if (hip && v < 4.5) this.sichtSterne.push({ x: x, y: y, r: r, v: v, hip: hip });
@@ -1128,7 +1187,7 @@
         const o = this.d.objekte[this.objekt];
         for (const s of (o && o.feld) || []) if (!s[3].startsWith("HIP") || s[2] > this.d.vmax) zeichne(s[0], s[1], s[2], null, s[3], 0);
       }
-      for (const k in pf) if (pf[k]) el("path", { d: pf[k], class: "h-stern h-bv" + k }, this.g.sterne);
+      for (const k in pf) if (pf[k]) el("path", { d: pf[k], class: "h-stern h-bv" + k[0] + (k[1] ? " h-blass" : "") }, this.g.sterne);
     }
     // Infokasten in Worten: Richtung und Hoehe, Helligkeit mit Erklaerung, Koordinaten klein darunter
     _infoLage(q) {
@@ -1208,25 +1267,64 @@
 
     _koerper() {
       const sp = this.sprache, sicht = [];
-      for (const n in this.d.koerper) {
-        const e = this.d.koerper[n], p = n === "SONNE" ? this.sonne : this._koerperStelle(n);
+      this._mondScheibe = null;
+      // Reihenfolge: Sonne, Planeten, zuletzt der Mond. Er ist am naechsten und deckt, was hinter seiner Scheibe steht
+      // (Planetenbedeckungen, Sonnenfinsternis); Sterne und Messier liegen in tieferen Ebenen ohnehin darunter.
+      const namen = Object.keys(this.d.koerper).sort((a, b) => (a === "MOND") - (b === "MOND"));
+      const mond = this.d.koerper.MOND ? this._koerperStelle("MOND") : null;
+      for (const n of namen) {
+        const e = this.d.koerper[n], p = n === "SONNE" ? this.sonne : n === "MOND" ? mond : this._koerperStelle(n);
         if (!p) continue;
         const q = this._radec(p.ra, p.dec);
         if (!this._sichtbar(q)) continue;
         const [x, y] = q.p, rw = Math.asin(Math.min(1, e.r / p.d)) * R2D;
         const rpx = Math.max(n === "MOND" || n === "SONNE" ? 6 : 2.5 + Math.max(0, -(p.mag || 3)) * 0.9, rw * D2R * this.s);
-        if (n === "MOND") this._mond(x, y, rpx, p);
+        // vom Mond bedeckt? (wirkliche Scheiben, topozentrisch; nur fuer den Infokasten, gezeichnet wird ohnehin darunter)
+        let bedeckt = false;
+        if (mond && n !== "MOND" && n !== "SONNE") {
+          const rm = Math.asin(Math.min(1, this.d.koerper.MOND.r / mond.d)) * R2D;
+          bedeckt = winkel(p.ra, p.dec, mond.ra, mond.dec) < rm - rw;
+        }
+        if (n === "MOND") { this._mond(x, y, rpx, p); this._mondScheibe = [x, y, rpx]; }
         else el("circle", { cx: x, cy: y, r: rpx, class: "h-" + (n === "SONNE" ? "sonne" : "planet") }, this.g.koerper);
         // alle Scheiben belegen, bevor beschriftet wird ("Sun" lag auf der Mond- bzw. Venusscheibe)
         const b = [x - rpx - 1, y - rpx - 1, x + rpx + 1, y + rpx + 1];
         this.boxen.push(b); this.kboxen.push(b);
-        sicht.push([n, e, p, q, x, y, rw, rpx]);
+        sicht.push([n, e, p, q, x, y, rw, rpx, bedeckt]);
       }
-      for (const [n, e, p, q, x, y, rw, rpx] of sicht) {
+      for (const [n, e, p, q, x, y, rw, rpx, bedeckt] of sicht) {
         this._marke(x, y, rpx + 3, e[sp] || e.de, n === "URANUS" || n === "NEPTUN" ? "h-koerpertext h-fern" : "h-koerpertext", true);
         const ans = this;
-        this.treffer.push({ x: x, y: y, r: rpx, info() { return ans._koerperInfo(e[sp] || e.de, p, q, rw); } });
+        this.treffer.push({ x: x, y: y, r: rpx, n: "K:" + n, info() { return ans._koerperInfo(e[sp] || e.de, p, q, rw, n, bedeckt); } });
       }
+    }
+    _hinterMond(x, y) {                  // Bildpunkt hinter der (gezeichneten) Mondscheibe? Monde, Kometen, Ringe
+      const m = this._mondScheibe;
+      return !!m && Math.hypot(x - m[0], y - m[1]) < m[2] - 0.5;
+    }
+    // Erdschatten am Ort des Mondes (geozentrisch): Abstand der Mondmitte von der Schattenachse und die Radien von
+    // Kern- und Halbschatten, alles in Grad. Schattenradien nach Chauvenet mit Danjons Erweiterung um 2 % (Atmosphaere).
+    _erdschatten() {
+      const K = this.d.koerper;
+      if (!K.MOND || !K.SONNE) return null;
+      const m = stelle(K.MOND, this.jd), s = stelle(K.SONNE, this.jd);
+      if (!m || !s) return null;
+      const ra = (s.ra + 180) % 360, dec = -s.dec, as = x => Math.asin(Math.min(1, x)) * R2D;
+      const pm = as(6378.14 / m.d), ps = as(6378.14 / s.d), ss = as(K.SONNE.r / s.d), sm = as(K.MOND.r / m.d);
+      return { ra: ra, dec: dec, gm: m, abst: winkel(m.ra, m.dec, ra, dec), kern: 1.02 * (pm - ss + ps),
+        halb: 1.02 * (pm + ss + ps), rm: sm };
+    }
+    _finsternisText() {                  // Mondfinsternis zur eingestellten Zeit in Worten, sonst ""
+      const e = this._erdschatten();
+      if (!e || e.abst > e.halb + e.rm) return "";
+      const de = this.sprache === "de";
+      if (e.abst <= e.kern - e.rm) return de ? "Totale Mondfinsternis: ganz im Kernschatten der Erde" : "Total lunar eclipse: fully in Earth's umbra";
+      if (e.abst < e.kern + e.rm) {
+        const g = (e.kern + e.rm - e.abst) / (2 * e.rm);
+        return (de ? "Partielle Mondfinsternis: zu {p} im Kernschatten" : "Partial lunar eclipse: {p} in Earth's umbra")
+          .replace("{p}", Math.round(g * 100) + " %");
+      }
+      return de ? "Halbschatten-Mondfinsternis: im Halbschatten der Erde, leicht abgedunkelt" : "Penumbral lunar eclipse: in Earth's penumbra, slightly dimmed";
     }
     // Planetenmonde (monde_<J>.json aus tools/monde): beim Heranzoomen um Jupiter und Saturn, massstabsgerecht;
     // Monde hinter der Scheibe oder im Planetenschatten fehlen, Mondschatten auf der Scheibe als schwarzer Punkt
@@ -1240,7 +1338,7 @@
         const p = this._koerperStelle(n);
         if (!p) continue;
         const q = this._radec(p.ra, p.dec);
-        if (!this._sichtbar(q)) continue;
+        if (!this._sichtbar(q) || this._hinterMond(q.p[0], q.p[1])) continue;
         const rw = Math.asin(Math.min(1, d.koerper[n].r / p.d)) * R2D;        // Aequatorradius in Grad
         // Pixel je Planetenradius ueber einen Punkt 10 Radien noerdlich (Projektion, Ansicht und Zoom eingerechnet)
         const qn = this._radec(p.ra, p.dec + 10 * rw);
@@ -1288,7 +1386,7 @@
           }
           if (zust === "hinter" || zust === "finster") return;
           const mq = bild(mx, my);
-          if (!mq.p || !this._drin(mq.p, 2)) return;
+          if (!mq.p || !this._drin(mq.p, 2) || this._hinterMond(mq.p[0], mq.p[1])) return;
           const nm = (MONDNAMEN[sp] || MONDNAMEN.de)[name] || name;
           el("circle", { cx: mq.p[0], cy: mq.p[1], r: 2, class: "h-trabant" + (zust === "vor" ? " h-vor" : "") }, this.g.koerper);
           if (pxr >= 1.5 && zust !== "vor") this._marke(mq.p[0], mq.p[1], 3, nm, "h-trabanttext", false);
@@ -1307,9 +1405,16 @@
         .then(m => { this._mondeLaedt = null; if (m.jahr === this.d.jahr) { this.d.monde = m; this.zeichne(); } })
         .catch(() => { this._mondeLaedt = null; (this._mondeFehlt = this._mondeFehlt || new Set()).add(j); });
     }
-    _koerperInfo(name, p, q, rw) {
+    _koerperInfo(name, p, q, rw, n, bedeckt) {
       const sp = this.sprache, t = TXT[sp];
       let s = `<b>${name}</b>${this._infoLage(q)}`;
+      if (bedeckt) s += `<br>${t.bedeckt}`;
+      if (n === "MOND") { const f = this._finsternisText(); if (f) s += `<br>${f}`; }
+      if (n === "SONNE" && this.bedeckung > 0) {          // Sonnenfinsternis: bedeckter Flaechenanteil (aus _tageslicht)
+        const de = sp === "de", b = this.bedeckung;
+        s += "<br>" + (b >= 1 ? (de ? "Totale Sonnenfinsternis" : "Total solar eclipse") :
+          (de ? "Sonnenfinsternis: {p} der Sonnenscheibe bedeckt" : "Solar eclipse: {p} of the Sun's disk covered").replace("{p}", Math.max(1, Math.round(b * 100)) + " %"));
+      }
       if (p.mag !== undefined && p.mag !== null) s += `<br>${this._infoHell(p.mag)}`;
       s += `<br>${t.abstand} ${p.d > 3e6 ? zahl(p.d / 149597870.7, 3, sp) + ` ${t.ae} <small>(${t.aeL})</small>` : Math.round(p.d).toLocaleString(sp) + " km"}`;
       s += this._infoKoord(p.ra, p.dec);
@@ -1334,6 +1439,33 @@
       const d = `M${ax.toFixed(2)} ${ay.toFixed(2)}A${r} ${r} 0 0 0 ${bx.toFixed(2)} ${by.toFixed(2)}` +
         `A${rx.toFixed(2)} ${r} ${rot} 0 ${k > 0.5 ? 0 : 1} ${ax.toFixed(2)} ${ay.toFixed(2)}Z`;
       el("path", { d: d, class: "h-mond-hell" }, this.g.koerper);
+      this._mondfinsternis(x, y, r, p);
+    }
+    // Mondfinsternis: Halb- und Kernschatten auf der Mondscheibe, im Massstab der gezeichneten Scheibe (die bei kleinem
+    // Zoom vergroessert ist), Lage vom Mond zur Schattenachse wie am Himmel. Kernschatten dunkel kupferrot.
+    _mondfinsternis(x, y, r, p) {
+      const e = this._erdschatten();
+      if (!e || e.abst > e.halb + e.rm) return;
+      const k = r / e.rm;                                 // Pixel je Grad im Massstab der Mondscheibe
+      // Richtung zur Schattenachse am Bildschirm: Punkt vom (topozentrischen) Mond ein Stueck Richtung Achse
+      const dra = ((e.ra - e.gm.ra + 540) % 360) - 180, ddec = e.dec - e.gm.dec, L = Math.hypot(dra * Math.cos(p.dec * D2R), ddec) || 1;
+      const st = Math.min(0.5, e.abst) / L, q2 = this._radec(p.ra + dra * st, p.dec + ddec * st);
+      let ux = 1, uy = 0;
+      if (q2.p) { const l = Math.hypot(q2.p[0] - x, q2.p[1] - y); if (l > 1e-6) { ux = (q2.p[0] - x) / l; uy = (q2.p[1] - y) / l; } }
+      const sx = x + ux * e.abst * k, sy = y + uy * e.abst * k;
+      const id = "h-mondclip" + (this._clipNr = (this._clipNr || 0) + 1);
+      const cp = el("clipPath", { id: id }, this.g.koerper);
+      el("circle", { cx: x, cy: y, r: r }, cp);
+      const g = el("g", { "clip-path": `url(#${id})` }, this.g.koerper);
+      // Halbschatten: nach innen dunkler (drei Ringe), Kernschatten dunkel kupferrot, Rand weich
+      for (const [f, o] of [[1, 0.16], [0.82, 0.14], [0.64, 0.14]]) {
+        const rr = e.kern + (e.halb - e.kern) * f;
+        el("circle", { cx: sx, cy: sy, r: rr * k, class: "h-halbschatten", "fill-opacity": o }, g);
+      }
+      if (e.abst < e.kern + e.rm) {
+        el("circle", { cx: sx, cy: sy, r: e.kern * k * 1.015, class: "h-kernschatten h-kernrand" }, g);
+        el("circle", { cx: sx, cy: sy, r: e.kern * k, class: "h-kernschatten" }, g);
+      }
     }
 
     _objekte() {
@@ -1344,7 +1476,7 @@
         const akt = n === this.objekt;
         if (this.ansicht === "karte" && akt) this._spur(e);
         const p = topo(g, this.ort, this.lst), q = this._radec(p.ra, p.dec);
-        if (!this._sichtbar(q)) continue;
+        if (!this._sichtbar(q) || this._hinterMond(q.p[0], q.p[1])) continue;
         const [x, y] = q.p;
         el("circle", { cx: x, cy: y, r: akt ? 4 : 3, class: "h-objekt" }, this.g.koerper);
         this.boxen.push([x - 5, y - 5, x + 5, y + 5]);

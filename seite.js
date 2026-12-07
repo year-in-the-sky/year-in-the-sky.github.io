@@ -293,7 +293,7 @@ const YIS = (() => {
     const zeichen = {gruen: '✓', gelb: '~', rot: '✕'};
     box.innerHTML = `<p style="margin:.8rem 0 .2rem"><b>${L.wetter}</b>` +
       (d.erzeugt ? ` <span class="chip sat">${L.stand} ${fZeit.format(new Date(d.erzeugt))}</span>` : '') + '</p>' +
-      naechte.map((n, i) => `<div class="wetter-row"><span class="dat">${i ? esc(fWt.format(new Date(n.beginn))) : L.heuteN}</span>` +
+      naechte.map((n, i) => `<div class="wetter-row"><span class="dat">${i ? esc(fWt.format(new Date(n.beginn)) + '/' + fWt.format(new Date(Date.parse(n.ende) - 3600e3))) : L.heuteN}</span>` +
         `<span class="ampel ${esc(n.ampel)}"><span class="punkt" aria-hidden="true">${zeichen[n.ampel] || ''}</span>` +
         `<span class="sr">${L.ampel[n.ampel] || ''}: </span>${esc(lang === 'en' ? n.satz_en : n.satz_de)}</span>` +
         (n.unsicher ? ` <small class="leise">(${L.unsicher})</small>` : '') + '</div>').join('') +

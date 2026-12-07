@@ -1173,6 +1173,13 @@
         let d = `M0 0H${this.W}V${this.H}H0Z M${f(pk[0][0])} ${f(pk[0][1])}`;
         for (const p of pk.slice(1)) d += `L${f(p[0])} ${f(p[1])}`;
         el("path", { d: d + "Z", class: "h-boden", "fill-rule": "evenodd" }, g);
+      } else if (pk.length > 1 && pk[0][1] < 0 && pk[pk.length - 1][1] < 0) {
+        // steiler Blick: beide Enden ueber dem Bild, der Bogen laeuft aussen herum durch das Bild. Mit der Sehne oben
+        // schliessen (liegt ganz ueber dem Bild) und Rahmen minus Bogen fuellen; senkrechte Schliesslinien nach unten
+        // schnitten sonst durch den Himmel
+        let d = `M0 0H${this.W}V${this.H}H0Z M${f(pk[0][0])} ${f(pk[0][1])}`;
+        for (const p of pk.slice(1)) d += `L${f(p[0])} ${f(p[1])}`;
+        el("path", { d: d + "Z", class: "h-boden", "fill-rule": "evenodd" }, g);
       } else if (pk.length > 1) {
         let d = `M${f(pk[0][0])} ${this.H + 10}`;
         for (const p of pk) d += `L${f(p[0])} ${f(p[1])}`;

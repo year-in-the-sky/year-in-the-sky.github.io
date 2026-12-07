@@ -13,7 +13,9 @@ const YIS = (() => {
          inDaemmerung: 'wird in der Dämmerung sichtbar', verblasst: 'verblasst in der Morgendämmerung',
          ausr: {auge: 'bloßes Auge', filter: 'Sonnenfilter', fernglas: 'Fernglas', teleskop: 'Teleskop'},
          zeit: {abend: 'abends', nacht: 'nachts', morgen: 'morgens', ganz: 'die ganze Nacht'}, nacht: 'Nacht',
-         satZeit: 'Uhrzeit: höchster Stand am Himmel', keinePl: 'keine hellen Planeten', ab: 'ab', bis: 'bis', spaeter: 'später'},
+         satZeit: 'Uhrzeit: höchster Stand am Himmel', keinePl: 'keine hellen Planeten', ab: 'ab', bis: 'bis', spaeter: 'später',
+         wetter: 'Beobachtungswetter', heuteN: 'heute', alleWetter: 'Wolken, Seeing und Mond Stunde für Stunde →',
+         ampel: {gruen: 'gut', gelb: 'mäßig', rot: 'schlecht'}, unsicher: 'unsicher'},
     en: {von: 'of', ereignisse: 'events', keine: 'No further events in the computed years.',
          dunkel: 'Astronomically dark', davon: 'of which', ohneMond: 'without Moon', keineDunkel:
          'No astronomical darkness (the Sun stays above −18°)', mond: 'Moon', beleuchtet: 'illuminated',
@@ -24,7 +26,9 @@ const YIS = (() => {
          ausr: {auge: 'naked eye', filter: 'solar filter', fernglas: 'binoculars', teleskop: 'telescope'},
          zeit: {abend: 'in the evening', nacht: 'around midnight', morgen: 'in the morning', ganz: 'all night'},
          nacht: 'night', satZeit: 'time: highest point in the sky', keinePl: 'no bright planets', ab: 'from',
-         bis: 'until', spaeter: 'later'}}[lang];
+         bis: 'until', spaeter: 'later', wetter: 'Observing weather', heuteN: 'tonight',
+         alleWetter: 'Clouds, seeing and Moon hour by hour →', ampel: {gruen: 'good', gelb: 'fair', rot: 'poor'},
+         unsicher: 'uncertain'}}[lang];
   const loc = lang === 'de' ? 'de-DE' : 'en-GB';
   let TZ = 'Europe/Berlin';
   const fmt = o => new Intl.DateTimeFormat(loc, {timeZone: TZ, ...o});
@@ -229,9 +233,12 @@ const YIS = (() => {
       h.querySelector('.text').innerHTML = s.join('. ') + '.';
       leiste(h.querySelector('.leiste'), n);
       h.hidden = false;
+      if (cfg.wetter) wetter(cfg, h, fZeit, fWt);
       if (cfg.sat) satelliten(cfg, h, fZeit);
-    } else if (h && cfg.sat) {                // ohne Nachtdaten: nur die Satelliten, solange die Datei gilt
-      if (await satelliten(cfg, h, fZeit)) {
+    } else if (h && (cfg.sat || cfg.wetter)) {  // ohne Nachtdaten: nur Wetter und Satelliten, solange die Dateien gelten
+      const [w, s] = await Promise.all([cfg.wetter ? wetter(cfg, h, fZeit, fWt) : false,
+                                        cfg.sat ? satelliten(cfg, h, fZeit) : false]);
+      if (w || s) {
         kopfZeile();
         for (const x of h.querySelectorAll('.text, .leiste, .achse, .hilfe')) x.style.display = 'none';
         h.hidden = false;
@@ -273,6 +280,26 @@ const YIS = (() => {
     const end = {schatten: L.schatten, daemmerung: L.verblasst}[u.ende_grund || (u.schatten === 'eintritt' ? 'schatten' : '')];
     return r + `, ${L.max} ${Math.round(u.hoehe_max)}°` + (anf ? `, ${anf}` : '') + (end ? `, ${end}` : '');
   };
+  // Beobachtungswetter (Wyse, /sat/wetter.json): Ampel und Satz für die nächsten drei Nächte, direkt unter der
+  // Nachtleiste (vor den Satelliten). Fehlt die Datei oder ist sie veraltet: nichts zeigen.
+  async function wetter(cfg, h, fZeit, fWt) {
+    const box = document.createElement('div');
+    const anker = h.querySelector('.hilfe');
+    if (anker) anker.after(box); else h.append(box);    // Platz sofort reservieren: Reihenfolge fest
+    const d = await jsonOderNichts(cfg.wetter);
+    if (!d || !Array.isArray(d.naechte) || !d.gueltig_bis || Date.parse(d.gueltig_bis) < Date.now()) { box.remove(); return false; }
+    const naechte = d.naechte.filter(n => Date.parse(n.ende) > Date.now()).slice(0, 3);
+    if (!naechte.length) { box.remove(); return false; }
+    const zeichen = {gruen: '✓', gelb: '~', rot: '✕'};
+    box.innerHTML = `<p style="margin:.8rem 0 .2rem"><b>${L.wetter}</b>` +
+      (d.erzeugt ? ` <span class="chip sat">${L.stand} ${fZeit.format(new Date(d.erzeugt))}</span>` : '') + '</p>' +
+      naechte.map((n, i) => `<div class="wetter-row"><span class="dat">${i ? esc(fWt.format(new Date(n.beginn))) : L.heuteN}</span>` +
+        `<span class="ampel ${esc(n.ampel)}"><span class="punkt" aria-hidden="true">${zeichen[n.ampel] || ''}</span>` +
+        `<span class="sr">${L.ampel[n.ampel] || ''}: </span>${esc(lang === 'en' ? n.satz_en : n.satz_de)}</span>` +
+        (n.unsicher ? ` <small class="leise">(${L.unsicher})</small>` : '') + '</div>').join('') +
+      `<p style="margin:.4rem 0 0;font-size:.9rem"><a href="${esc(cfg.wetterseite)}">${L.alleWetter}</a></p>`;
+    return true;
+  }
   async function satelliten(cfg, h, fZeit) {
     const d = await jsonOderNichts(cfg.sat);
     if (!d || !Array.isArray(d.ueberfluege) || !d.gueltig_bis || Date.parse(d.gueltig_bis) < Date.now()) return false;

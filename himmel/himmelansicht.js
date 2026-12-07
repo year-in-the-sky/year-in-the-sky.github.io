@@ -36,6 +36,9 @@
   const ZOOM_MAX = 1500;
   // Ordner dieses Skripts (…/himmel/): dort liegen die DSS-Vorschaubilder dss/M001.jpg … (dss_vorschau.py)
   const BASIS = (typeof document !== "undefined" && document.currentScript && document.currentScript.src || "").replace(/[^/?#]*([?#].*)?$/, "");
+  let DSS_INFO = null;                    // dss/dss.json {quelle, objekte: {m: {fov, b, h[, quelle]}}}, einmal geladen
+  if (BASIS && typeof fetch !== "undefined")
+    fetch(BASIS + "dss/dss.json").then(a => a.ok ? a.json() : null).then(j => { DSS_INFO = j; }).catch(() => {});
   const HIPS2FITS = "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&projection=TAN&coordsys=icrs&format=jpg";                 // bis etwa 0,05 Grad Bildbreite (Teleskop- und Kamerafelder)
   // Standardgeraet: Okular (Teleskop- und Okularbrennweite in mm, Eigengesichtsfeld in Grad) oder Kamera (Sensor in mm,
   // Brennweite = ft); Montierung parallaktisch (Polachse, Norden im Bild fest) oder azimutal (Feld dreht sich)
@@ -309,7 +312,7 @@
 
   // ------------------------------------------------------------ Texte
   const TXT = {
-    de: { fotoQ: "Foto: DSS2 (STScI/NASA), CDS hips2fits", zenit: "Zenit", N: "N", NO: "NO", O: "O", SO: "SO", S: "S", SW: "SW", W: "W", NW: "NW", mag: "mag", hoehe: "Höhe",
+    de: { bildbreite: "Bildbreite", fotoQ: "Foto: DSS2 (STScI/NASA), CDS hips2fits", zenit: "Zenit", N: "N", NO: "NO", O: "O", SO: "SO", S: "S", SW: "SW", W: "W", NW: "NW", mag: "mag", hoehe: "Höhe",
       az: "Azimut", abstand: "Abstand", ae: "AE", unter: "unter dem Horizont", stern: "Stern", ekl: "Ekliptik",
       richtung: "Richtung", ueber: "über dem Horizont", hell: "Helligkeit", heller: "je kleiner, desto heller",
       koord: "Himmelskoordinaten", aeL: "Astronomische Einheiten", radiant: "Radiant der {n}", aktiv: "aktiv",
@@ -317,7 +320,7 @@
       radiantL: "Von diesem Punkt scheinen die Sternschnuppen des Stroms auszugehen; sie leuchten überall am Himmel auf.",
       mondVon: { JUPITER: "Mond des Jupiter", SATURN: "Mond des Saturn" }, vorScheibe: "zieht gerade vor der Planetenscheibe vorbei",
       bedeckt: "steht gerade hinter dem Mond (Bedeckung)" },
-    en: { fotoQ: "Photo: DSS2 (STScI/NASA), CDS hips2fits", zenit: "Zenith", N: "N", NO: "NE", O: "E", SO: "SE", S: "S", SW: "SW", W: "W", NW: "NW", mag: "mag", hoehe: "Altitude",
+    en: { bildbreite: "image width", fotoQ: "Photo: DSS2 (STScI/NASA), CDS hips2fits", zenit: "Zenith", N: "N", NO: "NE", O: "E", SO: "SE", S: "S", SW: "SW", W: "W", NW: "NW", mag: "mag", hoehe: "Altitude",
       az: "Azimuth", abstand: "Distance", ae: "au", unter: "below the horizon", stern: "Star", ekl: "Ecliptic",
       richtung: "Direction", ueber: "above the horizon", hell: "Brightness", heller: "smaller is brighter",
       koord: "Sky coordinates", aeL: "astronomical units", radiant: "{n} radiant", aktiv: "active",
@@ -1659,8 +1662,12 @@
       if (mag !== null && mag !== undefined) s += `<br>${this._infoHell(mag)}`;
       s += this._infoKoord(ra, dec);
       if (id && id !== "M " + m) s += `<br><small>${id}</small>`;
-      if (BASIS) s += `<span class="h-dss"><br><img src="${BASIS}dss/M${String(m).padStart(3, "0")}.jpg" width="240" height="180" loading="lazy" alt="" ` +
-        `onerror="this.parentNode.remove()"><br><small>DSS STScI/NASA, CDS</small></span>`;
+      if (BASIS && !(DSS_INFO && !DSS_INFO.objekte[m])) {
+        const e = DSS_INFO && DSS_INFO.objekte[m], qu = e && e.quelle ? e.quelle : "DSS STScI/NASA, CDS";
+        const br = e && e.fov ? ` · ${t.bildbreite} ${e.fov >= 1 ? zahl(e.fov, 1, sp) + "°" : zahl(e.fov * 60, 0, sp) + "′"}` : "";
+        s += `<span class="h-dss"><br><img src="${BASIS}dss/M${String(m).padStart(3, "0")}.jpg" width="240" height="180" loading="lazy" alt="" ` +
+          `onerror="this.parentNode.remove()"><br><small>${String(qu).replace(/[&<>]/g, "")}${br}</small></span>`;
+      }
       return s;
     }
 

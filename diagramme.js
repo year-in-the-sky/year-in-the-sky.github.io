@@ -249,15 +249,20 @@
       el('path', {d: band(n => { const p = sonnePaar(st, n); return p && [yVon(p[0]), yVon(p[1])]; }, n0, n1), fill: farbe}, g);
     }
     // Beobachtungsfenster (Planet hoch genug, Sonne unter -6 Grad): bis zu zwei Fenster je Nacht als eigene Flaechen.
-    // Lesbarkeit: bei bis zu zwei Planeten Flaechen fuer beide, sonst nur fuer den hervorgehobenen (V.fokus)
+    // Lesbarkeit: nur der hervorgehobene Planet (V.fokus) als Flaeche, die anderen eingeschalteten als gestrichelter
+    // Umriss mit dunkler Unterlage, damit sich ueberlappende Fenster trennen lassen; der hervorgehobene zuletzt
     const an = PL.filter(p => V.an[p]);
-    const flaechen = an.length <= 2 ? an : (V.fokus && V.an[V.fokus] ? [V.fokus] : []);
-    const deck = flaechen.length > 1 ? 0.22 : 0.28;
-    for (const p of flaechen) {
+    const fok = V.fokus && V.an[V.fokus] ? V.fokus : an.length === 1 ? an[0] : null;
+    for (const p of an.filter(q => q !== fok).concat(fok ? [fok] : [])) {
       const nacht = {};
       for (const [art, a, b] of D.planeten[p].fenster) (nacht[nachtVon(a)] = nacht[nachtVon(a)] || []).push([yVon(a), yVon(a) + (b - a) / 60]);
       for (let k = 0; k < 2; k++) {
-        el('path', {d: band(n => (nacht[n] && nacht[n][k]) || null, n0, n1), fill: FARBE[p], 'fill-opacity': deck, stroke: FARBE[p], 'stroke-width': 1, 'stroke-opacity': 0.9}, g);
+        const d = band(n => (nacht[n] && nacht[n][k]) || null, n0, n1);
+        if (p === fok) el('path', {d, fill: FARBE[p], 'fill-opacity': 0.3, stroke: FARBE[p], 'stroke-width': 1.4, 'stroke-opacity': 0.95}, g);
+        else {
+          el('path', {d, fill: 'none', stroke: '#000', 'stroke-opacity': 0.3, 'stroke-width': 2.6}, g);
+          el('path', {d, fill: 'none', stroke: FARBE[p], 'stroke-width': 1.3, 'stroke-dasharray': '1.5 2.5'}, g);
+        }
       }
     }
     // Sonne Auf-/Untergang
@@ -427,7 +432,7 @@
       'Linien in Planetenfarbe: Aufgang (durchgezogen) und Untergang (gestrichelt). Gelb strichpunktiert: Sonnenuntergang und -aufgang. ' +
       'Weiß (nach Einschalten von „Mond auf/unter“): Mondaufgang (durchgezogen) und -untergang (gestrichelt). ' +
       'Fläche in Planetenfarbe: Beobachtungsfenster, der Planet steht mindestens 5° hoch (Merkur, Venus 3°) und die Sonne unter −6°. ' +
-      'Bei mehr als zwei Planeten nur für den hervorgehobenen Planeten (umrandet; Maus über den Namen oder neu einschalten). ' +
+      'Als Fläche nur der hervorgehobene Planet (umrandet; Maus über den Namen oder neu einschalten), die anderen eingeschalteten als gepunkteter Umriss. ' +
       'Hintergrund: Tag, Dämmerung bis −6°, −12°, −18°, Nacht. Balken mit Punkt: beste Nacht der Sichtbarkeitsperiode (längstes Fenster). ' +
       'Punkte über dem Diagramm: Vollmond (gelb), Neumond (schwarz). Grüner Rahmen: gewählte Nacht (im Himmel unten gezeigt). ' +
       'Auf- und Untergänge mit Refraktion, Sonne und Mond für den oberen Rand, wie in den PDFs.',
@@ -435,7 +440,7 @@
       'Lines in planet colour: rise (solid) and set (dashed). Yellow dash-dot: sunset and sunrise. ' +
       'White (after ticking “Moon rise/set”): moonrise (solid) and moonset (dashed). ' +
       'Shaded in planet colour: observing window, the planet at least 5° high (Mercury, Venus 3°) and the Sun below −6°. ' +
-      'With more than two planets only for the highlighted planet (outlined; hover over its name or switch it on again). ' +
+      'Shaded only for the highlighted planet (outlined; hover over its name or switch it on again), the other planets switched on as a dotted outline. ' +
       'Background: day, twilight to −6°, −12°, −18°, night. Bar with dot: best night of the visibility period (longest window). ' +
       'Dots above the chart: Full Moon (yellow), New Moon (black). Green frame: selected night (shown in the sky view below). ' +
       'Rise and set with refraction, Sun and Moon for the upper limb, as in the PDFs.');
@@ -716,7 +721,7 @@
     el('rect', {x: CL, y: CT - 8, width: CPW, height: CPH + 8}, cp);
     cEbene = el('g', {}, cSvg);
     const vals = D.mond.d.d;
-    cGrenzen = [Math.min(...vals) - 0.5, Math.max(...vals) + 0.45];
+    cGrenzen = [Math.min(...vals) - 0.55, Math.max(...vals) + 0.55];   // Platz fuer die Zahlen an Perigaeum/Apogaeum
     const kurveBei = ev => {
       const p = svgPunkt(cSvg, ev);
       if (p.x < CL || p.x > CL + CPW) { mondHover(null); return null; }
@@ -778,11 +783,21 @@
       }
     }
     // Durchmesser im Perigaeum (ueber der Kurve) und Apogaeum (darunter); ausserhalb der Kappung, mit hellem Rand
+    // Hoehe: ueber dem hoechsten bzw. unter dem tiefsten Punkt beider Kurven unter der Textbreite (die duenne
+    // topozentrische Kurve schwankt taeglich um bis zu 0,3′); am Rand buendig statt mittig, damit nichts abbricht
     for (const [art, m, km, dd] of D.mond.apsiden) {
       const x = cx_((m + STD) / 1440), per = art === 'P';
       if (x < CL || x > CL + CPW) continue;
-      const y = Math.max(CT + 10, Math.min(CT + CPH - 3, per ? cy_(dd) - 12 : cy_(dd) + 17));
-      el('text', {x: Math.max(CL + 18, Math.min(CL + CPW - 18, x)), y, 'text-anchor': 'middle', class: 'hb-klein hb-halo hb-apsis'}, cEbene, zahl(dd, 2) + '′');
+      const halb = 24 / CPW * (MK.x1 - MK.x0), tag = (m + STD) / 1440;
+      let ext = dd;
+      for (let i = 0; i < s.d.length / 2; i++) {
+        const t = (s.t0 + i * s.dt + STD) / 1440;
+        if (t < tag - halb || t > tag + halb) continue;
+        for (const k of [0, 1]) ext = per ? Math.max(ext, s.d[2 * i + k]) : Math.min(ext, s.d[2 * i + k]);
+      }
+      const y = Math.max(CT + 9, Math.min(CT + CPH - 3, per ? cy_(ext) - 6 : cy_(ext) + 14));
+      const anker = x < CL + 22 ? 'start' : x > CL + CPW - 22 ? 'end' : 'middle';
+      el('text', {x: anker === 'start' ? CL + 3 : anker === 'end' ? CL + CPW - 3 : x, y, 'text-anchor': anker, class: 'hb-klein hb-halo hb-apsis'}, cEbene, zahl(dd, 2) + '′');
     }
     const spanne = MK.x1 - MK.x0;
     if (spanne > 70) {

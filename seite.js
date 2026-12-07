@@ -362,9 +362,31 @@ const YIS = (() => {
       svg.querySelector('.land').appendChild(p);
     } catch (e) { svg.dataset.fertig = ''; }
   };
+  // Beschriftungen nach dem Rendern pruefen: make_site setzt sie mit Desktop-Schriftgroesse frei, am Handy ist die
+  // Schrift ~2,2x so gross. Vorrang: Ort, dann Werte (Dauer vor Bedeckung), dann geografische Namen; was ein schon
+  // gesetztes Feld beruehrt, wird ausgeblendet.
+  const pruefe = svg => {
+    const texte = [...svg.querySelectorAll('.ort text, text.wert, text.geo')];
+    for (const t of texte) t.style.visibility = '';
+    const rang = t => t.closest('.ort') ? 0 : t.classList.contains('dauer') ? 1 : t.classList.contains('wert') ? 2 : 3;
+    texte.sort((a, b) => rang(a) - rang(b));
+    const fest = [];
+    for (const t of texte) {
+      if (getComputedStyle(t).display === 'none') continue;
+      let b;
+      try { b = t.getBBox(); } catch (e) { continue; }
+      if (!b.width) continue;
+      const rand = b.height * .25;
+      const k = {x0: b.x - rand, x1: b.x + b.width + rand, y0: b.y - rand * .5, y1: b.y + b.height + rand * .5};
+      if (fest.some(f => k.x0 < f.x1 && k.x1 > f.x0 && k.y0 < f.y1 && k.y1 > f.y0)) t.style.visibility = 'hidden';
+      else fest.push(k);
+    }
+  };
+  const handy = matchMedia('(max-width:600px)');
+  handy.addEventListener('change', () => svgs.forEach(s => { const d = s.closest('details'); if (!d || d.open) pruefe(s); }));
   for (const svg of svgs) {
     const det = svg.closest('details');
-    if (!det || det.open) zeichne(svg);
-    else det.addEventListener('toggle', () => { if (det.open) zeichne(svg); });
+    if (!det || det.open) { zeichne(svg); pruefe(svg); }
+    else det.addEventListener('toggle', () => { if (det.open) { zeichne(svg); pruefe(svg); } });
   }
 })();

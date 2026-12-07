@@ -33,7 +33,10 @@
   "use strict";
   const D2R = Math.PI / 180, R2D = 180 / Math.PI, NS = "http://www.w3.org/2000/svg";
   const TT_UTC = 69.184 / 86400;
-  const ZOOM_MAX = 1500;                 // bis etwa 0,05 Grad Bildbreite (Teleskop- und Kamerafelder)
+  const ZOOM_MAX = 1500;
+  // Ordner dieses Skripts (…/himmel/): dort liegen die DSS-Vorschaubilder dss/M001.jpg … (dss_vorschau.py)
+  const BASIS = (typeof document !== "undefined" && document.currentScript && document.currentScript.src || "").replace(/[^/?#]*([?#].*)?$/, "");
+  const HIPS2FITS = "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&projection=TAN&coordsys=icrs&format=jpg";                 // bis etwa 0,05 Grad Bildbreite (Teleskop- und Kamerafelder)
   // Standardgeraet: Okular (Teleskop- und Okularbrennweite in mm, Eigengesichtsfeld in Grad) oder Kamera (Sensor in mm,
   // Brennweite = ft); Montierung parallaktisch (Polachse, Norden im Bild fest) oder azimutal (Feld dreht sich)
   const GERAET0 = { art: "okular", ft: 1200, fo: 25, af: 52, sb: 23.5, sh: 15.6, dr: 0, mo: "azimutal", bi: "seitenrichtig" };
@@ -306,7 +309,7 @@
 
   // ------------------------------------------------------------ Texte
   const TXT = {
-    de: { zenit: "Zenit", N: "N", NO: "NO", O: "O", SO: "SO", S: "S", SW: "SW", W: "W", NW: "NW", mag: "mag", hoehe: "Höhe",
+    de: { fotoQ: "Foto: DSS2 (STScI/NASA), CDS hips2fits", zenit: "Zenit", N: "N", NO: "NO", O: "O", SO: "SO", S: "S", SW: "SW", W: "W", NW: "NW", mag: "mag", hoehe: "Höhe",
       az: "Azimut", abstand: "Abstand", ae: "AE", unter: "unter dem Horizont", stern: "Stern", ekl: "Ekliptik",
       richtung: "Richtung", ueber: "über dem Horizont", hell: "Helligkeit", heller: "je kleiner, desto heller",
       koord: "Himmelskoordinaten", aeL: "Astronomische Einheiten", radiant: "Radiant der {n}", aktiv: "aktiv",
@@ -314,7 +317,7 @@
       radiantL: "Von diesem Punkt scheinen die Sternschnuppen des Stroms auszugehen; sie leuchten überall am Himmel auf.",
       mondVon: { JUPITER: "Mond des Jupiter", SATURN: "Mond des Saturn" }, vorScheibe: "zieht gerade vor der Planetenscheibe vorbei",
       bedeckt: "steht gerade hinter dem Mond (Bedeckung)" },
-    en: { zenit: "Zenith", N: "N", NO: "NE", O: "E", SO: "SE", S: "S", SW: "SW", W: "W", NW: "NW", mag: "mag", hoehe: "Altitude",
+    en: { fotoQ: "Photo: DSS2 (STScI/NASA), CDS hips2fits", zenit: "Zenith", N: "N", NO: "NE", O: "E", SO: "SE", S: "S", SW: "SW", W: "W", NW: "NW", mag: "mag", hoehe: "Altitude",
       az: "Azimuth", abstand: "Distance", ae: "au", unter: "below the horizon", stern: "Star", ekl: "Ecliptic",
       richtung: "Direction", ueber: "above the horizon", hell: "Brightness", heller: "smaller is brighter",
       koord: "Sky coordinates", aeL: "astronomical units", radiant: "{n} radiant", aktiv: "active",
@@ -501,7 +504,8 @@
       this.auswahl = opt.auswahl || null;
       this.folgen = !!opt.folgen;
       this.fov = !!opt.fov;
-      this.durch = !!opt.durch && !!this.auswahl; this.dz = 1;   // Blick durchs Geraet (Maske, Drehung wie im Okular/Sensor)
+      this.durch = !!opt.durch && !!this.auswahl; this.dz = 1;
+      this.dssFoto = opt.dssFoto !== false;          // Foto (DSS2 farbig, CDS hips2fits) im Blick durchs Geraet   // Blick durchs Geraet (Maske, Drehung wie im Okular/Sensor)
       this.geraet = Object.assign({}, GERAET0, opt.geraet || {});
       if (this.auswahl && opt.ansicht === "karte") this.objekt = this.auswahl;
       this.hipIndex = new Map(daten.sterne.map((s, i) => [s[4], i]));
@@ -572,7 +576,7 @@
       s.setAttribute("class", (s.getAttribute("class") || "") + " himmel");
       while (s.firstChild) s.removeChild(s.firstChild);
       this.g = {};
-      for (const n of ["grund", "milch", "polar", "raster", "grenzen", "ekliptik", "linien", "deepsky", "spur", "sterne", "huegel",
+      for (const n of ["grund", "foto", "milch", "polar", "raster", "grenzen", "ekliptik", "linien", "deepsky", "spur", "sterne", "huegel",
         "radiant", "koerper", "zusatz", "boden", "feld", "text", "maske", "oben", "rand"]) this.g[n] = el("g", { class: "h-" + n }, s);
       this.tip = document.createElement("div");
       this.tip.className = "himmel-tip";
@@ -786,6 +790,38 @@
       this._fd = fd; this._dp = p; this._daz = [az, alt];
       return true;
     }
+    _foto() {
+      if (!this.dssFoto || !this._durchJetzt) return;
+      const p = this._dp, fd = this._fd, F = (fd.art === "okular" ? fd.d : Math.hypot(fd.b, fd.h)) * 1.04;
+      const f = j2000NachDatum(this.jd);
+      // Bildmitte nach J2000 (Umkehrung durch Iteration); neue Abfrage nur, wenn sich Feld oder Mitte merklich aendern
+      let ra = p.ra, de = p.dec;
+      for (let i = 0; i < 3; i++) { const [r2, d2] = f(ra, de); ra += ((p.ra - r2 + 540) % 360) - 180; de += p.dec - d2; }
+      ra = (ra + 360) % 360;
+      const px = Math.max(200, Math.min(1000, Math.round(F * D2R * this.s / 100) * 100));
+      const alt = this._fotoAbf;
+      if (!alt || alt.F !== F || alt.px !== px || winkel(alt.ra, alt.de, ra, de) > F / 20) {
+        this._fotoAbf = { F, px, ra, de };
+        const el2 = document.createElementNS(NS, "image");
+        el2.setAttribute("href", `${HIPS2FITS}&ra=${ra.toFixed(5)}&dec=${de.toFixed(5)}&fov=${F.toFixed(4)}&width=${px}&height=${px}`);
+        el2.setAttribute("x", -px / 2); el2.setAttribute("y", -px / 2); el2.setAttribute("width", px); el2.setAttribute("height", px);
+        el2.setAttribute("preserveAspectRatio", "none"); el2.setAttribute("class", "h-foto");
+        this._fotoEl = el2;
+      }
+      const a = this._fotoAbf, [rd, dd] = f(a.ra, a.de), q = this._radec(rd, dd);
+      if (!q.p) return;
+      const h = 0.05, vz = dd > 89 ? -1 : 1, qn = this._radec(rd, dd + vz * h), qe = this._radec(rd + h / Math.max(0.02, Math.cos(dd * D2R)), dd);
+      if (!qn.p || !qe.p) return;
+      const k = this.s * D2R * a.F / a.px;
+      let nx = (qn.p[0] - q.p[0]) * vz, ny = (qn.p[1] - q.p[1]) * vz, ex = qe.p[0] - q.p[0], ey = qe.p[1] - q.p[1];
+      const ln = Math.hypot(nx, ny), le = Math.hypot(ex, ey);
+      nx /= ln; ny /= ln; ex /= le; ey /= le;
+      // Bild: oben Norden, links Osten -> rechts = -Ost, unten = -Nord
+      const m = [-k * ex, -k * ey, -k * nx, -k * ny, q.p[0], q.p[1]].map(v => v.toFixed(4)).join(" ");
+      this._fotoEl.setAttribute("transform", `matrix(${m})`);
+      this.g.foto.appendChild(this._fotoEl);
+      this._fotoTeil = true;
+    }
     _inOben(fn) { const t = this.g.text; this.g.text = this.g.oben; try { fn(); } finally { this.g.text = t; } }
     _durchMaske() {                      // dunkle Maske ausserhalb von Okularkreis/Sensor, Rand, Richtungspfeile N/O/Zenit
       const W = this.W, H = this.H, fd = this._fd, p = this._dp, f = n => n.toFixed(1), cx = W / 2, cy = H / 2;
@@ -827,6 +863,7 @@
         }
       });
       this.boxen.push([0, H - 2 * R0 - 12, 2 * R0 + 12, H]);
+      if (this._fotoTeil) this._inOben(() => this._text(W / 2, H - 6, T.fotoQ, "h-fotoquelle", "middle", false));
     }
     setzeFeld(an) { this.fov = !!an; this._texteUI(); this.zeichne(); this._melde(); }
     zentriere() {                        // Auswahl in die Bildmitte; im ganzen Himmel in die Horizontansicht wechseln
@@ -1065,6 +1102,8 @@
       this.sonne = this._koerperStelle("SONNE");
       this._sperren();
       this._grund();
+      this._fotoTeil = false;
+      if (this._durchJetzt) this._foto();
       if (this.d.milch && this.optionen.milch !== false) this._milchstrasse();
       if (this.optionen.polarlicht && this.rahmen === "hor") this._polarlicht();
       if (this.optionen.raster) this._raster();
@@ -1620,6 +1659,8 @@
       if (mag !== null && mag !== undefined) s += `<br>${this._infoHell(mag)}`;
       s += this._infoKoord(ra, dec);
       if (id && id !== "M " + m) s += `<br><small>${id}</small>`;
+      if (BASIS) s += `<span class="h-dss"><br><img src="${BASIS}dss/M${String(m).padStart(3, "0")}.jpg" width="240" height="180" loading="lazy" alt="" ` +
+        `onerror="this.parentNode.remove()"><br><small>DSS STScI/NASA, CDS</small></span>`;
       return s;
     }
 
@@ -2080,7 +2121,7 @@
       gft: "Brennweite Teleskop/Objektiv (mm)", gfo: "Brennweite Okular (mm)", gaf: "Eigengesichtsfeld Okular (°)",
       gsb: "Sensorbreite (mm)", gsh: "Sensorhöhe (mm)", gdr: "Kamera gedreht (°)", gmo: "Montierung",
       par: "parallaktisch (Polachse)", azi: "azimutal (Dobson, Stativ)", gzoom: "Auf Gesichtsfeld zoomen", gname: "Name",
-      durchZ: "Blick durchs Gerät", gbi: "Bild", bi_s: "seitenrichtig (Kamera, Fernglas)", bi_g: "gespiegelt (Zenitspiegel)",
+      durchZ: "Blick durchs Gerät", dssZ: "Foto (DSS)", gbi: "Bild", bi_s: "seitenrichtig (Kamera, Fernglas)", bi_g: "gespiegelt (Zenitspiegel)",
       bi_d: "um 180° gedreht (Newton, gerader Einblick)",
       gsave: "Gerät speichern", gdel: "Löschen", eigenG: "eigene Einstellung", ohneAuswahl: "Erst ein Objekt anklicken oder suchen.",
       v_stw_vf: "Sternwarte: RC 406/3250 + Vollformat", v_stw_apsc: "Sternwarte: RC 406/3250 + APS-C (Sony, Nikon)",
@@ -2106,7 +2147,7 @@
       gft: "Focal length telescope/lens (mm)", gfo: "Focal length eyepiece (mm)", gaf: "Apparent field of eyepiece (°)",
       gsb: "Sensor width (mm)", gsh: "Sensor height (mm)", gdr: "Camera rotated (°)", gmo: "Mount",
       par: "equatorial (polar axis)", azi: "alt-azimuth (Dobsonian, tripod)", gzoom: "Zoom to field of view", gname: "Name",
-      durchZ: "View through the device", gbi: "Image", bi_s: "correct (camera, binoculars)", bi_g: "mirrored (star diagonal)",
+      durchZ: "View through the device", dssZ: "Photo (DSS)", gbi: "Image", bi_s: "correct (camera, binoculars)", bi_g: "mirrored (star diagonal)",
       bi_d: "rotated 180° (Newtonian, straight through)",
       gsave: "Save device", gdel: "Delete", eigenG: "custom setting", ohneAuswahl: "First click or search an object.",
       v_stw_vf: "Observatory: RC 406/3250 + full frame", v_stw_apsc: "Observatory: RC 406/3250 + APS-C (Sony, Nikon)",
@@ -2172,6 +2213,7 @@
         <div class="zeile">
           <label><input name="fov" type="checkbox"> <span data-t="fovZ"></span></label>
           <label><input name="durch" type="checkbox"> <span data-t="durchZ"></span></label>
+          <label><input name="dss" type="checkbox" checked> <span data-t="dssZ"></span></label>
           <label><span data-t="gwahl"></span> <select name="gwahl"></select></label>
           <label><span data-t="gart"></span> <select name="gart"><option value="okular" data-t="okular"></option><option value="kamera" data-t="kamera"></option></select></label>
           <label><span data-t="gmo"></span> <select name="gmo"><option value="azimutal" data-t="azi"></option><option value="parallaktisch" data-t="par"></option></select></label>
@@ -2285,6 +2327,7 @@
       q("gwahl").value = ""; q("gdel").hidden = true; nimmGeraet(liesGeraet());
     }));
     q("fov").addEventListener("change", () => { h.setzeFeld(q("fov").checked); feldInfo(); });
+    q("dss").addEventListener("change", () => { h.dssFoto = q("dss").checked; h.zeichne(); });
     q("durch").addEventListener("change", () => {
       if (!h.auswahl) { q("durch").checked = false; box.querySelector(".himmel-feldinfo").textContent = t("ohneAuswahl"); return; }
       h.setzeDurch(q("durch").checked); q("ansicht").value = h.ansicht; feldInfo();

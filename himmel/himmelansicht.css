@@ -159,3 +159,8 @@ svg.himmel:active { cursor: grabbing; }
   .himmel-steuerung .h-gwerte label { flex: 1 1 45%; }
   .himmel-steuerung button { min-height: 34px; }
 }
+.himmel-hinweis.h-links { left: 8px; transform: none; max-width: 38%; text-align: left; }
+.himmel .h-hoehenzahl { fill: #8094bd; }
+.himmel-steuerung .h-datumwahl { position: relative; display: inline-flex; align-items: center; gap: 4px; }
+.himmel-steuerung .h-datumwahl button { padding: 1px 6px; line-height: 1.3; }
+.himmel-steuerung .h-versteckt { position: absolute; left: 0; bottom: 0; width: 1px; height: 1px; opacity: 0; border: 0; padding: 0; pointer-events: none; }

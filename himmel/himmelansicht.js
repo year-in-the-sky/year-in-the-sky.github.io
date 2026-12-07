@@ -73,8 +73,21 @@
   // Zonenkuerzel fuer die Anzeige: in Europa das gewohnte Kuerzel (MEZ, MESZ, BST); sonst Kuerzel mit UTC-Versatz
   // (JST gibt es nicht in allen Browsern, daher nur lateinische Kuerzel aus englischen Formaten: "HST (UTC−10)"),
   // ohne Kuerzel nur der Versatz, bei Sommerzeit mit Hinweis ("UTC−3 Sommerzeit")
+  // gebraeuchliche Kuerzel, die Intl in englischen Formaten nicht liefert ("GMT+9" statt JST): [Normalzeit, Sommerzeit]
+  const ZONEN_KUERZEL = { "Asia/Tokyo": ["JST"], "Asia/Seoul": ["KST"], "Asia/Shanghai": ["CST"], "Asia/Hong_Kong": ["HKT"],
+    "Asia/Taipei": ["CST"], "Asia/Singapore": ["SGT"], "Asia/Kuala_Lumpur": ["MYT"], "Asia/Bangkok": ["ICT"], "Asia/Ho_Chi_Minh": ["ICT"],
+    "Asia/Jakarta": ["WIB"], "Asia/Manila": ["PHT"], "Asia/Kolkata": ["IST"], "Asia/Kathmandu": ["NPT"], "Asia/Karachi": ["PKT"],
+    "Asia/Dhaka": ["BST"], "Asia/Dubai": ["GST"], "Asia/Tehran": ["IRST"], "Asia/Jerusalem": ["IST", "IDT"], "Asia/Riyadh": ["AST"],
+    "Asia/Almaty": ["ALMT"], "Asia/Tashkent": ["UZT"], "Asia/Ulaanbaatar": ["ULAT"], "Asia/Vladivostok": ["VLAT"],
+    "Europe/Moscow": ["MSK"], "Europe/Istanbul": ["TRT"], "Africa/Cairo": ["EET", "EEST"], "Africa/Nairobi": ["EAT"],
+    "Africa/Lagos": ["WAT"], "Africa/Johannesburg": ["SAST"], "Africa/Casablanca": ["WET", "WEST"],
+    "America/Santiago": ["CLT", "CLST"], "America/Sao_Paulo": ["BRT"], "America/Argentina/Buenos_Aires": ["ART"],
+    "America/Lima": ["PET"], "America/Bogota": ["COT"], "America/Caracas": ["VET"], "America/La_Paz": ["BOT"],
+    "America/Montevideo": ["UYT"], "Pacific/Auckland": ["NZST", "NZDT"], "Pacific/Fiji": ["FJT"], "Atlantic/Canary": ["WET", "WEST"] };
   function zonenKuerzel(ms, tz, sprache) {
     let ab = null;
+    const zk = ZONEN_KUERZEL[tz];
+    if (zk) { const v = utcText(versatzMin(ms, tz)), s = sommerzeit(ms, tz) && zk[1] ? zk[1] : zk[0]; return /^(Europe|Atlantic)\//.test(tz) ? s : `${s} (${v})`; }
     const loc = (sprache === "de" ? ["de-DE"] : []).concat(["en-US", "en-GB", "en-AU", "en-NZ", "en-IN", "en-ZA"]);
     try {
       for (const l of loc) {
@@ -678,6 +691,7 @@
         if (p) { this.lon0 = p.ra; this.lat0 = p.dec; }
       }
       this._texteUI();
+      if (this.hinw) this.hinw.classList.toggle("h-links", a === "ganzhimmel");
       this.zeichne(); this._melde();
     }
     ziele() {                            // Auswahl der Aufsuchkarte: [wert, anzeigename]
@@ -814,8 +828,9 @@
       if (!q.p || !this._drin(q.p, 400)) return;
       const [x, y] = q.p, g = this.g.feld, f = n => n.toFixed(1);
       if (!(this.ansicht === "karte" && w === this.objekt) && this._drin(q.p, 2)) {
-        el("circle", { cx: x, cy: y, r: 12, class: "h-auswahl" }, g);
-        this.boxen.push([x - 13, y - 13, x + 13, y + 13]);
+        const t = this.treffer.find(t => t.n === w), rr = Math.max(12, (t && t.n.startsWith("K:") ? t.r : 0) + 5);
+        el("circle", { cx: x, cy: y, r: rr, class: "h-auswahl" }, g);
+        this.boxen.push([x - rr - 1, y - rr - 1, x + rr + 1, y + rr + 1]);
       }
       const fd = this.fov && this.gesichtsfeld();
       if (!fd) return;
@@ -1055,11 +1070,11 @@
         if (!p || (hor && !this._drin(p))) continue;
         const w = t[n].length * 13 * 0.7 + 6;
         const x = Math.min(Math.max(p[0], w / 2 + 2), this.W - w / 2 - 2);
-        let y = Math.min(Math.max(hor ? p[1] + 18 : p[1] + 4, 16), this.H - 4);
+        let y = Math.min(Math.max(hor ? p[1] + 21 : p[1] + 4, 16), this.H - 4);
         const k = this.sperr[0];                         // Kopfzeile: Richtung daneben, nicht darunter
         if (k && x - w / 2 < k[2] && x + w / 2 > k[0] && y - 14 < k[3] && y + 4 > k[1])
           y = k[1] > this.H / 2 ? k[1] - 5 : k[3] + 15;
-        const b = [x - w / 2, y - 14, x + w / 2, y + 4];
+        const b = [x - w / 2 - 5, y - 17, x + w / 2 + 5, y + 6];
         this.boxen.push(b); this.sperr.push(b); this._ri.push([x, y, t[n]]);
       }
     }
@@ -1219,6 +1234,21 @@
         for (let h = 0; h < 90; h += (this.zoomf > 3 ? 5 : 10)) {
           const p = []; for (let az = 0; az <= 360; az += 2) p.push([az, h]);
           this._pfad(p, g, h === 0 ? { class: "h-horizontlinie" } : a);
+          // Zahl am Hoehenkreis: Horizontansicht an der Bildmitte, ganzer Himmel zwischen S und SW (frei von Richtungslinien)
+          if (h > 0 && (this.ansicht === "horizont" ? h % (this.zoomf > 3 ? 5 : 10) === 0 : h % 30 === 0)) {
+            // Horizontansicht: am linken Bildrand (in der Mitte steht oft das zentrierte Objekt)
+            let q = this.ansicht === "horizont" ? null : this._p(202.5, h);
+            if (this.ansicht === "horizont") for (let d = 0; d <= 120; d += 0.5) {
+              const r = this._p(this.lon0 - d * (this.spiegeln ? -1 : 1) / Math.max(1, this.zoomf / 4), h);
+              if (!r || r[0] < 6) break;
+              q = r;
+            }
+            if (q && this._drin(q, -12)) {
+              const t = this._text(q[0] + 3, q[1] - 3, zahl(h, 0, this.sprache) + "°", "h-netztext h-hoehenzahl", "start", false);
+              this.boxen.push([q[0] + 2, q[1] - 13, q[0] + 26, q[1] - 1]);
+              void t;
+            }
+          }
         }
         for (let az = 0; az < 360; az += 15) {
           const p = []; for (let h = 0; h <= (az % 90 ? 80 : 90); h += 2) p.push([az, h]);
@@ -1229,6 +1259,11 @@
         for (let dec = -80; dec <= 80; dec += sd) {
           const p = []; for (let ra = 0; ra <= 360; ra += 1) p.push([ra, dec]);
           this._pfad(p, g, a);
+          const q = this._p(this.lon0, dec);                  // Deklination am linken Rand (Norden oben)
+          if (q && q[1] > 30 && q[1] < this.H - 20) {
+            this._text(4, q[1] - 3, (dec > 0 ? "+" : "") + zahl(dec, 0, this.sprache) + "°", "h-netztext", "start", false);
+            this.boxen.push([2, q[1] - 13, 34, q[1] - 1]);
+          }
         }
         for (let ra = 0; ra < 360; ra += sr) {
           const p = []; for (let dec = -88; dec <= 88; dec += 1) p.push([ra, dec]);
@@ -1465,7 +1500,8 @@
           if (typ === "PN") { for (const [ux, uy] of [[nx, ny], [-nx, -ny], [ex, ey], [-ex, -ey]]) d += linie(a, a + 2.5, ux, uy); r = a + 2.5; }
         }
         pf[k] += d;
-        const name = "M " + m;
+        const nm = this.zoomf >= 2 || this.ansicht === "karte" ? messierName(o, this.sprache, false) : "";
+        const name = "M " + m + (nm ? " " + nm : "");
         this._dsoSicht.push({ x: x, y: y, r: r, name: name });
         this.treffer.push({ x: x, y: y, r: Math.min(r, 8), n: "M:" + m, info() { return ans._dsoInfo(o, q); } });
       }
@@ -1479,7 +1515,8 @@
     }
     _dsoInfo(o, q) {
       const sp = this.sprache, t = TXT[sp], [m, typ, ra, dec, mag, maj, mi, , name, id] = o;
-      let s = `<b>M ${m}${name ? " · " + name : ""}</b><br>${DSO_TXT[sp][typ] || typ}`;
+      const nm = messierName(o, sp, false) || name || "";
+      let s = `<b>M ${m}${nm ? " · " + nm : ""}</b><br>${DSO_TXT[sp][typ] || typ}`;
       if (maj) s += ` · ${zahl(maj, maj < 10 ? 1 : 0, sp)}′${mi && mi !== maj ? " × " + zahl(mi, mi < 10 ? 1 : 0, sp) + "′" : ""}`;
       s += this._infoLage(q);
       if (mag !== null && mag !== undefined) s += `<br>${this._infoHell(mag)}`;
@@ -1591,6 +1628,7 @@
               transform: `rotate(${w.toFixed(1)} ${X0.toFixed(1)} ${Y0.toFixed(1)})`, class: "h-ring" }, this.g.koerper);
           }
         }
+        const beschriften = [];
         P.monde.forEach((name, k) => {
           const a = P.xyz[k], w = j => lagrange4(a[3 * (i - 1) + j], a[3 * i + j], a[3 * (i + 1) + j], a[3 * (i + 2) + j], f);
           const mx = w(0) / 100, my = w(1) / 100, mz = w(2) / 10;
@@ -1612,11 +1650,15 @@
           if (!mq.p || !this._drin(mq.p, 2) || this._hinterMond(mq.p[0], mq.p[1])) return;
           const nm = (MONDNAMEN[sp] || MONDNAMEN.de)[name] || name;
           el("circle", { cx: mq.p[0], cy: mq.p[1], r: 2, class: "h-trabant" + (zust === "vor" ? " h-vor" : "") }, this.g.koerper);
-          if (pxr >= 1.5 && zust !== "vor") this._marke(mq.p[0], mq.p[1], 3, nm, "h-trabanttext", false);
+          // erst alle Mondpunkte belegen, dann beschriften (Kallisto/Ganymed bzw. Europa/Io lagen aneinander)
+          this.boxen.push([mq.p[0] - 2.5, mq.p[1] - 2.5, mq.p[0] + 2.5, mq.p[1] + 2.5]);
+          if (pxr >= 1.5 && zust !== "vor") beschriften.push([mq.p[0], mq.p[1], nm]);
           const T = TXT[sp];
           this.treffer.push({ x: mq.p[0], y: mq.p[1], r: 3, info() {
             return `<b>${nm}</b><br>${T.mondVon[n]}${zust === "vor" ? `<br>${T.vorScheibe}` : ""}`; } });
         });
+        // mit 3 px Luft zu anderen Beschriftungen; am Planeten Uebriges weglassen statt ueberlappen
+        for (const [mx, my, nm] of beschriften) this._marke(mx, my, 4, nm, "h-trabanttext", false);
       }
     }
     _mondeLaden() {                      // monde_<J>.json neben bahnen_<J>.json, einmal je Jahr
@@ -1764,7 +1806,13 @@
     }
 
     // --- Beschriftung ohne Ueberlappung (Kaesten wie in karten.py)
-    _frei(b) { return b[0] >= 0 && b[2] <= this.W && b[1] >= 0 && b[3] <= this.H && !this.boxen.some(c => c[0] < b[2] && c[2] > b[0] && c[1] < b[3] && c[3] > b[1]) && !this._aufHorizont(b); }
+    _frei(b) { return b[0] >= 0 && b[2] <= this.W && b[1] >= 0 && b[3] <= this.H && !this.boxen.some(c => c[0] < b[2] && c[2] > b[0] && c[1] < b[3] && c[3] > b[1]) && !this._aufHorizont(b) && this._imKreis(b); }
+    // ganzer Himmel: Beschriftung ganz innerhalb des Horizontkreises (Namen lagen auf dem Kreisrand: Mars, Füllen, Crater)
+    _imKreis(b) {
+      if (this.ansicht !== "ganzhimmel") return true;
+      const cx = this.W / 2 + this.tx, cy = this.H / 2 + this.ty, R = this.s * 2 - 3;
+      return [[b[0], b[1]], [b[2], b[1]], [b[0], b[3]], [b[2], b[3]]].every(([x, y]) => Math.hypot(x - cx, y - cy) <= R);
+    }
     _messe(text, cls, fs, fett) {        // Breite/Hoehe einer Beschriftung, gemessen (mit Zwischenspeicher), sonst geschaetzt
       const k = cls + "|" + text;
       this._mass = this._mass || new Map();
@@ -1781,7 +1829,9 @@
     _marke(x, y, ab, text, cls, pflicht) {
       const fern = cls.indexOf("h-fern") >= 0, fett = !fern && (cls === "h-koerpertext" || cls === "h-objekttext");
       const fs = fern ? 11 : fett ? 12.5 : cls === "h-bildtext" ? 11 : 10.5;
-      const [w, h] = this._messe(text, cls, fs, fett);
+      // Trabanten- und Messier-Namen mit etwas Luft (dicht stehende Monde, M 81/82, M 42/43)
+      const luft = cls === "h-trabanttext" || cls === "h-dsotext" ? 3 : 0;
+      const [w0, h0] = this._messe(text, cls, fs, fett), w = w0 + 2 * luft, h = h0 + luft;
       const st = [[ab, 0, "start"], [-ab, 0, "end"], [0, -ab - h / 2, "middle"], [0, ab + h / 2, "middle"],
         [ab * 0.7, -ab * 0.7 - h / 3, "start"], [-ab * 0.7, -ab * 0.7 - h / 3, "end"], [ab * 0.7, ab * 0.7 + h / 3, "start"], [-ab * 0.7, ab * 0.7 + h / 3, "end"]];
       const kasten = ([dx, dy, an]) => {
@@ -1836,12 +1886,12 @@
       }
     }
     _sternnamen() {
-      const grenze = 1.6 + 1.5 * Math.log2(Math.max(1, this.zoomf));
+      const klein = this.W < 600, grenze = (klein ? 1.0 : 1.6) + 1.5 * Math.log2(Math.max(1, this.zoomf));
       for (const s of this.sichtSterne.sort((a, b) => a.v - b.v)) {
         if (s.v > grenze) break;
         const n = this.d.namen[s.hip];
         if (!n) continue;
-        const e = this._eigenname(n), t = e || (s.v < grenze - 1 ? (n[1] || "").split(" ")[0] : "");
+        const e = this._eigenname(n), t = e || (s.v < grenze - 1 && !(klein && this.zoomf < 2) ? (n[1] || "").split(" ")[0] : "");
         if (t) this._marke(s.x, s.y, s.r + 3, t, e ? "h-sterntext" : "h-bayertext", false);
       }
     }
@@ -1890,7 +1940,7 @@
     const T = { de: { ort: "Ort suchen", eigen: "eigener Ort", br: "Breite", la: "Länge", hoehe: "Höhe m", zone: "Zeitzone",
       datum: "Datum", zeit: "Ortszeit", jetzt: "jetzt", ansicht: "Ansicht", ganz: "ganzer Himmel", hor: "Horizont",
       karte: "Aufsuchkarte", objekt: "Objekt", linien: "Sternbilder", grenzen: "Grenzen", namen: "Namen", spiel: "▶", polar: "Polarlicht (Schätzung)",
-      deepsky: "Messier", tagR: "Tag im Jahr", minR: "Uhrzeit", spielL: "Zeit laufen lassen", jetztL: "Zeit auf jetzt setzen",
+      deepsky: "Messier", kalL: "Kalender öffnen", tagR: "Tag im Jahr", minR: "Uhrzeit", spielL: "Zeit laufen lassen", jetztL: "Zeit auf jetzt setzen",
       fBr: "Breite: Zahl von −90 bis 90 (Nord positiv), z. B. 54,33", fLa: "Länge: Zahl von −180 bis 180 (Ost positiv), z. B. 10,18",
       fTz: "Zeitzone unbekannt: IANA-Name wie Europe/Berlin oder America/New_York", fH: "Höhe: Zahl in Metern",
       letzt: ". Die Karte zeigt weiter den letzten gültigen Ort mit dessen Zeitzone.",
@@ -1912,7 +1962,7 @@
       en: { ort: "Find place", eigen: "custom place", br: "Latitude", la: "Longitude", hoehe: "Height m", zone: "Time zone",
       datum: "Date", zeit: "Local time", jetzt: "now", ansicht: "View", ganz: "whole sky", hor: "horizon",
       karte: "finder chart", objekt: "Object", linien: "Constellations", grenzen: "Boundaries", namen: "Names", spiel: "▶", polar: "Aurora (estimate)",
-      deepsky: "Messier", tagR: "Day of the year", minR: "Time of day", spielL: "Run time", jetztL: "Set time to now",
+      deepsky: "Messier", kalL: "Open calendar", tagR: "Day of the year", minR: "Time of day", spielL: "Run time", jetztL: "Set time to now",
       fBr: "Latitude: number from −90 to 90 (north positive), e.g. 54.33", fLa: "Longitude: number from −180 to 180 (east positive), e.g. 10.18",
       fTz: "Unknown time zone: IANA name such as Europe/Berlin or America/New_York", fH: "Height: number in metres",
       letzt: ". The map still shows the last valid place and its time zone.",
@@ -1961,7 +2011,8 @@
         <p class="himmel-zonhinweis" aria-live="polite" hidden></p>
       </div>
       <div class="zeile">
-        <label><span data-t="datum"></span> <input name="datum" type="date"></label>
+        <span class="h-datumwahl"><label><span data-t="datum"></span> <input name="datum" type="text" inputmode="numeric" size="10" autocomplete="off" spellcheck="false"></label><button
+          name="kal" type="button" data-a="kalL">📅</button><input name="datumw" type="date" class="h-versteckt" tabindex="-1" aria-hidden="true"></span>
         <input name="tag" type="range" min="0" max="364" step="1" class="regler" data-a="tagR">
         <label><span data-t="zeit"></span> <input name="uhr" type="time" step="300"></label>
         <input name="minute" type="range" min="0" max="1435" step="5" class="regler" data-a="minR">
@@ -2219,7 +2270,10 @@
     };
     const zeigeZeit = () => {
       const w = wandzeit(h.zeit, h.ort.tz);
-      q("datum").value = `${w.j}-${String(w.m).padStart(2, "0")}-${String(w.t).padStart(2, "0")}`;
+      // Datum in der Schreibweise der Seite (type=date folgte der Browsersprache: 10.03.2027 auf der EN-Seite)
+      const z2 = n => String(n).padStart(2, "0");
+      q("datum").value = sp() === "de" ? `${z2(w.t)}.${z2(w.m)}.${w.j}` : `${w.j}-${z2(w.m)}-${z2(w.t)}`;
+      q("datumw").value = `${w.j}-${z2(w.m)}-${z2(w.t)}`;
       q("uhr").value = `${String(w.std).padStart(2, "0")}:${String(w.min).padStart(2, "0")}`;
       q("tag").max = (Date.UTC(w.j + 1, 0, 1) - Date.UTC(w.j, 0, 1)) / 86400000 - 1;
       q("tag").value = Math.round((Date.UTC(w.j, w.m - 1, w.t) - Date.UTC(w.j, 0, 1)) / 86400000);
@@ -2235,10 +2289,21 @@
       const w = wandzeit(h.zeit, h.ort.tz), mi = +q("minute").value;
       setzeLokal(w.j, w.m, w.t, Math.floor(mi / 60), mi % 60);
     });
+    const liesDatum = v => {                               // 7.12.2026, 07.12.2026 oder 2026-12-07
+      let m = /^\s*(\d{1,2})\.(\d{1,2})\.(\d{4})\s*$/.exec(v);
+      if (m) return [+m[3], +m[2], +m[1]];
+      m = /^\s*(\d{4})-(\d{1,2})-(\d{1,2})\s*$/.exec(v);
+      return m ? [+m[1], +m[2], +m[3]] : null;
+    };
     q("datum").addEventListener("change", () => {
-      const [j, m, d] = q("datum").value.split("-").map(Number), w = wandzeit(h.zeit, h.ort.tz);
+      const d = liesDatum(q("datum").value), w = wandzeit(h.zeit, h.ort.tz);
+      if (d && d[1] >= 1 && d[1] <= 12 && d[2] >= 1 && d[2] <= 31) setzeLokal(d[0], d[1], d[2], w.std, w.min); else zeigeZeit();
+    });
+    q("datumw").addEventListener("change", () => {
+      const [j, m, d] = q("datumw").value.split("-").map(Number), w = wandzeit(h.zeit, h.ort.tz);
       if (j) setzeLokal(j, m, d, w.std, w.min);
     });
+    q("kal").addEventListener("click", () => { try { q("datumw").showPicker(); } catch (e) { q("datumw").focus(); q("datumw").click(); } });
     q("uhr").addEventListener("change", () => {
       const [std, min] = q("uhr").value.split(":").map(Number), w = wandzeit(h.zeit, h.ort.tz);
       setzeLokal(w.j, w.m, w.t, std, min);
@@ -2290,7 +2355,7 @@
     // Gesichtsfeld und Drehung aendern sich mit der Zeit: Info nachfuehren
     h._feldInfo = feldInfo;
     // von aussen (Sprache der Seite) umschalten: h.setzeSprache(sp) und danach steuerung.texte()
-    return { texte: () => { texte(); zeigeOrt(); gWahl(); zeigeGeraet(); }, zeigeZeit: zeigeZeit };
+    return { texte: () => { texte(); zeigeOrt(); zeigeZeit(); gWahl(); zeigeGeraet(); }, zeigeZeit: zeigeZeit };
   };
   // ------------------------------------------------------------ Adresse und Laden
   // ?t=2027-02-16T21:20 (Wandzeit am Ort; mit Z oder +01:00 als absolute Zeit; nur Datum: 21:00)

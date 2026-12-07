@@ -36,7 +36,7 @@
   const ZOOM_MAX = 1500;                 // bis etwa 0,05 Grad Bildbreite (Teleskop- und Kamerafelder)
   // Standardgeraet: Okular (Teleskop- und Okularbrennweite in mm, Eigengesichtsfeld in Grad) oder Kamera (Sensor in mm,
   // Brennweite = ft); Montierung parallaktisch (Polachse, Norden im Bild fest) oder azimutal (Feld dreht sich)
-  const GERAET0 = { art: "okular", ft: 1200, fo: 25, af: 52, sb: 23.5, sh: 15.6, dr: 0, mo: "azimutal" };
+  const GERAET0 = { art: "okular", ft: 1200, fo: 25, af: 52, sb: 23.5, sh: 15.6, dr: 0, mo: "azimutal", bi: "seitenrichtig" };
 
   // ------------------------------------------------------------ Zeit und Zeitzonen
   function jdAusMs(ms) { return ms / 86400000 + 2440587.5; }
@@ -306,7 +306,7 @@
 
   // ------------------------------------------------------------ Texte
   const TXT = {
-    de: { N: "N", NO: "NO", O: "O", SO: "SO", S: "S", SW: "SW", W: "W", NW: "NW", mag: "mag", hoehe: "Höhe",
+    de: { zenit: "Zenit", N: "N", NO: "NO", O: "O", SO: "SO", S: "S", SW: "SW", W: "W", NW: "NW", mag: "mag", hoehe: "Höhe",
       az: "Azimut", abstand: "Abstand", ae: "AE", unter: "unter dem Horizont", stern: "Stern", ekl: "Ekliptik",
       richtung: "Richtung", ueber: "über dem Horizont", hell: "Helligkeit", heller: "je kleiner, desto heller",
       koord: "Himmelskoordinaten", aeL: "Astronomische Einheiten", radiant: "Radiant der {n}", aktiv: "aktiv",
@@ -314,7 +314,7 @@
       radiantL: "Von diesem Punkt scheinen die Sternschnuppen des Stroms auszugehen; sie leuchten überall am Himmel auf.",
       mondVon: { JUPITER: "Mond des Jupiter", SATURN: "Mond des Saturn" }, vorScheibe: "zieht gerade vor der Planetenscheibe vorbei",
       bedeckt: "steht gerade hinter dem Mond (Bedeckung)" },
-    en: { N: "N", NO: "NE", O: "E", SO: "SE", S: "S", SW: "SW", W: "W", NW: "NW", mag: "mag", hoehe: "Altitude",
+    en: { zenit: "Zenith", N: "N", NO: "NE", O: "E", SO: "SE", S: "S", SW: "SW", W: "W", NW: "NW", mag: "mag", hoehe: "Altitude",
       az: "Azimuth", abstand: "Distance", ae: "au", unter: "below the horizon", stern: "Star", ekl: "Ecliptic",
       richtung: "Direction", ueber: "above the horizon", hell: "Brightness", heller: "smaller is brighter",
       koord: "Sky coordinates", aeL: "astronomical units", radiant: "{n} radiant", aktiv: "active",
@@ -364,6 +364,9 @@
       feldOk: "Gesichtsfeld {d}, {v}-fach.", feldKam: "Bildfeld {b} × {h}.",
       drehAz: "Azimutal: Himmelsnorden ist im Bild um {q}° {s} gedreht; das Feld dreht sich um {r}° je Minute.",
       drehPar: "Parallaktisch: Himmelsnorden bleibt im Bild fest (Feld gegen den Horizont um {q}° geneigt).",
+      durchOben: "Blick durchs Gerät: oben ist {o}.", oZenit: "der Zenit", oNord: "Himmelsnorden",
+      biG: " Bild seitenverkehrt (Zenitspiegel).", durchUnten: "Blick durchs Gerät, Bild um 180° gedreht: unten ist {o}.",
+      durch: "Blick durchs Gerät: nur der Ausschnitt im Okular bzw. auf dem Kamerasensor, gedreht wie im Gerät: azimutal zeigt der Zenit nach oben, parallaktisch der Himmelsnorden; bei 180°-Umkehr (Newton) nach unten, mit Zenitspiegel seitenverkehrt. Kompass unten links: N Himmelsnorden, O Osten, Zenit.",
       westl: "nach links", oestl: "nach rechts", auswahl: "ausgewählt", fov: "Gesichtsfeld: dieser Ausschnitt passt ins Okular bzw. auf den Kamerasensor; innen der Ring um das ausgewählte Objekt; N = Himmelsnorden",
       massstab: "Maßstab" },
     en: { laedt: "Loading orbit data for {j} …", fehlt: "No orbit data for {j}: Sun, Moon and planets are missing (available 2026–2040).",
@@ -383,6 +386,9 @@
       feldOk: "Field of view {d}, {v}×.", feldKam: "Field {b} × {h}.",
       drehAz: "Alt-azimuth: celestial north is turned {q}° {s} in the field; the field rotates {r}° per minute.",
       drehPar: "Equatorial: celestial north stays fixed in the field (field tilted {q}° against the horizon).",
+      durchOben: "View through the device: up is {o}.", oZenit: "the zenith", oNord: "celestial north",
+      biG: " Image mirrored (star diagonal).", durchUnten: "View through the device, image rotated 180°: {o} is down.",
+      durch: "View through the device: only what fits into the eyepiece or onto the camera sensor, turned as in the device: alt-azimuth puts the zenith up, equatorial puts celestial north up; with 180° inversion (Newtonian) down, with a star diagonal mirrored. Compass bottom left: N celestial north, E east, zenith.",
       westl: "to the left", oestl: "to the right", auswahl: "selected", fov: "Field of view: this is what fits into the eyepiece or onto the camera sensor; inside, the ring around the selected object; N = celestial north",
       massstab: "Scale" }
   };
@@ -495,6 +501,7 @@
       this.auswahl = opt.auswahl || null;
       this.folgen = !!opt.folgen;
       this.fov = !!opt.fov;
+      this.durch = !!opt.durch && !!this.auswahl; this.dz = 1;   // Blick durchs Geraet (Maske, Drehung wie im Okular/Sensor)
       this.geraet = Object.assign({}, GERAET0, opt.geraet || {});
       if (this.auswahl && opt.ansicht === "karte") this.objekt = this.auswahl;
       this.hipIndex = new Map(daten.sterne.map((s, i) => [s[4], i]));
@@ -502,7 +509,7 @@
       this._fehlt = new Set();
       this._baue();
       this._jahr();
-      this.setzeAnsicht(opt.ansicht || "ganzhimmel");
+      this.setzeAnsicht(this.durch ? "horizont" : opt.ansicht || "ganzhimmel");
     }
 
     // Bahndaten des Jahres der eingestellten Zeit nachladen (sonst fehlen Sonne, Mond und Planeten nach einem Jahreswechsel)
@@ -540,7 +547,7 @@
         PN: '<circle cx="17" cy="9" r="3.5" class="h-dso"/><path d="M17 3V5.5M17 12.5V15M11 9H13.5M20.5 9H23" class="h-dso"/>' };
       const zeile = (i, s) => `<li>${i}<span>${s}</span></li>`;
       const offen = this.leg.open;
-      this.leg.innerHTML = `<summary>${T.legende}</summary><p>${T[this.ansicht === "karte" ? "karte" : this.ansicht === "horizont" ? "hor" : "ganz"]}</p><ul>` +
+      this.leg.innerHTML = `<summary>${T.legende}</summary><p>${T[this._durchJetzt ? "durch" : this.ansicht === "karte" ? "karte" : this.ansicht === "horizont" ? "hor" : "ganz"]}</p><ul>` +
         (this.ansicht === "karte" ? zeile(ic('<circle cx="17" cy="9" r="6.5" class="h-zielring"/>'), T.ziel) : "") +
         zeile(ic('<circle cx="6" cy="9" r="3.2" class="h-stern h-bv1"/><circle cx="15" cy="9" r="2.2" class="h-stern h-bv1"/><circle cx="23" cy="9" r="1.4" class="h-stern h-bv1"/><circle cx="29.5" cy="9" r="0.8" class="h-stern h-bv1"/>'), T.sterne) +
         zeile(ic('<circle cx="7" cy="9" r="4.5" class="h-sonne"/><circle cx="18" cy="9" r="4.5" class="h-mond-hell"/><circle cx="28" cy="9" r="3" class="h-planet"/>'), T.planet) +
@@ -566,7 +573,7 @@
       while (s.firstChild) s.removeChild(s.firstChild);
       this.g = {};
       for (const n of ["grund", "milch", "polar", "raster", "grenzen", "ekliptik", "linien", "deepsky", "spur", "sterne", "huegel",
-        "radiant", "koerper", "zusatz", "boden", "feld", "text", "rand"]) this.g[n] = el("g", { class: "h-" + n }, s);
+        "radiant", "koerper", "zusatz", "boden", "feld", "text", "maske", "oben", "rand"]) this.g[n] = el("g", { class: "h-" + n }, s);
       this.tip = document.createElement("div");
       this.tip.className = "himmel-tip";
       this.tip.style.display = "none";
@@ -676,12 +683,13 @@
       if (this.auswahl) q.set("obj", this.auswahl);
       if (this.folgen) q.set("folgen", "1");
       if (this.fov) q.set("fov", "1");
+      if (this.durch) q.set("durch", "1");
       return q.toString();
     }
     setzeObjekt(n) { this.objekt = n; if (this.ansicht === "karte") this.setzeAnsicht("karte"); else this.zeichne(); }
     setzeAnsicht(a) {
       this.ansicht = a;
-      this.tx = 0; this.ty = 0; this.zoomf = 1;
+      this.tx = 0; this.ty = 0; this.zoomf = 1; this.dz = 1;
       if (a === "ganzhimmel") { this.lon0 = 180; this.lat0 = 90; this.rahmen = "hor"; this.spiegeln = false; }
       else if (a === "horizont") {
         this.lon0 = this.lon0h ?? 180; this.lat0 = this.lat0h ?? 20; this.rahmen = "hor"; this.spiegeln = false;
@@ -738,7 +746,7 @@
     }
     waehle(w, zentrieren) {              // Objekt auswaehlen (null: aufheben); zentrieren: gleich in die Bildmitte
       this.auswahl = w && this._ziel(w) ? w : null;
-      if (!this.auswahl) this.folgen = false;
+      if (!this.auswahl) { this.folgen = false; this.durch = false; }
       else if (this.ansicht === "karte" || zentrieren) this.objekt = this.auswahl;
       if (zentrieren && this.auswahl) this.zentriere();
       else { this.zeichne(); this._melde(); }
@@ -746,6 +754,80 @@
     }
     setzeFolgen(an) { this.folgen = !!an && !!this.auswahl; if (this.folgen) this.zentriere(); else this._melde(); }
     setzeGeraet(g) { this.geraet = Object.assign({}, GERAET0, this.geraet, g || {}); this.zeichne(); this._melde(); }
+    setzeDurch(an) {                     // Blick durchs Geraet ein/aus (braucht eine Auswahl); Ansicht Horizont, Feld fuellt das Bild
+      this.durch = !!an && !!this.auswahl; this.dz = 1;
+      if (this.durch && this.ansicht !== "horizont") {
+        this.ansicht = "horizont"; this.rahmen = "hor"; this.spiegeln = false; this.tx = 0; this.ty = 0;
+        if (this.hinw) this.hinw.classList.remove("h-links");
+        this._texteUI();
+      }
+      this.zeichne(); this._melde();
+      if (this.beiAuswahl) this.beiAuswahl(this);
+    }
+    _durchAktiv() { return this.durch && !!this.auswahl && this.ansicht === "horizont" && !!this.gesichtsfeld(); }
+    // Bildmitte aufs Objekt, Massstab so, dass Okularkreis bzw. Sensor das Bild fuellen, Drehung wie im Geraet:
+    // azimutal Zenit oben, parallaktisch Himmelsnorden oben, dazu Kameradrehung, Zenitspiegel bzw. 180°-Umkehr
+    _durchVorbereiten() {
+      const p = this._ziel(this.auswahl), fd = this.gesichtsfeld();
+      if (!p || !fd) return false;
+      const [az, a0] = azalt(p.ra, p.dec, this.lst, this.ort.lat), alt = a0 + refraktion(a0);
+      this.lon0 = this.lon0h = az; this.lat0 = this.lat0h = Math.max(-89, Math.min(89.5, alt)); this.tx = 0; this.ty = 0;
+      const W = this.W, H = this.H;
+      const sF = fd.art === "okular" ? 0.9 * Math.min(W, H) / (fd.d * D2R) : 0.9 * Math.min(W / (fd.b * D2R), H / (fd.h * D2R));
+      this.s = sF * this.dz; this.zoomf = this.s / this._grundmass();
+      let th = 0;
+      if (this.geraet.mo === "parallaktisch") {
+        const h = 0.05, vz = p.dec > 89 ? -1 : 1, qn = this._radec(p.ra, p.dec + vz * h);
+        if (qn.p) th = Math.PI / 2 - Math.atan2(-(qn.p[1] - H / 2) * vz, (qn.p[0] - W / 2) * vz);
+      }
+      if (fd.art === "kamera") th += (fd.dr || 0) * D2R;
+      if (this.geraet.bi === "gedreht") th += Math.PI;
+      this._dt = { c: Math.cos(th), s: Math.sin(th), m: this.geraet.bi === "gespiegelt" };
+      this._fd = fd; this._dp = p; this._daz = [az, alt];
+      return true;
+    }
+    _inOben(fn) { const t = this.g.text; this.g.text = this.g.oben; try { fn(); } finally { this.g.text = t; } }
+    _durchMaske() {                      // dunkle Maske ausserhalb von Okularkreis/Sensor, Rand, Richtungspfeile N/O/Zenit
+      const W = this.W, H = this.H, fd = this._fd, p = this._dp, f = n => n.toFixed(1), cx = W / 2, cy = H / 2;
+      let loch;
+      if (fd.art === "okular") {
+        const r = fd.d / 2 * D2R * this.s;
+        loch = `M${f(cx + r)} ${f(cy)}A${f(r)} ${f(r)} 0 1 0 ${f(cx - r)} ${f(cy)}A${f(r)} ${f(r)} 0 1 0 ${f(cx + r)} ${f(cy)}Z`;
+      } else {
+        const bw = fd.b / 2 * D2R * this.s, bh = fd.h / 2 * D2R * this.s;
+        loch = `M${f(cx - bw)} ${f(cy - bh)}H${f(cx + bw)}V${f(cy + bh)}H${f(cx - bw)}Z`;
+      }
+      el("path", { d: `M-2 -2H${f(W + 2)}V${f(H + 2)}H-2Z` + loch, class: "h-maske", "fill-rule": "evenodd" }, this.g.maske);
+      el("path", { d: loch, class: "h-fov" }, this.g.maske);
+      // Richtungen am Objekt: Himmelsnorden, Osten, Zenit
+      const h = 0.05, vz = p.dec > 89 ? -1 : 1, rel = q => q && q.p ? [q.p[0] - cx, q.p[1] - cy] : null;
+      const nord = rel(this._radec(p.ra, p.dec + vz * h)), ost = rel(this._radec(p.ra + h / Math.max(0.02, Math.cos(p.dec * D2R)), p.dec));
+      const zp = this._p(this._daz[0], Math.min(89.99, this._daz[1] + h)), zen = this._daz[1] < 89.9 && zp ? [zp[0] - cx, zp[1] - cy] : null;
+      if (nord) { nord[0] *= vz; nord[1] *= vz; }
+      const T = TXT[this.sprache], kl = W < 600, R0 = kl ? 38 : 52, x0 = R0 + 6, y0 = H - R0 - 6, L = kl ? 19 : 28, g = this.g.oben;
+      el("circle", { cx: x0, cy: y0, r: R0, class: "h-kompassgrund" }, g);
+      const pf = [];
+      for (const [v, txt, k] of [[nord, T.N, ""], [ost, T.O, ""], [zen, T.zenit, " h-kompassz"]]) {
+        const l = v ? Math.hypot(v[0], v[1]) : 0;
+        if (l > 1e-9) pf.push({ w: Math.atan2(v[1] / l, v[0] / l), lw: Math.atan2(v[1] / l, v[0] / l), txt, k });
+      }
+      // Beschriftungen auseinanderruecken, wenn zwei Pfeile eng beieinander liegen (N und Zenit oft nur 20° auseinander)
+      const ab = (a, b) => ((a - b + 3 * Math.PI) % (2 * Math.PI)) - Math.PI, MIN = 50 * D2R;
+      for (let n = 0; n < 4; n++) for (let i = 0; i < pf.length; i++) for (let j = i + 1; j < pf.length; j++) {
+        const d = ab(pf[j].lw, pf[i].lw);
+        if (Math.abs(d) < MIN) { const m = (MIN - Math.abs(d)) / 2 * (d >= 0 ? 1 : -1); pf[i].lw -= m; pf[j].lw += m; }
+      }
+      this._inOben(() => {
+        for (const o of pf) {
+          const ux = Math.cos(o.w), uy = Math.sin(o.w), ex = x0 + ux * L, ey = y0 + uy * L, k = o.k;
+          el("path", { d: `M${f(x0)} ${f(y0)}L${f(ex)} ${f(ey)}M${f(ex - 6 * ux + 3.5 * uy)} ${f(ey - 6 * uy - 3.5 * ux)}L${f(ex)} ${f(ey)}` +
+            `L${f(ex - 6 * ux - 3.5 * uy)} ${f(ey - 6 * uy + 3.5 * ux)}`, class: "h-kompass" + k }, g);
+          const lx = Math.cos(o.lw), ly = Math.sin(o.lw), rl = L + (o.txt.length > 2 ? (kl ? 12 : 14) : 9);
+          this._text(x0 + lx * rl + (o.txt.length > 2 ? lx * 8 : 0), y0 + ly * rl + 4, o.txt, "h-kompasstext" + k, "middle", false);
+        }
+      });
+      this.boxen.push([0, H - 2 * R0 - 12, 2 * R0 + 12, H]);
+    }
     setzeFeld(an) { this.fov = !!an; this._texteUI(); this.zeichne(); this._melde(); }
     zentriere() {                        // Auswahl in die Bildmitte; im ganzen Himmel in die Horizontansicht wechseln
       const p = this.auswahl && this._ziel(this.auswahl);
@@ -800,11 +882,16 @@
       let s = f.art === "okular" ? T.feldOk.replace("{d}", gr(f.d)).replace("{v}", zahl(f.v, 0, sp)) :
         T.feldKam.replace("{b}", gr(f.b)).replace("{h}", gr(f.h));
       const p = this.auswahl && this._ziel(this.auswahl);
+      if (this._durchAktiv()) {
+        const o = this.geraet.mo === "parallaktisch" ? T.oNord : T.oZenit;
+        s = (this.geraet.bi === "gedreht" ? T.durchUnten.replace("{o}", o) : T.durchOben.replace("{o}", o) +
+          (this.geraet.bi === "gespiegelt" ? T.biG : "")) + " " + s;
+      }
       if (p) {
         const pa = this.parallaktisch(p.ra, p.dec);
         s += " " + (this.geraet.mo === "parallaktisch" ? T.drehPar : T.drehAz)
           .replace("{q}", zahl(Math.abs(pa.q), 0, sp)).replace("{r}", zahl(Math.abs(pa.rate), 2, sp))
-          .replace("{s}", pa.q >= 0 ? T.westl : T.oestl);
+          .replace("{s}", (pa.q >= 0) !== (this._durchAktiv() && this.geraet.bi === "gespiegelt") ? T.oestl : T.westl);
       }
       return s;
     }
@@ -822,7 +909,7 @@
     // Ring um die Auswahl (bzw. das Ziel der Aufsuchkarte) und, wenn eingeschaltet, das Gesichtsfeld mit Nordmarke
     _auswahlMarke() {
       const w = this.auswahl || (this.ansicht === "karte" ? this.objekt : null);
-      if (!w) return;
+      if (!w || this._durchJetzt) return;
       if (this.ansicht === "karte" && w === this.objekt) this._zielMarke();
       const p = this._ziel(w);
       if (!p) return;
@@ -896,8 +983,9 @@
       if (cosc < -0.5) return null;
       const k = 2 / (1 + cosc);
       let x = k * cb * Math.sin(l);
-      const y = k * (Math.cos(b0) * Math.sin(b) - Math.sin(b0) * cb * Math.cos(l));
+      let y = k * (Math.cos(b0) * Math.sin(b) - Math.sin(b0) * cb * Math.cos(l));
       if (this.spiegeln) x = -x;
+      if (this._dt) { const d = this._dt, X = d.c * x - d.s * y; y = d.s * x + d.c * y; x = d.m ? -X : X; }   // Blick durchs Geraet
       return [this.W / 2 + this.tx + this.s * x, this.H / 2 + this.ty - this.s * y];
     }
     _drin(p, rand) { rand = rand || 0; return p && p[0] > -rand && p[0] < this.W + rand && p[1] > -rand && p[1] < this.H + rand; }
@@ -916,6 +1004,7 @@
 
     // --- Interaktion
     _ziehe(dx, dy) {
+      if (this._durchJetzt) return;                      // Blick durchs Geraet: das Objekt bleibt in der Mitte
       if (this.folgen) { this.folgen = false; if (this.beiAuswahl) this.beiAuswahl(this); }   // Ziehen beendet das Mitfuehren
       if (this.ansicht === "ganzhimmel") { this.tx += dx; this.ty += dy; }
       else {
@@ -929,6 +1018,9 @@
     _zoom(e) {
       const r = this.svg.getBoundingClientRect();
       const mx = e.clientX == null ? 0 : e.clientX - r.left - this.W / 2, my = e.clientX == null ? 0 : e.clientY - r.top - this.H / 2;
+      if (this._durchJetzt) {
+        this.dz = Math.max(0.25, Math.min(40, this.dz * (e.faktor || Math.exp(-e.deltaY * 0.0015)))); this.zeichne(); return;
+      }
       const f = e.faktor || Math.exp(-e.deltaY * 0.0015), z = Math.max(0.5, Math.min(ZOOM_MAX, this.zoomf * f)), g = z / this.zoomf;
       this.zoomf = z;
       this.tx = mx - (mx - this.tx) * g; this.ty = my - (my - this.ty) * g;
@@ -965,7 +1057,9 @@
       this.s = this._grundmass() * this.zoomf;
       this.jd = jdAusMs(this.zeit);
       this.lst = (gast(this.jd) + this.ort.lon + 360) % 360;
-      if (this.folgen && this.auswahl) this._nachfuehren();      // mitfuehren: Bildmitte folgt dem Objekt
+      this._dt = null; this._durchJetzt = false;
+      if (this._durchAktiv()) this._durchJetzt = this._durchVorbereiten();
+      else if (this.folgen && this.auswahl) this._nachfuehren();      // mitfuehren: Bildmitte folgt dem Objekt
       for (const k in this.g) while (this.g[k].firstChild) this.g[k].removeChild(this.g[k].firstChild);
       this.boxen = []; this.treffer = [];
       this.sonne = this._koerperStelle("SONNE");
@@ -988,8 +1082,9 @@
       if (this.rahmen === "hor") this._horizont();
       if (this.optionen.namen) { this._bildnamen(); this._sternnamen(); this._deepskyNamen(); }
       if (this.zusatz) this.zusatz(this, this.g.zusatz);   // Overlay des Aufrufers (z. B. Satellitenspuren /sat/)
+      if (this._durchJetzt) this._durchMaske();
       // Legende nur mit dem, was gerade zu sehen ist (Milchstrasse, Radianten)
-      const leg = `${!!this.g.milch.firstChild}|${!!this.g.radiant.firstChild}|${!!this.g.polar.firstChild}`;
+      const leg = `${!!this._durchJetzt}|${!!this.g.milch.firstChild}|${!!this.g.radiant.firstChild}|${!!this.g.polar.firstChild}`;
       if (leg !== this._legZustand) { this._legZustand = leg; this._texteUI(); }
       this._einpassen();
     }
@@ -1062,9 +1157,9 @@
     // (vorher lagen "Wega", "Betelgeuse" oder M-Objekte unter der Kopfzeile, "Großer Hund" auf "SW")
     _sperren() {
       this.sperr = []; this._ri = []; this.kboxen = []; this._hsp = null;
-      this._kopf();
-      this._massstab();
-      if (this.rahmen !== "hor") return;               // Aufsuchkarte: keine Himmelsrichtungen
+      if (this._durchJetzt) this._inOben(() => { this._kopf(); this._massstab(); });
+      else { this._kopf(); this._massstab(); }
+      if (this.rahmen !== "hor" || this._durchJetzt) return;   // Aufsuchkarte, Blick durchs Geraet: keine Himmelsrichtungen
       const t = TXT[this.sprache], hor = this.ansicht !== "ganzhimmel";
       if (hor) this._horizontSpalten();
       for (const [n, a] of [["N", 0], ["NO", 45], ["O", 90], ["SO", 135], ["S", 180], ["SW", 225], ["W", 270], ["NW", 315]]) {
@@ -1295,6 +1390,7 @@
       else { const n = Math.hypot(x, y); if (n < 1e-9) return null; k = 8.7178 / n; }
       x *= k; y *= k;
       if (this.spiegeln) x = -x;
+      if (this._dt) { const d = this._dt, X = d.c * x - d.s * y; y = d.s * x + d.c * y; x = d.m ? -X : X; }
       return [this.W / 2 + this.tx + this.s * x, this.H / 2 + this.ty - this.s * y];
     }
     _milchstrasse() {
@@ -1791,6 +1887,17 @@
         for (const [x, y, n] of this._ri) this._text(x, y, n, "h-richtung", "middle", false);
         return;
       }
+      if (this._durchJetzt) {               // Blick durchs Geraet (gedreht, kleines Feld): Boden als Halbebene unter der Horizontlinie
+        const a = this._p(this.lon0 - 2, 0), b = this._p(this.lon0 + 2, 0), z0 = this._p(this.lon0, 0), z1 = this._p(this.lon0, 1);
+        if (!(a && b && z0 && z1)) return;
+        let ux = b[0] - a[0], uy = b[1] - a[1], gx = z0[0] - z1[0], gy = z0[1] - z1[1];
+        const lu = Math.hypot(ux, uy), lg = Math.hypot(gx, gy);
+        if (!(lu > 0 && lg > 0)) return;
+        ux /= lu; uy /= lu; gx /= lg; gy /= lg;
+        const B = 1e5, P = (i, j) => `${(z0[0] + i * ux * B + j * gx * B).toFixed(1)} ${(z0[1] + i * uy * B + j * gy * B).toFixed(1)}`;
+        el("path", { d: `M${P(-1, 0)}L${P(1, 0)}L${P(1, 1)}L${P(-1, 1)}Z`, class: "h-boden" }, g);
+        return;
+      }
       this._huegel();
       // Horizontpunkte in Azimut-Reihenfolge, beginnend gegenueber der Blickrichtung: der unsichtbare Teil (hinter dem
       // Betrachter) liegt dann an beiden Enden, der sichtbare ist zusammenhaengend. Nach x sortieren ging nicht: bei
@@ -1973,6 +2080,8 @@
       gft: "Brennweite Teleskop/Objektiv (mm)", gfo: "Brennweite Okular (mm)", gaf: "Eigengesichtsfeld Okular (°)",
       gsb: "Sensorbreite (mm)", gsh: "Sensorhöhe (mm)", gdr: "Kamera gedreht (°)", gmo: "Montierung",
       par: "parallaktisch (Polachse)", azi: "azimutal (Dobson, Stativ)", gzoom: "Auf Gesichtsfeld zoomen", gname: "Name",
+      durchZ: "Blick durchs Gerät", gbi: "Bild", bi_s: "seitenrichtig (Kamera, Fernglas)", bi_g: "gespiegelt (Zenitspiegel)",
+      bi_d: "um 180° gedreht (Newton, gerader Einblick)",
       gsave: "Gerät speichern", gdel: "Löschen", eigenG: "eigene Einstellung", ohneAuswahl: "Erst ein Objekt anklicken oder suchen.",
       v_stw_vf: "Sternwarte: RC 406/3250 + Vollformat", v_stw_apsc: "Sternwarte: RC 406/3250 + APS-C (Sony, Nikon)",
       v_stw_canon: "Sternwarte: RC 406/3250 + APS-C (Canon)", v_stw_ok40: "Sternwarte: RC 406/3250, Okular 40 mm / 70°",
@@ -1997,6 +2106,8 @@
       gft: "Focal length telescope/lens (mm)", gfo: "Focal length eyepiece (mm)", gaf: "Apparent field of eyepiece (°)",
       gsb: "Sensor width (mm)", gsh: "Sensor height (mm)", gdr: "Camera rotated (°)", gmo: "Mount",
       par: "equatorial (polar axis)", azi: "alt-azimuth (Dobsonian, tripod)", gzoom: "Zoom to field of view", gname: "Name",
+      durchZ: "View through the device", gbi: "Image", bi_s: "correct (camera, binoculars)", bi_g: "mirrored (star diagonal)",
+      bi_d: "rotated 180° (Newtonian, straight through)",
       gsave: "Save device", gdel: "Delete", eigenG: "custom setting", ohneAuswahl: "First click or search an object.",
       v_stw_vf: "Observatory: RC 406/3250 + full frame", v_stw_apsc: "Observatory: RC 406/3250 + APS-C (Sony, Nikon)",
       v_stw_canon: "Observatory: RC 406/3250 + APS-C (Canon)", v_stw_ok40: "Observatory: RC 406/3250, 40 mm / 70° eyepiece",
@@ -2060,9 +2171,11 @@
       <details class="h-geraet"><summary data-t="geraet"></summary>
         <div class="zeile">
           <label><input name="fov" type="checkbox"> <span data-t="fovZ"></span></label>
+          <label><input name="durch" type="checkbox"> <span data-t="durchZ"></span></label>
           <label><span data-t="gwahl"></span> <select name="gwahl"></select></label>
           <label><span data-t="gart"></span> <select name="gart"><option value="okular" data-t="okular"></option><option value="kamera" data-t="kamera"></option></select></label>
           <label><span data-t="gmo"></span> <select name="gmo"><option value="azimutal" data-t="azi"></option><option value="parallaktisch" data-t="par"></option></select></label>
+          <label><span data-t="gbi"></span> <select name="gbi"><option value="seitenrichtig" data-t="bi_s"></option><option value="gespiegelt" data-t="bi_g"></option><option value="gedreht" data-t="bi_d"></option></select></label>
         </div>
         <div class="zeile h-gwerte">
           <label><span data-t="gft"></span> <input name="gft" type="text" inputmode="decimal" size="6"></label>
@@ -2117,18 +2230,18 @@
     q("zentr").addEventListener("click", () => h.zentriere());
     q("folgen").addEventListener("change", () => h.setzeFolgen(q("folgen").checked));
     q("oweg").addEventListener("click", () => { h.waehle(null); objHinweis(null); });
-    h.beiAuswahl = () => { zeigeAuswahl(); q("ansicht").value = h.ansicht; };
+    h.beiAuswahl = () => { zeigeAuswahl(); q("ansicht").value = h.ansicht; q("durch").checked = !!h.durch; };
     // ---- Geraet: Vorlagen und eigene (localStorage "himmel-geraete"), aktuelle Einstellung "himmel-geraet"
     const VORLAGEN = {     // Sternwarte: Ritchey-Chretien 406/3250 (f/8) oben in der Liste
-      v_stw_vf: { art: "kamera", ft: 3250, sb: 36, sh: 24, dr: 0, mo: "parallaktisch" },
-      v_stw_apsc: { art: "kamera", ft: 3250, sb: 23.5, sh: 15.6, dr: 0, mo: "parallaktisch" },
-      v_stw_canon: { art: "kamera", ft: 3250, sb: 22.3, sh: 14.9, dr: 0, mo: "parallaktisch" },
-      v_stw_ok40: { art: "okular", ft: 3250, fo: 40, af: 70, mo: "parallaktisch" },
-      v_bino: { art: "okular", ft: 250, fo: 25, af: 65, mo: "azimutal" },
-      v_dob: { art: "okular", ft: 1200, fo: 25, af: 52, mo: "azimutal" }, v_dob2: { art: "okular", ft: 1200, fo: 10, af: 52, mo: "azimutal" },
-      v_refr: { art: "kamera", ft: 480, sb: 23.5, sh: 15.6, dr: 0, mo: "parallaktisch" },
-      v_tele: { art: "kamera", ft: 300, sb: 36, sh: 24, dr: 0, mo: "parallaktisch" },
-      v_sct: { art: "kamera", ft: 2032, sb: 5.6, sh: 3.2, dr: 0, mo: "azimutal" } };
+      v_stw_vf: { art: "kamera", ft: 3250, sb: 36, sh: 24, dr: 0, mo: "parallaktisch", bi: "seitenrichtig" },
+      v_stw_apsc: { art: "kamera", ft: 3250, sb: 23.5, sh: 15.6, dr: 0, mo: "parallaktisch", bi: "seitenrichtig" },
+      v_stw_canon: { art: "kamera", ft: 3250, sb: 22.3, sh: 14.9, dr: 0, mo: "parallaktisch", bi: "seitenrichtig" },
+      v_stw_ok40: { art: "okular", ft: 3250, fo: 40, af: 70, mo: "parallaktisch", bi: "gespiegelt" },
+      v_bino: { art: "okular", ft: 250, fo: 25, af: 65, mo: "azimutal", bi: "seitenrichtig" },
+      v_dob: { art: "okular", ft: 1200, fo: 25, af: 52, mo: "azimutal", bi: "gedreht" }, v_dob2: { art: "okular", ft: 1200, fo: 10, af: 52, mo: "azimutal", bi: "gedreht" },
+      v_refr: { art: "kamera", ft: 480, sb: 23.5, sh: 15.6, dr: 0, mo: "parallaktisch", bi: "seitenrichtig" },
+      v_tele: { art: "kamera", ft: 300, sb: 36, sh: 24, dr: 0, mo: "parallaktisch", bi: "seitenrichtig" },
+      v_sct: { art: "kamera", ft: 2032, sb: 5.6, sh: 3.2, dr: 0, mo: "azimutal", bi: "seitenrichtig" } };
     const speicher = (k, v) => { try { if (v === undefined) return JSON.parse(localStorage.getItem(k) || "null"); localStorage.setItem(k, JSON.stringify(v)); } catch (e) { return null; } };
     let eigene = speicher("himmel-geraete") || {};
     const gFelder = ["ft", "fo", "af", "sb", "sh", "dr"];
@@ -2141,7 +2254,8 @@
     };
     const zeigeGeraet = () => {
       const g = h.geraet;
-      q("gart").value = g.art; q("gmo").value = g.mo; q("fov").checked = !!h.fov;
+      q("gart").value = g.art; q("gmo").value = g.mo; q("fov").checked = !!h.fov; q("gbi").value = g.bi || "seitenrichtig";
+      q("durch").checked = !!h.durch;
       for (const k of gFelder) q("g" + k).value = g[k] == null ? "" : String(g[k]).replace(".", sp() === "de" ? "," : ".");
       box.querySelectorAll(".g-ok").forEach(e => { e.hidden = g.art !== "okular"; });
       box.querySelectorAll(".g-kam").forEach(e => { e.hidden = g.art !== "kamera"; });
@@ -2152,7 +2266,7 @@
       if (p) p.textContent = h.auswahl ? h.feldInfo() : (h.fov ? t("ohneAuswahl") + " " : "") + h.feldInfo();
     };
     const liesGeraet = () => {
-      const g = { art: q("gart").value, mo: q("gmo").value };
+      const g = { art: q("gart").value, mo: q("gmo").value, bi: q("gbi").value };
       for (const k of gFelder) { const v = liesZahl(q("g" + k).value); g[k] = isFinite(v) ? v : (k === "dr" ? 0 : h.geraet[k]); }
       return g;
     };
@@ -2167,10 +2281,14 @@
       q("gdel").hidden = !v.startsWith("e:"); q("gname").value = v.startsWith("e:") ? v.slice(2) : "";
       if (g) nimmGeraet(Object.assign({}, h.geraet, g));
     });
-    ["gart", "gmo"].concat(gFelder.map(k => "g" + k)).forEach(n => q(n).addEventListener("change", () => {
+    ["gart", "gmo", "gbi"].concat(gFelder.map(k => "g" + k)).forEach(n => q(n).addEventListener("change", () => {
       q("gwahl").value = ""; q("gdel").hidden = true; nimmGeraet(liesGeraet());
     }));
     q("fov").addEventListener("change", () => { h.setzeFeld(q("fov").checked); feldInfo(); });
+    q("durch").addEventListener("change", () => {
+      if (!h.auswahl) { q("durch").checked = false; box.querySelector(".himmel-feldinfo").textContent = t("ohneAuswahl"); return; }
+      h.setzeDurch(q("durch").checked); q("ansicht").value = h.ansicht; feldInfo();
+    });
     q("gzoom").addEventListener("click", () => {
       if (!h.auswahl) { feldInfo(); box.querySelector(".himmel-feldinfo").textContent = t("ohneAuswahl"); return; }
       h.zoomAufFeld(); q("fov").checked = true; q("ansicht").value = h.ansicht; feldInfo();
@@ -2370,7 +2488,7 @@
     };
     ["lat", "lon", "h", "tz"].forEach(n => q(n).addEventListener("change", eigen));
     const karteZeigen = () => {};
-    q("ansicht").addEventListener("change", () => { h.setzeAnsicht(q("ansicht").value); karteZeigen(); });
+    q("ansicht").addEventListener("change", () => { h.durch = false; q("durch").checked = false; h.setzeAnsicht(q("ansicht").value); karteZeigen(); });
     ["linien", "grenzen", "namen", "deepsky", "polarlicht"].forEach(n => q(n).addEventListener("change", () => { h.optionen[n] = q(n).checked; h.zeichne(); if (h.beiAenderung) h.beiAenderung(); }));
     // Polarlicht-Schalter nur, wenn fuer den Ort eine Vorhersage vorliegt (h.setzePolarlicht)
     const polarWahl = () => { box.querySelector(".h-polarwahl").style.display = h.polarlichtHier() ? "" : "none"; };
@@ -2420,6 +2538,7 @@
     if (obj && /^[\w:. +\/-]{1,40}$/.test(obj)) { opt.auswahl = obj; opt.objekt = obj; }
     if (q.get("folgen") === "1") opt.folgen = true;
     if (q.get("fov") === "1") opt.fov = true;
+    if (q.get("durch") === "1") opt.durch = true;
     return opt;
   };
   // ?lat=&lon= ohne tz: Zone aus der naechsten Stadt (zonenpunkte.json unter HimmelAnsicht.zonenUrl), Zeit neu lesen

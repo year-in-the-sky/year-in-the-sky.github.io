@@ -5,7 +5,7 @@ CALSCALE:GREGORIAN
 X-WR-CALNAME:Himmel über Kiel 2030
 BEGIN:VEVENT
 UID:met-qua-kiel-2030@year-in-the-sky.github.io
-DTSTAMP:20261207T134933Z
+DTSTAMP:20261207T142106Z
 DTSTART:20300104T053000Z
 DTEND:20300104T070000Z
 SUMMARY:Quadrantiden: Maximum
@@ -15,7 +15,7 @@ URL:https://year-in-the-sky.github.io/2030/#e-met-qua
 END:VEVENT
 BEGIN:VEVENT
 UID:klp-602-tyc-2914-244-1-kiel-2030@year-in-the-sky.github.io
-DTSTAMP:20261207T134933Z
+DTSTAMP:20261207T142106Z
 DTSTART:20300131T034633Z
 DTEND:20300131T041633Z
 SUMMARY:602 Marianna bedeckt TYC 2914-244-1 (10\,3 mag)
@@ -25,7 +25,7 @@ URL:https://year-in-the-sky.github.io/2030/#e-klp-602-tyc-2914-244-1
 END:VEVENT
 BEGIN:VEVENT
 UID:pla-venus-beste-1-kiel-2030@year-in-the-sky.github.io
-DTSTAMP:20261207T134933Z
+DTSTAMP:20261207T142106Z
 DTSTART:20300208T053921Z
 DTEND:20300208T063921Z
 SUMMARY:Venus am besten zu sehen (morgens)
@@ -35,7 +35,7 @@ URL:https://year-in-the-sky.github.io/2030/#e-pla-venus-beste-1
 END:VEVENT
 BEGIN:VEVENT
 UID:bed-mond-uranus-2-kiel-2030@year-in-the-sky.github.io
-DTSTAMP:20261207T134933Z
+DTSTAMP:20261207T142106Z
 DTSTART:20300311T181157Z
 DTEND:20300311T182657Z
 SUMMARY:Mond bedeckt Uranus
@@ -45,7 +45,7 @@ URL:https://year-in-the-sky.github.io/2030/#e-bed-mond-uranus-2
 END:VEVENT
 BEGIN:VEVENT
 UID:pla-jupiter-opp-kiel-2030@year-in-the-sky.github.io
-DTSTAMP:20261207T134933Z
+DTSTAMP:20261207T142106Z
 DTSTART:20300512T224500Z
 DTEND:20300512T234500Z
 SUMMARY:Jupiter in Opposition (−2\,5 mag)
@@ -55,7 +55,7 @@ URL:https://year-in-the-sky.github.io/2030/#e-pla-jupiter-opp
 END:VEVENT
 BEGIN:VEVENT
 UID:mond-vollmond-05-17-kiel-2030@year-in-the-sky.github.io
-DTSTAMP:20261207T134933Z
+DTSTAMP:20261207T142106Z
 DTSTART:20300517T111900Z
 DTEND:20300517T114900Z
 SUMMARY:Vollmond (größter des Jahres)
@@ -65,7 +65,7 @@ URL:https://year-in-the-sky.github.io/2030/#e-mond-vollmond-05-17
 END:VEVENT
 BEGIN:VEVENT
 UID:sofi-20300601-kiel-2030@year-in-the-sky.github.io
-DTSTAMP:20261207T134933Z
+DTSTAMP:20261207T142106Z
 DTSTART:20300601T042504Z
 DTEND:20300601T063004Z
 SUMMARY:Ringförmige Sonnenfinsternis\, in Kiel partiell
@@ -75,7 +75,7 @@ URL:https://year-in-the-sky.github.io/2030/#e-sofi-20300601
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-venus-saturn-1-kiel-2030@year-in-the-sky.github.io
-DTSTAMP:20261207T134933Z
+DTSTAMP:20261207T142106Z
 DTSTART:20300625T015946Z
 DTEND:20300625T022946Z
 SUMMARY:Venus nahe Saturn
@@ -85,7 +85,7 @@ URL:https://year-in-the-sky.github.io/2030/#e-beg-venus-saturn-1
 END:VEVENT
 BEGIN:VEVENT
 UID:klp-1021-tyc-6268-2142-1-kiel-2030@year-in-the-sky.github.io
-DTSTAMP:20261207T134933Z
+DTSTAMP:20261207T142106Z
 DTSTART:20300719T215424Z
 DTEND:20300719T222424Z
 SUMMARY:1021 Flammario bedeckt TYC 6268-2142-1 (11\,3 mag)
@@ -95,7 +95,7 @@ URL:https://year-in-the-sky.github.io/2030/#e-klp-1021-tyc-6268-2142-1
 END:VEVENT
 BEGIN:VEVENT
 UID:pla-venus-beste-2-kiel-2030@year-in-the-sky.github.io
-DTSTAMP:20261207T134933Z
+DTSTAMP:20261207T142106Z
 DTSTART:20300730T020213Z
 DTEND:20300730T030213Z
 SUMMARY:Venus am besten zu sehen (morgens)
@@ -105,7 +105,7 @@ URL:https://year-in-the-sky.github.io/2030/#e-pla-venus-beste-2
 END:VEVENT
 BEGIN:VEVENT
 UID:met-sda-kiel-2030@year-in-the-sky.github.io
-DTSTAMP:20261207T134933Z
+DTSTAMP:20261207T142106Z
 DTSTART:20300801T005000Z
 DTEND:20300801T022000Z
 SUMMARY:Südliche Delta-Aquariiden: Maximum
@@ -115,7 +115,7 @@ URL:https://year-in-the-sky.github.io/2030/#e-met-sda
 END:VEVENT
 BEGIN:VEVENT
 UID:met-per-kiel-2030@year-in-the-sky.github.io
-DTSTAMP:20261207T134933Z
+DTSTAMP:20261207T142106Z
 DTSTART:20300813T014000Z
 DTEND:20300813T031000Z
 SUMMARY:Perseiden: Maximum
@@ -125,7 +125,7 @@ URL:https://year-in-the-sky.github.io/2030/#e-met-per
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mond-saturn-3-kiel-2030@year-in-the-sky.github.io
-DTSTAMP:20261207T134933Z
+DTSTAMP:20261207T142106Z
 DTSTART:20300918T044208Z
 DTEND:20300918T051208Z
 SUMMARY:Mond nahe Saturn
@@ -135,7 +135,7 @@ URL:https://year-in-the-sky.github.io/2030/#e-beg-mond-saturn-3
 END:VEVENT
 BEGIN:VEVENT
 UID:klp-114-tyc-1301-915-1-kiel-2030@year-in-the-sky.github.io
-DTSTAMP:20261207T134933Z
+DTSTAMP:20261207T142106Z
 DTSTART:20300926T230747Z
 DTEND:20300926T233747Z
 SUMMARY:114 Kassandra bedeckt TYC 1301-915-1 (10\,6 mag)
@@ -145,7 +145,7 @@ URL:https://year-in-the-sky.github.io/2030/#e-klp-114-tyc-1301-915-1
 END:VEVENT
 BEGIN:VEVENT
 UID:bed-mond-tianguan-zeta-tau-1-kiel-2030@year-in-the-sky.github.io
-DTSTAMP:20261207T134933Z
+DTSTAMP:20261207T142106Z
 DTSTART:20301016T224029Z
 DTEND:20301016T235934Z
 SUMMARY:Mond bedeckt Tianguan ζ Tau (3\,0 mag)
@@ -155,7 +155,7 @@ URL:https://year-in-the-sky.github.io/2030/#e-bed-mond-tianguan-zeta-tau-1
 END:VEVENT
 BEGIN:VEVENT
 UID:met-ori-kiel-2030@year-in-the-sky.github.io
-DTSTAMP:20261207T134933Z
+DTSTAMP:20261207T142106Z
 DTSTART:20301022T031000Z
 DTEND:20301022T044000Z
 SUMMARY:Orioniden: Maximum
@@ -165,7 +165,7 @@ URL:https://year-in-the-sky.github.io/2030/#e-met-ori
 END:VEVENT
 BEGIN:VEVENT
 UID:pla-saturn-opp-kiel-2030@year-in-the-sky.github.io
-DTSTAMP:20261207T134933Z
+DTSTAMP:20261207T142106Z
 DTSTART:20301127T223000Z
 DTEND:20301127T233000Z
 SUMMARY:Saturn in Opposition (−0\,5 mag)
@@ -175,7 +175,7 @@ URL:https://year-in-the-sky.github.io/2030/#e-pla-saturn-opp
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mond-saturn-6-kiel-2030@year-in-the-sky.github.io
-DTSTAMP:20261207T134933Z
+DTSTAMP:20261207T142106Z
 DTSTART:20301208T185112Z
 DTEND:20301208T192112Z
 SUMMARY:Mond nahe Saturn
@@ -185,7 +185,7 @@ URL:https://year-in-the-sky.github.io/2030/#e-beg-mond-saturn-6
 END:VEVENT
 BEGIN:VEVENT
 UID:mofi-20301209-kiel-2030@year-in-the-sky.github.io
-DTSTAMP:20261207T134933Z
+DTSTAMP:20261207T142106Z
 DTSTART:20301209T214017Z
 DTEND:20301209T231417Z
 SUMMARY:Halbschatten-Mondfinsternis
@@ -195,7 +195,7 @@ URL:https://year-in-the-sky.github.io/2030/#e-mofi-20301209
 END:VEVENT
 BEGIN:VEVENT
 UID:met-gem-kiel-2030@year-in-the-sky.github.io
-DTSTAMP:20261207T134933Z
+DTSTAMP:20261207T142106Z
 DTSTART:20301215T004000Z
 DTEND:20301215T021000Z
 SUMMARY:Geminiden: Maximum

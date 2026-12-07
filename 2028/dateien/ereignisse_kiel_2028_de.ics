@@ -5,7 +5,7 @@ CALSCALE:GREGORIAN
 X-WR-CALNAME:Himmel über Kiel 2028
 BEGIN:VEVENT
 UID:met-qua-kiel-2028@year-in-the-sky.github.io
-DTSTAMP:20261207T134928Z
+DTSTAMP:20261207T142101Z
 DTSTART:20280104T053000Z
 DTEND:20280104T070000Z
 SUMMARY:Quadrantiden: Maximum
@@ -15,7 +15,7 @@ URL:https://year-in-the-sky.github.io/2028/#e-met-qua
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-venus-deneb-delta-cap-1-kiel-2028@year-in-the-sky.github.io
-DTSTAMP:20261207T134928Z
+DTSTAMP:20261207T142101Z
 DTSTART:20280108T160444Z
 DTEND:20280108T163444Z
 SUMMARY:Venus nahe Deneb δ Cap
@@ -25,7 +25,7 @@ URL:https://year-in-the-sky.github.io/2028/#e-beg-venus-deneb-delta-cap-1
 END:VEVENT
 BEGIN:VEVENT
 UID:mofi-20280112-kiel-2028@year-in-the-sky.github.io
-DTSTAMP:20261207T134928Z
+DTSTAMP:20261207T142101Z
 DTSTART:20280112T034319Z
 DTEND:20280112T044119Z
 SUMMARY:Partielle Mondfinsternis
@@ -35,7 +35,7 @@ URL:https://year-in-the-sky.github.io/2028/#e-mofi-20280112
 END:VEVENT
 BEGIN:VEVENT
 UID:klp-4-hell-kiel-2028@year-in-the-sky.github.io
-DTSTAMP:20261207T134928Z
+DTSTAMP:20261207T142101Z
 DTSTART:20280130T234000Z
 DTEND:20280131T001000Z
 SUMMARY:Kleinplanet 4 Vesta am hellsten (6\,3 mag)
@@ -45,7 +45,7 @@ URL:https://year-in-the-sky.github.io/2028/#e-klp-4-hell
 END:VEVENT
 BEGIN:VEVENT
 UID:mond-vollmond-02-10-kiel-2028@year-in-the-sky.github.io
-DTSTAMP:20261207T134928Z
+DTSTAMP:20261207T142101Z
 DTSTART:20280210T150400Z
 DTEND:20280210T153400Z
 SUMMARY:Vollmond (größter des Jahres)
@@ -55,7 +55,7 @@ URL:https://year-in-the-sky.github.io/2028/#e-mond-vollmond-02-10
 END:VEVENT
 BEGIN:VEVENT
 UID:trab-jupiter-20280221-kiel-2028@year-in-the-sky.github.io
-DTSTAMP:20261207T134928Z
+DTSTAMP:20261207T142101Z
 DTSTART:20280221T223912Z
 DTEND:20280222T033033Z
 SUMMARY:Jupitermonde: zwei Schatten auf Jupiter und 8 weitere Ereignisse
@@ -65,7 +65,7 @@ URL:https://year-in-the-sky.github.io/2028/#e-trab-jupiter-20280221
 END:VEVENT
 BEGIN:VEVENT
 UID:trab-jupiter-20280228-kiel-2028@year-in-the-sky.github.io
-DTSTAMP:20261207T134928Z
+DTSTAMP:20261207T142101Z
 DTSTART:20280229T011522Z
 DTEND:20280229T051425Z
 SUMMARY:Jupitermonde: zwei Schatten auf Jupiter und 8 weitere Ereignisse
@@ -75,7 +75,7 @@ URL:https://year-in-the-sky.github.io/2028/#e-trab-jupiter-20280228
 END:VEVENT
 BEGIN:VEVENT
 UID:klp-78-tyc-2390-723-1-kiel-2028@year-in-the-sky.github.io
-DTSTAMP:20261207T134928Z
+DTSTAMP:20261207T142101Z
 DTSTART:20280301T233535Z
 DTEND:20280302T000535Z
 SUMMARY:78 Diana bedeckt TYC 2390-723-1 (11\,2 mag)
@@ -85,7 +85,7 @@ URL:https://year-in-the-sky.github.io/2028/#e-klp-78-tyc-2390-723-1
 END:VEVENT
 BEGIN:VEVENT
 UID:trab-jupiter-20280306-kiel-2028@year-in-the-sky.github.io
-DTSTAMP:20261207T134928Z
+DTSTAMP:20261207T142101Z
 DTSTART:20280307T035143Z
 DTEND:20280307T044416Z
 SUMMARY:Jupitermonde: zwei Schatten auf Jupiter und 4 weitere Ereignisse
@@ -95,7 +95,7 @@ URL:https://year-in-the-sky.github.io/2028/#e-trab-jupiter-20280306
 END:VEVENT
 BEGIN:VEVENT
 UID:trab-jupiter-20280310-kiel-2028@year-in-the-sky.github.io
-DTSTAMP:20261207T134928Z
+DTSTAMP:20261207T142101Z
 DTSTART:20280310T182749Z
 DTEND:20280310T195724Z
 SUMMARY:Jupitermonde: zwei Schatten auf Jupiter und 4 weitere Ereignisse
@@ -105,7 +105,7 @@ URL:https://year-in-the-sky.github.io/2028/#e-trab-jupiter-20280310
 END:VEVENT
 BEGIN:VEVENT
 UID:pla-jupiter-opp-kiel-2028@year-in-the-sky.github.io
-DTSTAMP:20261207T134928Z
+DTSTAMP:20261207T142101Z
 DTSTART:20280312T230000Z
 DTEND:20280313T000000Z
 SUMMARY:Jupiter in Opposition (−2\,5 mag)
@@ -115,7 +115,7 @@ URL:https://year-in-the-sky.github.io/2028/#e-pla-jupiter-opp
 END:VEVENT
 BEGIN:VEVENT
 UID:trab-jupiter-20280317-kiel-2028@year-in-the-sky.github.io
-DTSTAMP:20261207T134928Z
+DTSTAMP:20261207T142101Z
 DTSTART:20280317T191927Z
 DTEND:20280317T223025Z
 SUMMARY:Jupitermonde: zwei Schatten auf Jupiter und 8 weitere Ereignisse
@@ -125,7 +125,7 @@ URL:https://year-in-the-sky.github.io/2028/#e-trab-jupiter-20280317
 END:VEVENT
 BEGIN:VEVENT
 UID:trab-jupiter-20280324-kiel-2028@year-in-the-sky.github.io
-DTSTAMP:20261207T134928Z
+DTSTAMP:20261207T142101Z
 DTSTART:20280324T210314Z
 DTEND:20280325T010651Z
 SUMMARY:Jupitermonde: zwei Schatten auf Jupiter und 8 weitere Ereignisse
@@ -135,7 +135,7 @@ URL:https://year-in-the-sky.github.io/2028/#e-trab-jupiter-20280324
 END:VEVENT
 BEGIN:VEVENT
 UID:pla-venus-beste-1-kiel-2028@year-in-the-sky.github.io
-DTSTAMP:20261207T134928Z
+DTSTAMP:20261207T142101Z
 DTSTART:20280330T180607Z
 DTEND:20280330T190607Z
 SUMMARY:Venus am besten zu sehen (abends)
@@ -145,7 +145,7 @@ URL:https://year-in-the-sky.github.io/2028/#e-pla-venus-beste-1
 END:VEVENT
 BEGIN:VEVENT
 UID:trab-jupiter-20280331-kiel-2028@year-in-the-sky.github.io
-DTSTAMP:20261207T134928Z
+DTSTAMP:20261207T142101Z
 DTSTART:20280331T224734Z
 DTEND:20280401T024559Z
 SUMMARY:Jupitermonde: zwei Schatten auf Jupiter und 7 weitere Ereignisse
@@ -155,7 +155,7 @@ URL:https://year-in-the-sky.github.io/2028/#e-trab-jupiter-20280331
 END:VEVENT
 BEGIN:VEVENT
 UID:kom-22p-kopff-hell-kiel-2028@year-in-the-sky.github.io
-DTSTAMP:20261207T134928Z
+DTSTAMP:20261207T142101Z
 DTSTART:20280701T000000Z
 DTEND:20280701T003000Z
 SUMMARY:Komet 22P/Kopff sichtbar 10.3.–21.10.\, bis 4\,0 mag
@@ -165,7 +165,7 @@ URL:https://year-in-the-sky.github.io/2028/#e-kom-22p-kopff-hell
 END:VEVENT
 BEGIN:VEVENT
 UID:met-per-kiel-2028@year-in-the-sky.github.io
-DTSTAMP:20261207T134928Z
+DTSTAMP:20261207T142101Z
 DTSTART:20280813T014000Z
 DTEND:20280813T031000Z
 SUMMARY:Perseiden: Maximum
@@ -175,7 +175,7 @@ URL:https://year-in-the-sky.github.io/2028/#e-met-per
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mars-wasat-delta-gem-1-kiel-2028@year-in-the-sky.github.io
-DTSTAMP:20261207T134928Z
+DTSTAMP:20261207T142101Z
 DTSTART:20280818T031357Z
 DTEND:20280818T034357Z
 SUMMARY:Mars nahe Wasat δ Gem
@@ -185,7 +185,7 @@ URL:https://year-in-the-sky.github.io/2028/#e-beg-mars-wasat-delta-gem-1
 END:VEVENT
 BEGIN:VEVENT
 UID:pla-venus-beste-2-kiel-2028@year-in-the-sky.github.io
-DTSTAMP:20261207T134928Z
+DTSTAMP:20261207T142101Z
 DTSTART:20280910T033012Z
 DTEND:20280910T043012Z
 SUMMARY:Venus am besten zu sehen (morgens)
@@ -195,7 +195,7 @@ URL:https://year-in-the-sky.github.io/2028/#e-pla-venus-beste-2
 END:VEVENT
 BEGIN:VEVENT
 UID:met-ori-kiel-2028@year-in-the-sky.github.io
-DTSTAMP:20261207T134928Z
+DTSTAMP:20261207T142101Z
 DTSTART:20281021T031000Z
 DTEND:20281021T044000Z
 SUMMARY:Orioniden: Maximum
@@ -205,7 +205,7 @@ URL:https://year-in-the-sky.github.io/2028/#e-met-ori
 END:VEVENT
 BEGIN:VEVENT
 UID:pla-saturn-opp-kiel-2028@year-in-the-sky.github.io
-DTSTAMP:20261207T134928Z
+DTSTAMP:20261207T142101Z
 DTSTART:20281030T223000Z
 DTEND:20281030T233000Z
 SUMMARY:Saturn in Opposition (−0\,1 mag)
@@ -215,7 +215,7 @@ URL:https://year-in-the-sky.github.io/2028/#e-pla-saturn-opp
 END:VEVENT
 BEGIN:VEVENT
 UID:kom-c-2026-c1-tsuchinshan-hell-kiel-2028@year-in-the-sky.github.io
-DTSTAMP:20261207T134928Z
+DTSTAMP:20261207T142101Z
 DTSTART:20281212T164000Z
 DTEND:20281212T171000Z
 SUMMARY:Komet C/2026 C1 (Tsuchinshan) sichtbar 12.12.–31.12.\, bis 6\,2 mag
@@ -225,7 +225,7 @@ URL:https://year-in-the-sky.github.io/2028/#e-kom-c-2026-c1-tsuchinshan-hell
 END:VEVENT
 BEGIN:VEVENT
 UID:met-gem-kiel-2028@year-in-the-sky.github.io
-DTSTAMP:20261207T134928Z
+DTSTAMP:20261207T142101Z
 DTSTART:20281214T004000Z
 DTEND:20281214T021000Z
 SUMMARY:Geminiden: Maximum
@@ -235,7 +235,7 @@ URL:https://year-in-the-sky.github.io/2028/#e-met-gem
 END:VEVENT
 BEGIN:VEVENT
 UID:trab-jupiter-20281223-kiel-2028@year-in-the-sky.github.io
-DTSTAMP:20261207T134928Z
+DTSTAMP:20261207T142101Z
 DTSTART:20281224T025434Z
 DTEND:20281224T062329Z
 SUMMARY:Jupitermonde: zwei Schatten auf Jupiter und 4 weitere Ereignisse
@@ -245,7 +245,7 @@ URL:https://year-in-the-sky.github.io/2028/#e-trab-jupiter-20281223
 END:VEVENT
 BEGIN:VEVENT
 UID:klp-654-tyc-1138-47-1-kiel-2028@year-in-the-sky.github.io
-DTSTAMP:20261207T134928Z
+DTSTAMP:20261207T142101Z
 DTSTART:20281224T200146Z
 DTEND:20281224T203146Z
 SUMMARY:654 Zelinda bedeckt TYC 1138-47-1 (10\,6 mag)
@@ -255,7 +255,7 @@ URL:https://year-in-the-sky.github.io/2028/#e-klp-654-tyc-1138-47-1
 END:VEVENT
 BEGIN:VEVENT
 UID:mofi-20281231-kiel-2028@year-in-the-sky.github.io
-DTSTAMP:20261207T134928Z
+DTSTAMP:20261207T142101Z
 DTSTART:20281231T154511Z
 DTEND:20281231T183511Z
 SUMMARY:Totale Mondfinsternis

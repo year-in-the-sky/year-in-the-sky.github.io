@@ -5,7 +5,7 @@ CALSCALE:GREGORIAN
 X-WR-CALNAME:Himmel über Kiel 2027
 BEGIN:VEVENT
 UID:trab-jupiter-20270101-kiel-2027@year-in-the-sky.github.io
-DTSTAMP:20261207T134926Z
+DTSTAMP:20261207T142059Z
 DTSTART:20270102T030414Z
 DTEND:20270102T061415Z
 SUMMARY:Jupitermonde: zwei Schatten auf Jupiter und 7 weitere Ereignisse
@@ -15,7 +15,7 @@ URL:https://year-in-the-sky.github.io/2027/#e-trab-jupiter-20270101
 END:VEVENT
 BEGIN:VEVENT
 UID:met-qua-kiel-2027@year-in-the-sky.github.io
-DTSTAMP:20261207T134926Z
+DTSTAMP:20261207T142059Z
 DTSTART:20270104T053000Z
 DTEND:20270104T070000Z
 SUMMARY:Quadrantiden: Maximum
@@ -25,7 +25,7 @@ URL:https://year-in-the-sky.github.io/2027/#e-met-qua
 END:VEVENT
 BEGIN:VEVENT
 UID:trab-jupiter-20270107-kiel-2027@year-in-the-sky.github.io
-DTSTAMP:20261207T134926Z
+DTSTAMP:20261207T142059Z
 DTSTART:20270108T010052Z
 DTEND:20270108T011052Z
 SUMMARY:Jupitermonde: Ganymed verfinstert Io
@@ -35,7 +35,7 @@ URL:https://year-in-the-sky.github.io/2027/#e-trab-jupiter-20270107
 END:VEVENT
 BEGIN:VEVENT
 UID:trab-jupiter-20270108-kiel-2027@year-in-the-sky.github.io
-DTSTAMP:20261207T134926Z
+DTSTAMP:20261207T142059Z
 DTSTART:20270109T045719Z
 DTEND:20270109T055629Z
 SUMMARY:Jupitermonde: zwei Schatten auf Jupiter und 3 weitere Ereignisse
@@ -45,7 +45,7 @@ URL:https://year-in-the-sky.github.io/2027/#e-trab-jupiter-20270108
 END:VEVENT
 BEGIN:VEVENT
 UID:trab-jupiter-20270110-kiel-2027@year-in-the-sky.github.io
-DTSTAMP:20261207T134926Z
+DTSTAMP:20261207T142059Z
 DTSTART:20270110T232536Z
 DTEND:20270111T044544Z
 SUMMARY:Jupitermonde: Io verfinstert Ganymed und 7 weitere Ereignisse
@@ -55,7 +55,7 @@ URL:https://year-in-the-sky.github.io/2027/#e-trab-jupiter-20270110
 END:VEVENT
 BEGIN:VEVENT
 UID:trab-jupiter-20270112-kiel-2027@year-in-the-sky.github.io
-DTSTAMP:20261207T134926Z
+DTSTAMP:20261207T142059Z
 DTSTART:20270112T193458Z
 DTEND:20270112T233048Z
 SUMMARY:Jupitermonde: zwei Schatten auf Jupiter und 5 weitere Ereignisse
@@ -65,7 +65,7 @@ URL:https://year-in-the-sky.github.io/2027/#e-trab-jupiter-20270112
 END:VEVENT
 BEGIN:VEVENT
 UID:trab-jupiter-20270114-kiel-2027@year-in-the-sky.github.io
-DTSTAMP:20261207T134926Z
+DTSTAMP:20261207T142059Z
 DTSTART:20270114T194000Z
 DTEND:20270115T040324Z
 SUMMARY:Jupitermonde: Ganymed verfinstert Io und 3 weitere Ereignisse
@@ -75,7 +75,7 @@ URL:https://year-in-the-sky.github.io/2027/#e-trab-jupiter-20270114
 END:VEVENT
 BEGIN:VEVENT
 UID:trab-jupiter-20270117-kiel-2027@year-in-the-sky.github.io
-DTSTAMP:20261207T134926Z
+DTSTAMP:20261207T142059Z
 DTSTART:20270118T011849Z
 DTEND:20270118T045536Z
 SUMMARY:Jupitermonde: Io verfinstert Ganymed und 5 weitere Ereignisse
@@ -85,7 +85,7 @@ URL:https://year-in-the-sky.github.io/2027/#e-trab-jupiter-20270117
 END:VEVENT
 BEGIN:VEVENT
 UID:trab-jupiter-20270119-kiel-2027@year-in-the-sky.github.io
-DTSTAMP:20261207T134926Z
+DTSTAMP:20261207T142059Z
 DTSTART:20270119T194710Z
 DTEND:20270120T014835Z
 SUMMARY:Jupitermonde: zwei Schatten auf Jupiter und 8 weitere Ereignisse
@@ -95,7 +95,7 @@ URL:https://year-in-the-sky.github.io/2027/#e-trab-jupiter-20270119
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mond-elnath-beta-tau-1-kiel-2027@year-in-the-sky.github.io
-DTSTAMP:20261207T134926Z
+DTSTAMP:20261207T142059Z
 DTSTART:20270119T221459Z
 DTEND:20270119T224459Z
 SUMMARY:Mond nahe Elnath β Tau
@@ -105,7 +105,7 @@ URL:https://year-in-the-sky.github.io/2027/#e-beg-mond-elnath-beta-tau-1
 END:VEVENT
 BEGIN:VEVENT
 UID:mond-vollmond-01-22-kiel-2027@year-in-the-sky.github.io
-DTSTAMP:20261207T134926Z
+DTSTAMP:20261207T142059Z
 DTSTART:20270122T121700Z
 DTEND:20270122T124700Z
 SUMMARY:Vollmond (größter des Jahres)
@@ -115,7 +115,7 @@ URL:https://year-in-the-sky.github.io/2027/#e-mond-vollmond-01-22
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mond-jupiter-1-kiel-2027@year-in-the-sky.github.io
-DTSTAMP:20261207T134926Z
+DTSTAMP:20261207T142059Z
 DTSTART:20270123T221031Z
 DTEND:20270123T224031Z
 SUMMARY:Mond nahe Jupiter
@@ -125,7 +125,7 @@ URL:https://year-in-the-sky.github.io/2027/#e-beg-mond-jupiter-1
 END:VEVENT
 BEGIN:VEVENT
 UID:pla-jupiter-opp-kiel-2027@year-in-the-sky.github.io
-DTSTAMP:20261207T134926Z
+DTSTAMP:20261207T142059Z
 DTSTART:20270210T230000Z
 DTEND:20270211T000000Z
 SUMMARY:Jupiter in Opposition (−2\,6 mag)
@@ -135,7 +135,7 @@ URL:https://year-in-the-sky.github.io/2027/#e-pla-jupiter-opp
 END:VEVENT
 BEGIN:VEVENT
 UID:pla-mars-opp-kiel-2027@year-in-the-sky.github.io
-DTSTAMP:20261207T134926Z
+DTSTAMP:20261207T142059Z
 DTSTART:20270219T231500Z
 DTEND:20270220T001500Z
 SUMMARY:Mars in Opposition (−1\,3 mag)
@@ -145,7 +145,7 @@ URL:https://year-in-the-sky.github.io/2027/#e-pla-mars-opp
 END:VEVENT
 BEGIN:VEVENT
 UID:mofi-20270220-kiel-2027@year-in-the-sky.github.io
-DTSTAMP:20261207T134926Z
+DTSTAMP:20261207T142059Z
 DTSTART:20270220T223200Z
 DTEND:20270220T235200Z
 SUMMARY:Halbschatten-Mondfinsternis
@@ -155,7 +155,7 @@ URL:https://year-in-the-sky.github.io/2027/#e-mofi-20270220
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mars-eta-leo-1-kiel-2027@year-in-the-sky.github.io
-DTSTAMP:20261207T134926Z
+DTSTAMP:20261207T142059Z
 DTSTART:20270225T212638Z
 DTEND:20270225T215638Z
 SUMMARY:Mars nahe η Leo
@@ -165,7 +165,7 @@ URL:https://year-in-the-sky.github.io/2027/#e-beg-mars-eta-leo-1
 END:VEVENT
 BEGIN:VEVENT
 UID:trab-jupiter-20270304-kiel-2027@year-in-the-sky.github.io
-DTSTAMP:20261207T134926Z
+DTSTAMP:20261207T142059Z
 DTSTART:20270304T201929Z
 DTEND:20270305T035614Z
 SUMMARY:Jupitermonde: zwei Schatten auf Jupiter und 7 weitere Ereignisse
@@ -175,7 +175,7 @@ URL:https://year-in-the-sky.github.io/2027/#e-trab-jupiter-20270304
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mond-jupiter-4-kiel-2027@year-in-the-sky.github.io
-DTSTAMP:20261207T134926Z
+DTSTAMP:20261207T142059Z
 DTSTART:20270415T184356Z
 DTEND:20270415T191356Z
 SUMMARY:Mond nahe Jupiter
@@ -185,7 +185,7 @@ URL:https://year-in-the-sky.github.io/2027/#e-beg-mond-jupiter-4
 END:VEVENT
 BEGIN:VEVENT
 UID:trab-jupiter-20270508-kiel-2027@year-in-the-sky.github.io
-DTSTAMP:20261207T134926Z
+DTSTAMP:20261207T142059Z
 DTSTART:20270508T213328Z
 DTEND:20270508T214328Z
 SUMMARY:Jupitermonde: Ganymed bedeckt Io
@@ -195,7 +195,7 @@ URL:https://year-in-the-sky.github.io/2027/#e-trab-jupiter-20270508
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mond-jupiter-5-kiel-2027@year-in-the-sky.github.io
-DTSTAMP:20261207T134926Z
+DTSTAMP:20261207T142059Z
 DTSTART:20270512T215341Z
 DTEND:20270512T222341Z
 SUMMARY:Mond nahe Jupiter
@@ -205,7 +205,7 @@ URL:https://year-in-the-sky.github.io/2027/#e-beg-mond-jupiter-5
 END:VEVENT
 BEGIN:VEVENT
 UID:trab-jupiter-20270527-kiel-2027@year-in-the-sky.github.io
-DTSTAMP:20261207T134926Z
+DTSTAMP:20261207T142059Z
 DTSTART:20270527T204500Z
 DTEND:20270527T210909Z
 SUMMARY:Jupitermonde: zwei Schatten auf Jupiter und 2 weitere Ereignisse
@@ -215,7 +215,7 @@ URL:https://year-in-the-sky.github.io/2027/#e-trab-jupiter-20270527
 END:VEVENT
 BEGIN:VEVENT
 UID:trab-jupiter-20270530-kiel-2027@year-in-the-sky.github.io
-DTSTAMP:20261207T134926Z
+DTSTAMP:20261207T142059Z
 DTSTART:20270530T204621Z
 DTEND:20270530T212857Z
 SUMMARY:Jupitermonde: zwei Schatten auf Jupiter und 3 weitere Ereignisse
@@ -225,7 +225,7 @@ URL:https://year-in-the-sky.github.io/2027/#e-trab-jupiter-20270530
 END:VEVENT
 BEGIN:VEVENT
 UID:met-sda-kiel-2027@year-in-the-sky.github.io
-DTSTAMP:20261207T134926Z
+DTSTAMP:20261207T142059Z
 DTSTART:20270801T005000Z
 DTEND:20270801T022000Z
 SUMMARY:Südliche Delta-Aquariiden: Maximum
@@ -235,7 +235,7 @@ URL:https://year-in-the-sky.github.io/2027/#e-met-sda
 END:VEVENT
 BEGIN:VEVENT
 UID:sofi-20270802-kiel-2027@year-in-the-sky.github.io
-DTSTAMP:20261207T134926Z
+DTSTAMP:20261207T142059Z
 DTSTART:20270802T081841Z
 DTEND:20270802T100541Z
 SUMMARY:Totale Sonnenfinsternis\, in Kiel partiell
@@ -245,7 +245,7 @@ URL:https://year-in-the-sky.github.io/2027/#e-sofi-20270802
 END:VEVENT
 BEGIN:VEVENT
 UID:met-per-ausbruch-1-kiel-2027@year-in-the-sky.github.io
-DTSTAMP:20261207T134926Z
+DTSTAMP:20261207T142059Z
 DTSTART:20270812T234600Z
 DTEND:20270813T001600Z
 SUMMARY:Perseiden: möglicher Ausbruch
@@ -255,7 +255,7 @@ URL:https://year-in-the-sky.github.io/2027/#e-met-per-ausbruch-1
 END:VEVENT
 BEGIN:VEVENT
 UID:met-per-kiel-2027@year-in-the-sky.github.io
-DTSTAMP:20261207T134926Z
+DTSTAMP:20261207T142059Z
 DTSTART:20270813T014000Z
 DTEND:20270813T031000Z
 SUMMARY:Perseiden: Maximum
@@ -265,7 +265,7 @@ URL:https://year-in-the-sky.github.io/2027/#e-met-per
 END:VEVENT
 BEGIN:VEVENT
 UID:bed-mond-alcyone-eta-tau-1-kiel-2027@year-in-the-sky.github.io
-DTSTAMP:20261207T134926Z
+DTSTAMP:20261207T142059Z
 DTSTART:20270824T225023Z
 DTEND:20270824T235211Z
 SUMMARY:Mond bedeckt Alcyone η Tau (2\,9 mag)
@@ -275,7 +275,7 @@ URL:https://year-in-the-sky.github.io/2027/#e-bed-mond-alcyone-eta-tau-1
 END:VEVENT
 BEGIN:VEVENT
 UID:trab-jupiter-20271013-kiel-2027@year-in-the-sky.github.io
-DTSTAMP:20261207T134926Z
+DTSTAMP:20261207T142059Z
 DTSTART:20271014T033918Z
 DTEND:20271014T045219Z
 SUMMARY:Jupitermonde: zwei Schatten auf Jupiter und 3 weitere Ereignisse
@@ -285,7 +285,7 @@ URL:https://year-in-the-sky.github.io/2027/#e-trab-jupiter-20271013
 END:VEVENT
 BEGIN:VEVENT
 UID:pla-saturn-opp-kiel-2027@year-in-the-sky.github.io
-DTSTAMP:20261207T134926Z
+DTSTAMP:20261207T142059Z
 DTSTART:20271017T224500Z
 DTEND:20271017T234500Z
 SUMMARY:Saturn in Opposition (0\,1 mag)
@@ -295,7 +295,7 @@ URL:https://year-in-the-sky.github.io/2027/#e-pla-saturn-opp
 END:VEVENT
 BEGIN:VEVENT
 UID:trab-jupiter-20271020-kiel-2027@year-in-the-sky.github.io
-DTSTAMP:20261207T134926Z
+DTSTAMP:20261207T142059Z
 DTSTART:20271021T034809Z
 DTEND:20271021T043521Z
 SUMMARY:Jupitermonde: zwei Schatten auf Jupiter und 3 weitere Ereignisse
@@ -305,7 +305,7 @@ URL:https://year-in-the-sky.github.io/2027/#e-trab-jupiter-20271020
 END:VEVENT
 BEGIN:VEVENT
 UID:met-and-ausbruch-1-kiel-2027@year-in-the-sky.github.io
-DTSTAMP:20261207T134926Z
+DTSTAMP:20261207T142059Z
 DTSTART:20271206T193000Z
 DTEND:20271206T210000Z
 SUMMARY:Andromediden: möglicher Ausbruch
@@ -315,7 +315,7 @@ URL:https://year-in-the-sky.github.io/2027/#e-met-and-ausbruch-1
 END:VEVENT
 BEGIN:VEVENT
 UID:met-gem-kiel-2027@year-in-the-sky.github.io
-DTSTAMP:20261207T134926Z
+DTSTAMP:20261207T142059Z
 DTSTART:20271215T004000Z
 DTEND:20271215T021000Z
 SUMMARY:Geminiden: Maximum

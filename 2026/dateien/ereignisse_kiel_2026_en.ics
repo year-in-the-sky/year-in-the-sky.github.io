@@ -5,7 +5,7 @@ CALSCALE:GREGORIAN
 X-WR-CALNAME:Sky over Kiel 2026
 BEGIN:VEVENT
 UID:beg-mond-elnath-beta-tau-1-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261207T142056Z
+DTSTAMP:20261207T184848Z
 DTSTART:20260102T023706Z
 DTEND:20260102T030706Z
 SUMMARY:Moon near Elnath β Tau
@@ -15,7 +15,7 @@ URL:https://year-in-the-sky.github.io/2026/en/#e-beg-mond-elnath-beta-tau-1
 END:VEVENT
 BEGIN:VEVENT
 UID:met-qua-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261207T142056Z
+DTSTAMP:20261207T184848Z
 DTSTART:20260104T053000Z
 DTEND:20260104T070000Z
 SUMMARY:Quadrantids: maximum
@@ -25,17 +25,17 @@ URL:https://year-in-the-sky.github.io/2026/en/#e-met-qua
 END:VEVENT
 BEGIN:VEVENT
 UID:trab-titan-20260109-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261207T142056Z
+DTSTAMP:20261207T184848Z
 DTSTART:20260109T170506Z
 DTEND:20260109T171506Z
-SUMMARY:Saturn's moon Titan: Titan in front of Saturn
+SUMMARY:Titan in front of Saturn
 DESCRIPTION:18:05 Titan begins its transit across the disk. Times refer to the centre of the moon at the edge of the disk or of the shadow. A shadow on the disk shows as a black dot even in a small telescope (from about 100 mm)\; a moon in front of the disk is harder to make out. Titan only crosses the disk around the time Saturn's rings are seen edge-on.\nDirection S\, 30° high\nLocation: Kiel
 LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2026/en/#e-trab-titan-20260109
 END:VEVENT
 BEGIN:VEVENT
 UID:pla-jupiter-opp-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261207T142056Z
+DTSTAMP:20261207T184848Z
 DTSTART:20260109T230000Z
 DTEND:20260110T000000Z
 SUMMARY:Jupiter at opposition (−2.7 mag)
@@ -45,17 +45,17 @@ URL:https://year-in-the-sky.github.io/2026/en/#e-pla-jupiter-opp
 END:VEVENT
 BEGIN:VEVENT
 UID:trab-titan-20260125-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261207T142056Z
+DTSTAMP:20261207T184848Z
 DTSTART:20260125T175355Z
 DTEND:20260125T180355Z
-SUMMARY:Saturn's moon Titan: Titan in front of Saturn
+SUMMARY:Titan in front of Saturn
 DESCRIPTION:18:53 Titan begins its transit across the disk. Times refer to the centre of the moon at the edge of the disk or of the shadow. A shadow on the disk shows as a black dot even in a small telescope (from about 100 mm)\; a moon in front of the disk is harder to make out. Titan only crosses the disk around the time Saturn's rings are seen edge-on.\nDirection SW\, 22° high\nLocation: Kiel
 LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2026/en/#e-trab-titan-20260125
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mond-regulus-alpha-leo-1-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261207T142056Z
+DTSTAMP:20261207T184848Z
 DTSTART:20260203T034725Z
 DTEND:20260203T041725Z
 SUMMARY:Moon near Regulus α Leo
@@ -65,7 +65,7 @@ URL:https://year-in-the-sky.github.io/2026/en/#e-beg-mond-regulus-alpha-leo-1
 END:VEVENT
 BEGIN:VEVENT
 UID:trab-jupiter-20260212-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261207T142056Z
+DTSTAMP:20261207T184848Z
 DTSTART:20260212T173745Z
 DTEND:20260213T022540Z
 SUMMARY:Jupiter's moons: two shadows on Jupiter + 6 more events
@@ -75,7 +75,7 @@ URL:https://year-in-the-sky.github.io/2026/en/#e-trab-jupiter-20260212
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mond-elnath-beta-tau-2-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261207T142056Z
+DTSTAMP:20261207T184848Z
 DTSTART:20260225T172929Z
 DTEND:20260225T175929Z
 SUMMARY:Moon near Elnath β Tau
@@ -85,7 +85,7 @@ URL:https://year-in-the-sky.github.io/2026/en/#e-beg-mond-elnath-beta-tau-2
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mond-elnath-beta-tau-3-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261207T142056Z
+DTSTAMP:20261207T184848Z
 DTSTART:20260324T232453Z
 DTEND:20260324T235453Z
 SUMMARY:Moon near Elnath β Tau
@@ -95,7 +95,7 @@ URL:https://year-in-the-sky.github.io/2026/en/#e-beg-mond-elnath-beta-tau-3
 END:VEVENT
 BEGIN:VEVENT
 UID:bed-mond-regulus-alpha-leo-1-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261207T142056Z
+DTSTAMP:20261207T184848Z
 DTSTART:20260329T181933Z
 DTEND:20260329T193143Z
 SUMMARY:Moon occults Regulus α Leo (1.4 mag)
@@ -105,7 +105,7 @@ URL:https://year-in-the-sky.github.io/2026/en/#e-bed-mond-regulus-alpha-leo-1
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-jupiter-wasat-delta-gem-2-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261207T142056Z
+DTSTAMP:20261207T184848Z
 DTSTART:20260430T194046Z
 DTEND:20260430T201046Z
 SUMMARY:Jupiter near Wasat δ Gem
@@ -115,7 +115,7 @@ URL:https://year-in-the-sky.github.io/2026/en/#e-beg-jupiter-wasat-delta-gem-2
 END:VEVENT
 BEGIN:VEVENT
 UID:pla-venus-beste-1-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261207T142056Z
+DTSTAMP:20261207T184848Z
 DTSTART:20260512T193712Z
 DTEND:20260512T203712Z
 SUMMARY:Venus best seen (evening)
@@ -125,7 +125,7 @@ URL:https://year-in-the-sky.github.io/2026/en/#e-pla-venus-beste-1
 END:VEVENT
 BEGIN:VEVENT
 UID:trab-jupiter-20260521-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261207T142056Z
+DTSTAMP:20261207T184848Z
 DTSTART:20260521T214155Z
 DTEND:20260521T215155Z
 SUMMARY:Jupiter's moons: Io eclipses Europa
@@ -135,7 +135,7 @@ URL:https://year-in-the-sky.github.io/2026/en/#e-trab-jupiter-20260521
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-venus-jupiter-1-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261207T142056Z
+DTSTAMP:20261207T184848Z
 DTSTART:20260609T201509Z
 DTEND:20260609T204509Z
 SUMMARY:Venus near Jupiter
@@ -145,7 +145,7 @@ URL:https://year-in-the-sky.github.io/2026/en/#e-beg-venus-jupiter-1
 END:VEVENT
 BEGIN:VEVENT
 UID:sofi-20260812-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261207T142056Z
+DTSTAMP:20261207T184848Z
 DTSTART:20260812T171257Z
 DTEND:20260812T182757Z
 SUMMARY:Total solar eclipse\, partial from Kiel
@@ -155,7 +155,7 @@ URL:https://year-in-the-sky.github.io/2026/en/#e-sofi-20260812
 END:VEVENT
 BEGIN:VEVENT
 UID:met-per-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261207T142056Z
+DTSTAMP:20261207T184848Z
 DTSTART:20260813T014000Z
 DTEND:20260813T031000Z
 SUMMARY:Perseids: maximum
@@ -165,7 +165,7 @@ URL:https://year-in-the-sky.github.io/2026/en/#e-met-per
 END:VEVENT
 BEGIN:VEVENT
 UID:mofi-20260828-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261207T142056Z
+DTSTAMP:20261207T184848Z
 DTSTART:20260828T023318Z
 DTEND:20260828T034118Z
 SUMMARY:Partial lunar eclipse
@@ -175,7 +175,7 @@ URL:https://year-in-the-sky.github.io/2026/en/#e-mofi-20260828
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mond-elnath-beta-tau-5-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261207T142056Z
+DTSTAMP:20261207T184848Z
 DTSTART:20260905T020206Z
 DTEND:20260905T023206Z
 SUMMARY:Moon near Elnath β Tau
@@ -185,7 +185,7 @@ URL:https://year-in-the-sky.github.io/2026/en/#e-beg-mond-elnath-beta-tau-5
 END:VEVENT
 BEGIN:VEVENT
 UID:trab-jupiter-20260922-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261207T142056Z
+DTSTAMP:20261207T184848Z
 DTSTART:20260923T031605Z
 DTEND:20260923T032605Z
 SUMMARY:Jupiter's moons: Io eclipses Europa
@@ -195,7 +195,7 @@ URL:https://year-in-the-sky.github.io/2026/en/#e-trab-jupiter-20260922
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mond-elnath-beta-tau-6-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261207T142056Z
+DTSTAMP:20261207T184848Z
 DTSTART:20261002T043935Z
 DTEND:20261002T050935Z
 SUMMARY:Moon near Elnath β Tau
@@ -205,7 +205,7 @@ URL:https://year-in-the-sky.github.io/2026/en/#e-beg-mond-elnath-beta-tau-6
 END:VEVENT
 BEGIN:VEVENT
 UID:pla-saturn-opp-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261207T142056Z
+DTSTAMP:20261207T184848Z
 DTSTART:20261003T224500Z
 DTEND:20261003T234500Z
 SUMMARY:Saturn at opposition (0.3 mag)
@@ -215,7 +215,7 @@ URL:https://year-in-the-sky.github.io/2026/en/#e-pla-saturn-opp
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mond-jupiter-4-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261207T142056Z
+DTSTAMP:20261207T184848Z
 DTSTART:20261006T051105Z
 DTEND:20261006T054105Z
 SUMMARY:Moon near Jupiter
@@ -225,7 +225,7 @@ URL:https://year-in-the-sky.github.io/2026/en/#e-beg-mond-jupiter-4
 END:VEVENT
 BEGIN:VEVENT
 UID:klp-4-hell-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261207T142056Z
+DTSTAMP:20261207T184848Z
 DTSTART:20261010T234000Z
 DTEND:20261011T001000Z
 SUMMARY:Asteroid 4 Vesta at its brightest (6.4 mag)
@@ -235,7 +235,7 @@ URL:https://year-in-the-sky.github.io/2026/en/#e-klp-4-hell
 END:VEVENT
 BEGIN:VEVENT
 UID:trab-jupiter-20261011-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261207T142056Z
+DTSTAMP:20261207T184848Z
 DTSTART:20261012T033758Z
 DTEND:20261012T034758Z
 SUMMARY:Jupiter's moons: Europa eclipses Io
@@ -245,7 +245,7 @@ URL:https://year-in-the-sky.github.io/2026/en/#e-trab-jupiter-20261011
 END:VEVENT
 BEGIN:VEVENT
 UID:trab-jupiter-20261014-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261207T142056Z
+DTSTAMP:20261207T184848Z
 DTSTART:20261015T023442Z
 DTEND:20261015T024442Z
 SUMMARY:Jupiter's moons: Europa occults Callisto
@@ -255,7 +255,7 @@ URL:https://year-in-the-sky.github.io/2026/en/#e-trab-jupiter-20261014
 END:VEVENT
 BEGIN:VEVENT
 UID:klp-53-tyc-1313-2-1-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261207T142056Z
+DTSTAMP:20261207T184848Z
 DTSTART:20261019T004207Z
 DTEND:20261019T011207Z
 SUMMARY:53 Kalypso occults TYC 1313-2-1 (9.4 mag)
@@ -265,7 +265,7 @@ URL:https://year-in-the-sky.github.io/2026/en/#e-klp-53-tyc-1313-2-1
 END:VEVENT
 BEGIN:VEVENT
 UID:trab-jupiter-20261028-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261207T142056Z
+DTSTAMP:20261207T184848Z
 DTSTART:20261029T025327Z
 DTEND:20261029T030327Z
 SUMMARY:Jupiter's moons: Ganymede eclipses Callisto
@@ -275,7 +275,7 @@ URL:https://year-in-the-sky.github.io/2026/en/#e-trab-jupiter-20261028
 END:VEVENT
 BEGIN:VEVENT
 UID:trab-jupiter-20261030-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261207T142056Z
+DTSTAMP:20261207T184848Z
 DTSTART:20261031T004040Z
 DTEND:20261031T011731Z
 SUMMARY:Jupiter's moons: Europa occults Ganymede + 1 more event
@@ -285,7 +285,7 @@ URL:https://year-in-the-sky.github.io/2026/en/#e-trab-jupiter-20261030
 END:VEVENT
 BEGIN:VEVENT
 UID:trab-jupiter-20261103-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261207T142056Z
+DTSTAMP:20261207T184848Z
 DTSTART:20261104T012854Z
 DTEND:20261104T050511Z
 SUMMARY:Jupiter's moons: Ganymede occults Io + 2 more events
@@ -295,7 +295,7 @@ URL:https://year-in-the-sky.github.io/2026/en/#e-trab-jupiter-20261103
 END:VEVENT
 BEGIN:VEVENT
 UID:trab-jupiter-20261107-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261207T142056Z
+DTSTAMP:20261207T184848Z
 DTSTART:20261108T000124Z
 DTEND:20261108T013231Z
 SUMMARY:Jupiter's moons: Callisto eclipses Europa + 3 more events
@@ -305,7 +305,7 @@ URL:https://year-in-the-sky.github.io/2026/en/#e-trab-jupiter-20261107
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mars-jupiter-1-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261207T142056Z
+DTSTAMP:20261207T184848Z
 DTSTART:20261116T015916Z
 DTEND:20261116T022916Z
 SUMMARY:Mars near Jupiter
@@ -315,7 +315,7 @@ URL:https://year-in-the-sky.github.io/2026/en/#e-beg-mars-jupiter-1
 END:VEVENT
 BEGIN:VEVENT
 UID:trab-jupiter-20261124-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261207T142056Z
+DTSTAMP:20261207T184848Z
 DTSTART:20261124T231541Z
 DTEND:20261125T054743Z
 SUMMARY:Jupiter's moons: Callisto eclipses Io + 4 more events
@@ -325,7 +325,7 @@ URL:https://year-in-the-sky.github.io/2026/en/#e-trab-jupiter-20261124
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mond-elnath-beta-tau-7-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261207T142056Z
+DTSTAMP:20261207T184848Z
 DTSTART:20261125T232721Z
 DTEND:20261125T235721Z
 SUMMARY:Moon near Elnath β Tau
@@ -335,7 +335,7 @@ URL:https://year-in-the-sky.github.io/2026/en/#e-beg-mond-elnath-beta-tau-7
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mond-jupiter-6-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261207T142056Z
+DTSTAMP:20261207T184848Z
 DTSTART:20261130T065557Z
 DTEND:20261130T072557Z
 SUMMARY:Moon near Jupiter
@@ -345,7 +345,7 @@ URL:https://year-in-the-sky.github.io/2026/en/#e-beg-mond-jupiter-6
 END:VEVENT
 BEGIN:VEVENT
 UID:trab-jupiter-20261203-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261207T142056Z
+DTSTAMP:20261207T184848Z
 DTSTART:20261203T222825Z
 DTEND:20261204T014636Z
 SUMMARY:Jupiter's moons: Europa eclipses Callisto + 1 more event
@@ -355,7 +355,7 @@ URL:https://year-in-the-sky.github.io/2026/en/#e-trab-jupiter-20261203
 END:VEVENT
 BEGIN:VEVENT
 UID:trab-jupiter-20261206-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261207T142056Z
+DTSTAMP:20261207T184848Z
 DTSTART:20261206T222650Z
 DTEND:20261207T052717Z
 SUMMARY:Jupiter's moons: Europa occults Ganymede + 1 more event
@@ -365,7 +365,7 @@ URL:https://year-in-the-sky.github.io/2026/en/#e-trab-jupiter-20261206
 END:VEVENT
 BEGIN:VEVENT
 UID:trab-jupiter-20261209-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261207T142056Z
+DTSTAMP:20261207T184848Z
 DTSTART:20261210T005330Z
 DTEND:20261210T062210Z
 SUMMARY:Jupiter's moons: Ganymede eclipses Europa + 9 more events
@@ -375,7 +375,7 @@ URL:https://year-in-the-sky.github.io/2026/en/#e-trab-jupiter-20261209
 END:VEVENT
 BEGIN:VEVENT
 UID:trab-jupiter-20261211-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261207T142056Z
+DTSTAMP:20261207T184848Z
 DTSTART:20261211T215024Z
 DTEND:20261212T004931Z
 SUMMARY:Jupiter's moons: two shadows on Jupiter + 7 more events
@@ -385,7 +385,7 @@ URL:https://year-in-the-sky.github.io/2026/en/#e-trab-jupiter-20261211
 END:VEVENT
 BEGIN:VEVENT
 UID:trab-jupiter-20261212-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261207T142056Z
+DTSTAMP:20261207T184848Z
 DTSTART:20261212T220438Z
 DTEND:20261212T232545Z
 SUMMARY:Jupiter's moons: Europa occults Ganymede + 1 more event
@@ -395,7 +395,7 @@ URL:https://year-in-the-sky.github.io/2026/en/#e-trab-jupiter-20261212
 END:VEVENT
 BEGIN:VEVENT
 UID:met-gem-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261207T142056Z
+DTSTAMP:20261207T184848Z
 DTSTART:20261214T005000Z
 DTEND:20261214T022000Z
 SUMMARY:Geminids: maximum
@@ -405,7 +405,7 @@ URL:https://year-in-the-sky.github.io/2026/en/#e-met-gem
 END:VEVENT
 BEGIN:VEVENT
 UID:trab-jupiter-20261216-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261207T142056Z
+DTSTAMP:20261207T184848Z
 DTSTART:20261217T011355Z
 DTEND:20261217T062200Z
 SUMMARY:Jupiter's moons: two shadows on Jupiter + 7 more events
@@ -415,7 +415,7 @@ URL:https://year-in-the-sky.github.io/2026/en/#e-trab-jupiter-20261216
 END:VEVENT
 BEGIN:VEVENT
 UID:pla-venus-beste-2-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261207T142056Z
+DTSTAMP:20261207T184848Z
 DTSTART:20261217T061308Z
 DTEND:20261217T071308Z
 SUMMARY:Venus best seen (morning)
@@ -425,7 +425,7 @@ URL:https://year-in-the-sky.github.io/2026/en/#e-pla-venus-beste-2
 END:VEVENT
 BEGIN:VEVENT
 UID:trab-jupiter-20261218-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261207T142056Z
+DTSTAMP:20261207T184848Z
 DTSTART:20261218T220838Z
 DTEND:20261219T031300Z
 SUMMARY:Jupiter's moons: two shadows on Jupiter + 8 more events
@@ -435,7 +435,7 @@ URL:https://year-in-the-sky.github.io/2026/en/#e-trab-jupiter-20261218
 END:VEVENT
 BEGIN:VEVENT
 UID:trab-jupiter-20261219-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261207T142056Z
+DTSTAMP:20261207T184848Z
 DTSTART:20261219T235346Z
 DTEND:20261220T054649Z
 SUMMARY:Jupiter's moons: Europa occults Ganymede + 3 more events
@@ -445,7 +445,7 @@ URL:https://year-in-the-sky.github.io/2026/en/#e-trab-jupiter-20261219
 END:VEVENT
 BEGIN:VEVENT
 UID:mond-vollmond-12-24-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261207T142056Z
+DTSTAMP:20261207T184848Z
 DTSTART:20261224T012800Z
 DTEND:20261224T015800Z
 SUMMARY:Full Moon (largest of the year)
@@ -455,7 +455,7 @@ URL:https://year-in-the-sky.github.io/2026/en/#e-mond-vollmond-12-24
 END:VEVENT
 BEGIN:VEVENT
 UID:trab-jupiter-20261223-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261207T142056Z
+DTSTAMP:20261207T184848Z
 DTSTART:20261224T051201Z
 DTEND:20261224T064301Z
 SUMMARY:Jupiter's moons: two shadows on Jupiter + 3 more events
@@ -465,7 +465,7 @@ URL:https://year-in-the-sky.github.io/2026/en/#e-trab-jupiter-20261223
 END:VEVENT
 BEGIN:VEVENT
 UID:trab-jupiter-20261225-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261207T142056Z
+DTSTAMP:20261207T184848Z
 DTSTART:20261226T004430Z
 DTEND:20261226T053748Z
 SUMMARY:Jupiter's moons: two shadows on Jupiter + 8 more events
@@ -475,7 +475,7 @@ URL:https://year-in-the-sky.github.io/2026/en/#e-trab-jupiter-20261225
 END:VEVENT
 BEGIN:VEVENT
 UID:trab-jupiter-20261230-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261207T142056Z
+DTSTAMP:20261207T184848Z
 DTSTART:20261231T000116Z
 DTEND:20261231T001116Z
 SUMMARY:Jupiter's moons: Ganymede eclipses Io
@@ -485,7 +485,7 @@ URL:https://year-in-the-sky.github.io/2026/en/#e-trab-jupiter-20261230
 END:VEVENT
 BEGIN:VEVENT
 UID:trab-jupiter-20261231-kiel-2026@year-in-the-sky.github.io
-DTSTAMP:20261207T142056Z
+DTSTAMP:20261207T184848Z
 DTSTART:20261231T214517Z
 DTEND:20270101T054917Z
 SUMMARY:Jupiter's moons: Ganymede eclipses Io + 1 more event

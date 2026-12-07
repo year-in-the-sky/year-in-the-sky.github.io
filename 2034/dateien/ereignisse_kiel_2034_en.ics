@@ -5,7 +5,7 @@ CALSCALE:GREGORIAN
 X-WR-CALNAME:Sky over Kiel 2034
 BEGIN:VEVENT
 UID:met-qua-kiel-2034@year-in-the-sky.github.io
-DTSTAMP:20261207T142117Z
+DTSTAMP:20261207T184909Z
 DTSTART:20340104T053000Z
 DTEND:20340104T070000Z
 SUMMARY:Quadrantids: maximum
@@ -15,7 +15,7 @@ URL:https://year-in-the-sky.github.io/2034/en/#e-met-qua
 END:VEVENT
 BEGIN:VEVENT
 UID:pla-saturn-opp-kiel-2034@year-in-the-sky.github.io
-DTSTAMP:20261207T142117Z
+DTSTAMP:20261207T184909Z
 DTSTART:20340107T230000Z
 DTEND:20340108T000000Z
 SUMMARY:Saturn at opposition (−0.5 mag)
@@ -25,7 +25,7 @@ URL:https://year-in-the-sky.github.io/2034/en/#e-pla-saturn-opp
 END:VEVENT
 BEGIN:VEVENT
 UID:bed-mond-aldebaran-alpha-tau-1-kiel-2034@year-in-the-sky.github.io
-DTSTAMP:20261207T142117Z
+DTSTAMP:20261207T184909Z
 DTSTART:20340129T161843Z
 DTEND:20340129T163343Z
 SUMMARY:Moon occults Aldebaran α Tau (0.9 mag)
@@ -35,7 +35,7 @@ URL:https://year-in-the-sky.github.io/2034/en/#e-bed-mond-aldebaran-alpha-tau-1
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mond-alhena-gamma-gem-2-kiel-2034@year-in-the-sky.github.io
-DTSTAMP:20261207T142117Z
+DTSTAMP:20261207T184909Z
 DTSTART:20340131T183312Z
 DTEND:20340131T190312Z
 SUMMARY:Moon near Alhena γ Gem
@@ -45,7 +45,7 @@ URL:https://year-in-the-sky.github.io/2034/en/#e-beg-mond-alhena-gamma-gem-2
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-venus-jupiter-1-kiel-2034@year-in-the-sky.github.io
-DTSTAMP:20261207T142117Z
+DTSTAMP:20261207T184909Z
 DTSTART:20340222T170119Z
 DTEND:20340222T173119Z
 SUMMARY:Venus near Jupiter
@@ -55,7 +55,7 @@ URL:https://year-in-the-sky.github.io/2034/en/#e-beg-venus-jupiter-1
 END:VEVENT
 BEGIN:VEVENT
 UID:bed-mond-aldebaran-alpha-tau-2-kiel-2034@year-in-the-sky.github.io
-DTSTAMP:20261207T142117Z
+DTSTAMP:20261207T184909Z
 DTSTART:20340225T222633Z
 DTEND:20340225T233824Z
 SUMMARY:Moon occults Aldebaran α Tau (0.9 mag)
@@ -65,7 +65,7 @@ URL:https://year-in-the-sky.github.io/2034/en/#e-bed-mond-aldebaran-alpha-tau-2
 END:VEVENT
 BEGIN:VEVENT
 UID:sofi-20340320-kiel-2034@year-in-the-sky.github.io
-DTSTAMP:20261207T142117Z
+DTSTAMP:20261207T184909Z
 DTSTART:20340320T102036Z
 DTEND:20340320T105136Z
 SUMMARY:Total solar eclipse\, partial from Kiel
@@ -75,7 +75,7 @@ URL:https://year-in-the-sky.github.io/2034/en/#e-sofi-20340320
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-venus-mars-1-kiel-2034@year-in-the-sky.github.io
-DTSTAMP:20261207T142117Z
+DTSTAMP:20261207T184909Z
 DTSTART:20340511T211525Z
 DTEND:20340511T214525Z
 SUMMARY:Venus near Mars
@@ -85,7 +85,7 @@ URL:https://year-in-the-sky.github.io/2034/en/#e-beg-venus-mars-1
 END:VEVENT
 BEGIN:VEVENT
 UID:pla-venus-beste-1-kiel-2034@year-in-the-sky.github.io
-DTSTAMP:20261207T142117Z
+DTSTAMP:20261207T184909Z
 DTSTART:20340512T193721Z
 DTEND:20340512T203721Z
 SUMMARY:Venus best seen (evening)
@@ -95,7 +95,7 @@ URL:https://year-in-the-sky.github.io/2034/en/#e-pla-venus-beste-1
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mond-jupiter-2-kiel-2034@year-in-the-sky.github.io
-DTSTAMP:20261207T142117Z
+DTSTAMP:20261207T184909Z
 DTSTART:20340805T022947Z
 DTEND:20340805T025947Z
 SUMMARY:Moon near Jupiter
@@ -105,7 +105,7 @@ URL:https://year-in-the-sky.github.io/2034/en/#e-beg-mond-jupiter-2
 END:VEVENT
 BEGIN:VEVENT
 UID:met-per-kiel-2034@year-in-the-sky.github.io
-DTSTAMP:20261207T142117Z
+DTSTAMP:20261207T184909Z
 DTSTART:20340813T014000Z
 DTEND:20340813T031000Z
 SUMMARY:Perseids: maximum
@@ -115,7 +115,7 @@ URL:https://year-in-the-sky.github.io/2034/en/#e-met-per
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mond-jupiter-3-kiel-2034@year-in-the-sky.github.io
-DTSTAMP:20261207T142117Z
+DTSTAMP:20261207T184909Z
 DTSTART:20340901T040121Z
 DTEND:20340901T043121Z
 SUMMARY:Moon near Jupiter
@@ -125,7 +125,7 @@ URL:https://year-in-the-sky.github.io/2034/en/#e-beg-mond-jupiter-3
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mond-alhena-gamma-gem-6-kiel-2034@year-in-the-sky.github.io
-DTSTAMP:20261207T142117Z
+DTSTAMP:20261207T184909Z
 DTSTART:20340907T035425Z
 DTEND:20340907T042425Z
 SUMMARY:Moon near Alhena γ Gem
@@ -135,7 +135,7 @@ URL:https://year-in-the-sky.github.io/2034/en/#e-beg-mond-alhena-gamma-gem-6
 END:VEVENT
 BEGIN:VEVENT
 UID:mofi-20340928-kiel-2034@year-in-the-sky.github.io
-DTSTAMP:20261207T142117Z
+DTSTAMP:20261207T184909Z
 DTSTART:20340928T022939Z
 DTEND:20340928T030139Z
 SUMMARY:Partial lunar eclipse
@@ -145,7 +145,7 @@ URL:https://year-in-the-sky.github.io/2034/en/#e-mofi-20340928
 END:VEVENT
 BEGIN:VEVENT
 UID:pla-jupiter-opp-kiel-2034@year-in-the-sky.github.io
-DTSTAMP:20261207T142117Z
+DTSTAMP:20261207T184909Z
 DTSTART:20341001T224500Z
 DTEND:20341001T234500Z
 SUMMARY:Jupiter at opposition (−2.9 mag)
@@ -155,7 +155,7 @@ URL:https://year-in-the-sky.github.io/2034/en/#e-pla-jupiter-opp
 END:VEVENT
 BEGIN:VEVENT
 UID:trab-jupiter-20341029-kiel-2034@year-in-the-sky.github.io
-DTSTAMP:20261207T142117Z
+DTSTAMP:20261207T184909Z
 DTSTART:20341029T163229Z
 DTEND:20341029T190126Z
 SUMMARY:Jupiter's moons: two shadows on Jupiter + 3 more events
@@ -165,7 +165,7 @@ URL:https://year-in-the-sky.github.io/2034/en/#e-trab-jupiter-20341029
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mond-aldebaran-alpha-tau-3-kiel-2034@year-in-the-sky.github.io
-DTSTAMP:20261207T142117Z
+DTSTAMP:20261207T184909Z
 DTSTART:20341029T211137Z
 DTEND:20341029T214137Z
 SUMMARY:Moon near Aldebaran α Tau
@@ -175,7 +175,7 @@ URL:https://year-in-the-sky.github.io/2034/en/#e-beg-mond-aldebaran-alpha-tau-3
 END:VEVENT
 BEGIN:VEVENT
 UID:bed-mond-jupiter-1-kiel-2034@year-in-the-sky.github.io
-DTSTAMP:20261207T142117Z
+DTSTAMP:20261207T184909Z
 DTSTART:20341121T231938Z
 DTEND:20341122T001350Z
 SUMMARY:Moon occults Jupiter
@@ -185,7 +185,7 @@ URL:https://year-in-the-sky.github.io/2034/en/#e-bed-mond-jupiter-1
 END:VEVENT
 BEGIN:VEVENT
 UID:mond-vollmond-11-25-kiel-2034@year-in-the-sky.github.io
-DTSTAMP:20261207T142117Z
+DTSTAMP:20261207T184909Z
 DTSTART:20341125T223200Z
 DTEND:20341125T230200Z
 SUMMARY:Full Moon (largest of the year)
@@ -195,7 +195,7 @@ URL:https://year-in-the-sky.github.io/2034/en/#e-mond-vollmond-11-25
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mond-alhena-gamma-gem-8-kiel-2034@year-in-the-sky.github.io
-DTSTAMP:20261207T142117Z
+DTSTAMP:20261207T184909Z
 DTSTART:20341128T062150Z
 DTEND:20341128T065150Z
 SUMMARY:Moon near Alhena γ Gem
@@ -205,7 +205,7 @@ URL:https://year-in-the-sky.github.io/2034/en/#e-beg-mond-alhena-gamma-gem-8
 END:VEVENT
 BEGIN:VEVENT
 UID:klp-1583-tyc-5381-154-1-kiel-2034@year-in-the-sky.github.io
-DTSTAMP:20261207T142117Z
+DTSTAMP:20261207T184909Z
 DTSTART:20341209T045417Z
 DTEND:20341209T052417Z
 SUMMARY:1583 Antilochus occults TYC 5381-154-1 (11.0 mag)
@@ -215,7 +215,7 @@ URL:https://year-in-the-sky.github.io/2034/en/#e-klp-1583-tyc-5381-154-1
 END:VEVENT
 BEGIN:VEVENT
 UID:met-gem-kiel-2034@year-in-the-sky.github.io
-DTSTAMP:20261207T142117Z
+DTSTAMP:20261207T184909Z
 DTSTART:20341215T004000Z
 DTEND:20341215T021000Z
 SUMMARY:Geminids: maximum
@@ -225,7 +225,7 @@ URL:https://year-in-the-sky.github.io/2034/en/#e-met-gem
 END:VEVENT
 BEGIN:VEVENT
 UID:pla-venus-beste-2-kiel-2034@year-in-the-sky.github.io
-DTSTAMP:20261207T142117Z
+DTSTAMP:20261207T184909Z
 DTSTART:20341215T061133Z
 DTEND:20341215T071133Z
 SUMMARY:Venus best seen (morning)
@@ -235,7 +235,7 @@ URL:https://year-in-the-sky.github.io/2034/en/#e-pla-venus-beste-2
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mars-zubenelgenubi-alpha-2-lib-1-kiel-2034@year-in-the-sky.github.io
-DTSTAMP:20261207T142117Z
+DTSTAMP:20261207T184909Z
 DTSTART:20341220T064551Z
 DTEND:20341220T071551Z
 SUMMARY:Mars near Zubenelgenubi α2 Lib
@@ -245,7 +245,7 @@ URL:https://year-in-the-sky.github.io/2034/en/#e-beg-mars-zubenelgenubi-alpha-2-
 END:VEVENT
 BEGIN:VEVENT
 UID:bed-mond-aldebaran-alpha-tau-3-kiel-2034@year-in-the-sky.github.io
-DTSTAMP:20261207T142117Z
+DTSTAMP:20261207T184909Z
 DTSTART:20341223T191553Z
 DTEND:20341223T202104Z
 SUMMARY:Moon occults Aldebaran α Tau (0.9 mag)

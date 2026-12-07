@@ -5,7 +5,7 @@ CALSCALE:GREGORIAN
 X-WR-CALNAME:Himmel über Kiel 2037
 BEGIN:VEVENT
 UID:met-qua-kiel-2037@year-in-the-sky.github.io
-DTSTAMP:20261207T142125Z
+DTSTAMP:20261207T184918Z
 DTSTART:20370104T053000Z
 DTEND:20370104T070000Z
 SUMMARY:Quadrantiden: Maximum
@@ -15,7 +15,7 @@ URL:https://year-in-the-sky.github.io/2037/#e-met-qua
 END:VEVENT
 BEGIN:VEVENT
 UID:bed-jupiter-tyc-1294-631-1-1-kiel-2037@year-in-the-sky.github.io
-DTSTAMP:20261207T142125Z
+DTSTAMP:20261207T184918Z
 DTSTART:20370103T185039Z
 DTEND:20370103T215210Z
 SUMMARY:Jupiter bedeckt TYC 1294-631-1 (8\,5 mag)
@@ -25,7 +25,7 @@ URL:https://year-in-the-sky.github.io/2037/#e-bed-jupiter-tyc-1294-631-1-1
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mond-saturn-1-kiel-2037@year-in-the-sky.github.io
-DTSTAMP:20261207T142125Z
+DTSTAMP:20261207T184918Z
 DTSTART:20370105T071114Z
 DTEND:20370105T074114Z
 SUMMARY:Mond nahe Saturn
@@ -35,7 +35,7 @@ URL:https://year-in-the-sky.github.io/2037/#e-beg-mond-saturn-1
 END:VEVENT
 BEGIN:VEVENT
 UID:sofi-20370116-kiel-2037@year-in-the-sky.github.io
-DTSTAMP:20261207T142125Z
+DTSTAMP:20261207T184918Z
 DTSTART:20370116T080446Z
 DTEND:20370116T104946Z
 SUMMARY:Partielle Sonnenfinsternis
@@ -45,7 +45,7 @@ URL:https://year-in-the-sky.github.io/2037/#e-sofi-20370116
 END:VEVENT
 BEGIN:VEVENT
 UID:bed-mond-saturn-1-kiel-2037@year-in-the-sky.github.io
-DTSTAMP:20261207T142125Z
+DTSTAMP:20261207T184918Z
 DTSTART:20370201T183307Z
 DTEND:20370201T184807Z
 SUMMARY:Mond bedeckt Saturn
@@ -55,7 +55,7 @@ URL:https://year-in-the-sky.github.io/2037/#e-bed-mond-saturn-1
 END:VEVENT
 BEGIN:VEVENT
 UID:pla-saturn-opp-kiel-2037@year-in-the-sky.github.io
-DTSTAMP:20261207T142125Z
+DTSTAMP:20261207T184918Z
 DTSTART:20370217T230000Z
 DTEND:20370218T000000Z
 SUMMARY:Saturn in Opposition (0\,1 mag)
@@ -65,7 +65,7 @@ URL:https://year-in-the-sky.github.io/2037/#e-pla-saturn-opp
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mond-aldebaran-alpha-tau-1-kiel-2037@year-in-the-sky.github.io
-DTSTAMP:20261207T142125Z
+DTSTAMP:20261207T184918Z
 DTSTART:20370223T170242Z
 DTEND:20370223T173242Z
 SUMMARY:Mond nahe Aldebaran α Tau
@@ -75,7 +75,7 @@ URL:https://year-in-the-sky.github.io/2037/#e-beg-mond-aldebaran-alpha-tau-1
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mond-saturn-2-kiel-2037@year-in-the-sky.github.io
-DTSTAMP:20261207T142125Z
+DTSTAMP:20261207T184918Z
 DTSTART:20370301T041138Z
 DTEND:20370301T044138Z
 SUMMARY:Mond nahe Saturn
@@ -85,7 +85,7 @@ URL:https://year-in-the-sky.github.io/2037/#e-beg-mond-saturn-2
 END:VEVENT
 BEGIN:VEVENT
 UID:mond-vollmond-03-02-kiel-2037@year-in-the-sky.github.io
-DTSTAMP:20261207T142125Z
+DTSTAMP:20261207T184918Z
 DTSTART:20370302T002800Z
 DTEND:20370302T005800Z
 SUMMARY:Vollmond (größter des Jahres)
@@ -95,7 +95,7 @@ URL:https://year-in-the-sky.github.io/2037/#e-mond-vollmond-03-02
 END:VEVENT
 BEGIN:VEVENT
 UID:trab-jupiter-20370307-kiel-2037@year-in-the-sky.github.io
-DTSTAMP:20261207T142125Z
+DTSTAMP:20261207T184918Z
 DTSTART:20370307T183351Z
 DTEND:20370307T211209Z
 SUMMARY:Jupitermonde: zwei Schatten auf Jupiter und 4 weitere Ereignisse
@@ -105,7 +105,7 @@ URL:https://year-in-the-sky.github.io/2037/#e-trab-jupiter-20370307
 END:VEVENT
 BEGIN:VEVENT
 UID:bed-jupiter-hip-23561-1-kiel-2037@year-in-the-sky.github.io
-DTSTAMP:20261207T142125Z
+DTSTAMP:20261207T184918Z
 DTSTART:20370310T195938Z
 DTEND:20370310T230209Z
 SUMMARY:Jupiter bedeckt HIP 23561 (8\,8 mag)
@@ -115,7 +115,7 @@ URL:https://year-in-the-sky.github.io/2037/#e-bed-jupiter-hip-23561-1
 END:VEVENT
 BEGIN:VEVENT
 UID:trab-jupiter-20370314-kiel-2037@year-in-the-sky.github.io
-DTSTAMP:20261207T142125Z
+DTSTAMP:20261207T184918Z
 DTSTART:20370314T180308Z
 DTEND:20370314T225052Z
 SUMMARY:Jupitermonde: zwei Schatten auf Jupiter und 7 weitere Ereignisse
@@ -125,7 +125,7 @@ URL:https://year-in-the-sky.github.io/2037/#e-trab-jupiter-20370314
 END:VEVENT
 BEGIN:VEVENT
 UID:klp-69-tyc-5670-378-1-kiel-2037@year-in-the-sky.github.io
-DTSTAMP:20261207T142125Z
+DTSTAMP:20261207T184918Z
 DTSTART:20370405T020045Z
 DTEND:20370405T023045Z
 SUMMARY:69 Hesperia bedeckt TYC 5670-378-1 (10\,3 mag)
@@ -135,7 +135,7 @@ URL:https://year-in-the-sky.github.io/2037/#e-klp-69-tyc-5670-378-1
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-venus-saturn-1-kiel-2037@year-in-the-sky.github.io
-DTSTAMP:20261207T142125Z
+DTSTAMP:20261207T184918Z
 DTSTART:20370722T195816Z
 DTEND:20370722T202816Z
 SUMMARY:Venus nahe Saturn
@@ -145,7 +145,7 @@ URL:https://year-in-the-sky.github.io/2037/#e-beg-venus-saturn-1
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mond-jupiter-1-kiel-2037@year-in-the-sky.github.io
-DTSTAMP:20261207T142125Z
+DTSTAMP:20261207T184918Z
 DTSTART:20370809T031842Z
 DTEND:20370809T034842Z
 SUMMARY:Mond nahe Jupiter
@@ -155,7 +155,7 @@ URL:https://year-in-the-sky.github.io/2037/#e-beg-mond-jupiter-1
 END:VEVENT
 BEGIN:VEVENT
 UID:met-per-kiel-2037@year-in-the-sky.github.io
-DTSTAMP:20261207T142125Z
+DTSTAMP:20261207T184918Z
 DTSTART:20370813T014000Z
 DTEND:20370813T031000Z
 SUMMARY:Perseiden: Maximum
@@ -165,7 +165,7 @@ URL:https://year-in-the-sky.github.io/2037/#e-met-per
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-jupiter-wasat-delta-gem-1-kiel-2037@year-in-the-sky.github.io
-DTSTAMP:20261207T142125Z
+DTSTAMP:20261207T184918Z
 DTSTART:20370818T031322Z
 DTEND:20370818T034322Z
 SUMMARY:Jupiter nahe Wasat δ Gem
@@ -175,7 +175,7 @@ URL:https://year-in-the-sky.github.io/2037/#e-beg-jupiter-wasat-delta-gem-1
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-merkur-saturn-1-kiel-2037@year-in-the-sky.github.io
-DTSTAMP:20261207T142125Z
+DTSTAMP:20261207T184918Z
 DTSTART:20370916T041022Z
 DTEND:20370916T044022Z
 SUMMARY:Merkur nahe Saturn
@@ -185,7 +185,7 @@ URL:https://year-in-the-sky.github.io/2037/#e-beg-merkur-saturn-1
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mond-aldebaran-alpha-tau-5-kiel-2037@year-in-the-sky.github.io
-DTSTAMP:20261207T142125Z
+DTSTAMP:20261207T184918Z
 DTSTART:20370930T033200Z
 DTEND:20370930T040200Z
 SUMMARY:Mond nahe Aldebaran α Tau
@@ -195,7 +195,7 @@ URL:https://year-in-the-sky.github.io/2037/#e-beg-mond-aldebaran-alpha-tau-5
 END:VEVENT
 BEGIN:VEVENT
 UID:trab-jupiter-20371006-kiel-2037@year-in-the-sky.github.io
-DTSTAMP:20261207T142125Z
+DTSTAMP:20261207T184918Z
 DTSTART:20371006T233509Z
 DTEND:20371007T045623Z
 SUMMARY:Jupitermonde: zwei Schatten auf Jupiter und 8 weitere Ereignisse
@@ -205,7 +205,7 @@ URL:https://year-in-the-sky.github.io/2037/#e-trab-jupiter-20371006
 END:VEVENT
 BEGIN:VEVENT
 UID:trab-jupiter-20371013-kiel-2037@year-in-the-sky.github.io
-DTSTAMP:20261207T142125Z
+DTSTAMP:20261207T184918Z
 DTSTART:20371014T015020Z
 DTEND:20371014T045708Z
 SUMMARY:Jupitermonde: zwei Schatten auf Jupiter und 6 weitere Ereignisse
@@ -215,7 +215,7 @@ URL:https://year-in-the-sky.github.io/2037/#e-trab-jupiter-20371013
 END:VEVENT
 BEGIN:VEVENT
 UID:trab-jupiter-20371020-kiel-2037@year-in-the-sky.github.io
-DTSTAMP:20261207T142125Z
+DTSTAMP:20261207T184918Z
 DTSTART:20371021T034328Z
 DTEND:20371021T045919Z
 SUMMARY:Jupitermonde: zwei Schatten auf Jupiter und 3 weitere Ereignisse
@@ -225,7 +225,7 @@ URL:https://year-in-the-sky.github.io/2037/#e-trab-jupiter-20371020
 END:VEVENT
 BEGIN:VEVENT
 UID:klp-4-hell-kiel-2037@year-in-the-sky.github.io
-DTSTAMP:20261207T142125Z
+DTSTAMP:20261207T184918Z
 DTSTART:20371023T234000Z
 DTEND:20371024T001000Z
 SUMMARY:Kleinplanet 4 Vesta am hellsten (6\,5 mag)
@@ -235,7 +235,7 @@ URL:https://year-in-the-sky.github.io/2037/#e-klp-4-hell
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mond-aldebaran-alpha-tau-6-kiel-2037@year-in-the-sky.github.io
-DTSTAMP:20261207T142125Z
+DTSTAMP:20261207T184918Z
 DTSTART:20371027T054649Z
 DTEND:20371027T061649Z
 SUMMARY:Mond nahe Aldebaran α Tau
@@ -245,7 +245,7 @@ URL:https://year-in-the-sky.github.io/2037/#e-beg-mond-aldebaran-alpha-tau-6
 END:VEVENT
 BEGIN:VEVENT
 UID:bed-mond-jupiter-1-kiel-2037@year-in-the-sky.github.io
-DTSTAMP:20261207T142125Z
+DTSTAMP:20261207T184918Z
 DTSTART:20371031T031720Z
 DTEND:20371031T044219Z
 SUMMARY:Mond bedeckt Jupiter
@@ -255,7 +255,7 @@ URL:https://year-in-the-sky.github.io/2037/#e-bed-mond-jupiter-1
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mond-saturn-4-kiel-2037@year-in-the-sky.github.io
-DTSTAMP:20261207T142125Z
+DTSTAMP:20261207T184918Z
 DTSTART:20371103T060358Z
 DTEND:20371103T063358Z
 SUMMARY:Mond nahe Saturn
@@ -265,7 +265,7 @@ URL:https://year-in-the-sky.github.io/2037/#e-beg-mond-saturn-4
 END:VEVENT
 BEGIN:VEVENT
 UID:pla-mars-opp-kiel-2037@year-in-the-sky.github.io
-DTSTAMP:20261207T142125Z
+DTSTAMP:20261207T184918Z
 DTSTART:20371118T223000Z
 DTEND:20371118T233000Z
 SUMMARY:Mars in Opposition (−2\,2 mag)
@@ -275,7 +275,7 @@ URL:https://year-in-the-sky.github.io/2037/#e-pla-mars-opp
 END:VEVENT
 BEGIN:VEVENT
 UID:klp-884-tyc-1812-356-1-kiel-2037@year-in-the-sky.github.io
-DTSTAMP:20261207T142125Z
+DTSTAMP:20261207T184918Z
 DTSTART:20371125T033751Z
 DTEND:20371125T040751Z
 SUMMARY:884 Priamus bedeckt TYC 1812-356-1 (10\,1 mag)
@@ -285,7 +285,7 @@ URL:https://year-in-the-sky.github.io/2037/#e-klp-884-tyc-1812-356-1
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mond-jupiter-4-kiel-2037@year-in-the-sky.github.io
-DTSTAMP:20261207T142125Z
+DTSTAMP:20261207T184918Z
 DTSTART:20371127T064531Z
 DTEND:20371127T071531Z
 SUMMARY:Mond nahe Jupiter
@@ -295,7 +295,7 @@ URL:https://year-in-the-sky.github.io/2037/#e-beg-mond-jupiter-4
 END:VEVENT
 BEGIN:VEVENT
 UID:pla-venus-beste-2-kiel-2037@year-in-the-sky.github.io
-DTSTAMP:20261207T142125Z
+DTSTAMP:20261207T184918Z
 DTSTART:20371203T151859Z
 DTEND:20371203T161859Z
 SUMMARY:Venus am besten zu sehen (abends)
@@ -305,7 +305,7 @@ URL:https://year-in-the-sky.github.io/2037/#e-pla-venus-beste-2
 END:VEVENT
 BEGIN:VEVENT
 UID:met-gem-kiel-2037@year-in-the-sky.github.io
-DTSTAMP:20261207T142125Z
+DTSTAMP:20261207T184918Z
 DTSTART:20371214T005000Z
 DTEND:20371214T022000Z
 SUMMARY:Geminiden: Maximum
@@ -315,7 +315,7 @@ URL:https://year-in-the-sky.github.io/2037/#e-met-gem
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mond-saturn-5-kiel-2037@year-in-the-sky.github.io
-DTSTAMP:20261207T142125Z
+DTSTAMP:20261207T184918Z
 DTSTART:20371227T231915Z
 DTEND:20371227T234915Z
 SUMMARY:Mond nahe Saturn
@@ -325,7 +325,7 @@ URL:https://year-in-the-sky.github.io/2037/#e-beg-mond-saturn-5
 END:VEVENT
 BEGIN:VEVENT
 UID:trab-jupiter-20371230-kiel-2037@year-in-the-sky.github.io
-DTSTAMP:20261207T142125Z
+DTSTAMP:20261207T184918Z
 DTSTART:20371230T223604Z
 DTEND:20371231T064754Z
 SUMMARY:Jupitermonde: zwei Schatten auf Jupiter und 9 weitere Ereignisse

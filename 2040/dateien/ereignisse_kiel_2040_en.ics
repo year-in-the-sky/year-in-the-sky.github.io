@@ -5,7 +5,7 @@ CALSCALE:GREGORIAN
 X-WR-CALNAME:Sky over Kiel 2040
 BEGIN:VEVENT
 UID:pla-mars-opp-kiel-2040@year-in-the-sky.github.io
-DTSTAMP:20261207T142133Z
+DTSTAMP:20261207T184926Z
 DTSTART:20400102T230000Z
 DTEND:20400103T000000Z
 SUMMARY:Mars at opposition (−1.6 mag)
@@ -15,7 +15,7 @@ URL:https://year-in-the-sky.github.io/2040/en/#e-pla-mars-opp
 END:VEVENT
 BEGIN:VEVENT
 UID:met-qua-kiel-2040@year-in-the-sky.github.io
-DTSTAMP:20261207T142133Z
+DTSTAMP:20261207T184926Z
 DTSTART:20400105T053000Z
 DTEND:20400105T070000Z
 SUMMARY:Quadrantids: maximum
@@ -25,7 +25,7 @@ URL:https://year-in-the-sky.github.io/2040/en/#e-met-qua
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mond-jupiter-1-kiel-2040@year-in-the-sky.github.io
-DTSTAMP:20261207T142133Z
+DTSTAMP:20261207T184926Z
 DTSTART:20400106T071022Z
 DTEND:20400106T074022Z
 SUMMARY:Moon near Jupiter
@@ -35,7 +35,7 @@ URL:https://year-in-the-sky.github.io/2040/en/#e-beg-mond-jupiter-1
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mond-saturn-1-kiel-2040@year-in-the-sky.github.io
-DTSTAMP:20261207T142133Z
+DTSTAMP:20261207T184926Z
 DTSTART:20400107T011344Z
 DTEND:20400107T014344Z
 SUMMARY:Moon near Saturn
@@ -45,7 +45,7 @@ URL:https://year-in-the-sky.github.io/2040/en/#e-beg-mond-saturn-1
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mond-mars-1-kiel-2040@year-in-the-sky.github.io
-DTSTAMP:20261207T142133Z
+DTSTAMP:20261207T184926Z
 DTSTART:20400126T160532Z
 DTEND:20400126T163532Z
 SUMMARY:Moon near Mars
@@ -55,7 +55,7 @@ URL:https://year-in-the-sky.github.io/2040/en/#e-beg-mond-mars-1
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mond-jupiter-2-kiel-2040@year-in-the-sky.github.io
-DTSTAMP:20261207T142133Z
+DTSTAMP:20261207T184926Z
 DTSTART:20400202T064935Z
 DTEND:20400202T071935Z
 SUMMARY:Moon near Jupiter
@@ -65,7 +65,7 @@ URL:https://year-in-the-sky.github.io/2040/en/#e-beg-mond-jupiter-2
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mond-saturn-2-kiel-2040@year-in-the-sky.github.io
-DTSTAMP:20261207T142133Z
+DTSTAMP:20261207T184926Z
 DTSTART:20400203T064555Z
 DTEND:20400203T071555Z
 SUMMARY:Moon near Saturn
@@ -75,7 +75,7 @@ URL:https://year-in-the-sky.github.io/2040/en/#e-beg-mond-saturn-2
 END:VEVENT
 BEGIN:VEVENT
 UID:trab-jupiter-20400213-kiel-2040@year-in-the-sky.github.io
-DTSTAMP:20261207T142133Z
+DTSTAMP:20261207T184926Z
 DTSTART:20400214T004244Z
 DTEND:20400214T060055Z
 SUMMARY:Jupiter's moons: two shadows on Jupiter + 8 more events
@@ -85,7 +85,7 @@ URL:https://year-in-the-sky.github.io/2040/en/#e-trab-jupiter-20400213
 END:VEVENT
 BEGIN:VEVENT
 UID:trab-jupiter-20400220-kiel-2040@year-in-the-sky.github.io
-DTSTAMP:20261207T142133Z
+DTSTAMP:20261207T184926Z
 DTSTART:20400221T031839Z
 DTEND:20400221T053252Z
 SUMMARY:Jupiter's moons: two shadows on Jupiter + 4 more events
@@ -95,7 +95,7 @@ URL:https://year-in-the-sky.github.io/2040/en/#e-trab-jupiter-20400220
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mond-mars-2-kiel-2040@year-in-the-sky.github.io
-DTSTAMP:20261207T142133Z
+DTSTAMP:20261207T184926Z
 DTSTART:20400222T165701Z
 DTEND:20400222T172701Z
 SUMMARY:Moon near Mars
@@ -105,7 +105,7 @@ URL:https://year-in-the-sky.github.io/2040/en/#e-beg-mond-mars-2
 END:VEVENT
 BEGIN:VEVENT
 UID:trab-jupiter-20400229-kiel-2040@year-in-the-sky.github.io
-DTSTAMP:20261207T142133Z
+DTSTAMP:20261207T184926Z
 DTSTART:20400229T233446Z
 DTEND:20400301T040538Z
 SUMMARY:Jupiter's moons: two shadows on Jupiter + 10 more events
@@ -115,7 +115,7 @@ URL:https://year-in-the-sky.github.io/2040/en/#e-trab-jupiter-20400229
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-saturn-porrima-gamma-vir-1-kiel-2040@year-in-the-sky.github.io
-DTSTAMP:20261207T142133Z
+DTSTAMP:20261207T184926Z
 DTSTART:20400301T005353Z
 DTEND:20400301T012353Z
 SUMMARY:Saturn near Porrima γ Vir
@@ -125,7 +125,7 @@ URL:https://year-in-the-sky.github.io/2040/en/#e-beg-saturn-porrima-gamma-vir-1
 END:VEVENT
 BEGIN:VEVENT
 UID:trab-jupiter-20400302-kiel-2040@year-in-the-sky.github.io
-DTSTAMP:20261207T142133Z
+DTSTAMP:20261207T184926Z
 DTSTART:20400302T194818Z
 DTEND:20400302T224007Z
 SUMMARY:Jupiter's moons: two shadows on Jupiter + 7 more events
@@ -135,7 +135,7 @@ URL:https://year-in-the-sky.github.io/2040/en/#e-trab-jupiter-20400302
 END:VEVENT
 BEGIN:VEVENT
 UID:trab-jupiter-20400307-kiel-2040@year-in-the-sky.github.io
-DTSTAMP:20261207T142133Z
+DTSTAMP:20261207T184926Z
 DTSTART:20400308T030950Z
 DTEND:20400308T043225Z
 SUMMARY:Jupiter's moons: two shadows on Jupiter + 5 more events
@@ -145,7 +145,7 @@ URL:https://year-in-the-sky.github.io/2040/en/#e-trab-jupiter-20400307
 END:VEVENT
 BEGIN:VEVENT
 UID:trab-jupiter-20400309-kiel-2040@year-in-the-sky.github.io
-DTSTAMP:20261207T142133Z
+DTSTAMP:20261207T184926Z
 DTSTART:20400309T214147Z
 DTEND:20400310T005604Z
 SUMMARY:Jupiter's moons: two shadows on Jupiter + 8 more events
@@ -155,7 +155,7 @@ URL:https://year-in-the-sky.github.io/2040/en/#e-trab-jupiter-20400309
 END:VEVENT
 BEGIN:VEVENT
 UID:trab-jupiter-20400316-kiel-2040@year-in-the-sky.github.io
-DTSTAMP:20261207T142133Z
+DTSTAMP:20261207T184926Z
 DTSTART:20400316T233526Z
 DTEND:20400317T031350Z
 SUMMARY:Jupiter's moons: two shadows on Jupiter + 8 more events
@@ -165,7 +165,7 @@ URL:https://year-in-the-sky.github.io/2040/en/#e-trab-jupiter-20400316
 END:VEVENT
 BEGIN:VEVENT
 UID:pla-jupiter-opp-kiel-2040@year-in-the-sky.github.io
-DTSTAMP:20261207T142133Z
+DTSTAMP:20261207T184926Z
 DTSTART:20400316T230000Z
 DTEND:20400317T000000Z
 SUMMARY:Jupiter at opposition (−2.5 mag)
@@ -175,7 +175,7 @@ URL:https://year-in-the-sky.github.io/2040/en/#e-pla-jupiter-opp
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mars-mebsuta-epsilon-gem-1-kiel-2040@year-in-the-sky.github.io
-DTSTAMP:20261207T142133Z
+DTSTAMP:20261207T184926Z
 DTSTART:20400318T223730Z
 DTEND:20400318T230730Z
 SUMMARY:Mars near Mebsuta ε Gem
@@ -185,7 +185,7 @@ URL:https://year-in-the-sky.github.io/2040/en/#e-beg-mars-mebsuta-epsilon-gem-1
 END:VEVENT
 BEGIN:VEVENT
 UID:trab-jupiter-20400323-kiel-2040@year-in-the-sky.github.io
-DTSTAMP:20261207T142133Z
+DTSTAMP:20261207T184926Z
 DTSTART:20400324T011918Z
 DTEND:20400324T034339Z
 SUMMARY:Jupiter's moons: two shadows on Jupiter + 6 more events
@@ -195,7 +195,7 @@ URL:https://year-in-the-sky.github.io/2040/en/#e-trab-jupiter-20400323
 END:VEVENT
 BEGIN:VEVENT
 UID:pla-saturn-opp-kiel-2040@year-in-the-sky.github.io
-DTSTAMP:20261207T142133Z
+DTSTAMP:20261207T184926Z
 DTSTART:20400328T230000Z
 DTEND:20400329T000000Z
 SUMMARY:Saturn at opposition (0.4 mag)
@@ -205,7 +205,7 @@ URL:https://year-in-the-sky.github.io/2040/en/#e-pla-saturn-opp
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mond-jupiter-4-kiel-2040@year-in-the-sky.github.io
-DTSTAMP:20261207T142133Z
+DTSTAMP:20261207T184926Z
 DTSTART:20400423T195305Z
 DTEND:20400423T202305Z
 SUMMARY:Moon near Jupiter
@@ -215,7 +215,7 @@ URL:https://year-in-the-sky.github.io/2040/en/#e-beg-mond-jupiter-4
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mond-saturn-5-kiel-2040@year-in-the-sky.github.io
-DTSTAMP:20261207T142133Z
+DTSTAMP:20261207T184926Z
 DTSTART:20400424T204027Z
 DTEND:20400424T211027Z
 SUMMARY:Moon near Saturn
@@ -225,7 +225,7 @@ URL:https://year-in-the-sky.github.io/2040/en/#e-beg-mond-saturn-5
 END:VEVENT
 BEGIN:VEVENT
 UID:mond-vollmond-07-24-kiel-2040@year-in-the-sky.github.io
-DTSTAMP:20261207T142133Z
+DTSTAMP:20261207T184926Z
 DTSTART:20400724T020600Z
 DTEND:20400724T023600Z
 SUMMARY:Full Moon (largest of the year)
@@ -235,7 +235,7 @@ URL:https://year-in-the-sky.github.io/2040/en/#e-mond-vollmond-07-24
 END:VEVENT
 BEGIN:VEVENT
 UID:klp-4-hell-kiel-2040@year-in-the-sky.github.io
-DTSTAMP:20261207T142133Z
+DTSTAMP:20261207T184926Z
 DTSTART:20400728T234000Z
 DTEND:20400729T001000Z
 SUMMARY:Asteroid 4 Vesta at its brightest (5.6 mag)
@@ -245,7 +245,7 @@ URL:https://year-in-the-sky.github.io/2040/en/#e-klp-4-hell
 END:VEVENT
 BEGIN:VEVENT
 UID:met-per-kiel-2040@year-in-the-sky.github.io
-DTSTAMP:20261207T142133Z
+DTSTAMP:20261207T184926Z
 DTSTART:20400813T014000Z
 DTEND:20400813T031000Z
 SUMMARY:Perseids: maximum
@@ -255,7 +255,7 @@ URL:https://year-in-the-sky.github.io/2040/en/#e-met-per
 END:VEVENT
 BEGIN:VEVENT
 UID:bed-mond-merkur-1-kiel-2040@year-in-the-sky.github.io
-DTSTAMP:20261207T142133Z
+DTSTAMP:20261207T184926Z
 DTSTART:20401103T054627Z
 DTEND:20401103T060127Z
 SUMMARY:Moon occults Mercury
@@ -265,7 +265,7 @@ URL:https://year-in-the-sky.github.io/2040/en/#e-bed-mond-merkur-1
 END:VEVENT
 BEGIN:VEVENT
 UID:mofi-20401118-kiel-2040@year-in-the-sky.github.io
-DTSTAMP:20261207T142133Z
+DTSTAMP:20261207T184926Z
 DTSTART:20401118T171246Z
 DTEND:20401118T205246Z
 SUMMARY:Total lunar eclipse
@@ -275,7 +275,7 @@ URL:https://year-in-the-sky.github.io/2040/en/#e-mofi-20401118
 END:VEVENT
 BEGIN:VEVENT
 UID:klp-37-tyc-1230-771-1-kiel-2040@year-in-the-sky.github.io
-DTSTAMP:20261207T142133Z
+DTSTAMP:20261207T184926Z
 DTSTART:20401214T015424Z
 DTEND:20401214T022424Z
 SUMMARY:37 Fides occults TYC 1230-771-1 (11.4 mag)
@@ -285,7 +285,7 @@ URL:https://year-in-the-sky.github.io/2040/en/#e-klp-37-tyc-1230-771-1
 END:VEVENT
 BEGIN:VEVENT
 UID:met-gem-kiel-2040@year-in-the-sky.github.io
-DTSTAMP:20261207T142133Z
+DTSTAMP:20261207T184926Z
 DTSTART:20401214T004000Z
 DTEND:20401214T021000Z
 SUMMARY:Geminids: maximum

@@ -5,7 +5,7 @@ CALSCALE:GREGORIAN
 X-WR-CALNAME:Himmel über Kiel 2033
 BEGIN:VEVENT
 UID:met-qua-kiel-2033@year-in-the-sky.github.io
-DTSTAMP:20261207T142115Z
+DTSTAMP:20261207T184907Z
 DTSTART:20330104T053000Z
 DTEND:20330104T070000Z
 SUMMARY:Quadrantiden: Maximum
@@ -15,7 +15,7 @@ URL:https://year-in-the-sky.github.io/2033/#e-met-qua
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mond-aldebaran-alpha-tau-1-kiel-2033@year-in-the-sky.github.io
-DTSTAMP:20261207T142115Z
+DTSTAMP:20261207T184907Z
 DTSTART:20330112T013611Z
 DTEND:20330112T020611Z
 SUMMARY:Mond nahe Aldebaran α Tau
@@ -25,7 +25,7 @@ URL:https://year-in-the-sky.github.io/2033/#e-beg-mond-aldebaran-alpha-tau-1
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mars-zubenelgenubi-alpha-2-lib-1-kiel-2033@year-in-the-sky.github.io
-DTSTAMP:20261207T142115Z
+DTSTAMP:20261207T184907Z
 DTSTART:20330112T065119Z
 DTEND:20330112T072119Z
 SUMMARY:Mars nahe Zubenelgenubi α2 Lib
@@ -35,7 +35,7 @@ URL:https://year-in-the-sky.github.io/2033/#e-beg-mars-zubenelgenubi-alpha-2-lib
 END:VEVENT
 BEGIN:VEVENT
 UID:pla-venus-beste-1-kiel-2033@year-in-the-sky.github.io
-DTSTAMP:20261207T142115Z
+DTSTAMP:20261207T184907Z
 DTSTART:20330122T155755Z
 DTEND:20330122T165755Z
 SUMMARY:Venus am besten zu sehen (abends)
@@ -45,7 +45,7 @@ URL:https://year-in-the-sky.github.io/2033/#e-pla-venus-beste-1
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mond-mars-1-kiel-2033@year-in-the-sky.github.io
-DTSTAMP:20261207T142115Z
+DTSTAMP:20261207T184907Z
 DTSTART:20330125T055943Z
 DTEND:20330125T062943Z
 SUMMARY:Mond nahe Mars
@@ -55,7 +55,7 @@ URL:https://year-in-the-sky.github.io/2033/#e-beg-mond-mars-1
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mond-alhena-gamma-gem-2-kiel-2033@year-in-the-sky.github.io
-DTSTAMP:20261207T142115Z
+DTSTAMP:20261207T184907Z
 DTSTART:20330210T170242Z
 DTEND:20330210T173242Z
 SUMMARY:Mond nahe Alhena γ Gem
@@ -65,7 +65,7 @@ URL:https://year-in-the-sky.github.io/2033/#e-beg-mond-alhena-gamma-gem-2
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mond-spica-alpha-vir-2-kiel-2033@year-in-the-sky.github.io
-DTSTAMP:20261207T142115Z
+DTSTAMP:20261207T184907Z
 DTSTART:20330219T051454Z
 DTEND:20330219T054454Z
 SUMMARY:Mond nahe Spica α Vir
@@ -75,7 +75,7 @@ URL:https://year-in-the-sky.github.io/2033/#e-beg-mond-spica-alpha-vir-2
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mond-alhena-gamma-gem-3-kiel-2033@year-in-the-sky.github.io
-DTSTAMP:20261207T142115Z
+DTSTAMP:20261207T184907Z
 DTSTART:20330309T174832Z
 DTEND:20330309T181832Z
 SUMMARY:Mond nahe Alhena γ Gem
@@ -85,7 +85,7 @@ URL:https://year-in-the-sky.github.io/2033/#e-beg-mond-alhena-gamma-gem-3
 END:VEVENT
 BEGIN:VEVENT
 UID:mofi-20330414-kiel-2033@year-in-the-sky.github.io
-DTSTAMP:20261207T142115Z
+DTSTAMP:20261207T184907Z
 DTSTART:20330414T185640Z
 DTEND:20330414T210040Z
 SUMMARY:Totale Mondfinsternis
@@ -95,7 +95,7 @@ URL:https://year-in-the-sky.github.io/2033/#e-mofi-20330414
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-saturn-propus-eta-gem-1-kiel-2033@year-in-the-sky.github.io
-DTSTAMP:20261207T142115Z
+DTSTAMP:20261207T184907Z
 DTSTART:20330506T195306Z
 DTEND:20330506T202306Z
 SUMMARY:Saturn nahe Propus η Gem
@@ -105,7 +105,7 @@ URL:https://year-in-the-sky.github.io/2033/#e-beg-saturn-propus-eta-gem-1
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mond-spica-alpha-vir-3-kiel-2033@year-in-the-sky.github.io
-DTSTAMP:20261207T142115Z
+DTSTAMP:20261207T184907Z
 DTSTART:20330512T001731Z
 DTEND:20330512T004731Z
 SUMMARY:Mond nahe Spica α Vir
@@ -115,7 +115,7 @@ URL:https://year-in-the-sky.github.io/2033/#e-beg-mond-spica-alpha-vir-3
 END:VEVENT
 BEGIN:VEVENT
 UID:pla-mars-opp-kiel-2033@year-in-the-sky.github.io
-DTSTAMP:20261207T142115Z
+DTSTAMP:20261207T184907Z
 DTSTART:20330627T230000Z
 DTEND:20330628T000000Z
 SUMMARY:Mars in Opposition (−2\,6 mag)
@@ -125,7 +125,7 @@ URL:https://year-in-the-sky.github.io/2033/#e-pla-mars-opp
 END:VEVENT
 BEGIN:VEVENT
 UID:trab-jupiter-20330719-kiel-2033@year-in-the-sky.github.io
-DTSTAMP:20261207T142115Z
+DTSTAMP:20261207T184907Z
 DTSTART:20330720T015700Z
 DTEND:20330720T020700Z
 SUMMARY:Jupitermonde: Ganymed verfinstert Europa
@@ -135,7 +135,7 @@ URL:https://year-in-the-sky.github.io/2033/#e-trab-jupiter-20330719
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mond-aldebaran-alpha-tau-4-kiel-2033@year-in-the-sky.github.io
-DTSTAMP:20261207T142115Z
+DTSTAMP:20261207T184907Z
 DTSTART:20330722T025117Z
 DTEND:20330722T032117Z
 SUMMARY:Mond nahe Aldebaran α Tau
@@ -145,7 +145,7 @@ URL:https://year-in-the-sky.github.io/2033/#e-beg-mond-aldebaran-alpha-tau-4
 END:VEVENT
 BEGIN:VEVENT
 UID:trab-jupiter-20330727-kiel-2033@year-in-the-sky.github.io
-DTSTAMP:20261207T142115Z
+DTSTAMP:20261207T184907Z
 DTSTART:20330727T224149Z
 DTEND:20330728T021712Z
 SUMMARY:Jupitermonde: zwei Schatten auf Jupiter und 6 weitere Ereignisse
@@ -155,7 +155,7 @@ URL:https://year-in-the-sky.github.io/2033/#e-trab-jupiter-20330727
 END:VEVENT
 BEGIN:VEVENT
 UID:met-sda-kiel-2033@year-in-the-sky.github.io
-DTSTAMP:20261207T142115Z
+DTSTAMP:20261207T184907Z
 DTSTART:20330731T005000Z
 DTEND:20330731T022000Z
 SUMMARY:Südliche Delta-Aquariiden: Maximum
@@ -165,7 +165,7 @@ URL:https://year-in-the-sky.github.io/2033/#e-met-sda
 END:VEVENT
 BEGIN:VEVENT
 UID:trab-jupiter-20330804-kiel-2033@year-in-the-sky.github.io
-DTSTAMP:20261207T142115Z
+DTSTAMP:20261207T184907Z
 DTSTART:20330805T021355Z
 DTEND:20330805T024443Z
 SUMMARY:Jupitermonde: zwei Schatten auf Jupiter und 3 weitere Ereignisse
@@ -175,7 +175,7 @@ URL:https://year-in-the-sky.github.io/2033/#e-trab-jupiter-20330804
 END:VEVENT
 BEGIN:VEVENT
 UID:trab-jupiter-20330809-kiel-2033@year-in-the-sky.github.io
-DTSTAMP:20261207T142115Z
+DTSTAMP:20261207T184907Z
 DTSTART:20330809T223249Z
 DTEND:20330809T224249Z
 SUMMARY:Jupitermonde: Io verfinstert Europa
@@ -185,7 +185,7 @@ URL:https://year-in-the-sky.github.io/2033/#e-trab-jupiter-20330809
 END:VEVENT
 BEGIN:VEVENT
 UID:met-per-kiel-2033@year-in-the-sky.github.io
-DTSTAMP:20261207T142115Z
+DTSTAMP:20261207T184907Z
 DTSTART:20330813T014000Z
 DTEND:20330813T031000Z
 SUMMARY:Perseiden: Maximum
@@ -195,7 +195,7 @@ URL:https://year-in-the-sky.github.io/2033/#e-met-per
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-venus-saturn-1-kiel-2033@year-in-the-sky.github.io
-DTSTAMP:20261207T142115Z
+DTSTAMP:20261207T184907Z
 DTSTART:20330813T032607Z
 DTEND:20330813T035607Z
 SUMMARY:Venus nahe Saturn
@@ -205,7 +205,7 @@ URL:https://year-in-the-sky.github.io/2033/#e-beg-venus-saturn-1
 END:VEVENT
 BEGIN:VEVENT
 UID:bed-mond-neptun-1-kiel-2033@year-in-the-sky.github.io
-DTSTAMP:20261207T142115Z
+DTSTAMP:20261207T184907Z
 DTSTART:20330814T223843Z
 DTEND:20330814T225343Z
 SUMMARY:Mond bedeckt Neptun
@@ -215,7 +215,7 @@ URL:https://year-in-the-sky.github.io/2033/#e-bed-mond-neptun-1
 END:VEVENT
 BEGIN:VEVENT
 UID:trab-jupiter-20330817-kiel-2033@year-in-the-sky.github.io
-DTSTAMP:20261207T142115Z
+DTSTAMP:20261207T184907Z
 DTSTART:20330817T211420Z
 DTEND:20330817T212420Z
 SUMMARY:Jupitermonde: Ganymed verfinstert Europa
@@ -225,7 +225,7 @@ URL:https://year-in-the-sky.github.io/2033/#e-trab-jupiter-20330817
 END:VEVENT
 BEGIN:VEVENT
 UID:pla-venus-beste-2-kiel-2033@year-in-the-sky.github.io
-DTSTAMP:20261207T142115Z
+DTSTAMP:20261207T184907Z
 DTSTART:20330818T024323Z
 DTEND:20330818T034323Z
 SUMMARY:Venus am besten zu sehen (morgens)
@@ -235,7 +235,7 @@ URL:https://year-in-the-sky.github.io/2033/#e-pla-venus-beste-2
 END:VEVENT
 BEGIN:VEVENT
 UID:trab-jupiter-20330821-kiel-2033@year-in-the-sky.github.io
-DTSTAMP:20261207T142115Z
+DTSTAMP:20261207T184907Z
 DTSTART:20330821T205800Z
 DTEND:20330822T015912Z
 SUMMARY:Jupitermonde: zwei Schatten auf Jupiter und 11 weitere Ereignisse
@@ -245,7 +245,7 @@ URL:https://year-in-the-sky.github.io/2033/#e-trab-jupiter-20330821
 END:VEVENT
 BEGIN:VEVENT
 UID:pla-jupiter-opp-kiel-2033@year-in-the-sky.github.io
-DTSTAMP:20261207T142115Z
+DTSTAMP:20261207T184907Z
 DTSTART:20330824T230000Z
 DTEND:20330825T000000Z
 SUMMARY:Jupiter in Opposition (−2\,9 mag)
@@ -255,7 +255,7 @@ URL:https://year-in-the-sky.github.io/2033/#e-pla-jupiter-opp
 END:VEVENT
 BEGIN:VEVENT
 UID:klp-4-hell-kiel-2033@year-in-the-sky.github.io
-DTSTAMP:20261207T142115Z
+DTSTAMP:20261207T184907Z
 DTSTART:20330906T234000Z
 DTEND:20330907T001000Z
 SUMMARY:Kleinplanet 4 Vesta am hellsten (6\,1 mag)
@@ -265,7 +265,7 @@ URL:https://year-in-the-sky.github.io/2033/#e-klp-4-hell
 END:VEVENT
 BEGIN:VEVENT
 UID:trab-jupiter-20330907-kiel-2033@year-in-the-sky.github.io
-DTSTAMP:20261207T142115Z
+DTSTAMP:20261207T184907Z
 DTSTART:20330907T185507Z
 DTEND:20330907T193807Z
 SUMMARY:Jupitermonde: zwei Schatten auf Jupiter und 3 weitere Ereignisse
@@ -275,7 +275,7 @@ URL:https://year-in-the-sky.github.io/2033/#e-trab-jupiter-20330907
 END:VEVENT
 BEGIN:VEVENT
 UID:mond-vollmond-10-08-kiel-2033@year-in-the-sky.github.io
-DTSTAMP:20261207T142115Z
+DTSTAMP:20261207T184907Z
 DTSTART:20331008T105800Z
 DTEND:20331008T112800Z
 SUMMARY:Vollmond (größter des Jahres)
@@ -285,7 +285,7 @@ URL:https://year-in-the-sky.github.io/2033/#e-mond-vollmond-10-08
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mond-aldebaran-alpha-tau-5-kiel-2033@year-in-the-sky.github.io
-DTSTAMP:20261207T142115Z
+DTSTAMP:20261207T184907Z
 DTSTART:20331012T032951Z
 DTEND:20331012T035951Z
 SUMMARY:Mond nahe Aldebaran α Tau
@@ -295,7 +295,7 @@ URL:https://year-in-the-sky.github.io/2033/#e-beg-mond-aldebaran-alpha-tau-5
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mond-alhena-gamma-gem-6-kiel-2033@year-in-the-sky.github.io
-DTSTAMP:20261207T142115Z
+DTSTAMP:20261207T184907Z
 DTSTART:20331014T050533Z
 DTEND:20331014T053533Z
 SUMMARY:Mond nahe Alhena γ Gem
@@ -305,7 +305,7 @@ URL:https://year-in-the-sky.github.io/2033/#e-beg-mond-alhena-gamma-gem-6
 END:VEVENT
 BEGIN:VEVENT
 UID:trab-jupiter-20331014-kiel-2033@year-in-the-sky.github.io
-DTSTAMP:20261207T142115Z
+DTSTAMP:20261207T184907Z
 DTSTART:20331014T180245Z
 DTEND:20331014T223809Z
 SUMMARY:Jupitermonde: zwei Schatten auf Jupiter und 6 weitere Ereignisse
@@ -315,7 +315,7 @@ URL:https://year-in-the-sky.github.io/2033/#e-trab-jupiter-20331014
 END:VEVENT
 BEGIN:VEVENT
 UID:met-ori-kiel-2033@year-in-the-sky.github.io
-DTSTAMP:20261207T142115Z
+DTSTAMP:20261207T184907Z
 DTSTART:20331022T031000Z
 DTEND:20331022T044000Z
 SUMMARY:Orioniden: Maximum
@@ -325,7 +325,7 @@ URL:https://year-in-the-sky.github.io/2033/#e-met-ori
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-merkur-venus-1-kiel-2033@year-in-the-sky.github.io
-DTSTAMP:20261207T142115Z
+DTSTAMP:20261207T184907Z
 DTSTART:20331105T060826Z
 DTEND:20331105T063826Z
 SUMMARY:Merkur nahe Venus
@@ -335,7 +335,7 @@ URL:https://year-in-the-sky.github.io/2033/#e-beg-merkur-venus-1
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mars-jupiter-1-kiel-2033@year-in-the-sky.github.io
-DTSTAMP:20261207T142115Z
+DTSTAMP:20261207T184907Z
 DTSTART:20331201T152501Z
 DTEND:20331201T155501Z
 SUMMARY:Mars nahe Jupiter
@@ -345,7 +345,7 @@ URL:https://year-in-the-sky.github.io/2033/#e-beg-mars-jupiter-1
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mond-aldebaran-alpha-tau-6-kiel-2033@year-in-the-sky.github.io
-DTSTAMP:20261207T142115Z
+DTSTAMP:20261207T184907Z
 DTSTART:20331206T011350Z
 DTEND:20331206T014350Z
 SUMMARY:Mond nahe Aldebaran α Tau
@@ -355,7 +355,7 @@ URL:https://year-in-the-sky.github.io/2033/#e-beg-mond-aldebaran-alpha-tau-6
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mond-alhena-gamma-gem-8-kiel-2033@year-in-the-sky.github.io
-DTSTAMP:20261207T142115Z
+DTSTAMP:20261207T184907Z
 DTSTART:20331208T011850Z
 DTEND:20331208T014850Z
 SUMMARY:Mond nahe Alhena γ Gem
@@ -365,7 +365,7 @@ URL:https://year-in-the-sky.github.io/2033/#e-beg-mond-alhena-gamma-gem-8
 END:VEVENT
 BEGIN:VEVENT
 UID:met-gem-kiel-2033@year-in-the-sky.github.io
-DTSTAMP:20261207T142115Z
+DTSTAMP:20261207T184907Z
 DTSTART:20331214T005000Z
 DTEND:20331214T022000Z
 SUMMARY:Geminiden: Maximum
@@ -375,7 +375,7 @@ URL:https://year-in-the-sky.github.io/2033/#e-met-gem
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-saturn-wasat-delta-gem-2-kiel-2033@year-in-the-sky.github.io
-DTSTAMP:20261207T142115Z
+DTSTAMP:20261207T184907Z
 DTSTART:20331224T223132Z
 DTEND:20331224T230132Z
 SUMMARY:Saturn nahe Wasat δ Gem
@@ -385,7 +385,7 @@ URL:https://year-in-the-sky.github.io/2033/#e-beg-saturn-wasat-delta-gem-2
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mond-jupiter-1-kiel-2033@year-in-the-sky.github.io
-DTSTAMP:20261207T142115Z
+DTSTAMP:20261207T184907Z
 DTSTART:20331226T152120Z
 DTEND:20331226T155120Z
 SUMMARY:Mond nahe Jupiter
@@ -395,7 +395,7 @@ URL:https://year-in-the-sky.github.io/2033/#e-beg-mond-jupiter-1
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mond-mars-2-kiel-2033@year-in-the-sky.github.io
-DTSTAMP:20261207T142115Z
+DTSTAMP:20261207T184907Z
 DTSTART:20331227T160306Z
 DTEND:20331227T163306Z
 SUMMARY:Mond nahe Mars
@@ -405,7 +405,7 @@ URL:https://year-in-the-sky.github.io/2033/#e-beg-mond-mars-2
 END:VEVENT
 BEGIN:VEVENT
 UID:bed-mond-neptun-2-kiel-2033@year-in-the-sky.github.io
-DTSTAMP:20261207T142115Z
+DTSTAMP:20261207T184907Z
 DTSTART:20331229T163158Z
 DTEND:20331229T164658Z
 SUMMARY:Mond bedeckt Neptun

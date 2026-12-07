@@ -5,7 +5,7 @@ CALSCALE:GREGORIAN
 X-WR-CALNAME:Sky over Kiel 2039
 BEGIN:VEVENT
 UID:met-qua-kiel-2039@year-in-the-sky.github.io
-DTSTAMP:20261207T142131Z
+DTSTAMP:20261207T184923Z
 DTSTART:20390104T053000Z
 DTEND:20390104T070000Z
 SUMMARY:Quadrantids: maximum
@@ -15,7 +15,7 @@ URL:https://year-in-the-sky.github.io/2039/en/#e-met-qua
 END:VEVENT
 BEGIN:VEVENT
 UID:trab-jupiter-20390104-kiel-2039@year-in-the-sky.github.io
-DTSTAMP:20261207T142131Z
+DTSTAMP:20261207T184923Z
 DTSTART:20390104T210414Z
 DTEND:20390105T020550Z
 SUMMARY:Jupiter's moons: two shadows on Jupiter + 7 more events
@@ -25,7 +25,7 @@ URL:https://year-in-the-sky.github.io/2039/en/#e-trab-jupiter-20390104
 END:VEVENT
 BEGIN:VEVENT
 UID:trab-jupiter-20390111-kiel-2039@year-in-the-sky.github.io
-DTSTAMP:20261207T142131Z
+DTSTAMP:20261207T184923Z
 DTSTART:20390111T220359Z
 DTEND:20390112T064958Z
 SUMMARY:Jupiter's moons: two shadows on Jupiter + 11 more events
@@ -35,7 +35,7 @@ URL:https://year-in-the-sky.github.io/2039/en/#e-trab-jupiter-20390111
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-jupiter-regulus-alpha-leo-1-kiel-2039@year-in-the-sky.github.io
-DTSTAMP:20261207T142131Z
+DTSTAMP:20261207T184923Z
 DTSTART:20390112T005626Z
 DTEND:20390112T012626Z
 SUMMARY:Jupiter near Regulus α Leo
@@ -45,7 +45,7 @@ URL:https://year-in-the-sky.github.io/2039/en/#e-beg-jupiter-regulus-alpha-leo-1
 END:VEVENT
 BEGIN:VEVENT
 UID:trab-jupiter-20390115-kiel-2039@year-in-the-sky.github.io
-DTSTAMP:20261207T142131Z
+DTSTAMP:20261207T184923Z
 DTSTART:20390115T235256Z
 DTEND:20390116T000256Z
 SUMMARY:Jupiter's moons: Europa eclipses Io
@@ -55,7 +55,7 @@ URL:https://year-in-the-sky.github.io/2039/en/#e-trab-jupiter-20390115
 END:VEVENT
 BEGIN:VEVENT
 UID:trab-jupiter-20390122-kiel-2039@year-in-the-sky.github.io
-DTSTAMP:20261207T142131Z
+DTSTAMP:20261207T184923Z
 DTSTART:20390122T195506Z
 DTEND:20390123T021842Z
 SUMMARY:Jupiter's moons: Europa eclipses Io + 1 more event
@@ -65,7 +65,7 @@ URL:https://year-in-the-sky.github.io/2039/en/#e-trab-jupiter-20390122
 END:VEVENT
 BEGIN:VEVENT
 UID:trab-jupiter-20390129-kiel-2039@year-in-the-sky.github.io
-DTSTAMP:20261207T142131Z
+DTSTAMP:20261207T184923Z
 DTSTART:20390129T191735Z
 DTEND:20390130T044201Z
 SUMMARY:Jupiter's moons: Europa eclipses Io + 3 more events
@@ -75,7 +75,7 @@ URL:https://year-in-the-sky.github.io/2039/en/#e-trab-jupiter-20390129
 END:VEVENT
 BEGIN:VEVENT
 UID:trab-jupiter-20390205-kiel-2039@year-in-the-sky.github.io
-DTSTAMP:20261207T142131Z
+DTSTAMP:20261207T184923Z
 DTSTART:20390205T185811Z
 DTEND:20390206T055748Z
 SUMMARY:Jupiter's moons: two shadows on Jupiter + 10 more events
@@ -85,17 +85,17 @@ URL:https://year-in-the-sky.github.io/2039/en/#e-trab-jupiter-20390205
 END:VEVENT
 BEGIN:VEVENT
 UID:trab-titan-20390205-kiel-2039@year-in-the-sky.github.io
-DTSTAMP:20261207T142131Z
+DTSTAMP:20261207T184923Z
 DTSTART:20390206T053806Z
 DTEND:20390206T054806Z
-SUMMARY:Saturn's moon Titan: Titan's shadow on Saturn
+SUMMARY:Titan's shadow on Saturn
 DESCRIPTION:06:38 Titan's shadow appears on the disk. Times refer to the centre of the moon at the edge of the disk or of the shadow. A shadow on the disk shows as a black dot even in a small telescope (from about 100 mm)\; a moon in front of the disk is harder to make out. Titan only crosses the disk around the time Saturn's rings are seen edge-on.\nDirection SW\, 24° high\nLocation: Kiel
 LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2039/en/#e-trab-titan-20390205
 END:VEVENT
 BEGIN:VEVENT
 UID:trab-jupiter-20390209-kiel-2039@year-in-the-sky.github.io
-DTSTAMP:20261207T142131Z
+DTSTAMP:20261207T184923Z
 DTSTART:20390209T201330Z
 DTEND:20390210T052144Z
 SUMMARY:Jupiter's moons: Europa eclipses Io + 2 more events
@@ -105,7 +105,7 @@ URL:https://year-in-the-sky.github.io/2039/en/#e-trab-jupiter-20390209
 END:VEVENT
 BEGIN:VEVENT
 UID:klp-4-hell-kiel-2039@year-in-the-sky.github.io
-DTSTAMP:20261207T142131Z
+DTSTAMP:20261207T184923Z
 DTSTART:20390213T234000Z
 DTEND:20390214T001000Z
 SUMMARY:Asteroid 4 Vesta at its brightest (6.2 mag)
@@ -115,7 +115,7 @@ URL:https://year-in-the-sky.github.io/2039/en/#e-klp-4-hell
 END:VEVENT
 BEGIN:VEVENT
 UID:pla-jupiter-opp-kiel-2039@year-in-the-sky.github.io
-DTSTAMP:20261207T142131Z
+DTSTAMP:20261207T184923Z
 DTSTART:20390214T230000Z
 DTEND:20390215T000000Z
 SUMMARY:Jupiter at opposition (−2.5 mag)
@@ -125,7 +125,7 @@ URL:https://year-in-the-sky.github.io/2039/en/#e-pla-jupiter-opp
 END:VEVENT
 BEGIN:VEVENT
 UID:trab-jupiter-20390216-kiel-2039@year-in-the-sky.github.io
-DTSTAMP:20261207T142131Z
+DTSTAMP:20261207T184923Z
 DTSTART:20390216T223300Z
 DTEND:20390217T044723Z
 SUMMARY:Jupiter's moons: Europa eclipses Io + 1 more event
@@ -135,17 +135,17 @@ URL:https://year-in-the-sky.github.io/2039/en/#e-trab-jupiter-20390216
 END:VEVENT
 BEGIN:VEVENT
 UID:trab-titan-20390221-kiel-2039@year-in-the-sky.github.io
-DTSTAMP:20261207T142131Z
+DTSTAMP:20261207T184923Z
 DTSTART:20390222T045111Z
 DTEND:20390222T050111Z
-SUMMARY:Saturn's moon Titan: Titan's shadow on Saturn
+SUMMARY:Titan's shadow on Saturn
 DESCRIPTION:05:51 Titan's shadow appears on the disk. Times refer to the centre of the moon at the edge of the disk or of the shadow. A shadow on the disk shows as a black dot even in a small telescope (from about 100 mm)\; a moon in front of the disk is harder to make out. Titan only crosses the disk around the time Saturn's rings are seen edge-on.\nDirection SW\, 22° high\nLocation: Kiel
 LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2039/en/#e-trab-titan-20390221
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mond-jupiter-2-kiel-2039@year-in-the-sky.github.io
-DTSTAMP:20261207T142131Z
+DTSTAMP:20261207T184923Z
 DTSTART:20390308T174025Z
 DTEND:20390308T181025Z
 SUMMARY:Moon near Jupiter
@@ -155,17 +155,17 @@ URL:https://year-in-the-sky.github.io/2039/en/#e-beg-mond-jupiter-2
 END:VEVENT
 BEGIN:VEVENT
 UID:trab-titan-20390309-kiel-2039@year-in-the-sky.github.io
-DTSTAMP:20261207T142131Z
+DTSTAMP:20261207T184923Z
 DTSTART:20390310T040636Z
 DTEND:20390310T041636Z
-SUMMARY:Saturn's moon Titan: Titan's shadow on Saturn
+SUMMARY:Titan's shadow on Saturn
 DESCRIPTION:05:06 Titan's shadow appears on the disk. Times refer to the centre of the moon at the edge of the disk or of the shadow. A shadow on the disk shows as a black dot even in a small telescope (from about 100 mm)\; a moon in front of the disk is harder to make out. Titan only crosses the disk around the time Saturn's rings are seen edge-on.\nDirection W\, 19° high\nLocation: Kiel
 LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2039/en/#e-trab-titan-20390309
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mond-saturn-3-kiel-2039@year-in-the-sky.github.io
-DTSTAMP:20261207T142131Z
+DTSTAMP:20261207T184923Z
 DTSTART:20390311T035012Z
 DTEND:20390311T042012Z
 SUMMARY:Moon near Saturn
@@ -175,7 +175,7 @@ URL:https://year-in-the-sky.github.io/2039/en/#e-beg-mond-saturn-3
 END:VEVENT
 BEGIN:VEVENT
 UID:pla-saturn-opp-kiel-2039@year-in-the-sky.github.io
-DTSTAMP:20261207T142131Z
+DTSTAMP:20261207T184923Z
 DTSTART:20390316T230000Z
 DTEND:20390317T000000Z
 SUMMARY:Saturn at opposition (0.6 mag)
@@ -185,17 +185,17 @@ URL:https://year-in-the-sky.github.io/2039/en/#e-pla-saturn-opp
 END:VEVENT
 BEGIN:VEVENT
 UID:trab-titan-20390325-kiel-2039@year-in-the-sky.github.io
-DTSTAMP:20261207T142131Z
+DTSTAMP:20261207T184923Z
 DTSTART:20390326T021917Z
 DTEND:20390326T032434Z
-SUMMARY:Saturn's moon Titan: Titan's shadow on Saturn + 1 more event
+SUMMARY:Titan's shadow on Saturn + 1 more event
 DESCRIPTION:03:19 Titan begins its transit across the disk\; 04:24 Titan's shadow appears on the disk. Times refer to the centre of the moon at the edge of the disk or of the shadow. A shadow on the disk shows as a black dot even in a small telescope (from about 100 mm)\; a moon in front of the disk is harder to make out. Titan only crosses the disk around the time Saturn's rings are seen edge-on.\nDirection SW\, 25° high\nLocation: Kiel
 LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2039/en/#e-trab-titan-20390325
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mond-jupiter-3-kiel-2039@year-in-the-sky.github.io
-DTSTAMP:20261207T142131Z
+DTSTAMP:20261207T184923Z
 DTSTART:20390405T015923Z
 DTEND:20390405T022923Z
 SUMMARY:Moon near Jupiter
@@ -205,17 +205,17 @@ URL:https://year-in-the-sky.github.io/2039/en/#e-beg-mond-jupiter-3
 END:VEVENT
 BEGIN:VEVENT
 UID:trab-titan-20390410-kiel-2039@year-in-the-sky.github.io
-DTSTAMP:20261207T142131Z
+DTSTAMP:20261207T184923Z
 DTSTART:20390410T235735Z
 DTEND:20390411T024515Z
-SUMMARY:Saturn's moon Titan: Titan's shadow on Saturn + 1 more event
+SUMMARY:Titan's shadow on Saturn + 1 more event
 DESCRIPTION:01:57 Titan begins its transit across the disk\; 04:45 Titan's shadow appears on the disk. Times refer to the centre of the moon at the edge of the disk or of the shadow. A shadow on the disk shows as a black dot even in a small telescope (from about 100 mm)\; a moon in front of the disk is harder to make out. Titan only crosses the disk around the time Saturn's rings are seen edge-on.\nDirection SW\, 34° high\nLocation: Kiel
 LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2039/en/#e-trab-titan-20390410
 END:VEVENT
 BEGIN:VEVENT
 UID:bed-mond-acrab-beta-1-sco-1-kiel-2039@year-in-the-sky.github.io
-DTSTAMP:20261207T142131Z
+DTSTAMP:20261207T184923Z
 DTSTART:20390412T015209Z
 DTEND:20390412T025631Z
 SUMMARY:Moon occults Acrab β1 Sco (2.6 mag)
@@ -225,7 +225,7 @@ URL:https://year-in-the-sky.github.io/2039/en/#e-bed-mond-acrab-beta-1-sco-1
 END:VEVENT
 BEGIN:VEVENT
 UID:trab-jupiter-20390413-kiel-2039@year-in-the-sky.github.io
-DTSTAMP:20261207T142131Z
+DTSTAMP:20261207T184923Z
 DTSTART:20390413T214056Z
 DTEND:20390414T010408Z
 SUMMARY:Jupiter's moons: two shadows on Jupiter + 5 more events
@@ -235,7 +235,7 @@ URL:https://year-in-the-sky.github.io/2039/en/#e-trab-jupiter-20390413
 END:VEVENT
 BEGIN:VEVENT
 UID:pla-venus-beste-1-kiel-2039@year-in-the-sky.github.io
-DTSTAMP:20261207T142131Z
+DTSTAMP:20261207T184923Z
 DTSTART:20390425T185919Z
 DTEND:20390425T195919Z
 SUMMARY:Venus best seen (evening)
@@ -245,17 +245,17 @@ URL:https://year-in-the-sky.github.io/2039/en/#e-pla-venus-beste-1
 END:VEVENT
 BEGIN:VEVENT
 UID:trab-titan-20390426-kiel-2039@year-in-the-sky.github.io
-DTSTAMP:20261207T142131Z
+DTSTAMP:20261207T184923Z
 DTSTART:20390426T215429Z
 DTEND:20390426T220429Z
-SUMMARY:Saturn's moon Titan: Titan in front of Saturn
+SUMMARY:Titan in front of Saturn
 DESCRIPTION:23:54 Titan begins its transit across the disk. Times refer to the centre of the moon at the edge of the disk or of the shadow. A shadow on the disk shows as a black dot even in a small telescope (from about 100 mm)\; a moon in front of the disk is harder to make out. Titan only crosses the disk around the time Saturn's rings are seen edge-on.\nDirection SW\, 38° high\nLocation: Kiel
 LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2039/en/#e-trab-titan-20390426
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mond-saturn-5-kiel-2039@year-in-the-sky.github.io
-DTSTAMP:20261207T142131Z
+DTSTAMP:20261207T184923Z
 DTSTART:20390504T192403Z
 DTEND:20390504T195403Z
 SUMMARY:Moon near Saturn
@@ -265,7 +265,7 @@ URL:https://year-in-the-sky.github.io/2039/en/#e-beg-mond-saturn-5
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-venus-mebsuta-epsilon-gem-1-kiel-2039@year-in-the-sky.github.io
-DTSTAMP:20261207T142131Z
+DTSTAMP:20261207T184923Z
 DTSTART:20390516T201002Z
 DTEND:20390516T204002Z
 SUMMARY:Venus near Mebsuta ε Gem
@@ -275,7 +275,7 @@ URL:https://year-in-the-sky.github.io/2039/en/#e-beg-venus-mebsuta-epsilon-gem-1
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mond-jupiter-4-kiel-2039@year-in-the-sky.github.io
-DTSTAMP:20261207T142131Z
+DTSTAMP:20261207T184923Z
 DTSTART:20390529T221848Z
 DTEND:20390529T224848Z
 SUMMARY:Moon near Jupiter
@@ -285,7 +285,7 @@ URL:https://year-in-the-sky.github.io/2039/en/#e-beg-mond-jupiter-4
 END:VEVENT
 BEGIN:VEVENT
 UID:mond-vollmond-06-06-kiel-2039@year-in-the-sky.github.io
-DTSTAMP:20261207T142131Z
+DTSTAMP:20261207T184923Z
 DTSTART:20390606T184800Z
 DTEND:20390606T191800Z
 SUMMARY:Full Moon (largest of the year)
@@ -295,7 +295,7 @@ URL:https://year-in-the-sky.github.io/2039/en/#e-mond-vollmond-06-06
 END:VEVENT
 BEGIN:VEVENT
 UID:sofi-20390621-kiel-2039@year-in-the-sky.github.io
-DTSTAMP:20261207T142131Z
+DTSTAMP:20261207T184923Z
 DTSTART:20390621T172545Z
 DTEND:20390621T192245Z
 SUMMARY:Annular solar eclipse\, partial from Kiel
@@ -305,7 +305,7 @@ URL:https://year-in-the-sky.github.io/2039/en/#e-sofi-20390621
 END:VEVENT
 BEGIN:VEVENT
 UID:met-per-kiel-2039@year-in-the-sky.github.io
-DTSTAMP:20261207T142131Z
+DTSTAMP:20261207T184923Z
 DTSTART:20390813T014000Z
 DTEND:20390813T031000Z
 SUMMARY:Perseids: maximum
@@ -315,7 +315,7 @@ URL:https://year-in-the-sky.github.io/2039/en/#e-met-per
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mond-mars-1-kiel-2039@year-in-the-sky.github.io
-DTSTAMP:20261207T142131Z
+DTSTAMP:20261207T184923Z
 DTSTART:20390911T042124Z
 DTEND:20390911T045124Z
 SUMMARY:Moon near Mars
@@ -325,7 +325,7 @@ URL:https://year-in-the-sky.github.io/2039/en/#e-beg-mond-mars-1
 END:VEVENT
 BEGIN:VEVENT
 UID:klp-410-tyc-1357-1800-1-kiel-2039@year-in-the-sky.github.io
-DTSTAMP:20261207T142131Z
+DTSTAMP:20261207T184923Z
 DTSTART:20390925T022653Z
 DTEND:20390925T025653Z
 SUMMARY:410 Chloris occults TYC 1357-1800-1 (9.3 mag)
@@ -335,7 +335,7 @@ URL:https://year-in-the-sky.github.io/2039/en/#e-klp-410-tyc-1357-1800-1
 END:VEVENT
 BEGIN:VEVENT
 UID:klp-120-tyc-5240-956-1-kiel-2039@year-in-the-sky.github.io
-DTSTAMP:20261207T142131Z
+DTSTAMP:20261207T184923Z
 DTSTART:20390930T214454Z
 DTEND:20390930T221454Z
 SUMMARY:120 Lachesis occults TYC 5240-956-1 (11.3 mag)
@@ -345,7 +345,7 @@ URL:https://year-in-the-sky.github.io/2039/en/#e-klp-120-tyc-5240-956-1
 END:VEVENT
 BEGIN:VEVENT
 UID:met-ori-kiel-2039@year-in-the-sky.github.io
-DTSTAMP:20261207T142131Z
+DTSTAMP:20261207T184923Z
 DTSTART:20391022T031000Z
 DTEND:20391022T044000Z
 SUMMARY:Orionids: maximum
@@ -355,7 +355,7 @@ URL:https://year-in-the-sky.github.io/2039/en/#e-met-ori
 END:VEVENT
 BEGIN:VEVENT
 UID:pla-venus-beste-2-kiel-2039@year-in-the-sky.github.io
-DTSTAMP:20261207T142131Z
+DTSTAMP:20261207T184923Z
 DTSTART:20391026T045426Z
 DTEND:20391026T055426Z
 SUMMARY:Venus best seen (morning)
@@ -365,7 +365,7 @@ URL:https://year-in-the-sky.github.io/2039/en/#e-pla-venus-beste-2
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-venus-jupiter-1-kiel-2039@year-in-the-sky.github.io
-DTSTAMP:20261207T142131Z
+DTSTAMP:20261207T184923Z
 DTSTART:20391102T060255Z
 DTEND:20391102T063255Z
 SUMMARY:Venus near Jupiter
@@ -375,7 +375,7 @@ URL:https://year-in-the-sky.github.io/2039/en/#e-beg-venus-jupiter-1
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-venus-saturn-1-kiel-2039@year-in-the-sky.github.io
-DTSTAMP:20261207T142131Z
+DTSTAMP:20261207T184923Z
 DTSTART:20391115T063002Z
 DTEND:20391115T070002Z
 SUMMARY:Venus near Saturn
@@ -385,7 +385,7 @@ URL:https://year-in-the-sky.github.io/2039/en/#e-beg-venus-saturn-1
 END:VEVENT
 BEGIN:VEVENT
 UID:mofi-20391130-kiel-2039@year-in-the-sky.github.io
-DTSTAMP:20261207T142131Z
+DTSTAMP:20261207T184923Z
 DTSTART:20391130T154544Z
 DTEND:20391130T183744Z
 SUMMARY:Partial lunar eclipse
@@ -395,7 +395,7 @@ URL:https://year-in-the-sky.github.io/2039/en/#e-mofi-20391130
 END:VEVENT
 BEGIN:VEVENT
 UID:met-gem-kiel-2039@year-in-the-sky.github.io
-DTSTAMP:20261207T142131Z
+DTSTAMP:20261207T184923Z
 DTSTART:20391215T004000Z
 DTEND:20391215T021000Z
 SUMMARY:Geminids: maximum
@@ -405,7 +405,7 @@ URL:https://year-in-the-sky.github.io/2039/en/#e-met-gem
 END:VEVENT
 BEGIN:VEVENT
 UID:trab-jupiter-20391220-kiel-2039@year-in-the-sky.github.io
-DTSTAMP:20261207T142131Z
+DTSTAMP:20261207T184923Z
 DTSTART:20391221T041902Z
 DTEND:20391221T062959Z
 SUMMARY:Jupiter's moons: two shadows on Jupiter + 3 more events
@@ -415,7 +415,7 @@ URL:https://year-in-the-sky.github.io/2039/en/#e-trab-jupiter-20391220
 END:VEVENT
 BEGIN:VEVENT
 UID:beg-mond-mars-4-kiel-2039@year-in-the-sky.github.io
-DTSTAMP:20261207T142131Z
+DTSTAMP:20261207T184923Z
 DTSTART:20391230T210226Z
 DTEND:20391230T213226Z
 SUMMARY:Moon near Mars

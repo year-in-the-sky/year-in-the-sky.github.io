@@ -364,7 +364,7 @@
       feldOk: "Gesichtsfeld {d}, {v}-fach.", feldKam: "Bildfeld {b} × {h}.",
       drehAz: "Azimutal: Himmelsnorden ist im Bild um {q}° {s} gedreht; das Feld dreht sich um {r}° je Minute.",
       drehPar: "Parallaktisch: Himmelsnorden bleibt im Bild fest (Feld gegen den Horizont um {q}° geneigt).",
-      westl: "nach links", oestl: "nach rechts", auswahl: "ausgewählt", fov: "Gesichtsfeld (Okular oder Kamera) um das ausgewählte Objekt; N = Himmelsnorden",
+      westl: "nach links", oestl: "nach rechts", auswahl: "ausgewählt", fov: "Gesichtsfeld: dieser Ausschnitt passt ins Okular bzw. auf den Kamerasensor; innen der Ring um das ausgewählte Objekt; N = Himmelsnorden",
       massstab: "Maßstab" },
     en: { laedt: "Loading orbit data for {j} …", fehlt: "No orbit data for {j}: Sun, Moon and planets are missing (available 2026–2040).",
       strg: "To zoom use Ctrl + mouse wheel or the + and − buttons", rein: "Zoom in", raus: "Zoom out", zurueck: "Reset view",
@@ -383,7 +383,7 @@
       feldOk: "Field of view {d}, {v}×.", feldKam: "Field {b} × {h}.",
       drehAz: "Alt-azimuth: celestial north is turned {q}° {s} in the field; the field rotates {r}° per minute.",
       drehPar: "Equatorial: celestial north stays fixed in the field (field tilted {q}° against the horizon).",
-      westl: "to the left", oestl: "to the right", auswahl: "selected", fov: "Field of view (eyepiece or camera) around the selected object; N = celestial north",
+      westl: "to the left", oestl: "to the right", auswahl: "selected", fov: "Field of view: this is what fits into the eyepiece or onto the camera sensor; inside, the ring around the selected object; N = celestial north",
       massstab: "Scale" }
   };
   function richtung16(az, sp) {           // Azimut -> Himmelsrichtung (16 Striche)
@@ -553,6 +553,7 @@
         (this.g && this.g.polar && this.g.polar.firstChild ? zeile(ic('<path d="M0 17V12C8 6 26 6 34 12V17Z" class="h-polar"/>'), T.polar) : "") +
         (this.ansicht === "horizont" ? zeile(ic('<path d="M0 18V13C4 11 7 12 9 10C10 7 13 7 13 10C15 11 18 9 21 11V8L24 6L27 8V11C30 11 32 12 34 12V18Z" class="h-silhouette"/>'), T.huegel) : "") +
         (this.d.grenzen && this.d.grenzen.length ? zeile(ic('<path d="M2 9H32" class="h-grenze"/>'), T.grenzen) : "") +
+        (this.fov ? zeile(ic('<circle cx="17" cy="9" r="7" class="h-fov"/><circle cx="17" cy="9" r="3" class="h-auswahl"/>'), T.fov) : "") +
         (this.d.deepsky ? `<li class="breit"><span>${T.messier}</span>` + Object.keys(dso).map(k => `<span class="paar">${ic(dso[k])}${T.dso[k]}</span>`).join("") + "</li>" : "") +
         `</ul><p>${T.klick}</p>`;
       this.leg.open = offen;
@@ -744,7 +745,7 @@
     }
     setzeFolgen(an) { this.folgen = !!an && !!this.auswahl; if (this.folgen) this.zentriere(); else this._melde(); }
     setzeGeraet(g) { this.geraet = Object.assign({}, GERAET0, this.geraet, g || {}); this.zeichne(); this._melde(); }
-    setzeFeld(an) { this.fov = !!an; this.zeichne(); this._melde(); }
+    setzeFeld(an) { this.fov = !!an; this._texteUI(); this.zeichne(); this._melde(); }
     zentriere() {                        // Auswahl in die Bildmitte; im ganzen Himmel in die Horizontansicht wechseln
       const p = this.auswahl && this._ziel(this.auswahl);
       if (!p) return;
@@ -966,8 +967,8 @@
       if (this.folgen && this.auswahl) this._nachfuehren();      // mitfuehren: Bildmitte folgt dem Objekt
       for (const k in this.g) while (this.g[k].firstChild) this.g[k].removeChild(this.g[k].firstChild);
       this.boxen = []; this.treffer = [];
-      this._sperren();
       this.sonne = this._koerperStelle("SONNE");
+      this._sperren();
       this._grund();
       if (this.d.milch && this.optionen.milch !== false) this._milchstrasse();
       if (this.optionen.polarlicht && this.rahmen === "hor") this._polarlicht();
@@ -1194,7 +1195,7 @@
         if (hell > 0.2) {
           const gid = "h-dunst" + (this._clipNr = (this._clipNr || 0) + 1), gr = el("radialGradient", { id: gid }, this.g.grund);
           el("stop", { offset: "0.55", "stop-color": "#b9cbe6", "stop-opacity": 0 }, gr);
-          el("stop", { offset: "1", "stop-color": "#b9cbe6", "stop-opacity": (0.28 * hell).toFixed(2) }, gr);
+          el("stop", { offset: "1", "stop-color": "#b9cbe6", "stop-opacity": (0.42 * hell).toFixed(2) }, gr);
           el("circle", { cx: cx, cy: cy, r: R, fill: `url(#${gid})` }, this.g.grund);
         }
       } else if (this.rahmen === "hor" && hell > 0.2) {   // Horizontansicht: Dunststreifen ueber dem Horizont
@@ -1203,7 +1204,7 @@
           const gid = "h-dunst" + (this._clipNr = (this._clipNr || 0) + 1);
           const gr = el("linearGradient", { id: gid, x1: 0, y1: p1[1].toFixed(1), x2: 0, y2: p0[1].toFixed(1), gradientUnits: "userSpaceOnUse" }, this.g.grund);
           el("stop", { offset: "0", "stop-color": "#b9cbe6", "stop-opacity": 0 }, gr);
-          el("stop", { offset: "1", "stop-color": "#b9cbe6", "stop-opacity": (0.3 * hell).toFixed(2) }, gr);
+          el("stop", { offset: "1", "stop-color": "#b9cbe6", "stop-opacity": (0.45 * hell).toFixed(2) }, gr);
           el("rect", { x: 0, y: 0, width: this.W, height: this.H, fill: `url(#${gid})` }, this.g.grund);
         }
       }
@@ -1553,7 +1554,8 @@
         sicht.push([n, e, p, q, x, y, rw, rpx, bedeckt]);
       }
       for (const [n, e, p, q, x, y, rw, rpx, bedeckt] of sicht) {
-        this._marke(x, y, rpx + 3, e[sp] || e.de, n === "URANUS" || n === "NEPTUN" ? "h-koerpertext h-fern" : "h-koerpertext", true);
+        // hinter dem Mond: kein Name auf der Mondscheibe (der Infokasten sagt es beim Antippen)
+        if (!(bedeckt || (n !== "MOND" && n !== "SONNE" && this._hinterMond(x, y)))) this._marke(x, y, rpx + 3, e[sp] || e.de, n === "URANUS" || n === "NEPTUN" ? "h-koerpertext h-fern" : "h-koerpertext", true);
         const ans = this;
         this.treffer.push({ x: x, y: y, r: rpx, n: "K:" + n, info() { return ans._koerperInfo(e[sp] || e.de, p, q, rw, n, bedeckt); } });
       }
@@ -1573,6 +1575,18 @@
       const pm = as(6378.14 / m.d), ps = as(6378.14 / s.d), ss = as(K.SONNE.r / s.d), sm = as(K.MOND.r / m.d);
       return { ra: ra, dec: dec, gm: m, abst: winkel(m.ra, m.dec, ra, dec), kern: 1.02 * (pm - ss + ps),
         halb: 1.02 * (pm + ss + ps), rm: sm };
+    }
+    _finsternisZeile() {                 // Kopfkasten: laufende, hier sichtbare Finsternis in Worten
+      const de = this.sprache === "de";
+      if (this.sonne && this.d.koerper.MOND) {
+        this._tageslicht();
+        const a = azalt(this.sonne.ra, this.sonne.dec, this.lst, this.ort.lat)[1];
+        if (this.bedeckung > 0 && a > -1) return this.bedeckung >= 1 ? (de ? "Totale Sonnenfinsternis" : "Total solar eclipse") :
+          (de ? "Sonnenfinsternis, {p} bedeckt" : "Solar eclipse, {p} covered").replace("{p}", Math.max(1, Math.round(this.bedeckung * 100)) + " %");
+      }
+      const f = this._finsternisText(), m = f && this._koerperStelle("MOND");
+      if (m && azalt(m.ra, m.dec, this.lst, this.ort.lat)[1] > -1) return f.split(":")[0];
+      return "";
     }
     _finsternisText() {                  // Mondfinsternis zur eingestellten Zeit in Worten, sonst ""
       const e = this._erdschatten();
@@ -1901,6 +1915,7 @@
       const tag = sp === "de" ? `${w.t}.${w.m}.${w.j}` : `${w.j}-${String(w.m).padStart(2, "0")}-${String(w.t).padStart(2, "0")}`;
       const teile = [this.ort.name || "", `${zahl(this.ort.lat, 2, sp)}° ${zahl(this.ort.lon, 2, sp)}°`,
         `${tag} ${uhr} ${zonenKuerzel(this.zeit, this.ort.tz, sp)}`].filter(Boolean);
+      const fin = this._finsternisZeile();
       const ganz = this.ansicht === "ganzhimmel";
       const klein = this.W < 600, kc = klein ? "h-kopf h-klein" : "h-kopf";   // Handy: kleinere Kopfzeile
       const breite = s => this._messe(s, kc, klein ? 10.5 : 12, false)[0];
@@ -1925,6 +1940,7 @@
         const wahl = [zeilen, umbruch(teile, 0), umbruch(ohneKoord, 0)].find(frei);
         if (wahl) zeilen = wahl;
       }
+      if (fin) zeilen = zeilen.concat([fin]);
       const bw = Math.max(...zeilen.map(breite)), hh = zeilen.length * lh + 6;
       const y0 = ganz ? this.H - hh - 4 : 6;
       el("rect", { x: 4, y: y0, width: (bw + 12).toFixed(1), height: hh, rx: 4, class: "h-kopfgrund" }, this.g.text);
@@ -1949,8 +1965,8 @@
       zoneAend: "Bei Bedarf im Feld Zeitzone ändern.",
       g_de: "Deutschland", g_stw: "Sternwarten und Dark-Sky-Orte", g_eu: "Europa", g_as: "Asien", g_af: "Afrika",
       g_na: "Nord- und Mittelamerika", g_sa: "Südamerika", g_oc: "Ozeanien", g_an: "Antarktis", g_: "weitere Orte",
-      osuche: "Objekt", osucheP: "Planet, Stern, M 31 …", osucheL: "Objekt suchen und auswählen", zentr: "Zentrieren",
-      zentrL: "Ausgewähltes Objekt in die Bildmitte", folgen: "mitführen", folgenL: "Bildmitte folgt dem Objekt, wenn die Zeit läuft",
+      osuche: "Objekt", osucheP: "z. B. Jupiter, Mond, Wega, M 31", osucheL: "Objekt suchen und auswählen", zentr: "Zentrieren",
+      zentrL: "Ausgewähltes Objekt in die Bildmitte", folgen: "mitführen", folgenL: "Objekt bleibt in der Bildmitte, auch wenn sich die Zeit ändert",
       weg: "×", wegL: "Auswahl aufheben", okeine: "Nicht gefunden. Vorschlag aus der Liste wählen.",
       geraet: "Teleskop und Kamera", fovZ: "Gesichtsfeld zeigen", gwahl: "Gerät", gart: "Art", okular: "Okular", kamera: "Kamera",
       gft: "Brennweite Teleskop/Objektiv (mm)", gfo: "Brennweite Okular (mm)", gaf: "Eigengesichtsfeld Okular (°)",
@@ -1971,8 +1987,8 @@
       zoneAend: "Change it in the time zone field if needed.",
       g_de: "Germany", g_stw: "Observatories and dark-sky sites", g_eu: "Europe", g_as: "Asia", g_af: "Africa",
       g_na: "North and Central America", g_sa: "South America", g_oc: "Oceania", g_an: "Antarctica", g_: "other places",
-      osuche: "Object", osucheP: "planet, star, M 31 …", osucheL: "Search and select an object", zentr: "Centre",
-      zentrL: "Move the selected object to the centre", folgen: "track", folgenL: "Keep the object centred while time runs",
+      osuche: "Object", osucheP: "e.g. Jupiter, Moon, Vega, M 31", osucheL: "Search and select an object", zentr: "Centre",
+      zentrL: "Move the selected object to the centre", folgen: "track", folgenL: "Keep the object centred when the time changes",
       weg: "×", wegL: "Clear selection", okeine: "Not found. Pick a suggestion from the list.",
       geraet: "Telescope and camera", fovZ: "Show field of view", gwahl: "Device", gart: "Type", okular: "Eyepiece", kamera: "Camera",
       gft: "Focal length telescope/lens (mm)", gfo: "Focal length eyepiece (mm)", gaf: "Apparent field of eyepiece (°)",
@@ -2165,6 +2181,7 @@
       box.querySelectorAll("[data-a]").forEach(e => { e.setAttribute("aria-label", t(e.dataset.a)); e.title = t(e.dataset.a); });
       q("ort").placeholder = t("suche");
       ziele();
+      q("osuche").placeholder = t("osucheP");
     };
     const fehler = (n, k) => {                             // Eingabe am Feld als falsch markieren und erklaeren
       for (const m of ["lat", "lon", "h", "tz"]) { q(m).classList.toggle("falsch", m === n); q(m).setAttribute("aria-invalid", m === n ? "true" : "false"); }

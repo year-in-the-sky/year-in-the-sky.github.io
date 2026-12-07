@@ -9,6 +9,9 @@
  *   h.optionen.grenzen = true; h.zeichne() h.optionen.deepsky = false  Messier-Ebene aus (OpenNGC CC BY-SA 4.0)
  *   h.optionen.radianten = false           Meteor-Radianten aus
  *   h.optionen.milch = false               Milchstrasse aus (sternkatalog.json "milchstrasse", d3-celestial BSD-3-Clause)
+ *   h.setzePolarlicht([{lat, lon, baender: [{von, bis, band: [[az, lo, hi], ...], art, text}]}])  geschaetztes
+ *     Polarlicht-Band (aus /sat/polarlicht.json); gezeigt mit h.optionen.polarlicht = true (Adresse: &polarlicht=1),
+ *     nur in Horizont-/Ganzhimmelansicht, fuer einen Ort nahe (< 1 Grad) und eine Zeit innerhalb eines Bandes
  *   Radianten aktiver Meteorstroeme (sternkatalog.json "meteore", IMO, mit Drift) in Horizont- und Ganzhimmelansicht;
  *   Horizontsilhouette (Huegel, Baeume, Haeuser, nur angedeutet) in der Horizontansicht
  *   h.adresse()                            Suchteil der Adresse fuer replaceState (t, ort|lat/lon/tz, az/alt, ansicht)
@@ -318,6 +321,7 @@
       karte: "Aufsuchkarte: Ausschnitt um das gewählte Objekt, Norden oben, Osten links (wie am Himmel gesehen).", ziel: "gewähltes Objekt der Aufsuchkarte", linien: "Sternbildfiguren", grenzen: "Sternbildgrenzen",
       milch: "Milchstraße (nur bei dunklem Himmel)", radiant: "Radiant eines gerade aktiven Meteorstroms: von hier scheinen die Sternschnuppen zu kommen",
       huegel: "Landschaft am Horizont (nur angedeutet, nicht ortsgetreu)",
+      polar: "Polarlicht: geschätzter Bereich, in dem es zu suchen ist (Richtung etwa ±10°, Höhe ±5–10°); Farbe und Helligkeit sind nicht der wirkliche Anblick", polarText: "Polarlicht (Schätzung)",
       monde: "Monde von Jupiter und Saturn: erscheinen beim Heranzoomen an den Planeten, Abstände maßstabsgerecht; schwarzer Punkt = Schatten eines Mondes auf der Scheibe",
       messier: "Messier-Objekte:", klick: "Klick oder Tipp auf ein Objekt zeigt Helligkeit, Richtung (Azimut) und Höhe über dem Horizont. Ziehen verschiebt, Strg + Mausrad, zwei Finger oder + / − zoomen.",
       dso: { G: "Galaxie", OC: "offener Sternhaufen", GC: "Kugelsternhaufen", NB: "Nebel", PN: "planetarischer Nebel" } },
@@ -331,6 +335,7 @@
       karte: "Finder chart: field around the selected object, north up, east left (as seen in the sky).", ziel: "selected object of the finder chart", linien: "Constellation figures", grenzen: "Constellation boundaries",
       milch: "Milky Way (dark sky only)", radiant: "Radiant of an active meteor shower: the meteors seem to come from here",
       huegel: "Horizon landscape (schematic, not the real view from this place)",
+      polar: "Aurora: estimated area where to look (direction about ±10°, height ±5–10°); colour and brightness are not what you will actually see", polarText: "Aurora (estimate)",
       monde: "Moons of Jupiter and Saturn: appear when you zoom in on the planet, distances to scale; black dot = shadow of a moon on the disk",
       messier: "Messier objects:", klick: "Click or tap an object for its brightness, direction (azimuth) and altitude above the horizon. Drag to pan; Ctrl + mouse wheel, two fingers or + / − to zoom.",
       dso: { G: "galaxy", OC: "open cluster", GC: "globular cluster", NB: "nebula", PN: "planetary nebula" } }
@@ -493,6 +498,7 @@
         zeile(ic('<path d="M4 12L12 6L22 10L30 4" class="h-linie"/><circle cx="4" cy="12" r="1.5" class="h-stern h-bv1"/><circle cx="12" cy="6" r="1.5" class="h-stern h-bv1"/><circle cx="22" cy="10" r="1.5" class="h-stern h-bv1"/><circle cx="30" cy="4" r="1.5" class="h-stern h-bv1"/>'), T.linien) +
         (this.g && this.g.milch && this.g.milch.firstChild ? zeile(ic('<path d="M0 13C9 6 22 3 34 4V10C22 9 10 12 0 18Z" class="h-milch h-milch0"/><path d="M6 12C13 8 22 6 30 6V8C22 8 14 10 7 14Z" class="h-milch h-milch2"/>'), T.milch) : "") +
         (this.g && this.g.radiant && this.g.radiant.firstChild ? zeile(ic('<path d="M20 9A3 3 0 1 0 14 9A3 3 0 1 0 20 9M22.1 10.6L25.3 11.9M18.6 14.1L19.9 17.3M15.4 14.1L14.1 17.3M11.9 10.6L8.7 11.9M11.9 7.4L8.7 6.1M15.4 3.9L14.1 0.7M18.6 3.9L19.9 0.7M22.1 7.4L25.3 6.1" class="h-radiant"/>'), T.radiant) : "") +
+        (this.g && this.g.polar && this.g.polar.firstChild ? zeile(ic('<path d="M0 17V12C8 6 26 6 34 12V17Z" class="h-polar"/>'), T.polar) : "") +
         (this.ansicht === "horizont" ? zeile(ic('<path d="M0 18V13C4 11 7 12 9 10C10 7 13 7 13 10C15 11 18 9 21 11V8L24 6L27 8V11C30 11 32 12 34 12V18Z" class="h-silhouette"/>'), T.huegel) : "") +
         (this.d.grenzen && this.d.grenzen.length ? zeile(ic('<path d="M2 9H32" class="h-grenze"/>'), T.grenzen) : "") +
         (this.d.deepsky ? `<li class="breit"><span>${T.messier}</span>` + Object.keys(dso).map(k => `<span class="paar">${ic(dso[k])}${T.dso[k]}</span>`).join("") + "</li>" : "") +
@@ -506,7 +512,7 @@
       s.setAttribute("class", (s.getAttribute("class") || "") + " himmel");
       while (s.firstChild) s.removeChild(s.firstChild);
       this.g = {};
-      for (const n of ["grund", "milch", "raster", "grenzen", "ekliptik", "linien", "deepsky", "spur", "sterne", "huegel",
+      for (const n of ["grund", "milch", "polar", "raster", "grenzen", "ekliptik", "linien", "deepsky", "spur", "sterne", "huegel",
         "radiant", "koerper", "zusatz", "boden", "text", "rand"]) this.g[n] = el("g", { class: "h-" + n }, s);
       this.tip = document.createElement("div");
       this.tip.className = "himmel-tip";
@@ -609,6 +615,7 @@
       }
       if (this.ansicht === "horizont") { q.set("az", Math.round(this.lon0)); q.set("alt", Math.round(this.lat0)); }
       else if (this.ansicht !== "ganzhimmel") q.set("ansicht", this.ansicht);
+      if (this.optionen.polarlicht) q.set("polarlicht", "1");
       return q.toString();
     }
     setzeObjekt(n) { this.objekt = n; if (this.ansicht === "karte") this.setzeAnsicht("karte"); else this.zeichne(); }
@@ -742,6 +749,7 @@
       this.sonne = this._koerperStelle("SONNE");
       this._grund();
       if (this.d.milch && this.optionen.milch !== false) this._milchstrasse();
+      if (this.optionen.polarlicht && this.rahmen === "hor") this._polarlicht();
       if (this.optionen.raster) this._raster();
       if (this.optionen.grenzen) this._grenzen();
       if (this.optionen.ekliptik) this._ekliptik();
@@ -758,12 +766,73 @@
       if (this.optionen.namen) { this._bildnamen(); this._sternnamen(); this._deepskyNamen(); }
       if (this.zusatz) this.zusatz(this, this.g.zusatz);   // Overlay des Aufrufers (z. B. Satellitenspuren /sat/)
       // Legende nur mit dem, was gerade zu sehen ist (Milchstrasse, Radianten)
-      const leg = `${!!this.g.milch.firstChild}|${!!this.g.radiant.firstChild}`;
+      const leg = `${!!this.g.milch.firstChild}|${!!this.g.radiant.firstChild}|${!!this.g.polar.firstChild}`;
       if (leg !== this._legZustand) { this._legZustand = leg; this._texteUI(); }
       this._einpassen();
     }
     punkt(az, alt) {                     // oeffentlich: Azimut (N=0, O=90), scheinbare Hoehe -> [x, y] oder null
       return this.rahmen === "hor" ? this._p(az, alt) : null;
+    }
+    // Polarlicht: Daten setzen und das Band zur eingestellten Zeit am eingestellten Ort finden
+    setzePolarlicht(liste) {
+      this.polarDaten = Array.isArray(liste) ? liste : [];
+      if (this.beiPolarlicht) this.beiPolarlicht();
+      this.zeichne();
+    }
+    polarlichtHier() {                   // gibt es fuer diesen Ort ueberhaupt ein Band? (Schalter zeigen)
+      return (this.polarDaten || []).some(d => Math.abs(d.lat - this.ort.lat) < 1 && Math.abs(d.lon - this.ort.lon) < 1 &&
+        (d.baender || []).length);
+    }
+    _polarBand() {
+      const t = this.zeit;
+      let best = null;
+      for (const d of this.polarDaten || []) {
+        if (Math.abs(d.lat - this.ort.lat) >= 1 || Math.abs(d.lon - this.ort.lon) >= 1) continue;
+        for (const b of d.baender || []) {
+          if (t < b.von || t >= b.bis || !b.band || !b.band.length) continue;
+          if (!best || (b.art === "jetzt" && best.art !== "jetzt")) best = b;    // Kurzfristvorhersage vor dem Modell
+        }
+      }
+      return best;
+    }
+    _polarlicht() {
+      const b = this._polarBand();
+      if (!b) return;
+      // Band in Bogenreihenfolge: an der groessten Luecke im Kreis aufschneiden
+      const az = b.band.map(x => x[0]).sort((u, v) => u - v);
+      let iL = 0, gross = -1;
+      az.forEach((a, i) => { const l = ((az[(i + 1) % az.length] - a) + 360) % 360 || 360; if (l > gross) { gross = l; iL = i; } });
+      const start = az.length * 5 >= 360 ? 0 : az[(iL + 1) % az.length];
+      const roh = b.band.slice().sort((u, v) => ((u[0] - start + 360) % 360) - ((v[0] - start + 360) % 360));
+      const ganz = az.length * 5 >= 360;
+      // Kanten leicht glaetten (1-2-1): die Fächer stammen aus 1-Grad-Rasterfeldern und wirken sonst treppig
+      const glatt = (i, k) => {
+        const n = roh.length, a = roh[ganz ? (i - 1 + n) % n : Math.max(0, i - 1)], c = roh[ganz ? (i + 1) % n : Math.min(n - 1, i + 1)];
+        return (a[k] + 2 * roh[i][k] + c[k]) / 4;
+      };
+      const reihe = roh.map((x, i) => [x[0], glatt(i, 1), glatt(i, 2)]);
+      // fein unterteilt, damit die Kanten der Projektion folgen; an unsichtbaren Punkten Pfad trennen
+      const kante = (wahl) => {
+        const pkt = [];
+        for (let i = 0; i < reihe.length + (ganz ? 1 : 0); i++) {
+          const a = reihe[i % reihe.length], n = reihe[(i + 1) % reihe.length];
+          const schritte = i < reihe.length - 1 || ganz ? 4 : 1;
+          for (let k = 0; k < schritte; k++) {
+            const f = k / schritte, azi = a[0] + f * (((n[0] - a[0]) + 360) % 360 || 0);
+            pkt.push([azi, wahl(a) + f * (wahl(n) - wahl(a))]);
+          }
+        }
+        return pkt;
+      };
+      const oben = kante(x => Math.min(89.5, x[2])), unten = kante(x => Math.max(0, x[1]));
+      const zug = oben.concat(unten.reverse()).map(([a, h]) => this._p(a, h));
+      if (zug.some(q => !q)) return;
+      const d = "M" + zug.map(q => q[0].toFixed(1) + " " + q[1].toFixed(1)).join("L") + "Z";
+      el("path", { d: d, class: "h-polar" + (b.art === "jetzt" ? " h-polar-jetzt" : "") }, this.g.polar);
+      // Beschriftung am hoechsten Punkt (gerade sichtbar)
+      const top = reihe.reduce((m, x) => x[2] > m[2] ? x : m, reihe[0]);
+      const q = this._p(top[0], Math.min(85, top[2]) + 1.5);
+      if (q && this._drin(q, -20)) this._marke(q[0], q[1], 10, HTXT[this.sprache].polarText, "h-polartext", true);
     }
 
     // Kopfzeile und Himmelsrichtungen zuerst eintragen und fuer andere Beschriftungen sperren
@@ -1465,7 +1534,7 @@
     const sp = () => h.sprache;
     const T = { de: { ort: "Ort suchen", eigen: "eigener Ort", br: "Breite", la: "Länge", hoehe: "Höhe m", zone: "Zeitzone",
       datum: "Datum", zeit: "Ortszeit", jetzt: "jetzt", ansicht: "Ansicht", ganz: "ganzer Himmel", hor: "Horizont",
-      karte: "Aufsuchkarte", objekt: "Objekt", linien: "Sternbilder", grenzen: "Grenzen", namen: "Namen", spiel: "▶",
+      karte: "Aufsuchkarte", objekt: "Objekt", linien: "Sternbilder", grenzen: "Grenzen", namen: "Namen", spiel: "▶", polar: "Polarlicht (Schätzung)",
       deepsky: "Messier", tagR: "Tag im Jahr", minR: "Uhrzeit", spielL: "Zeit laufen lassen", jetztL: "Zeit auf jetzt setzen",
       fBr: "Breite: Zahl von −90 bis 90 (Nord positiv), z. B. 54,33", fLa: "Länge: Zahl von −180 bis 180 (Ost positiv), z. B. 10,18",
       fTz: "Zeitzone unbekannt: IANA-Name wie Europe/Berlin oder America/New_York", fH: "Höhe: Zahl in Metern",
@@ -1477,7 +1546,7 @@
       g_na: "Nord- und Mittelamerika", g_sa: "Südamerika", g_oc: "Ozeanien", g_an: "Antarktis", g_: "weitere Orte" },
       en: { ort: "Find place", eigen: "custom place", br: "Latitude", la: "Longitude", hoehe: "Height m", zone: "Time zone",
       datum: "Date", zeit: "Local time", jetzt: "now", ansicht: "View", ganz: "whole sky", hor: "horizon",
-      karte: "finder chart", objekt: "Object", linien: "Constellations", grenzen: "Boundaries", namen: "Names", spiel: "▶",
+      karte: "finder chart", objekt: "Object", linien: "Constellations", grenzen: "Boundaries", namen: "Names", spiel: "▶", polar: "Aurora (estimate)",
       deepsky: "Messier", tagR: "Day of the year", minR: "Time of day", spielL: "Run time", jetztL: "Set time to now",
       fBr: "Latitude: number from −90 to 90 (north positive), e.g. 54.33", fLa: "Longitude: number from −180 to 180 (east positive), e.g. 10.18",
       fTz: "Unknown time zone: IANA name such as Europe/Berlin or America/New_York", fH: "Height: number in metres",
@@ -1531,6 +1600,7 @@
         <label${h.d.grenzen && h.d.grenzen.length ? "" : ' style="display:none"'}><input name="grenzen" type="checkbox"> <span data-t="grenzen"></span></label>
         <label><input name="namen" type="checkbox" checked> <span data-t="namen"></span></label>
         <label${h.d.deepsky ? "" : ' style="display:none"'}><input name="deepsky" type="checkbox"${h.optionen.deepsky ? " checked" : ""}> <span data-t="deepsky"></span></label>
+        <label class="h-polarwahl" style="display:none"><input name="polarlicht" type="checkbox"${h.optionen.polarlicht ? " checked" : ""}> <span data-t="polar"></span></label>
       </div>`;
     const q = n => box.querySelector(`[name="${n}"]`);
     const jahr = () => wandzeit(h.zeit, h.ort.tz).j;      // Jahr der eingestellten Zeit (Regler folgt dem Jahreswechsel)
@@ -1555,6 +1625,7 @@
     const zahlFeld = v => zahl(v, 4, sp());
     const liesZahl = v => parseFloat(String(v).trim().replace(/\s/g, "").replace(",", ".").replace("−", "-"));
     const zeigeOrt = () => {
+      if (h.beiPolarlicht) h.beiPolarlicht();
       q("lat").value = zahlFeld(h.ort.lat); q("lon").value = zahlFeld(h.ort.lon); q("h").value = Math.round(h.ort.h || 0);
       q("tz").value = h.ort.tz;
       const o = orte.find(o => o.lat === h.ort.lat && o.lon === h.ort.lon && o.tz === h.ort.tz);
@@ -1709,7 +1780,10 @@
     const karteZeigen = () => box.querySelectorAll(".nur-karte").forEach(e => { e.style.display = q("ansicht").value === "karte" ? "" : "none"; });
     q("ansicht").addEventListener("change", () => { h.setzeAnsicht(q("ansicht").value); karteZeigen(); });
     q("objekt").addEventListener("change", () => h.setzeObjekt(q("objekt").value));
-    ["linien", "grenzen", "namen", "deepsky"].forEach(n => q(n).addEventListener("change", () => { h.optionen[n] = q(n).checked; h.zeichne(); }));
+    ["linien", "grenzen", "namen", "deepsky", "polarlicht"].forEach(n => q(n).addEventListener("change", () => { h.optionen[n] = q(n).checked; h.zeichne(); if (h.beiAenderung) h.beiAenderung(); }));
+    // Polarlicht-Schalter nur, wenn fuer den Ort eine Vorhersage vorliegt (h.setzePolarlicht)
+    const polarWahl = () => { box.querySelector(".h-polarwahl").style.display = h.polarlichtHier() ? "" : "none"; };
+    h.beiPolarlicht = polarWahl;
     q("ansicht").value = h.ansicht;
     q("deepsky").checked = !!h.optionen.deepsky;
     texte(); zeigeOrt(); zeigeZeit(); karteZeigen();
@@ -1747,6 +1821,7 @@
     if (isFinite(alt)) opt.alt = alt;
     const a = q.get("ansicht");
     if (a === "ganzhimmel" || a === "horizont" || a === "karte") opt.ansicht = a;
+    if (q.get("polarlicht") === "1") opt.optionen = Object.assign(opt.optionen || {}, { polarlicht: true });
     return opt;
   };
   // ?lat=&lon= ohne tz: Zone aus der naechsten Stadt (zonenpunkte.json unter HimmelAnsicht.zonenUrl), Zeit neu lesen

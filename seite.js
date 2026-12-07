@@ -15,7 +15,7 @@ const YIS = (() => {
          zeit: {abend: 'abends', nacht: 'nachts', morgen: 'morgens', ganz: 'die ganze Nacht'}, nacht: 'Nacht',
          satZeit: 'Uhrzeit: höchster Stand am Himmel', keinePl: 'keine hellen Planeten', ab: 'ab', bis: 'bis', spaeter: 'später',
          wetter: 'Beobachtungswetter', heuteN: 'heute', alleWetter: 'Wolken, Seeing und Mond Stunde für Stunde →',
-         ampel: {gruen: 'gut', gelb: 'mäßig', rot: 'schlecht'}, unsicher: 'unsicher'},
+         ampel: {gruen: 'gut', gelb: 'mäßig', rot: 'schlecht'}, unsicher: 'unsicher', polarlicht: 'Polarlicht (Schätzung)', plWolken: 'Für Polarlicht zählen nur tiefe und mittlere Wolken; dünne hohe Schleier lassen es meist durch.', plErkl: 'Wie die Polarlicht-Schätzung entsteht'},
     en: {von: 'of', ereignisse: 'events', keine: 'No further events in the computed years.',
          dunkel: 'Astronomically dark', davon: 'of which', ohneMond: 'without Moon', keineDunkel:
          'No astronomical darkness (the Sun stays above −18°)', mond: 'Moon', beleuchtet: 'illuminated',
@@ -28,7 +28,7 @@ const YIS = (() => {
          nacht: 'night', satZeit: 'time: highest point in the sky', keinePl: 'no bright planets', ab: 'from',
          bis: 'until', spaeter: 'later', wetter: 'Observing weather', heuteN: 'tonight',
          alleWetter: 'Clouds, seeing and Moon hour by hour →', ampel: {gruen: 'good', gelb: 'fair', rot: 'poor'},
-         unsicher: 'uncertain'}}[lang];
+         unsicher: 'uncertain', polarlicht: 'Aurora (estimate)', plWolken: 'For aurora only low and mid-level clouds count; thin high veils usually let it through.', plErkl: 'How the aurora estimate works'}}[lang];
   const loc = lang === 'de' ? 'de-DE' : 'en-GB';
   let TZ = 'Europe/Berlin';
   const fmt = o => new Intl.DateTimeFormat(loc, {timeZone: TZ, ...o});
@@ -296,7 +296,16 @@ const YIS = (() => {
       naechte.map((n, i) => `<div class="wetter-row"><span class="dat">${i ? esc(fWt.format(new Date(n.beginn)) + '/' + fWt.format(new Date(Date.parse(n.ende) - 3600e3))) : L.heuteN}</span>` +
         `<span class="ampel ${esc(n.ampel)}"><span class="punkt" aria-hidden="true">${zeichen[n.ampel] || ''}</span>` +
         `<span class="sr">${L.ampel[n.ampel] || ''}: </span>${esc(lang === 'en' ? n.satz_en : n.satz_de)}</span>` +
-        (n.unsicher ? ` <small class="leise">(${L.unsicher})</small>` : '') + '</div>').join('') +
+        (n.unsicher ? ` <small class="leise">(${L.unsicher})</small>` : '') + '</div>' +
+        // Polarlicht nur, wenn es sich lohnen koennte (gelb/gruen); Satz aus wetter.py: "möglich: Richtung N …"
+        (n.polarlicht && (n.polarlicht.ampel === 'gruen' || n.polarlicht.ampel === 'gelb') ?
+          `<div class="wetter-row"><span class="dat"></span><span class="ampel ${esc(n.polarlicht.ampel)}"><span class="punkt" aria-hidden="true">${zeichen[n.polarlicht.ampel]}</span>` +
+          `${L.polarlicht} ${esc(lang === 'en' ? n.polarlicht.satz_en : n.polarlicht.satz_de)}</span></div>` : '')).join('') +
+      // Polarlicht gezeigt: Wolkenhinweis (falls die Wetter-Ampel schlechter ist) und Link zur Erklärung auf /sat/
+      (naechte.some(n => n.polarlicht && ['gruen', 'gelb'].includes(n.polarlicht.ampel)) ?
+        '<p style="margin:.3rem 0 0;font-size:.85rem">' +
+        (naechte.some(n => n.polarlicht && ['gruen', 'gelb'].includes(n.polarlicht.ampel) && n.ampel !== 'gruen') ? esc(L.plWolken) + ' ' : '') +
+        `<a href="${esc(cfg.wetterseite.replace(/#.*$/, '#polarlicht'))}">${L.plErkl}</a></p>` : '') +
       `<p style="margin:.4rem 0 0;font-size:.9rem"><a href="${esc(cfg.wetterseite)}">${L.alleWetter}</a></p>`;
     return true;
   }

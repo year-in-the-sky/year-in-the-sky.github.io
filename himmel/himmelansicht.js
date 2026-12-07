@@ -1974,6 +1974,8 @@
       gsb: "Sensorbreite (mm)", gsh: "Sensorhöhe (mm)", gdr: "Kamera gedreht (°)", gmo: "Montierung",
       par: "parallaktisch (Polachse)", azi: "azimutal (Dobson, Stativ)", gzoom: "Auf Gesichtsfeld zoomen", gname: "Name",
       gsave: "Gerät speichern", gdel: "Löschen", eigenG: "eigene Einstellung", ohneAuswahl: "Erst ein Objekt anklicken oder suchen.",
+      v_stw_vf: "Sternwarte: RC 406/3250 + Vollformat", v_stw_apsc: "Sternwarte: RC 406/3250 + APS-C (Sony, Nikon)",
+      v_stw_canon: "Sternwarte: RC 406/3250 + APS-C (Canon)", v_stw_ok40: "Sternwarte: RC 406/3250, Okular 40 mm / 70°",
       v_bino: "Fernglas 10×50", v_dob: "Dobson 200/1200, Okular 25 mm", v_dob2: "Dobson 200/1200, Okular 10 mm",
       v_refr: "Refraktor 80/480 + APS-C-Kamera", v_tele: "Teleobjektiv 300 mm, Vollformat", v_sct: "SC-Teleskop 203/2032 + Planetenkamera" },
       en: { ort: "Find place", eigen: "custom place", br: "Latitude", la: "Longitude", hoehe: "Height m", zone: "Time zone",
@@ -1996,6 +1998,8 @@
       gsb: "Sensor width (mm)", gsh: "Sensor height (mm)", gdr: "Camera rotated (°)", gmo: "Mount",
       par: "equatorial (polar axis)", azi: "alt-azimuth (Dobsonian, tripod)", gzoom: "Zoom to field of view", gname: "Name",
       gsave: "Save device", gdel: "Delete", eigenG: "custom setting", ohneAuswahl: "First click or search an object.",
+      v_stw_vf: "Observatory: RC 406/3250 + full frame", v_stw_apsc: "Observatory: RC 406/3250 + APS-C (Sony, Nikon)",
+      v_stw_canon: "Observatory: RC 406/3250 + APS-C (Canon)", v_stw_ok40: "Observatory: RC 406/3250, 40 mm / 70° eyepiece",
       v_bino: "Binoculars 10×50", v_dob: "Dobsonian 200/1200, 25 mm eyepiece", v_dob2: "Dobsonian 200/1200, 10 mm eyepiece",
       v_refr: "Refractor 80/480 + APS-C camera", v_tele: "Telephoto lens 300 mm, full frame", v_sct: "SCT 203/2032 + planetary camera" } };
     const GRUPPEN = ["de", "stw", "eu", "as", "af", "na", "sa", "oc", "an", ""];
@@ -2115,7 +2119,12 @@
     q("oweg").addEventListener("click", () => { h.waehle(null); objHinweis(null); });
     h.beiAuswahl = () => { zeigeAuswahl(); q("ansicht").value = h.ansicht; };
     // ---- Geraet: Vorlagen und eigene (localStorage "himmel-geraete"), aktuelle Einstellung "himmel-geraet"
-    const VORLAGEN = { v_bino: { art: "okular", ft: 250, fo: 25, af: 65, mo: "azimutal" },
+    const VORLAGEN = {     // Sternwarte: Ritchey-Chretien 406/3250 (f/8) oben in der Liste
+      v_stw_vf: { art: "kamera", ft: 3250, sb: 36, sh: 24, dr: 0, mo: "parallaktisch" },
+      v_stw_apsc: { art: "kamera", ft: 3250, sb: 23.5, sh: 15.6, dr: 0, mo: "parallaktisch" },
+      v_stw_canon: { art: "kamera", ft: 3250, sb: 22.3, sh: 14.9, dr: 0, mo: "parallaktisch" },
+      v_stw_ok40: { art: "okular", ft: 3250, fo: 40, af: 70, mo: "parallaktisch" },
+      v_bino: { art: "okular", ft: 250, fo: 25, af: 65, mo: "azimutal" },
       v_dob: { art: "okular", ft: 1200, fo: 25, af: 52, mo: "azimutal" }, v_dob2: { art: "okular", ft: 1200, fo: 10, af: 52, mo: "azimutal" },
       v_refr: { art: "kamera", ft: 480, sb: 23.5, sh: 15.6, dr: 0, mo: "parallaktisch" },
       v_tele: { art: "kamera", ft: 300, sb: 36, sh: 24, dr: 0, mo: "parallaktisch" },

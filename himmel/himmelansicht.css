@@ -138,3 +138,24 @@ svg.himmel:active { cursor: grabbing; }
 .himmel .h-kernschatten.h-kernrand { fill-opacity: 0.35; }
 /* Sterne am hellen Himmel, die man mit bloßem Auge nicht mehr sähe */
 .himmel .h-blass { opacity: 0.4; }
+/* Auswahl, Gesichtsfeld (Okular/Kamera) und Maßstab */
+.himmel .h-auswahl { fill: none; stroke: #7cf0ff; stroke-width: 1.6; }
+.himmel .h-fov { fill: none; stroke: #7cf0ff; stroke-width: 1.4; }
+.himmel .h-fovmarke { fill: #7cf0ff; }
+.himmel .h-fovnord { stroke: #7cf0ff; stroke-width: 2; }
+.himmel .h-fovtext { fill: #7cf0ff; font-size: 11px; font-weight: bold; paint-order: stroke; stroke: rgba(8, 12, 28, 0.6); stroke-width: 2.5px; }
+.himmel .h-massstab { fill: none; stroke: #e6ebf5; stroke-width: 1.4; }
+.himmel .h-massstabtext { fill: #e6ebf5; font-size: 11px; paint-order: stroke; stroke: rgba(8, 12, 28, 0.7); stroke-width: 2.5px; }
+.himmel-steuerung .h-objektwahl input { min-width: 13em; }
+.himmel-steuerung .himmel-objhinweis, .himmel-steuerung .himmel-feldinfo { flex-basis: 100%; margin: 0; font-size: 12.5px; color: var(--leise, #4a5160); }
+.himmel-steuerung .h-geraet { border: 1px solid var(--rand, #c9d0de); border-radius: 6px; padding: 4px 8px; }
+.himmel-steuerung .h-geraet summary { cursor: pointer; font-weight: 600; padding: 2px 0; }
+.himmel-steuerung .h-geraet[open] summary { margin-bottom: 6px; }
+.himmel-steuerung .h-geraet .zeile { margin-bottom: 6px; }
+.himmel-steuerung [hidden] { display: none !important; }
+@media (max-width: 600px) {
+  .himmel-steuerung .h-objektwahl { flex: 1 1 100%; display: flex; gap: 6px; align-items: center; }
+  .himmel-steuerung .h-objektwahl input { flex: 1 1 auto; min-width: 0; font-size: 16px; }
+  .himmel-steuerung .h-gwerte label { flex: 1 1 45%; }
+  .himmel-steuerung button { min-height: 34px; }
+}

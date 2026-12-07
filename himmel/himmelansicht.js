@@ -33,6 +33,10 @@
   "use strict";
   const D2R = Math.PI / 180, R2D = 180 / Math.PI, NS = "http://www.w3.org/2000/svg";
   const TT_UTC = 69.184 / 86400;
+  const ZOOM_MAX = 1500;                 // bis etwa 0,05 Grad Bildbreite (Teleskop- und Kamerafelder)
+  // Standardgeraet: Okular (Teleskop- und Okularbrennweite in mm, Eigengesichtsfeld in Grad) oder Kamera (Sensor in mm,
+  // Brennweite = ft); Montierung parallaktisch (Polachse, Norden im Bild fest) oder azimutal (Feld dreht sich)
+  const GERAET0 = { art: "okular", ft: 1200, fo: 25, af: 52, sb: 23.5, sh: 15.6, dr: 0, mo: "azimutal" };
 
   // ------------------------------------------------------------ Zeit und Zeitzonen
   function jdAusMs(ms) { return ms / 86400000 + 2440587.5; }
@@ -312,6 +316,23 @@
     en: { G: "galaxy", OC: "open cluster", GC: "globular cluster", NB: "nebula", CN: "cluster with nebula",
       PN: "planetary nebula", AS: "asterism" }
   };
+  // gebraeuchliche Namen bekannter Messier-Objekte (OpenNGC hat nur englische, und nicht fuer alle)
+  const MESSIER_NAMEN = {
+    1: ["Krebsnebel", "Crab Nebula"], 6: ["Schmetterlingshaufen", "Butterfly Cluster"], 7: ["Ptolemäus-Haufen", "Ptolemy Cluster"],
+    8: ["Lagunennebel", "Lagoon Nebula"], 11: ["Wildentenhaufen", "Wild Duck Cluster"], 13: ["Herkuleshaufen", "Hercules Cluster"],
+    16: ["Adlernebel", "Eagle Nebula"], 17: ["Omeganebel", "Omega Nebula"], 20: ["Trifidnebel", "Trifid Nebula"],
+    24: ["Schütze-Sternwolke", "Sagittarius Star Cloud"], 27: ["Hantelnebel", "Dumbbell Nebula"],
+    31: ["Andromedagalaxie", "Andromeda Galaxy"], 33: ["Dreiecksgalaxie", "Triangulum Galaxy"], 42: ["Orionnebel", "Orion Nebula"],
+    43: ["De Mairans Nebel", "De Mairan's Nebula"], 44: ["Praesepe (Krippe)", "Beehive Cluster"], 45: ["Plejaden", "Pleiades"],
+    51: ["Whirlpool-Galaxie", "Whirlpool Galaxy"], 57: ["Ringnebel", "Ring Nebula"], 63: ["Sonnenblumengalaxie", "Sunflower Galaxy"],
+    64: ["Black-Eye-Galaxie", "Black Eye Galaxy"], 76: ["Kleiner Hantelnebel", "Little Dumbbell Nebula"],
+    81: ["Bodes Galaxie", "Bode's Galaxy"], 82: ["Zigarrengalaxie", "Cigar Galaxy"], 83: ["Südliche Feuerradgalaxie", "Southern Pinwheel Galaxy"],
+    87: ["Virgo A", "Virgo A"], 97: ["Eulennebel", "Owl Nebula"], 101: ["Feuerradgalaxie", "Pinwheel Galaxy"],
+    104: ["Sombrerogalaxie", "Sombrero Galaxy"] };
+  function messierName(o, sp, mitNummer) {   // deepsky-Eintrag -> "M 31 Andromedagalaxie" bzw. nur Name ("" ohne)
+    const t = MESSIER_NAMEN[o[0]], n = t ? t[sp === "en" ? 1 : 0] : sp === "en" ? o[8] || "" : "";
+    return mitNummer ? "M " + o[0] + (n ? " " + n : "") : n;
+  }
   const HTXT = {                        // Hinweise, Knoepfe und Legende der Ansicht
     de: { laedt: "Bahndaten {j} werden geladen …", fehlt: "Für {j} liegen keine Bahndaten vor: Sonne, Mond und Planeten fehlen (verfügbar 2026–2040).",
       strg: "Zum Zoomen Strg + Mausrad oder die Knöpfe + und − verwenden", rein: "Vergrößern", raus: "Verkleinern", zurueck: "Ansicht zurücksetzen",
@@ -326,7 +347,12 @@
       polar: "Polarlicht: geschätzter Bereich, in dem es zu suchen ist (Richtung etwa ±10°, Höhe ±5–10°); Farbe und Helligkeit sind nicht der wirkliche Anblick", polarText: "Polarlicht (Schätzung)",
       monde: "Monde von Jupiter und Saturn: erscheinen beim Heranzoomen an den Planeten, Abstände maßstabsgerecht; schwarzer Punkt = Schatten eines Mondes auf der Scheibe",
       messier: "Messier-Objekte:", klick: "Klick oder Tipp auf ein Objekt zeigt Helligkeit, Richtung (Azimut) und Höhe über dem Horizont. Ziehen verschiebt, Strg + Mausrad, zwei Finger oder + / − zoomen.",
-      dso: { G: "Galaxie", OC: "offener Sternhaufen", GC: "Kugelsternhaufen", NB: "Nebel", PN: "planetarischer Nebel" } },
+      dso: { G: "Galaxie", OC: "offener Sternhaufen", GC: "Kugelsternhaufen", NB: "Nebel", PN: "planetarischer Nebel" },
+      feldOk: "Gesichtsfeld {d}, {v}-fach.", feldKam: "Bildfeld {b} × {h}.",
+      drehAz: "Azimutal: Himmelsnorden ist im Bild um {q}° {s} gedreht; das Feld dreht sich um {r}° je Minute.",
+      drehPar: "Parallaktisch: Himmelsnorden bleibt im Bild fest (Feld gegen den Horizont um {q}° geneigt).",
+      westl: "nach links", oestl: "nach rechts", auswahl: "ausgewählt", fov: "Gesichtsfeld (Okular oder Kamera) um das ausgewählte Objekt; N = Himmelsnorden",
+      massstab: "Maßstab" },
     en: { laedt: "Loading orbit data for {j} …", fehlt: "No orbit data for {j}: Sun, Moon and planets are missing (available 2026–2040).",
       strg: "To zoom use Ctrl + mouse wheel or the + and − buttons", rein: "Zoom in", raus: "Zoom out", zurueck: "Reset view",
       legende: "Legend", sterne: "Stars, dot size by brightness", planet: "Sun, Moon (with phase) and planets",
@@ -340,7 +366,12 @@
       polar: "Aurora: estimated area where to look (direction about ±10°, height ±5–10°); colour and brightness are not what you will actually see", polarText: "Aurora (estimate)",
       monde: "Moons of Jupiter and Saturn: appear when you zoom in on the planet, distances to scale; black dot = shadow of a moon on the disk",
       messier: "Messier objects:", klick: "Click or tap an object for its brightness, direction (azimuth) and altitude above the horizon. Drag to pan; Ctrl + mouse wheel, two fingers or + / − to zoom.",
-      dso: { G: "galaxy", OC: "open cluster", GC: "globular cluster", NB: "nebula", PN: "planetary nebula" } }
+      dso: { G: "galaxy", OC: "open cluster", GC: "globular cluster", NB: "nebula", PN: "planetary nebula" },
+      feldOk: "Field of view {d}, {v}×.", feldKam: "Field {b} × {h}.",
+      drehAz: "Alt-azimuth: celestial north is turned {q}° {s} in the field; the field rotates {r}° per minute.",
+      drehPar: "Equatorial: celestial north stays fixed in the field (field tilted {q}° against the horizon).",
+      westl: "to the left", oestl: "to the right", auswahl: "selected", fov: "Field of view (eyepiece or camera) around the selected object; N = celestial north",
+      massstab: "Scale" }
   };
   function richtung16(az, sp) {           // Azimut -> Himmelsrichtung (16 Striche)
     const de = ["N", "NNO", "NO", "ONO", "O", "OSO", "SO", "SSO", "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW"];
@@ -447,6 +478,12 @@
       this.optionen = Object.assign({ linien: true, grenzen: false, namen: true, raster: true, ekliptik: true,
         vmax: 6.0, deepsky: !(typeof window !== "undefined" && window.innerWidth < 600) }, opt.optionen || {});  // Handy: Messier aus
       this.objekt = opt.objekt || Object.keys(daten.objekte || {})[0] || "K:JUPITER";
+      // Auswahl (Klick oder Suche): Ring, optional mitgefuehrt; Gesichtsfeld eines Geraets um das Objekt
+      this.auswahl = opt.auswahl || null;
+      this.folgen = !!opt.folgen;
+      this.fov = !!opt.fov;
+      this.geraet = Object.assign({}, GERAET0, opt.geraet || {});
+      if (this.auswahl && opt.ansicht === "karte") this.objekt = this.auswahl;
       this.hipIndex = new Map(daten.sterne.map((s, i) => [s[4], i]));
       this.beiAenderung = opt.beiAenderung || null;
       this._fehlt = new Set();
@@ -515,7 +552,7 @@
       while (s.firstChild) s.removeChild(s.firstChild);
       this.g = {};
       for (const n of ["grund", "milch", "polar", "raster", "grenzen", "ekliptik", "linien", "deepsky", "spur", "sterne", "huegel",
-        "radiant", "koerper", "zusatz", "boden", "text", "rand"]) this.g[n] = el("g", { class: "h-" + n }, s);
+        "radiant", "koerper", "zusatz", "boden", "feld", "text", "rand"]) this.g[n] = el("g", { class: "h-" + n }, s);
       this.tip = document.createElement("div");
       this.tip.className = "himmel-tip";
       this.tip.style.display = "none";
@@ -551,7 +588,10 @@
         const klick = start && Math.hypot(e.clientX - start.x, e.clientY - start.y) < 6;
         zug = null; start = null;
         if (this._gedreht) { this._gedreht = false; this._melde(); }
-        if (klick) this._hover(e);                     // Klick oder Tipp: Angaben zum naechsten Objekt
+        if (klick) {                                   // Klick oder Tipp: Angaben zum naechsten Objekt, und auswaehlen
+          const t = this._hover(e);
+          if (t && t.n) this.waehle(t.n);
+        }
       });
       s.addEventListener("pointermove", e => {
         if (zug) {
@@ -618,6 +658,9 @@
       if (this.ansicht === "horizont") { q.set("az", Math.round(this.lon0)); q.set("alt", Math.round(this.lat0)); }
       else if (this.ansicht !== "ganzhimmel") q.set("ansicht", this.ansicht);
       if (this.optionen.polarlicht) q.set("polarlicht", "1");
+      if (this.auswahl) q.set("obj", this.auswahl);
+      if (this.folgen) q.set("folgen", "1");
+      if (this.fov) q.set("fov", "1");
       return q.toString();
     }
     setzeObjekt(n) { this.objekt = n; if (this.ansicht === "karte") this.setzeAnsicht("karte"); else this.zeichne(); }
@@ -630,6 +673,7 @@
       }
       else {
         this.rahmen = "aeq"; this.spiegeln = true; this.lat0 = 0; this.lon0 = 0;
+        if (this.auswahl) this.objekt = this.auswahl;      // Karte um die Auswahl (Klick oder Suche)
         const p = this._ziel(this.objekt);
         if (p) { this.lon0 = p.ra; this.lat0 = p.dec; }
       }
@@ -650,8 +694,165 @@
         return this._koerperStelle(w.slice(2));
       }
       if (w.startsWith("M:")) { const o = (this.d.deepsky || []).find(o => String(o[0]) === w.slice(2)); return o ? { ra: o[2], dec: o[3] } : null; }
+      if (w.startsWith("S:")) { const i = this.hipIndex.get(+w.slice(2)), s = i === undefined ? null : this.d.sterne[i]; return s ? { ra: s[0], dec: s[1], v: s[2] } : null; }
       const o = this.d.objekte && this.d.objekte[w];
       return o ? stelle(o, jdAusMs(this.zeit)) : null;
+    }
+    // --- Auswahl, Mitfuehren, Gesichtsfeld
+    name(w) {                            // Anzeigename eines Auswahlschluessels (K:, M:, S:, Objekt der Jahresdaten)
+      const sp = this.sprache;
+      if (!w) return "";
+      if (w.startsWith("K:")) { const e = this.d.koerper[w.slice(2)]; return e ? e[sp] || e.de : w.slice(2); }
+      if (w.startsWith("M:")) { const o = (this.d.deepsky || []).find(o => String(o[0]) === w.slice(2)); return o ? messierName(o, sp, true) : w; }
+      if (w.startsWith("S:")) {
+        const n = this.d.namen[w.slice(2)], e = this._eigenname(n);
+        return n ? (e ? e + (n[1] ? ` (${n[1]})` : "") : n[1] || "HIP " + w.slice(2)) : "HIP " + w.slice(2);
+      }
+      const o = this.d.objekte && this.d.objekte[w];
+      return o ? o[sp] || w : w;
+    }
+    objektListe() {                      // fuer die Suche: [[schluessel, name]] Sonne/Mond/Planeten, Objekte, Sterne, Messier
+      const r = [];
+      for (const n in this.d.koerper || {}) r.push(["K:" + n, this.name("K:" + n)]);
+      for (const n in this.d.objekte || {}) r.push([n, this.name(n)]);
+      const st = this.d.sterne.filter(s => s[4] && this.d.namen[s[4]] && this._eigenname(this.d.namen[s[4]])).sort((a, b) => a[2] - b[2]);
+      for (const s of st) r.push(["S:" + s[4], this.name("S:" + s[4])]);
+      for (const o of this.d.deepsky || []) r.push(["M:" + o[0], this.name("M:" + o[0])]);
+      return r;
+    }
+    waehle(w, zentrieren) {              // Objekt auswaehlen (null: aufheben); zentrieren: gleich in die Bildmitte
+      this.auswahl = w && this._ziel(w) ? w : null;
+      if (!this.auswahl) this.folgen = false;
+      else if (this.ansicht === "karte" || zentrieren) this.objekt = this.auswahl;
+      if (zentrieren && this.auswahl) this.zentriere();
+      else { this.zeichne(); this._melde(); }
+      if (this.beiAuswahl) this.beiAuswahl(this);
+    }
+    setzeFolgen(an) { this.folgen = !!an && !!this.auswahl; if (this.folgen) this.zentriere(); else this._melde(); }
+    setzeGeraet(g) { this.geraet = Object.assign({}, GERAET0, this.geraet, g || {}); this.zeichne(); this._melde(); }
+    setzeFeld(an) { this.fov = !!an; this.zeichne(); this._melde(); }
+    zentriere() {                        // Auswahl in die Bildmitte; im ganzen Himmel in die Horizontansicht wechseln
+      const p = this.auswahl && this._ziel(this.auswahl);
+      if (!p) return;
+      if (this.ansicht === "ganzhimmel") {
+        const [az, a0] = azalt(p.ra, p.dec, this.lst, this.ort.lat);
+        this.lon0h = az; this.lat0h = Math.max(-10, Math.min(89, a0 + refraktion(a0)));
+        const z = this.zoomf;
+        this.setzeAnsicht("horizont");
+        this.zoomf = Math.max(1, z); this.zeichne(); this._melde();
+        return;
+      }
+      if (this.ansicht === "karte") this.objekt = this.auswahl;
+      this.tx = 0; this.ty = 0;
+      this._nachfuehren(); this.zeichne(); this._melde();
+    }
+    _nachfuehren() {                     // Bildmitte auf die Auswahl (zur eingestellten Zeit)
+      const p = this._ziel(this.auswahl);
+      if (!p) return;
+      if (this.rahmen === "aeq") { this.lon0 = p.ra; this.lat0 = p.dec; return; }
+      const [az, a0] = azalt(p.ra, p.dec, this.lst, this.ort.lat), alt = a0 + refraktion(a0);
+      if (this.ansicht === "horizont") {
+        this.lon0 = this.lon0h = az; this.lat0 = this.lat0h = Math.max(-10, Math.min(89, alt));
+      } else if (alt > -0.5) {
+        this.tx = 0; this.ty = 0;
+        const q = this._p(az, alt);
+        if (q) { this.tx = this.W / 2 - q[0]; this.ty = this.H / 2 - q[1]; }
+      }
+    }
+    // Gesichtsfeld des Geraets in Grad: Okular wahres Feld = Eigengesichtsfeld / Vergroesserung, Kamera Sensor/Brennweite
+    gesichtsfeld() {
+      const g = this.geraet, z = v => +String(v).replace(",", ".");
+      if (g.art === "kamera") {
+        const f = z(g.ft), b = z(g.sb), h = z(g.sh);
+        if (!(f > 0 && b > 0 && h > 0)) return null;
+        return { art: "kamera", b: 2 * Math.atan(b / 2 / f) * R2D, h: 2 * Math.atan(h / 2 / f) * R2D, dr: z(g.dr) || 0 };
+      }
+      const ft = z(g.ft), fo = z(g.fo), af = z(g.af);
+      if (!(ft > 0 && fo > 0 && af > 0)) return null;
+      return { art: "okular", d: af * fo / ft, v: ft / fo };
+    }
+    // parallaktischer Winkel (Grad) eines Punkts zur eingestellten Zeit und seine Aenderung je Minute
+    parallaktisch(ra, dec) {
+      const q = H => Math.atan2(Math.sin(H * D2R), Math.tan(this.ort.lat * D2R) * Math.cos(dec * D2R) - Math.sin(dec * D2R) * Math.cos(H * D2R)) * R2D;
+      const H0 = this.lst - ra, a = q(H0), b = q(H0 + 0.250684);
+      return { q: a, rate: ((b - a + 540) % 360) - 180 };
+    }
+    feldInfo() {                         // fuer die Steuerung: Gesichtsfeld, Vergroesserung, Drehung des Bildfelds
+      const f = this.gesichtsfeld(), sp = this.sprache, T = HTXT[sp];
+      if (!f) return "";
+      const gr = v => v >= 1 ? zahl(v, v < 10 ? 2 : 1, sp) + "°" : zahl(v * 60, v * 60 < 10 ? 1 : 0, sp) + "′";
+      let s = f.art === "okular" ? T.feldOk.replace("{d}", gr(f.d)).replace("{v}", zahl(f.v, 0, sp)) :
+        T.feldKam.replace("{b}", gr(f.b)).replace("{h}", gr(f.h));
+      const p = this.auswahl && this._ziel(this.auswahl);
+      if (p) {
+        const pa = this.parallaktisch(p.ra, p.dec);
+        s += " " + (this.geraet.mo === "parallaktisch" ? T.drehPar : T.drehAz)
+          .replace("{q}", zahl(Math.abs(pa.q), 0, sp)).replace("{r}", zahl(Math.abs(pa.rate), 2, sp))
+          .replace("{s}", pa.q >= 0 ? T.westl : T.oestl);
+      }
+      return s;
+    }
+    zoomAufFeld() {                      // Zoom so, dass das Gesichtsfeld gut drei Viertel der kurzen Bildseite fuellt
+      const f = this.gesichtsfeld();
+      if (!f || !this.auswahl) return;
+      const F = f.art === "okular" ? f.d : Math.hypot(f.b, f.h);
+      if (this.ansicht === "ganzhimmel") { this.zentriere(); }
+      const z = 0.78 * Math.min(this.W, this.H) / (F * D2R) / this._grundmass();
+      this.zoomf = Math.max(0.5, Math.min(ZOOM_MAX, z));
+      this.fov = true;
+      this.tx = 0; this.ty = 0;
+      this._nachfuehren(); this.zeichne(); this._melde();
+    }
+    // Ring um die Auswahl (bzw. das Ziel der Aufsuchkarte) und, wenn eingeschaltet, das Gesichtsfeld mit Nordmarke
+    _auswahlMarke() {
+      const w = this.auswahl || (this.ansicht === "karte" ? this.objekt : null);
+      if (!w) return;
+      if (this.ansicht === "karte" && w === this.objekt) this._zielMarke();
+      const p = this._ziel(w);
+      if (!p) return;
+      const q = this._radec(p.ra, p.dec);
+      if (!q.p || !this._drin(q.p, 400)) return;
+      const [x, y] = q.p, g = this.g.feld, f = n => n.toFixed(1);
+      if (!(this.ansicht === "karte" && w === this.objekt) && this._drin(q.p, 2)) {
+        el("circle", { cx: x, cy: y, r: 12, class: "h-auswahl" }, g);
+        this.boxen.push([x - 13, y - 13, x + 13, y + 13]);
+      }
+      const fd = this.fov && this.gesichtsfeld();
+      if (!fd) return;
+      // Bildschirmrichtungen am Ort des Objekts: Himmelsnorden und Zenit (Einheitsvektoren), Pixel je Grad
+      const h = 0.05, vz = p.dec > 89 ? -1 : 1, qn = this._radec(p.ra, p.dec + vz * h);
+      if (!qn.p) return;
+      let nx = (qn.p[0] - x) * vz, ny = (qn.p[1] - y) * vz;
+      const jeGrad = Math.hypot(nx, ny) / h || this.s * D2R;
+      nx /= jeGrad * h; ny /= jeGrad * h;
+      let zx = 0, zy = -1;
+      const [az, a0] = azalt(p.ra, p.dec, this.lst, this.ort.lat);
+      const [r2, d2] = aequatorial(az, Math.min(89.9, a0 + h), this.lst, this.ort.lat), qz = this._radec(r2, d2);
+      if (qz.p) { const l = Math.hypot(qz.p[0] - x, qz.p[1] - y); if (l > 1e-9) { zx = (qz.p[0] - x) / l; zy = (qz.p[1] - y) / l; } }
+      // "oben" im Okular/Sensor: parallaktisch Himmelsnorden, azimutal der Zenit; dazu die Drehung der Kamera
+      let ux = this.geraet.mo === "parallaktisch" ? nx : zx, uy = this.geraet.mo === "parallaktisch" ? ny : zy;
+      let R;
+      if (fd.art === "kamera") {
+        const w0 = fd.dr * D2R, c = Math.cos(w0), s = Math.sin(w0);
+        const ru = [c * ux - s * uy, s * ux + c * uy];       // Drehung im Uhrzeigersinn am Bildschirm
+        ux = ru[0]; uy = ru[1];
+        const vx = -uy, vy = ux, bw = fd.b / 2 * jeGrad, bh = fd.h / 2 * jeGrad;
+        const ecke = (a, b) => `${f(x + a * bw * vx + b * bh * ux)} ${f(y + a * bw * vy + b * bh * uy)}`;
+        el("path", { d: `M${ecke(-1, 1)}L${ecke(1, 1)}L${ecke(1, -1)}L${ecke(-1, -1)}Z`, class: "h-fov" }, g);
+        // Oberkante markieren (kleines Dreieck), damit man die Drehung des Sensors sieht
+        el("path", { d: `M${f(x + bh * ux + 5 * vx)} ${f(y + bh * uy + 5 * vy)}L${f(x + (bh + 6) * ux)} ${f(y + (bh + 6) * uy)}` +
+          `L${f(x + bh * ux - 5 * vx)} ${f(y + bh * uy - 5 * vy)}Z`, class: "h-fovmarke" }, g);
+        R = Math.hypot(bw, bh);
+      } else {
+        R = fd.d / 2 * jeGrad;
+        el("circle", { cx: x, cy: y, r: R, class: "h-fov" }, g);
+      }
+      // Himmelsnorden am Feldrand: zeigt, wie das Feld gegen den Himmel liegt
+      const rn = fd.art === "kamera" ? Math.min(R, Math.abs(fd.h / 2 * jeGrad / Math.max(0.2, Math.abs(nx * ux + ny * uy)))) : R;
+      if (R > 18) {
+        el("path", { d: `M${f(x + nx * (rn - 10))} ${f(y + ny * (rn - 10))}L${f(x + nx * (rn + 2))} ${f(y + ny * (rn + 2))}`, class: "h-fovnord" }, g);
+        this._text(x + nx * (rn + 11), y + ny * (rn + 11) + 4, TXT[this.sprache].N, "h-fovtext", "middle", false);
+      }
     }
     _zielMarke() {                       // Aufsuchkarte: Ring um das gewaehlte Ziel (auch wenn Messier ausgeblendet ist)
       const p = this._ziel(this.objekt);
@@ -663,7 +864,7 @@
       this.boxen.push([x - 15, y - 15, x + 15, y + 15]);
       if (z && !this.objekt.startsWith("K:") && !(this.objekt.startsWith("M:") && this.optionen.deepsky)) this._marke(x, y, 17, z[1], "h-objekttext", true);
     }
-    _melde() { if (this.beiAenderung) this.beiAenderung(this); }
+    _melde() { if (this._feldInfo) this._feldInfo(); if (this.beiAenderung) this.beiAenderung(this); }
 
     // --- Projektion
     _grundmass() {
@@ -698,6 +899,7 @@
 
     // --- Interaktion
     _ziehe(dx, dy) {
+      if (this.folgen) { this.folgen = false; if (this.beiAuswahl) this.beiAuswahl(this); }   // Ziehen beendet das Mitfuehren
       if (this.ansicht === "ganzhimmel") { this.tx += dx; this.ty += dy; }
       else {
         const f = R2D / this.s * (this.ansicht === "karte" ? 1 / Math.max(0.2, Math.cos(this.lat0 * D2R)) : 1);
@@ -710,7 +912,7 @@
     _zoom(e) {
       const r = this.svg.getBoundingClientRect();
       const mx = e.clientX == null ? 0 : e.clientX - r.left - this.W / 2, my = e.clientX == null ? 0 : e.clientY - r.top - this.H / 2;
-      const f = e.faktor || Math.exp(-e.deltaY * 0.0015), z = Math.max(0.5, Math.min(160, this.zoomf * f)), g = z / this.zoomf;
+      const f = e.faktor || Math.exp(-e.deltaY * 0.0015), z = Math.max(0.5, Math.min(ZOOM_MAX, this.zoomf * f)), g = z / this.zoomf;
       this.zoomf = z;
       this.tx = mx - (mx - this.tx) * g; this.ty = my - (my - this.ty) * g;
       this.zeichne();
@@ -723,7 +925,7 @@
         const dd = Math.hypot(t.x - x, t.y - y) - (t.r || 0);
         if (dd < bd) { bd = dd; best = t; }
       }
-      if (!best) { this.tip.style.display = "none"; return; }
+      if (!best) { this.tip.style.display = "none"; return null; }
       this.tip.innerHTML = best.info();
       this.tip.style.display = "block";
       const pr = this.svg.parentNode.getBoundingClientRect();
@@ -734,6 +936,7 @@
       if (ly + th > pr.height - 4) ly = Math.max(4, e.clientY - pr.top - 10 - th);
       this.tip.style.left = lx + "px";
       this.tip.style.top = ly + "px";
+      return best;
     }
 
     // --- Zeichnen
@@ -745,6 +948,7 @@
       this.s = this._grundmass() * this.zoomf;
       this.jd = jdAusMs(this.zeit);
       this.lst = (gast(this.jd) + this.ort.lon + 360) % 360;
+      if (this.folgen && this.auswahl) this._nachfuehren();      // mitfuehren: Bildmitte folgt dem Objekt
       for (const k in this.g) while (this.g[k].firstChild) this.g[k].removeChild(this.g[k].firstChild);
       this.boxen = []; this.treffer = [];
       this._sperren();
@@ -763,7 +967,7 @@
       this._monde();
       this._objekte();
       if (this.d.meteore && this.rahmen === "hor" && this.optionen.radianten !== false) this._radianten();
-      if (this.ansicht === "karte") this._zielMarke();
+      this._auswahlMarke();
       if (this.rahmen === "hor") this._horizont();
       if (this.optionen.namen) { this._bildnamen(); this._sternnamen(); this._deepskyNamen(); }
       if (this.zusatz) this.zusatz(this, this.g.zusatz);   // Overlay des Aufrufers (z. B. Satellitenspuren /sat/)
@@ -842,6 +1046,7 @@
     _sperren() {
       this.sperr = []; this._ri = []; this.kboxen = []; this._hsp = null;
       this._kopf();
+      this._massstab();
       if (this.rahmen !== "hor") return;               // Aufsuchkarte: keine Himmelsrichtungen
       const t = TXT[this.sprache], hor = this.ansicht !== "ganzhimmel";
       if (hor) this._horizontSpalten();
@@ -857,6 +1062,24 @@
         const b = [x - w / 2, y - 14, x + w / 2, y + 4];
         this.boxen.push(b); this.sperr.push(b); this._ri.push([x, y, t[n]]);
       }
+    }
+
+    // Massstab unten rechts (neben den Zoomknoepfen): runde Laenge in Grad, Bogenminuten oder -sekunden; Bildmitte,
+    // im ganzen Himmel erst ab Zoom 3 (vorher ist die Verzerrung zum Rand hin zu gross)
+    _massstab() {
+      if (this.ansicht === "ganzhimmel" && this.zoomf < 3) return;
+      const jeGrad = this.s * D2R, klein = this.W < 600;
+      const stufen = [1 / 60, 2 / 60, 5 / 60, 10 / 60, 15 / 60, 30 / 60, 1, 2, 5, 10, 15, 30, 60, 120, 300, 600, 1200, 1800, 3600, 7200, 18000, 36000];
+      let L = null;
+      for (const m of stufen) if (m / 60 * jeGrad <= (klein ? 90 : 130)) L = m;        // Bogenminuten
+      if (L === null || L / 60 * jeGrad < 25) return;
+      const px = L / 60 * jeGrad, sp = this.sprache;
+      const txt = L >= 60 ? zahl(L / 60, 0, sp) + "°" : L >= 1 ? zahl(L, 0, sp) + "′" : zahl(L * 60, 0, sp) + "″";
+      const x1 = this.W - 54, x0 = x1 - px, y = this.H - 12, f = n => n.toFixed(1);
+      el("path", { d: `M${f(x0)} ${y - 4}V${y}H${f(x1)}V${y - 4}`, class: "h-massstab" }, this.g.text);
+      this._text((x0 + x1) / 2, y - 6, txt, "h-massstabtext", "middle", false);
+      const b = [x0 - 4, y - 20, x1 + 4, this.H];
+      this.boxen.push(b); this.sperr.push(b);
     }
 
     // Horizontlinie je Bildspalte (y-Werte), damit Beschriftungen nicht von ihr durchschnitten werden
@@ -1178,7 +1401,7 @@
         const kk = k + (v > vblass ? "b" : "");
         pf[kk] = (pf[kk] || "") + `M${(x - r).toFixed(1)} ${y.toFixed(1)}a${r.toFixed(2)} ${r.toFixed(2)} 0 1 0 ${(2 * r).toFixed(2)} 0a${r.toFixed(2)} ${r.toFixed(2)} 0 1 0 ${(-2 * r).toFixed(2)} 0`;
         const ans = this;
-        this.treffer.push({ x: x, y: y, r: r, info() { return ans._sternInfo(ra, dec, v, id, hip, q); } });
+        this.treffer.push({ x: x, y: y, r: r, n: hip ? "S:" + hip : null, info() { return ans._sternInfo(ra, dec, v, id, hip, q); } });
         if (hip && v < 4.5) this.sichtSterne.push({ x: x, y: y, r: r, v: v, hip: hip });
         if (v < 3.5) this.boxen.push([x - r - 1, y - r - 1, x + r + 1, y + r + 1]);
       };
@@ -1244,7 +1467,7 @@
         pf[k] += d;
         const name = "M " + m;
         this._dsoSicht.push({ x: x, y: y, r: r, name: name });
-        this.treffer.push({ x: x, y: y, r: Math.min(r, 8), info() { return ans._dsoInfo(o, q); } });
+        this.treffer.push({ x: x, y: y, r: Math.min(r, 8), n: "M:" + m, info() { return ans._dsoInfo(o, q); } });
       }
       for (const k in pf) if (pf[k]) el("path", { d: pf[k], class: "h-dso" + k }, this.g.deepsky);
       // Symbole gleich belegen, damit Planeten- und Sternnamen sie nicht ueberdecken ("Mars" auf einem M-Symbol)
@@ -1482,7 +1705,7 @@
         this.boxen.push([x - 5, y - 5, x + 5, y + 5]);
         this._marke(x, y, 6, e[sp] || n, "h-objekttext", true);
         const ans = this;
-        this.treffer.push({ x: x, y: y, r: 4, info() { return ans._koerperInfo(e[sp] || n, p, q, 0); } });
+        this.treffer.push({ x: x, y: y, r: 4, n: n, info() { return ans._koerperInfo(e[sp] || n, p, q, 0); } });
       }
     }
     _spur(e) {
@@ -1675,7 +1898,17 @@
       zoneAb: "Zeitzone automatisch ermittelt (nächste größere Stadt)", zoneSee: "Weit von jeder Stadt: Zeitzone nach der Länge",
       zoneAend: "Bei Bedarf im Feld Zeitzone ändern.",
       g_de: "Deutschland", g_stw: "Sternwarten und Dark-Sky-Orte", g_eu: "Europa", g_as: "Asien", g_af: "Afrika",
-      g_na: "Nord- und Mittelamerika", g_sa: "Südamerika", g_oc: "Ozeanien", g_an: "Antarktis", g_: "weitere Orte" },
+      g_na: "Nord- und Mittelamerika", g_sa: "Südamerika", g_oc: "Ozeanien", g_an: "Antarktis", g_: "weitere Orte",
+      osuche: "Objekt", osucheP: "Planet, Stern, M 31 …", osucheL: "Objekt suchen und auswählen", zentr: "Zentrieren",
+      zentrL: "Ausgewähltes Objekt in die Bildmitte", folgen: "mitführen", folgenL: "Bildmitte folgt dem Objekt, wenn die Zeit läuft",
+      weg: "×", wegL: "Auswahl aufheben", okeine: "Nicht gefunden. Vorschlag aus der Liste wählen.",
+      geraet: "Teleskop und Kamera", fovZ: "Gesichtsfeld zeigen", gwahl: "Gerät", gart: "Art", okular: "Okular", kamera: "Kamera",
+      gft: "Brennweite Teleskop/Objektiv (mm)", gfo: "Brennweite Okular (mm)", gaf: "Eigengesichtsfeld Okular (°)",
+      gsb: "Sensorbreite (mm)", gsh: "Sensorhöhe (mm)", gdr: "Kamera gedreht (°)", gmo: "Montierung",
+      par: "parallaktisch (Polachse)", azi: "azimutal (Dobson, Stativ)", gzoom: "Auf Gesichtsfeld zoomen", gname: "Name",
+      gsave: "Gerät speichern", gdel: "Löschen", eigenG: "eigene Einstellung", ohneAuswahl: "Erst ein Objekt anklicken oder suchen.",
+      v_bino: "Fernglas 10×50", v_dob: "Dobson 200/1200, Okular 25 mm", v_dob2: "Dobson 200/1200, Okular 10 mm",
+      v_refr: "Refraktor 80/480 + APS-C-Kamera", v_tele: "Teleobjektiv 300 mm, Vollformat", v_sct: "SC-Teleskop 203/2032 + Planetenkamera" },
       en: { ort: "Find place", eigen: "custom place", br: "Latitude", la: "Longitude", hoehe: "Height m", zone: "Time zone",
       datum: "Date", zeit: "Local time", jetzt: "now", ansicht: "View", ganz: "whole sky", hor: "horizon",
       karte: "finder chart", objekt: "Object", linien: "Constellations", grenzen: "Boundaries", namen: "Names", spiel: "▶", polar: "Aurora (estimate)",
@@ -1687,7 +1920,17 @@
       zoneAb: "Time zone set automatically (nearest larger town)", zoneSee: "Far from any city: time zone from the longitude",
       zoneAend: "Change it in the time zone field if needed.",
       g_de: "Germany", g_stw: "Observatories and dark-sky sites", g_eu: "Europe", g_as: "Asia", g_af: "Africa",
-      g_na: "North and Central America", g_sa: "South America", g_oc: "Oceania", g_an: "Antarctica", g_: "other places" } };
+      g_na: "North and Central America", g_sa: "South America", g_oc: "Oceania", g_an: "Antarctica", g_: "other places",
+      osuche: "Object", osucheP: "planet, star, M 31 …", osucheL: "Search and select an object", zentr: "Centre",
+      zentrL: "Move the selected object to the centre", folgen: "track", folgenL: "Keep the object centred while time runs",
+      weg: "×", wegL: "Clear selection", okeine: "Not found. Pick a suggestion from the list.",
+      geraet: "Telescope and camera", fovZ: "Show field of view", gwahl: "Device", gart: "Type", okular: "Eyepiece", kamera: "Camera",
+      gft: "Focal length telescope/lens (mm)", gfo: "Focal length eyepiece (mm)", gaf: "Apparent field of eyepiece (°)",
+      gsb: "Sensor width (mm)", gsh: "Sensor height (mm)", gdr: "Camera rotated (°)", gmo: "Mount",
+      par: "equatorial (polar axis)", azi: "alt-azimuth (Dobsonian, tripod)", gzoom: "Zoom to field of view", gname: "Name",
+      gsave: "Save device", gdel: "Delete", eigenG: "custom setting", ohneAuswahl: "First click or search an object.",
+      v_bino: "Binoculars 10×50", v_dob: "Dobsonian 200/1200, 25 mm eyepiece", v_dob2: "Dobsonian 200/1200, 10 mm eyepiece",
+      v_refr: "Refractor 80/480 + APS-C camera", v_tele: "Telephoto lens 300 mm, full frame", v_sct: "SCT 203/2032 + planetary camera" } };
     const GRUPPEN = ["de", "stw", "eu", "as", "af", "na", "sa", "oc", "an", ""];
     const landNamen = {};                                  // ISO-Code -> Laendername der Sprache (Intl.DisplayNames)
     const landName = cc => {
@@ -1727,20 +1970,145 @@
       </div>
       <div class="zeile">
         <label><span data-t="ansicht"></span> <select name="ansicht"><option value="ganzhimmel" data-t="ganz"></option><option value="horizont" data-t="hor"></option><option value="karte" data-t="karte"></option></select></label>
-        <label class="nur-karte"><span data-t="objekt"></span> <select name="objekt"></select></label>
         <label><input name="linien" type="checkbox" checked> <span data-t="linien"></span></label>
         <label${h.d.grenzen && h.d.grenzen.length ? "" : ' style="display:none"'}><input name="grenzen" type="checkbox"> <span data-t="grenzen"></span></label>
         <label><input name="namen" type="checkbox" checked> <span data-t="namen"></span></label>
         <label${h.d.deepsky ? "" : ' style="display:none"'}><input name="deepsky" type="checkbox"${h.optionen.deepsky ? " checked" : ""}> <span data-t="deepsky"></span></label>
         <label class="h-polarwahl" style="display:none"><input name="polarlicht" type="checkbox"${h.optionen.polarlicht ? " checked" : ""}> <span data-t="polar"></span></label>
-      </div>`;
+      </div>
+      <div class="zeile h-objektzeile">
+        <label class="h-objektwahl"><span data-t="osuche"></span> <input name="osuche" type="search" list="himmel-objekte" autocomplete="off"
+          spellcheck="false" data-a="osucheL"></label>
+        <datalist id="himmel-objekte"></datalist>
+        <button name="zentr" type="button" data-t="zentr" data-a="zentrL"></button>
+        <label data-a="folgenL"><input name="folgen" type="checkbox"> <span data-t="folgen"></span></label>
+        <button name="oweg" type="button" data-t="weg" data-a="wegL"></button>
+        <p class="himmel-objhinweis" aria-live="polite" hidden></p>
+      </div>
+      <details class="h-geraet"><summary data-t="geraet"></summary>
+        <div class="zeile">
+          <label><input name="fov" type="checkbox"> <span data-t="fovZ"></span></label>
+          <label><span data-t="gwahl"></span> <select name="gwahl"></select></label>
+          <label><span data-t="gart"></span> <select name="gart"><option value="okular" data-t="okular"></option><option value="kamera" data-t="kamera"></option></select></label>
+          <label><span data-t="gmo"></span> <select name="gmo"><option value="azimutal" data-t="azi"></option><option value="parallaktisch" data-t="par"></option></select></label>
+        </div>
+        <div class="zeile h-gwerte">
+          <label><span data-t="gft"></span> <input name="gft" type="text" inputmode="decimal" size="6"></label>
+          <label class="g-ok"><span data-t="gfo"></span> <input name="gfo" type="text" inputmode="decimal" size="5"></label>
+          <label class="g-ok"><span data-t="gaf"></span> <input name="gaf" type="text" inputmode="decimal" size="4"></label>
+          <label class="g-kam"><span data-t="gsb"></span> <input name="gsb" type="text" inputmode="decimal" size="5"></label>
+          <label class="g-kam"><span data-t="gsh"></span> <input name="gsh" type="text" inputmode="decimal" size="5"></label>
+          <label class="g-kam"><span data-t="gdr"></span> <input name="gdr" type="text" inputmode="decimal" size="4"></label>
+        </div>
+        <div class="zeile">
+          <button name="gzoom" type="button" data-t="gzoom"></button>
+          <label><span data-t="gname"></span> <input name="gname" type="text" size="16" autocomplete="off"></label>
+          <button name="gsave" type="button" data-t="gsave"></button>
+          <button name="gdel" type="button" data-t="gdel"></button>
+        </div>
+        <p class="himmel-feldinfo" aria-live="polite"></p>
+      </details>`;
     const q = n => box.querySelector(`[name="${n}"]`);
     const jahr = () => wandzeit(h.zeit, h.ort.tz).j;      // Jahr der eingestellten Zeit (Regler folgt dem Jahreswechsel)
-    const ziele = () => {                                  // Aufsuchkarte: Objekte, Mond/Planeten, Messier
-      const z = h.ziele();
-      q("objekt").innerHTML = z.map(([w, n]) => `<option value="${w}">${n}</option>`).join("");
-      if (h.objekt) q("objekt").value = h.objekt;
+    // ---- Objektsuche (datalist): Anzeigename -> Schluessel; die Auswahl gilt auch fuer die Aufsuchkarte
+    let objNamen = new Map();
+    const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    const ziele = () => {
+      const l = h.objektListe();
+      objNamen = new Map(l.map(([w, n]) => [suchNorm(n), w]));
+      box.querySelector("#himmel-objekte").innerHTML = l.map(([, n]) => `<option value="${esc(n)}">`).join("");
+      zeigeAuswahl();
     };
+    const zeigeAuswahl = () => {
+      const w = h.auswahl;
+      if (document.activeElement !== q("osuche")) q("osuche").value = w ? h.name(w) : "";
+      q("folgen").checked = !!h.folgen; q("folgen").disabled = !w; q("zentr").disabled = !w; q("oweg").hidden = !w;
+      feldInfo();
+    };
+    const objHinweis = k => { const p = box.querySelector(".himmel-objhinweis"); p.textContent = k ? t(k) : ""; p.hidden = !k; };
+    const findeObjekt = v => {
+      const n = suchNorm(v);
+      if (!n) return null;
+      if (objNamen.has(n)) return objNamen.get(n);
+      for (const [k, w] of objNamen) if (k.startsWith(n)) return w;              // Anfang reicht ("jup", "m 31")
+      const m = /^m ?(\d{1,3})$/.exec(n);
+      return m && objNamen.size ? [...objNamen.values()].find(w => w === "M:" + m[1]) || null : null;
+    };
+    q("osuche").addEventListener("change", () => {
+      const v = q("osuche").value.trim();
+      if (!v) return;
+      const w = findeObjekt(v);
+      objHinweis(w ? null : "okeine");
+      if (w) { h.waehle(w, true); q("osuche").value = h.name(w); }
+    });
+    q("osuche").addEventListener("keydown", e => { if (e.key === "Enter") { q("osuche").dispatchEvent(new Event("change")); q("osuche").blur(); } });
+    q("zentr").addEventListener("click", () => h.zentriere());
+    q("folgen").addEventListener("change", () => h.setzeFolgen(q("folgen").checked));
+    q("oweg").addEventListener("click", () => { h.waehle(null); objHinweis(null); });
+    h.beiAuswahl = () => { zeigeAuswahl(); q("ansicht").value = h.ansicht; };
+    // ---- Geraet: Vorlagen und eigene (localStorage "himmel-geraete"), aktuelle Einstellung "himmel-geraet"
+    const VORLAGEN = { v_bino: { art: "okular", ft: 250, fo: 25, af: 65, mo: "azimutal" },
+      v_dob: { art: "okular", ft: 1200, fo: 25, af: 52, mo: "azimutal" }, v_dob2: { art: "okular", ft: 1200, fo: 10, af: 52, mo: "azimutal" },
+      v_refr: { art: "kamera", ft: 480, sb: 23.5, sh: 15.6, dr: 0, mo: "parallaktisch" },
+      v_tele: { art: "kamera", ft: 300, sb: 36, sh: 24, dr: 0, mo: "parallaktisch" },
+      v_sct: { art: "kamera", ft: 2032, sb: 5.6, sh: 3.2, dr: 0, mo: "azimutal" } };
+    const speicher = (k, v) => { try { if (v === undefined) return JSON.parse(localStorage.getItem(k) || "null"); localStorage.setItem(k, JSON.stringify(v)); } catch (e) { return null; } };
+    let eigene = speicher("himmel-geraete") || {};
+    const gFelder = ["ft", "fo", "af", "sb", "sh", "dr"];
+    const gWahl = () => {
+      const sel = q("gwahl"), alt = sel.value;
+      sel.innerHTML = `<option value="">${esc(t("eigenG"))}</option>` + Object.keys(VORLAGEN).map(k => `<option value="${k}">${esc(t(k))}</option>`).join("") +
+        Object.keys(eigene).sort().map(k => `<option value="e:${esc(k)}">${esc(k)}</option>`).join("");
+      sel.value = [...sel.options].some(o => o.value === alt) ? alt : "";
+      q("gdel").hidden = !sel.value.startsWith("e:");
+    };
+    const zeigeGeraet = () => {
+      const g = h.geraet;
+      q("gart").value = g.art; q("gmo").value = g.mo; q("fov").checked = !!h.fov;
+      for (const k of gFelder) q("g" + k).value = g[k] == null ? "" : String(g[k]).replace(".", sp() === "de" ? "," : ".");
+      box.querySelectorAll(".g-ok").forEach(e => { e.hidden = g.art !== "okular"; });
+      box.querySelectorAll(".g-kam").forEach(e => { e.hidden = g.art !== "kamera"; });
+      feldInfo();
+    };
+    const feldInfo = () => {
+      const p = box.querySelector(".himmel-feldinfo");
+      if (p) p.textContent = h.auswahl ? h.feldInfo() : (h.fov ? t("ohneAuswahl") + " " : "") + h.feldInfo();
+    };
+    const liesGeraet = () => {
+      const g = { art: q("gart").value, mo: q("gmo").value };
+      for (const k of gFelder) { const v = liesZahl(q("g" + k).value); g[k] = isFinite(v) ? v : (k === "dr" ? 0 : h.geraet[k]); }
+      return g;
+    };
+    const nimmGeraet = (g, merken) => {
+      h.setzeGeraet(g);
+      if (merken !== false) speicher("himmel-geraet", h.geraet);
+      zeigeGeraet();
+    };
+    q("gwahl").addEventListener("change", () => {
+      const v = q("gwahl").value;
+      const g = VORLAGEN[v] || (v.startsWith("e:") ? eigene[v.slice(2)] : null);
+      q("gdel").hidden = !v.startsWith("e:"); q("gname").value = v.startsWith("e:") ? v.slice(2) : "";
+      if (g) nimmGeraet(Object.assign({}, h.geraet, g));
+    });
+    ["gart", "gmo"].concat(gFelder.map(k => "g" + k)).forEach(n => q(n).addEventListener("change", () => {
+      q("gwahl").value = ""; q("gdel").hidden = true; nimmGeraet(liesGeraet());
+    }));
+    q("fov").addEventListener("change", () => { h.setzeFeld(q("fov").checked); feldInfo(); });
+    q("gzoom").addEventListener("click", () => {
+      if (!h.auswahl) { feldInfo(); box.querySelector(".himmel-feldinfo").textContent = t("ohneAuswahl"); return; }
+      h.zoomAufFeld(); q("fov").checked = true; q("ansicht").value = h.ansicht; feldInfo();
+    });
+    q("gsave").addEventListener("click", () => {
+      const n = q("gname").value.trim().slice(0, 40) || t("gwahl") + " " + (Object.keys(eigene).length + 1);
+      eigene[n] = liesGeraet(); speicher("himmel-geraete", eigene); gWahl(); q("gwahl").value = "e:" + n; q("gname").value = n; q("gdel").hidden = false;
+    });
+    q("gdel").addEventListener("click", () => {
+      const v = q("gwahl").value;
+      if (!v.startsWith("e:")) return;
+      delete eigene[v.slice(2)]; speicher("himmel-geraete", eigene); q("gname").value = ""; gWahl();
+    });
+    const gMerk = speicher("himmel-geraet");
+    if (gMerk && typeof gMerk === "object") h.geraet = Object.assign({}, h.geraet, gMerk);
     const texte = () => {
       box.querySelectorAll("[data-t]").forEach(e => { e.textContent = t(e.dataset.t); });
       box.querySelectorAll("[data-a]").forEach(e => { e.setAttribute("aria-label", t(e.dataset.a)); e.title = t(e.dataset.a); });
@@ -1909,18 +2277,20 @@
       zeigeZeit();
     };
     ["lat", "lon", "h", "tz"].forEach(n => q(n).addEventListener("change", eigen));
-    const karteZeigen = () => box.querySelectorAll(".nur-karte").forEach(e => { e.style.display = q("ansicht").value === "karte" ? "" : "none"; });
+    const karteZeigen = () => {};
     q("ansicht").addEventListener("change", () => { h.setzeAnsicht(q("ansicht").value); karteZeigen(); });
-    q("objekt").addEventListener("change", () => h.setzeObjekt(q("objekt").value));
     ["linien", "grenzen", "namen", "deepsky", "polarlicht"].forEach(n => q(n).addEventListener("change", () => { h.optionen[n] = q(n).checked; h.zeichne(); if (h.beiAenderung) h.beiAenderung(); }));
     // Polarlicht-Schalter nur, wenn fuer den Ort eine Vorhersage vorliegt (h.setzePolarlicht)
     const polarWahl = () => { box.querySelector(".h-polarwahl").style.display = h.polarlichtHier() ? "" : "none"; };
     h.beiPolarlicht = polarWahl;
     q("ansicht").value = h.ansicht;
     q("deepsky").checked = !!h.optionen.deepsky;
-    texte(); zeigeOrt(); zeigeZeit(); karteZeigen();
+    texte(); zeigeOrt(); zeigeZeit(); karteZeigen(); gWahl(); zeigeGeraet();
+    if (h.fov || h.auswahl) h.zeichne();
+    // Gesichtsfeld und Drehung aendern sich mit der Zeit: Info nachfuehren
+    h._feldInfo = feldInfo;
     // von aussen (Sprache der Seite) umschalten: h.setzeSprache(sp) und danach steuerung.texte()
-    return { texte: () => { texte(); zeigeOrt(); }, zeigeZeit: zeigeZeit };
+    return { texte: () => { texte(); zeigeOrt(); gWahl(); zeigeGeraet(); }, zeigeZeit: zeigeZeit };
   };
   // ------------------------------------------------------------ Adresse und Laden
   // ?t=2027-02-16T21:20 (Wandzeit am Ort; mit Z oder +01:00 als absolute Zeit; nur Datum: 21:00)
@@ -1954,6 +2324,10 @@
     const a = q.get("ansicht");
     if (a === "ganzhimmel" || a === "horizont" || a === "karte") opt.ansicht = a;
     if (q.get("polarlicht") === "1") opt.optionen = Object.assign(opt.optionen || {}, { polarlicht: true });
+    const obj = q.get("obj");                             // Auswahl: K:JUPITER, M:31, S:<HIP> oder Objekt der Jahresdaten
+    if (obj && /^[\w:. +\/-]{1,40}$/.test(obj)) { opt.auswahl = obj; opt.objekt = obj; }
+    if (q.get("folgen") === "1") opt.folgen = true;
+    if (q.get("fov") === "1") opt.fov = true;
     return opt;
   };
   // ?lat=&lon= ohne tz: Zone aus der naechsten Stadt (zonenpunkte.json unter HimmelAnsicht.zonenUrl), Zeit neu lesen

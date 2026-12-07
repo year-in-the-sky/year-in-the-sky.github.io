@@ -7,6 +7,10 @@
  *   h.setzeOrt({name, lat, lon, h, tz});   h.waehleOrt('kiel');  h.setzeZeit(msUTC);  h.setzeAnsicht('ganzhimmel'|'horizont'|'karte')
  *   h.setzeBlick(az, alt); h.blick()       h.setzeSprache('de'|'en');  h.setzeObjekt(name);  h.tippe(clientX, clientY)
  *   h.optionen.grenzen = true; h.zeichne() h.optionen.deepsky = false  Messier-Ebene aus (OpenNGC CC BY-SA 4.0)
+ *   h.optionen.radianten = false           Meteor-Radianten aus
+ *   h.optionen.milch = false               Milchstrasse aus (sternkatalog.json "milchstrasse", d3-celestial BSD-3-Clause)
+ *   Radianten aktiver Meteorstroeme (sternkatalog.json "meteore", IMO, mit Drift) in Horizont- und Ganzhimmelansicht;
+ *   Horizontsilhouette (Huegel, Baeume, Haeuser, nur angedeutet) in der Horizontansicht
  *   h.adresse()                            Suchteil der Adresse fuer replaceState (t, ort|lat/lon/tz, az/alt, ansicht)
  *   HimmelAnsicht.ausAdresse(location.search, orte)  -> Optionen fuer den Konstruktor
  *   HimmelAnsicht.laden({katalog, bahnen, orte})     -> Promise der Daten (fetch der Kompaktdateien)
@@ -94,6 +98,80 @@
     const az = Math.atan2(-cd * Math.sin(H), sd * cp - cd * sp * cH) * R2D;
     return [(az + 360) % 360, alt];
   }
+  function aequatorial(az, alt, lst, lat) {   // Umkehrung von azalt: [az, alt] -> [ra, dec] des Datums
+    const A = az * D2R, h = alt * D2R, p = lat * D2R;
+    const dec = Math.asin(Math.sin(p) * Math.sin(h) + Math.cos(p) * Math.cos(h) * Math.cos(A)) * R2D;
+    const H = Math.atan2(-Math.cos(h) * Math.sin(A), Math.sin(h) * Math.cos(p) - Math.cos(h) * Math.sin(p) * Math.cos(A)) * R2D;
+    return [((lst - H) % 360 + 360) % 360, dec];
+  }
+  function galaktisch(ra, dec) {          // -> [l, b] (Pol J2000; fuer Innen-Pruefungen, Ringe und Punkt im selben System)
+    const a = (ra - 192.85948) * D2R, d = dec * D2R, g = 27.12825 * D2R;
+    const b = Math.asin(Math.sin(d) * Math.sin(g) + Math.cos(d) * Math.cos(g) * Math.cos(a)) * R2D;
+    const l = 122.93192 - Math.atan2(Math.cos(d) * Math.sin(a), Math.sin(d) * Math.cos(g) - Math.cos(d) * Math.sin(g) * Math.cos(a)) * R2D;
+    return [(l % 360 + 360) % 360, b];
+  }
+  function innenMilch(stufe, l, b) {     // Gerade-Ungerade-Regel auf der Kugel: Strahl von (l, b) zum galaktischen Nordpol
+    let drin = false;
+    const w = x => ((x + 540) % 360) - 180;
+    for (const r of stufe) {
+      const g = r.g;
+      for (let i = 0, j = g.length - 1; i < g.length; j = i++) {
+        const s1 = w(g[j][0] - l), s2 = w(g[i][0] - l);
+        if ((s1 > 0) === (s2 > 0) || Math.abs(s1 - s2) > 180) continue;
+        if (g[j][1] + (g[i][1] - g[j][1]) * (0 - s1) / (s2 - s1) > b) drin = !drin;
+      }
+    }
+    return drin;
+  }
+  // Horizontsilhouette: Hoehe (Grad) je 0,1 Grad Azimut, sanfte Huegel mit Baumgruppen und einzelnen Haeusern,
+  // fest (jeder Ort gleich), hoechstens gut 2 Grad, damit nichts Wichtiges dahinter verschwindet
+  let PROFIL = null;
+  function profil() {
+    if (PROFIL) return PROFIL;
+    const n = 3600, h = new Float32Array(n), ix = a => ((Math.round(a * 10) % n) + n) % n;
+    const huegel = a => {
+      const x = a * D2R;
+      return Math.max(0.12, 0.65 + 0.35 * Math.sin(3 * x + 0.8) + 0.22 * Math.sin(7 * x + 2.1) + 0.1 * Math.sin(17 * x + 0.3)
+        + 0.04 * Math.sin(43 * x + 1.7));
+    };
+    for (let i = 0; i < n; i++) h[i] = huegel(i / 10);
+    // Baumgruppen [Mitte, Anzahl, Hoehe]: runde Kronen nebeneinander
+    for (const [m, k, hh] of [[24, 5, 1.8], [63, 3, 1.5], [117, 6, 2.0], [201, 4, 1.7], [246, 7, 1.9], [307, 4, 1.6], [339, 3, 1.4]]) {
+      // Gebuesch unter der Gruppe, damit die Kronen nicht als einzelne Saeulen dastehen
+      const breite = (k - 1) * 0.8 + 1.6;
+      for (let x = 0; x <= breite + 1e-6; x += 0.1) {
+        const i = ix(m - 0.8 + x), y = huegel(m - 0.8 + x) + 0.5 * Math.sin(Math.PI * x / breite) ** 0.6;
+        if (y > h[i]) h[i] = y;
+      }
+      for (let j = 0; j < k; j++) {
+        const c = m + j * 0.8 + 0.2 * Math.sin(j * 2.3 + m), fuss = huegel(c);
+        const rand = j === 0 || j === k - 1 ? 0.75 : 1;     // aussen etwas kleiner
+        const t = hh * rand * (0.8 + 0.2 * Math.sin(j * 3.1 + m));
+        if (j % 3 === 2) {                 // Nadelbaum: schmales Dreieck
+          const r = 0.45;
+          for (let x = -r; x <= r + 1e-6; x += 0.1) {
+            const i = ix(c + x), y = fuss + 0.15 + (t * 1.15) * (1 - Math.abs(x) / r);
+            if (y > h[i]) h[i] = y;
+          }
+          continue;
+        }
+        const r = 0.6 + 0.12 * Math.sin(j * 1.7 + m), rv = Math.min(t * 0.6, r * 0.95);   // Laubbaum: runde Krone
+        for (let x = -r; x <= r + 1e-6; x += 0.1) {
+          const i = ix(c + x), y = fuss + t - rv + rv * Math.sqrt(Math.max(0, 1 - (x / r) ** 2));
+          if (y > h[i]) h[i] = y;
+        }
+      }
+    }
+    // Haeuser [Mitte, Breite, Wandhoehe]: Satteldach
+    for (const [m, b, wh] of [[92.5, 2.0, 0.6], [95.4, 1.5, 0.5], [97.6, 1.8, 0.55], [157.5, 2.4, 0.7], [160.2, 0.6, 1.3], [284, 2.0, 0.55]]) {
+      const fuss = Math.min(huegel(m - b / 2), huegel(m + b / 2)), turm = b < 0.8;
+      for (let x = -b / 2; x <= b / 2 + 1e-6; x += 0.1) {
+        const i = ix(m + x), y = fuss + wh + (turm ? 0.8 : 0.22 * b) * (1 - Math.abs(x) / (b / 2));
+        if (y > h[i]) h[i] = y;
+      }
+    }
+    return (PROFIL = h);
+  }
   function winkel(ra1, d1, ra2, d2) {
     const a = d1 * D2R, b = d2 * D2R, c = (ra2 - ra1) * D2R;
     return Math.acos(Math.min(1, Math.sin(a) * Math.sin(b) + Math.cos(a) * Math.cos(b) * Math.cos(c))) * R2D;
@@ -157,11 +235,15 @@
     de: { N: "N", NO: "NO", O: "O", SO: "SO", S: "S", SW: "SW", W: "W", NW: "NW", mag: "mag", hoehe: "Höhe",
       az: "Azimut", abstand: "Abstand", ae: "AE", unter: "unter dem Horizont", stern: "Stern", ekl: "Ekliptik",
       richtung: "Richtung", ueber: "über dem Horizont", hell: "Helligkeit", heller: "je kleiner, desto heller",
-      koord: "Himmelskoordinaten", aeL: "Astronomische Einheiten" },
+      koord: "Himmelskoordinaten", aeL: "Astronomische Einheiten", radiant: "Radiant der {n}", aktiv: "aktiv",
+      zhr: "bis zu {z} Meteore je Stunde (ZHR, ideale Bedingungen)", ausbruch: "möglicher Ausbruch (Vorhersage)",
+      radiantL: "Von diesem Punkt scheinen die Sternschnuppen des Stroms auszugehen; sie leuchten überall am Himmel auf." },
     en: { N: "N", NO: "NE", O: "E", SO: "SE", S: "S", SW: "SW", W: "W", NW: "NW", mag: "mag", hoehe: "Altitude",
       az: "Azimuth", abstand: "Distance", ae: "au", unter: "below the horizon", stern: "Star", ekl: "Ecliptic",
       richtung: "Direction", ueber: "above the horizon", hell: "Brightness", heller: "smaller is brighter",
-      koord: "Sky coordinates", aeL: "astronomical units" }
+      koord: "Sky coordinates", aeL: "astronomical units", radiant: "{n} radiant", aktiv: "active",
+      zhr: "up to {z} meteors per hour (ZHR, ideal conditions)", ausbruch: "possible outburst (prediction)",
+      radiantL: "The shower's meteors seem to come from this point; they appear all over the sky." }
   };
   const DSO_TXT = {                     // Deep-Sky-Typen wie kataloge.DSO_TYP (export.py: deepsky)
     de: { G: "Galaxie", OC: "offener Sternhaufen", GC: "Kugelsternhaufen", NB: "Nebel", CN: "Sternhaufen mit Nebel",
@@ -178,6 +260,8 @@
       ganz: "Ganzer Himmel: Mitte = Zenit (senkrecht über dir), Kreisrand = Horizont. Karte über den Kopf halten und nach Norden ausrichten – dann liegt Osten links.",
       hor: "Horizont: Blick in eine Richtung wie aus dem Fenster; unten der Boden, am Horizont die Himmelsrichtungen.",
       karte: "Aufsuchkarte: Ausschnitt um das gewählte Objekt, Norden oben, Osten links (wie am Himmel gesehen).", ziel: "gewähltes Objekt der Aufsuchkarte", linien: "Sternbildfiguren", grenzen: "Sternbildgrenzen",
+      milch: "Milchstraße (nur bei dunklem Himmel)", radiant: "Radiant eines gerade aktiven Meteorstroms: von hier scheinen die Sternschnuppen zu kommen",
+      huegel: "Landschaft am Horizont (nur angedeutet, nicht ortsgetreu)",
       messier: "Messier-Objekte:", klick: "Klick oder Tipp auf ein Objekt zeigt Helligkeit, Richtung (Azimut) und Höhe über dem Horizont. Ziehen verschiebt, Strg + Mausrad, zwei Finger oder + / − zoomen.",
       dso: { G: "Galaxie", OC: "offener Sternhaufen", GC: "Kugelsternhaufen", NB: "Nebel", PN: "planetarischer Nebel" } },
     en: { laedt: "Loading orbit data for {j} …", fehlt: "No orbit data for {j}: Sun, Moon and planets are missing (available 2026–2040).",
@@ -188,6 +272,8 @@
       ganz: "Whole sky: centre = zenith (straight overhead), rim = horizon. Hold the map overhead and turn it to the north – east is then on the left.",
       hor: "Horizon: looking one way as through a window; ground at the bottom, compass points along the horizon.",
       karte: "Finder chart: field around the selected object, north up, east left (as seen in the sky).", ziel: "selected object of the finder chart", linien: "Constellation figures", grenzen: "Constellation boundaries",
+      milch: "Milky Way (dark sky only)", radiant: "Radiant of an active meteor shower: the meteors seem to come from here",
+      huegel: "Horizon landscape (schematic, not the real view from this place)",
       messier: "Messier objects:", klick: "Click or tap an object for its brightness, direction (azimuth) and altitude above the horizon. Drag to pan; Ctrl + mouse wheel, two fingers or + / − to zoom.",
       dso: { G: "galaxy", OC: "open cluster", GC: "globular cluster", NB: "nebula", PN: "planetary nebula" } }
   };
@@ -246,7 +332,16 @@
     for (const k in katalog.namen || {}) { const x = katalog.namen[k]; namen[k] = x.length > 2 ? [x[0], x[2], x[1]] : x; }
     const um = pk => pk.map(p => f(p[0], p[1]));
     const ds = katalog.deepsky || bahnen.deepsky || null;
+    // Milchstrasse: Ringe je Stufe, dazu galaktische Lage jedes Punkts fuer die Innen-Pruefung (_milchstrasse)
+    const milch = (katalog.milchstrasse || []).map(st => st.map(r => {
+      const p = um(r);
+      return { p: p, g: p.map(q => galaktisch(q[0], q[1])) };
+    }));
+    // Meteorstroeme: {k, de, en, von, bis, zhr, p: [[MM-TT, ra, dec] des Datums]}
+    const meteore = (katalog.meteore || []).map(m => ({ k: m[0], de: m[1], en: m[2], von: m[3], bis: m[4], zhr: m[5],
+      p: m[6].map(x => [x[0]].concat(f(x[1], x[2]))), jahr: m[7] || null }));   // jahr: nur dann (Ausbruch)
     return { version: 2, jahr: jahr, vmax: katalog.vmax || 5.0, sterne: sterne, namen: namen, linien: katalog.linien || [],
+      milch: milch.length ? milch : null, meteore: meteore.length ? meteore : null,
       bilder: (katalog.bilder || []).map(b => [b[0], b[1], b[2], um(b[3] || [])]), grenzen: (katalog.grenzen || []).map(um),
       deepsky: ds ? ds.map(o => { const [ra, dec] = f(o[2], o[3]); return [o[0], o[1], ra, dec].concat(o.slice(4)); }) : null,
       koerper: bahnen.koerper, objekte: bahnen.objekte || {}, orte: orte || null,
@@ -325,6 +420,9 @@
         zeile(ic('<path d="M2 13L32 5" class="h-ekliptik"/>'), T.ekl) +
         zeile(ic('<path d="M2 13Q17 3 32 13M17 1V17" class="h-netz" fill="none"/>'), this.ansicht === "karte" ? T.netzA : T.netzH) +
         zeile(ic('<path d="M4 12L12 6L22 10L30 4" class="h-linie"/><circle cx="4" cy="12" r="1.5" class="h-stern h-bv1"/><circle cx="12" cy="6" r="1.5" class="h-stern h-bv1"/><circle cx="22" cy="10" r="1.5" class="h-stern h-bv1"/><circle cx="30" cy="4" r="1.5" class="h-stern h-bv1"/>'), T.linien) +
+        (this.g && this.g.milch && this.g.milch.firstChild ? zeile(ic('<path d="M0 13C9 6 22 3 34 4V10C22 9 10 12 0 18Z" class="h-milch h-milch0"/><path d="M6 12C13 8 22 6 30 6V8C22 8 14 10 7 14Z" class="h-milch h-milch2"/>'), T.milch) : "") +
+        (this.g && this.g.radiant && this.g.radiant.firstChild ? zeile(ic('<path d="M20 9A3 3 0 1 0 14 9A3 3 0 1 0 20 9M22.1 10.6L25.3 11.9M18.6 14.1L19.9 17.3M15.4 14.1L14.1 17.3M11.9 10.6L8.7 11.9M11.9 7.4L8.7 6.1M15.4 3.9L14.1 0.7M18.6 3.9L19.9 0.7M22.1 7.4L25.3 6.1" class="h-radiant"/>'), T.radiant) : "") +
+        (this.ansicht === "horizont" ? zeile(ic('<path d="M0 18V13C4 11 7 12 9 10C10 7 13 7 13 10C15 11 18 9 21 11V8L24 6L27 8V11C30 11 32 12 34 12V18Z" class="h-silhouette"/>'), T.huegel) : "") +
         (this.d.grenzen && this.d.grenzen.length ? zeile(ic('<path d="M2 9H32" class="h-grenze"/>'), T.grenzen) : "") +
         (this.d.deepsky ? `<li class="breit"><span>${T.messier}</span>` + Object.keys(dso).map(k => `<span class="paar">${ic(dso[k])}${T.dso[k]}</span>`).join("") + "</li>" : "") +
         `</ul><p>${T.klick}</p>`;
@@ -337,8 +435,8 @@
       s.setAttribute("class", (s.getAttribute("class") || "") + " himmel");
       while (s.firstChild) s.removeChild(s.firstChild);
       this.g = {};
-      for (const n of ["grund", "raster", "grenzen", "ekliptik", "linien", "deepsky", "spur", "sterne", "koerper", "zusatz",
-        "boden", "text", "rand"]) this.g[n] = el("g", { class: "h-" + n }, s);
+      for (const n of ["grund", "milch", "raster", "grenzen", "ekliptik", "linien", "deepsky", "spur", "sterne", "huegel",
+        "radiant", "koerper", "zusatz", "boden", "text", "rand"]) this.g[n] = el("g", { class: "h-" + n }, s);
       this.tip = document.createElement("div");
       this.tip.className = "himmel-tip";
       this.tip.style.display = "none";
@@ -572,6 +670,7 @@
       this._sperren();
       this.sonne = this._koerperStelle("SONNE");
       this._grund();
+      if (this.d.milch && this.optionen.milch !== false) this._milchstrasse();
       if (this.optionen.raster) this._raster();
       if (this.optionen.grenzen) this._grenzen();
       if (this.optionen.ekliptik) this._ekliptik();
@@ -581,10 +680,14 @@
       this._sterne();
       this._koerper();
       this._objekte();
+      if (this.d.meteore && this.rahmen === "hor" && this.optionen.radianten !== false) this._radianten();
       if (this.ansicht === "karte") this._zielMarke();
       if (this.rahmen === "hor") this._horizont();
       if (this.optionen.namen) { this._bildnamen(); this._sternnamen(); this._deepskyNamen(); }
       if (this.zusatz) this.zusatz(this, this.g.zusatz);   // Overlay des Aufrufers (z. B. Satellitenspuren /sat/)
+      // Legende nur mit dem, was gerade zu sehen ist (Milchstrasse, Radianten)
+      const leg = `${!!this.g.milch.firstChild}|${!!this.g.radiant.firstChild}`;
+      if (leg !== this._legZustand) { this._legZustand = leg; this._texteUI(); }
       this._einpassen();
     }
     punkt(az, alt) {                     // oeffentlich: Azimut (N=0, O=90), scheinbare Hoehe -> [x, y] oder null
@@ -722,6 +825,125 @@
         p.push(this._inRahmen((Math.atan2(y, x) * R2D + 360) % 360, Math.asin(z) * R2D));
       }
       this._pfad(p, this.g.ekliptik, { class: "h-ekliptik" });
+    }
+
+    // --- Milchstrasse: drei Stufen als Flaechen (Gerade-Ungerade-Regel). Punkte weiter als 154 Grad von der Bildmitte
+    // werden auf diesen Kreis geklemmt, damit jeder Ring geschlossen bleibt; liegt der Gegenpunkt der Bildmitte in der
+    // Stufe, kehrt ein grosses Aussenrechteck die Fuellung um (sonst waeren z. B. die Pole statt des Bands gefuellt).
+    _pK(lon, lat) {
+      const l = (lon - this.lon0) * D2R, b = lat * D2R, b0 = this.lat0 * D2R, cb = Math.cos(b);
+      const cosc = Math.sin(b0) * Math.sin(b) + Math.cos(b0) * cb * Math.cos(l);
+      let x = cb * Math.sin(l), y = Math.cos(b0) * Math.sin(b) - Math.sin(b0) * cb * Math.cos(l), k;
+      if (cosc >= -0.9) k = 2 / (1 + cosc);
+      else { const n = Math.hypot(x, y); if (n < 1e-9) return null; k = 8.7178 / n; }
+      x *= k; y *= k;
+      if (this.spiegeln) x = -x;
+      return [this.W / 2 + this.tx + this.s * x, this.H / 2 + this.ty - this.s * y];
+    }
+    _milchstrasse() {
+      let deckkraft = 1;
+      if (this.rahmen === "hor" && this.sonne) {      // in der Daemmerung ausblenden, am Tag gar nicht zeichnen
+        const a = azalt(this.sonne.ra, this.sonne.dec, this.lst, this.ort.lat)[1];
+        deckkraft = Math.max(0, Math.min(1, (-a - 6) / 8));
+      }
+      if (!deckkraft) return;
+      this.g.milch.setAttribute("opacity", deckkraft.toFixed(2));
+      let gra, gdec;                                   // Gegenpunkt der Bildmitte (RA/Dec des Datums)
+      if (this.rahmen === "aeq") { gra = (this.lon0 + 180) % 360; gdec = -this.lat0; }
+      else {
+        let a = -this.lat0;
+        for (let i = 0; i < 4; i++) a = -this.lat0 - refraktion(a);
+        [gra, gdec] = aequatorial((this.lon0 + 180) % 360, a, this.lst, this.ort.lat);
+      }
+      const [gl, gb] = galaktisch(gra, gdec), f = n => n.toFixed(1);
+      const R = 9.5 * this.s + Math.abs(this.tx) + Math.abs(this.ty) + this.W + this.H;
+      this.d.milch.forEach((stufe, i) => {
+        let d = "";
+        for (const r of stufe) {
+          let s = "", n = 0;
+          for (const q of r.p) {
+            const [lo, la] = this._inRahmen(q[0], q[1]), p = this._pK(lo, la);
+            if (!p) continue;
+            s += (n++ ? "L" : "M") + f(p[0]) + " " + f(p[1]);
+          }
+          if (n > 2) d += s + "Z";
+        }
+        if (innenMilch(stufe, gl, gb)) d += `M${f(this.W / 2 - R)} ${f(this.H / 2 - R)}H${f(this.W / 2 + R)}V${f(this.H / 2 + R)}H${f(this.W / 2 - R)}Z`;
+        if (d) el("path", { d: d, class: "h-milch h-milch" + i, "fill-rule": "evenodd" }, this.g.milch);
+      });
+    }
+
+    // --- Radianten der gerade aktiven Meteorstroeme (IMO), mit Drift ueber die Aktivitaetszeit
+    _radianten() {
+      const w = wandzeit(this.zeit, "UTC"), z = n => String(n).padStart(2, "0");
+      const tag = mt => (Date.UTC(2027, +mt.slice(0, 2) - 1, +mt.slice(3)) - Date.UTC(2027, 0, 0)) / 864e5;
+      const heute = tag(`${z(w.m)}-${z(w.t)}`) + (w.std + w.min / 60) / 24, sp = this.sprache, ans = this;
+      for (const m of this.d.meteore) {
+        if (m.jahr && m.jahr !== w.j) continue;
+        const v = tag(m.von), b = tag(m.bis) + (tag(m.bis) < v ? 365 : 0), d = heute + (heute < v ? 365 : 0);
+        if (d > b + 1) continue;
+        const pk = m.p.map(x => [x[0] ? tag(x[0]) + (tag(x[0]) < v - 15 ? 365 : 0) : (v + b) / 2, x[1], x[2]]).sort((a, c) => a[0] - c[0]);
+        let ra = pk[0][1], dec = pk[0][2];
+        if (pk.length > 1) {
+          let i = 0;
+          while (i < pk.length - 2 && d > pk[i + 1][0]) i++;
+          const [t0, r0, d0] = pk[i], [t1, r1, d1] = pk[i + 1], fr = (d - t0) / (t1 - t0);
+          ra = (r0 + fr * (((r1 - r0 + 540) % 360) - 180) + 360) % 360; dec = d0 + fr * (d1 - d0);
+        }
+        const q = this._radec(ra, dec);
+        if (!this._sichtbar(q)) continue;
+        const [x, y] = q.p, f = n => n.toFixed(1);
+        let s = `M${f(x + 3)} ${f(y)}A3 3 0 1 0 ${f(x - 3)} ${f(y)}A3 3 0 1 0 ${f(x + 3)} ${f(y)}`;
+        for (let k = 0; k < 8; k++) {
+          const a = k * Math.PI / 4 + Math.PI / 8, c = Math.cos(a), si = Math.sin(a);
+          s += `M${f(x + 5.5 * c)} ${f(y + 5.5 * si)}L${f(x + 9 * c)} ${f(y + 9 * si)}`;
+        }
+        el("path", { d: s, class: "h-radiant" }, this.g.radiant);
+        this.boxen.push([x - 9, y - 9, x + 9, y + 9]);
+        this.treffer.push({ x: x, y: y, r: 6, info() { return ans._radiantInfo(m, ra, dec, q); } });
+        const nm = m[sp] || m.de, t = this._marke(x, y, 10, nm, "h-radianttext", true);
+        if (t) {   // Name weit weggerueckt (Rand, dichte Gegend): feine Linie vom Radianten zum Namen
+          const tx = +t.getAttribute("x"), ty = +t.getAttribute("y") - 3.7, an = t.getAttribute("text-anchor");
+          const wt = this._messe(nm, "h-radianttext", 10.5, false)[0];
+          const x0 = an === "start" ? tx : an === "end" ? tx - wt : tx - wt / 2;
+          const cx = Math.max(x0, Math.min(x, x0 + wt)), cy = Math.max(ty - 5, Math.min(y, ty + 5));
+          const dx = cx - x, dy = cy - y, L = Math.hypot(dx, dy);
+          if (L > 24) el("path", { d: `M${f(x + dx / L * 10)} ${f(y + dy / L * 10)}L${f(cx - dx / L * 3)} ${f(cy - dy / L * 3)}`,
+            class: "h-radiant h-radiantlinie" }, this.g.radiant);
+        }
+      }
+    }
+    _radiantInfo(m, ra, dec, q) {
+      const sp = this.sprache, t = TXT[sp];
+      const dat = mt => { const mm = +mt.slice(0, 2), tt = +mt.slice(3);
+        return sp === "de" ? `${tt}.${mm}.` : new Date(Date.UTC(2027, mm - 1, tt)).toLocaleDateString("en-GB", { month: "short", day: "numeric", timeZone: "UTC" }); };
+      return `<b>${t.radiant.replace("{n}", m[sp] || m.de)}</b>${this._infoLage(q)}<br>${t.aktiv} ${dat(m.von)}–${dat(m.bis)} · ` +
+        (m.zhr ? t.zhr.replace("{z}", Math.round(m.zhr)) : t.ausbruch) + `<br><small>${t.radiantL}</small>${this._infoKoord(ra, dec)}`;
+    }
+
+    // --- Horizontsilhouette (nur Horizontansicht): Huegel, Baeume und Haeuser angedeutet, ueber dem Boden, unter Mond,
+    // Planeten, Radianten und Spuren (eigene Ebene vor "koerper"), Sterne dahinter verschwinden wie draussen
+    _huegel() {
+      if (this.zoomf > 6) return;
+      // auf schmalen Bildschirmen (wenige Pixel je Grad) etwas ueberhoehen, sonst ist die Silhouette nur ein Strich
+      const P = profil(), g = this.g.huegel, f = n => n.toFixed(1), schritt = this.zoomf > 2 ? 1 : 2;
+      const ueber = Math.max(1, Math.min(2.2, 7 / (this.s * D2R)));
+      const laeufe = []; let lauf = null;
+      for (let i = 0; i <= 3600; i += schritt) {
+        const az = this.lon0 + 180 + i / 10, hh = ueber * P[(((Math.round(az * 10)) % 3600) + 3600) % 3600];
+        const p = this._p(az, hh), p0 = this._p(az, 0);
+        if (p && p0 && p[0] > -60 && p[0] < this.W + 60 && p0[1] > -60) {
+          if (!lauf) laeufe.push(lauf = []);
+          lauf.push([p, p0]);
+        } else lauf = null;
+      }
+      for (const l of laeufe) {
+        if (l.length < 2) continue;
+        let d = `M${f(l[0][0][0])} ${f(l[0][0][1])}`;
+        for (const [p] of l.slice(1)) d += `L${f(p[0])} ${f(p[1])}`;
+        for (let i = l.length - 1; i >= 0; i--) d += `L${f(l[i][1][0])} ${f(l[i][1][1] + 1)}`;
+        el("path", { d: d + "Z", class: "h-silhouette" }, g);
+      }
     }
     _grenzen() {
       for (const z of this.d.grenzen) this._pfad(z.map(q => this._inRahmen(q[0], q[1])), this.g.grenzen, { class: "h-grenze" });
@@ -937,6 +1159,7 @@
         for (const [x, y, n] of this._ri) this._text(x, y, n, "h-richtung", "middle", false);
         return;
       }
+      this._huegel();
       // Horizontpunkte in Azimut-Reihenfolge, beginnend gegenueber der Blickrichtung: der unsichtbare Teil (hinter dem
       // Betrachter) liegt dann an beiden Enden, der sichtbare ist zusammenhaengend. Nach x sortieren ging nicht: bei
       // steilem Blick (lat0 > ~30 Grad) ist der ganze Horizontkreis sichtbar und die Sortierung springt zwischen den Aesten.

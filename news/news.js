@@ -122,9 +122,11 @@
   }
 
   function auswahl(ms) {         // nach Datum; unter den ersten sechs hoechstens zwei je Quelle
-    const gesehen = new Set();
-    ms = ms.filter(m => !gesehen.has(m.link) && gesehen.add(m.link))
-      .sort((a, b) => Date.parse(b.datum) - Date.parse(a.datum));
+    const gesehen = new Set(), schluessel = m => m.titel.toLowerCase().replace(/[^a-z0-9]+/g, '');
+    ms = ms.filter(m => {         // gemeinsame Meldungen (Hubble und Webb) nur einmal
+      if (gesehen.has(m.link) || gesehen.has(schluessel(m))) return false;
+      gesehen.add(m.link); gesehen.add(schluessel(m)); return true;
+    }).sort((a, b) => Date.parse(b.datum) - Date.parse(a.datum));
     const oben = [], rest = [], n = {};
     for (const m of ms) {
       if (oben.length < ERSTE && (n[m.quelle] || 0) < JE_QUELLE) { oben.push(m); n[m.quelle] = (n[m.quelle] || 0) + 1; }

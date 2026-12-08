@@ -836,7 +836,7 @@
       }
       const a = this._fotoAbf, [rd, dd] = f(a.ra, a.de), q = this._radec(rd, dd);
       if (!q.p) return;
-      const h = 0.05, vz = dd > 89 ? -1 : 1, qn = this._radec(rd, dd + vz * h), qe = this._radec(rd + h / Math.max(0.02, Math.cos(dd * D2R)), dd);
+      const h = 0.05, vz = a.de > 89 ? -1 : 1, qn = this._radec(...f(a.ra, a.de + vz * h)), qe = this._radec(...f(a.ra + h / Math.max(0.02, Math.cos(a.de * D2R)), a.de));   // Nord/Ost in J2000
       if (!qn.p || !qe.p) return;
       const k = this.s * D2R * a.F / a.px;
       let nx = (qn.p[0] - q.p[0]) * vz, ny = (qn.p[1] - q.p[1]) * vz, ex = qe.p[0] - q.p[0], ey = qe.p[1] - q.p[1];
@@ -848,8 +848,24 @@
       this.g.foto.appendChild(this._fotoEl);
       this._fotoTeil = true;
     }
-    // Foto-Hintergrund: die Karte ist stereographisch um (lon0, lat0); ein STG-Ausschnitt um denselben Tangentialpunkt
-    // unterscheidet sich davon nur durch Drehung/Spiegelung -> dieselbe Matrix aus Nord- und Ostrichtung wie beim Geraetefoto
+    // Foto-Hintergrund: die Karte ist stereographisch um (lon0, lat0). hips2fits liefert per WCS dieselbe Projektion (STG) um
+    // denselben Punkt (CRVAL, in J2000), CRPIX/NAXIS schneiden genau das Fenster heraus -> Karte und Foto unterscheiden sich
+    // nur durch Drehung/Spiegelung; Matrix aus Nord- und Ostrichtung und dem oertlichen Massstab am Projektionspunkt.
+    _hgRahmen(ra, de) {                                  // J2000 -> {x, y, ex, ey, nx, ny, L (px je Grad)}
+      const f = this._hgF, q0 = this._radec(...f(ra, de));
+      if (!q0.p) return null;                            // Nord/Ost im J2000-System (das Foto ist J2000 nordoben), erst dann aufs Datum
+      const h = 0.05, qn = this._radec(...f(ra, de + (de > 89 ? -h : h))), qe = this._radec(...f(ra + h / Math.max(0.02, Math.cos(de * D2R)), de));
+      if (!qn.p || !qe.p) return null;
+      const vz = de > 89 ? -1 : 1;
+      let nx = (qn.p[0] - q0.p[0]) * vz, ny = (qn.p[1] - q0.p[1]) * vz, ex = qe.p[0] - q0.p[0], ey = qe.p[1] - q0.p[1];
+      const ln = Math.hypot(nx, ny), le = Math.hypot(ex, ey);
+      if (!(ln > 0 && le > 0)) return null;
+      return { x: q0.p[0], y: q0.p[1], ex: ex / le, ey: ey / le, nx: nx / ln, ny: ny / ln, L: (ln + le) / (2 * h) };
+    }
+    _hgUV(r, k, X, Y) {                                  // Bildschirm -> Bildpixel (u nach rechts = West, v nach unten = Sued)
+      const dx = (X - r.x) / -k, dy = (Y - r.y) / -k, det = r.ex * r.ny - r.nx * r.ey;
+      return [(dx * r.ny - dy * r.nx) / det, (r.ex * dy - r.ey * dx) / det];
+    }
     _fotoHg() {
       const W = this.W, H = this.H, aeq = this.rahmen === "aeq";
       let sa = 1;
@@ -861,43 +877,50 @@
       let rd, dd;
       if (aeq) { rd = this.lon0; dd = this.lat0; }
       else [rd, dd] = aequatorial(this.lon0, this.lat0 - refraktion(this.lat0), this.lst, this.ort.lat);
-      const q = this._radec(rd, dd);
-      if (!q.p) return;
-      let md = 0;
-      for (const [x, y] of [[0, 0], [W, 0], [0, H], [W, H]]) md = Math.max(md, Math.hypot(x - q.p[0], y - q.p[1]));
-      const jeGrad = this.s * D2R, Fn = Math.min(240, 2 * md / jeGrad);
-      const f = j2000NachDatum(this.jd);
-      let ra = rd, de = dd;
+      const f = this._hgF = j2000NachDatum(this.jd);
+      let ra = rd, de = dd;                              // Projektionspunkt in J2000
       for (let i = 0; i < 3; i++) { const [r2, d2] = f(ra, de); ra += ((rd - r2 + 540) % 360) - 180; de += dd - d2; }
       ra = (ra + 360) % 360;
-      const F = Math.min(240, Fn * 1.5), hips = Fn > 10 ? "CDS%2FP%2FMellinger%2Fcolor" : "CDS%2FP%2FDSS2%2Fcolor";
-      const px = Math.max(400, Math.min(1400, Math.round(F * jeGrad / 100) * 100));
-      const soll = { F, px, ra, de, hips }, alt = this._hgAbf;
-      const passt = alt && alt.hips === hips && alt.F >= Fn && winkel(alt.ra, alt.de, ra, de) <= Math.max(0.2, (alt.F - Fn) / 2) &&
-        alt.px / alt.F >= 0.6 * Math.min(jeGrad, 1400 / F);
+      const r = this._hgRahmen(ra, de);
+      if (!r) return;
+      const Fv = Math.hypot(W, H) / (this.s * D2R), hips = Fv > 10 ? "CDS%2FP%2FMellinger%2Fcolor" : "CDS%2FP%2FDSS2%2Fcolor";
+      const ecken = (k, z) => [[0, 0], [W, 0], [0, H], [W, H]].map(([x, y]) => this._hgUV(r, k, W / 2 + (x - W / 2) * z, H / 2 + (y - H / 2) * z));
+      let uv = ecken(1, 1.5), bu = Math.max(...uv.map(e => e[0])) - Math.min(...uv.map(e => e[0])), bv = Math.max(...uv.map(e => e[1])) - Math.min(...uv.map(e => e[1]));
+      const kk = Math.max(1, Math.max(bu, bv) / 1400), cd = kk / r.L;        // Bildschirmpixel je Bildpixel, Grad je Bildpixel
+      uv = ecken(kk, 1.5);
+      const u0 = Math.floor(Math.min(...uv.map(e => e[0]))), v0 = Math.floor(Math.min(...uv.map(e => e[1])));
+      const soll = { ra, de, hips, cd, u0, v0, w: Math.ceil(Math.max(...uv.map(e => e[0]))) - u0, h: Math.ceil(Math.max(...uv.map(e => e[1]))) - v0 };
+      const alt = this._hgAbf;
+      let passt = alt && alt.hips === hips && alt.cd <= 1.6 * cd && winkel(alt.ra, alt.de, ra, de) <= Math.max(0.02, Fv / 50);
+      if (passt) {                                       // Fenster noch ganz im alten Bild?
+        const ra2 = this._hgRahmen(alt.ra, alt.de);
+        passt = !!ra2 && [[0, 0], [W, 0], [0, H], [W, H]].every(([x, y]) => {
+          const [u, v] = this._hgUV(ra2, ra2.L * alt.cd, x, y);
+          return u >= alt.u0 && v >= alt.v0 && u <= alt.u0 + alt.w && v <= alt.v0 + alt.h; });
+      }
       if (!alt) { this._hgAbf = soll; this._hgEl = this._hgBild(soll); }
       else if (passt) { clearTimeout(this._hgT); this._hgLaedt = null; }
       else { clearTimeout(this._hgT); this._hgT = setTimeout(() => this._hgLaden(soll), 300); }
-      const a = this._hgAbf, [r0, d0] = f(a.ra, a.de), q0 = this._radec(r0, d0);
-      if (!q0.p) return;
-      const h = 0.05, qn = this._radec(r0, d0 + (d0 > 89 ? -h : h)), qe = this._radec(r0 + h / Math.max(0.02, Math.cos(d0 * D2R)), d0);
-      if (!qn.p || !qe.p) return;
-      const vz = d0 > 89 ? -1 : 1;
-      let nx = (qn.p[0] - q0.p[0]) * vz, ny = (qn.p[1] - q0.p[1]) * vz, ex = qe.p[0] - q0.p[0], ey = qe.p[1] - q0.p[1];
-      const ln = Math.hypot(nx, ny), le = Math.hypot(ex, ey);
-      if (!(ln > 0 && le > 0)) return;
-      nx /= ln; ny /= ln; ex /= le; ey /= le;
-      const k = jeGrad * a.F / a.px, m = [-k * ex, -k * ey, -k * nx, -k * ny, q0.p[0], q0.p[1]].map(v => v.toFixed(4)).join(" ");
+      const a = this._hgAbf, q = a === soll ? r : this._hgRahmen(a.ra, a.de);
+      if (!q) return;
+      const k = q.L * a.cd, m = [-k * q.ex, -k * q.ey, -k * q.nx, -k * q.ny, q.x, q.y].map(v => v.toFixed(4)).join(" ");
       this._hgEl.setAttribute("transform", `matrix(${m})`);
       this._hgEl.setAttribute("opacity", (0.85 * sa).toFixed(2));
       this.g.foto.appendChild(this._hgEl);
       this._hgTeil = a.hips;
     }
-    _hgUrl(a) {
-      return `https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=${a.hips}&projection=STG&coordsys=icrs&format=jpg` +
-        `&ra=${a.ra.toFixed(4)}&dec=${a.de.toFixed(4)}&fov=${a.F.toFixed(3)}&width=${a.px}&height=${a.px}`;
+    _hgUrl(a) {                                          // Pixel (Spalte i, Zeile j von oben) deckt u in [u0+i, u0+i+1]; FITS: X = i+1, Y = h-j
+      const wcs = { NAXIS: 2, NAXIS1: a.w, NAXIS2: a.h, CTYPE1: "RA---STG", CTYPE2: "DEC--STG", CRVAL1: +a.ra.toFixed(6), CRVAL2: +a.de.toFixed(6),
+        CRPIX1: 0.5 - a.u0, CRPIX2: a.h + a.v0 + 0.5, CDELT1: -a.cd.toPrecision(8), CDELT2: +a.cd.toPrecision(8) };
+      return `https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=${a.hips}&format=jpg&wcs=${encodeURIComponent(JSON.stringify(wcs))}`;
     }
-    _hgBild(a) { const b = this._fotoBild(a); b.setAttribute("href", this._hgUrl(a)); return b; }
+    _hgBild(a) {
+      const b = document.createElementNS(NS, "image");
+      b.setAttribute("href", this._hgUrl(a));
+      b.setAttribute("x", a.u0); b.setAttribute("y", a.v0); b.setAttribute("width", a.w); b.setAttribute("height", a.h);
+      b.setAttribute("preserveAspectRatio", "none"); b.setAttribute("class", "h-foto");
+      return b;
+    }
     _hgLaden(a) {
       const url = this._hgUrl(a);
       this._fotoFehl = this._fotoFehl || new Set();
@@ -915,7 +938,8 @@
     _fotoBild(a) {
       const b = document.createElementNS(NS, "image");
       b.setAttribute("href", this._fotoUrl(a));
-      b.setAttribute("x", -a.px / 2); b.setAttribute("y", -a.px / 2); b.setAttribute("width", a.px); b.setAttribute("height", a.px);
+      // hips2fits: CRPIX = px/2 (FITS, 1-basiert, y nach oben) -> Tangentialpunkt liegt 0,5 px links und 0,5 px unter der Bildmitte
+      b.setAttribute("x", -a.px / 2 + 0.5); b.setAttribute("y", -a.px / 2 - 0.5); b.setAttribute("width", a.px); b.setAttribute("height", a.px);
       b.setAttribute("preserveAspectRatio", "none"); b.setAttribute("class", "h-foto");
       return b;
     }

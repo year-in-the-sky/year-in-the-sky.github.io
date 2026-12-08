@@ -54,7 +54,7 @@
       kopf: "Nacht vom {d} in {o}", dunkel: "astronomisch dunkel {a}–{b}", nautisch: "nautisch dunkel {a}–{b}",
       keinDunkel: "Keine astronomische Dunkelheit: Der Himmel bleibt die ganze Nacht etwas hell, lichtschwache Galaxien und Nebel leiden.",
       garNicht: "Es wird nicht einmal nautisch dunkel; nur Mond, helle Planeten und Doppelsterne lohnen.",
-      mond: "Mond {p} % beleuchtet", mondAuf: "am Himmel {a}–{b}", mondNie: "nachts nicht am Himmel", mondGanz: "die ganze Nacht am Himmel",
+      mond: "Mond {p} % beleuchtet (Mitternacht)", mondAuf: "am Himmel {a}–{b}", mondNie: "nachts nicht am Himmel", mondGanz: "die ganze Nacht am Himmel",
       wolken: "Wolken (Kiel, DWD ICON)", keinWetter: "Wolkenvorhersage gibt es nur für Kiel und die nächsten Nächte.",
       beste: "beste Zeit {z}", hoch: "{h}° hoch im {r}", fenster: "lohnt {a}–{b}", stunden: "{n} h",
       mondAbst: "Mond {w}° entfernt", mondStoert: "Mondlicht stört", mondUnten: "Mond unter dem Horizont",
@@ -79,7 +79,7 @@
       kopf: "Night of {d} in {o}", dunkel: "astronomically dark {a}–{b}", nautisch: "nautically dark {a}–{b}",
       keinDunkel: "No astronomical darkness: the sky stays slightly bright all night, faint galaxies and nebulae suffer.",
       garNicht: "It does not even get nautically dark; only the Moon, bright planets and double stars are worth it.",
-      mond: "Moon {p} % illuminated", mondAuf: "up {a}–{b}", mondNie: "not up during the night", mondGanz: "up all night",
+      mond: "Moon {p} % illuminated (midnight)", mondAuf: "up {a}–{b}", mondNie: "not up during the night", mondGanz: "up all night",
       wolken: "Clouds (Kiel, DWD ICON)", keinWetter: "Cloud forecasts are only available for Kiel and the next nights.",
       beste: "best at {z}", hoch: "{h}° high in the {r}", fenster: "worth it {a}–{b}", stunden: "{n} h",
       mondAbst: "Moon {w}° away", mondStoert: "moonlight interferes", mondUnten: "Moon below the horizon",
@@ -359,7 +359,7 @@
       const el = Math.acos(1 - 2 * k) * R2D, lam = zun ? 90 - el : el - 90;   // Terminator: zunehmend Morgen-, abnehmend Abendgrenze
       teile.push(`${Math.round(k * 100)} % ${en ? "illuminated" : "beleuchtet"}, ${en ? (zun ? "waxing" : "waning") : (zun ? "zunehmend" : "abnehmend")}`);
       const kr = KRATER.filter(x => Math.abs(x[0] - lam) <= 6).sort((a, b) => Math.abs(a[0] - lam) - Math.abs(b[0] - lam))[0];
-      if (kr && k < 0.97) teile.push((en ? "terminator near " : "Terminator bei ") + (en && kr[2] ? kr[2] : kr[1]));
+      if (kr && k < 0.97) teile.push((en ? "terminator near " : "Terminator bei ") + (en && kr[2] ? kr[2] : kr[1]) + (en ? " (see it in the eyepiece; the map shows no craters)" : " (im Okular, die Karte zeigt keine Krater)"));
       else if (k >= 0.97) teile.push(en ? "full Moon: little relief, bright rays of Tycho" : "Vollmond: kaum Relief, helle Strahlen von Tycho");
       return [teile.join(" · "), 0.8];
     }
@@ -376,7 +376,7 @@
     }
     let feld = klemm(sz * 8 / 3600, 0.02, 0.1), zeit = null;
     if (n === "JUPITER" || n === "SATURN") {
-      feld = n === "JUPITER" ? 0.1 : 0.06;
+      feld = n === "JUPITER" ? 0.06 : 0.04;
       const M = daten.monde && daten.monde[new Date(best.t).getUTCFullYear()];
       const zs = M ? H.mondZustand(M, n, best.t) : null;
       if (zs && n === "SATURN") teile.push((en ? "ring opening " : "Ringöffnung ") + zahl(Math.abs(zs.b), 1) + "°" +

@@ -21,7 +21,7 @@
     kopf: ["status light", "Source", "used by", "status"],
     gruppe: { seite: "this site (in your browser)", wyse: "server computation", bau: "annual site build" },
     gruen: "responding", gelb_l: "slow", gelb_a: "stale data", gelb_u: "age unclear", rot: "checks failing since",
-    rot_b: "no answer", ampel: { gruen: "OK", gelb: "warning", rot: "failure", grau: "not checked" },
+    rot_b: "no answer (two attempts of 8 s each)", ampel: { gruen: "OK", gelb: "warning", rot: "failure", grau: "not checked" },
     daten: "data", alt: "old", zuletzt: "last OK", unbekannt: "unknown", nie: "not yet",
     pruefe: "checking …", imBrowser: "checked in your browser at",
     server: "server check pending (monitor not yet active)", serverOff: "server check pending (monitor offline)",
@@ -37,7 +37,7 @@
     kopf: ["Ampel", "Quelle", "genutzt von", "Zustand"],
     gruppe: { seite: "dieser Seite (im Browser)", wyse: "Rechnung auf dem Server", bau: "jährlicher Seitenbau" },
     gruen: "liefert", gelb_l: "langsam", gelb_a: "Daten alt", gelb_u: "Alter unklar", rot: "gestört seit",
-    rot_b: "keine Antwort", ampel: { gruen: "in Ordnung", gelb: "Warnung", rot: "Ausfall", grau: "nicht geprüft" },
+    rot_b: "keine Antwort (zwei Versuche zu je 8 s)", ampel: { gruen: "in Ordnung", gelb: "Warnung", rot: "Ausfall", grau: "nicht geprüft" },
     daten: "Daten", alt: "alt", zuletzt: "zuletzt OK", unbekannt: "unbekannt", nie: "noch nie",
     pruefe: "wird geprüft …", imBrowser: "im Browser geprüft um",
     server: "wird vom Server geprüft (noch nicht aktiv)", serverOff: "wird vom Server geprüft (Monitor offline)",
@@ -151,7 +151,8 @@
   }
   function browserZeile(zeile, c) {
     setze(zeile, "grau", T.pruefe);
-    pruefeBrowser(c).then(function (r) {
+    // ein zweiter Versuch, bevor es rot wird (einzelne Ausreisser, z. B. esahubble.org braucht manchmal > 8 s)
+    pruefeBrowser(c).catch(function () { return pruefeBrowser(c); }).then(function (r) {
       var alter = null;
       if (r.zeit) {
         var z = new Date(/Z$|[+-]\d\d:?\d\d$|GMT/.test(r.zeit) ? r.zeit : r.zeit + "Z");

@@ -526,7 +526,8 @@
       if (!daten.bahnen[J]) return;
       const zust = { ort: ort, datum: datum, geraet: cfg.geraet || "v_dob", hmin: 25, sprache: sp };
       const r = rechne(zust, daten), fz = zeitFmt(ort.tz, sp), top = r.erg.slice(0, 3);
-      box.innerHTML = (top.length ? `<ol class="heute-top">` + top.map(e =>
+      const wn = r.wetterNacht, wz = { gruen: "●", gelb: "◐", rot: "○" };
+      box.innerHTML = (wn ? `<p style="margin:.2rem 0 .4rem"><span class="ampel ${esc(wn.ampel)}"><span class="punkt" aria-hidden="true">${wz[wn.ampel] || "●"}</span> ${esc(wn[sp === "en" ? "satz_en" : "satz_de"] || "")}</span> <small class="leise">(${esc(T.wolken)})</small></p>` : "") + (top.length ? `<ol class="heute-top">` + top.map(e =>
         `<li><a href="${esc(himmelLink(w, sp, zust, e))}">${bild(w, e, daten.dss)}<span><b>${esc(e.z.name)}</b><br>` +
         `<small>${esc(TX[sp].beste.replace("{z}", fz(e.best.t)))}, ${Math.round(e.best.alt)}° ${esc(richtung(e.best.az, sp))}</small></span></a></li>`).join("") + `</ol>` :
         `<p>${esc(T.kachelLeer)}</p>`) +

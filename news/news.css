@@ -1,0 +1,19 @@
+/* Nachrichten-Seite /news/ (Farben und Schrift aus stil.css) */
+.news-intro{color:var(--leise);max-width:46rem}
+.news-liste{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1rem;margin:1rem 0}
+.news-karte{background:var(--flaeche);border:1px solid var(--rand);border-radius:8px;overflow:hidden;display:flex;flex-direction:column}
+.news-bild{margin:0}
+.news-rahmen{display:block;aspect-ratio:16/9;background:var(--rand);overflow:hidden}
+.news-rahmen img{display:block;width:100%;height:100%;object-fit:cover}
+.news-ohne{display:flex;align-items:center;justify-content:center;height:100%;color:var(--leise);font-weight:600;letter-spacing:.04em}
+.news-bild figcaption{font-size:.72rem;color:var(--leise);padding:.15rem .8rem 0;text-align:right}
+.news-meta{font-size:.82rem;color:var(--leise);margin:.35rem .8rem 0}
+.news-quelle{font-weight:600}
+.news-karte h3{font-size:1.02rem;line-height:1.3;margin:.25rem .8rem .3rem}
+.news-karte h3 a{color:var(--text);text-decoration:none}
+.news-karte h3 a:hover,.news-karte h3 a:focus{color:var(--link);text-decoration:underline}
+.news-anriss{font-size:.9rem;margin:0 .8rem .9rem;color:var(--leise);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.news-status,.news-leer{color:var(--leise)}
+.news-mehr{font:inherit;padding:.4rem 1rem;min-height:44px;border:1px solid var(--rand);border-radius:6px;background:var(--flaeche);color:var(--link);cursor:pointer;margin:.5rem 0 1rem}
+.news-mehr:hover{background:var(--rand)}
+.news-quellen{font-size:.9rem;color:var(--leise);border-top:1px solid var(--rand);padding-top:.6rem;margin-top:1.5rem}

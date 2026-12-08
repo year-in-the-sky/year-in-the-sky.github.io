@@ -67,7 +67,10 @@
       typPl: "Planet", typMo: "Mond", typDp: "Doppelstern", wertung: "Wertung",
       erkl: "Sortiert nach: Zeitfenster über der Mindesthöhe in der Dunkelheit, Mondabstand und Mondhelligkeit, Eignung fürs Gerät (Gesichtsfeld, Vergrößerung, Grenzgröße) und, für Kiel, der Wolkenvorhersage. Positionen wie in der Himmelskarte (gegen JPL SPICE geprüft).",
       kachelLeer: "Heute Nacht lohnt sich wenig.", kachelMehr: "Alle Ziele für heute Nacht →", jetzt: "jetzt",
-      bewoelkt: "Wolken {b} %"
+      bewoelkt: "Wolken {b} %", daemmerung: "schon in der Dämmerung", stativ: "Stativ empfohlen",
+      engNicht: "enges Paar {s}″ zu eng", keineVorh: "keine Vorhersage", min: "{n} min",
+      wolkenHinweis: "Die Wertung berücksichtigt die Wolkenvorhersage: oben stehen die Ziele, die in den besten Wolkenlücken liegen. Bei dichter Bewölkung lohnt sich womöglich gar nichts.",
+      legHimmel: "Tag", legDaem: "Dämmerung", legDunkel: "dunkel", legMond: "Mond über dem Horizont", legBalken: "Ziel beobachtbar (kräftiger = besser)", legBest: "beste Zeit"
     },
     en: {
       ort: "Location", datum: "Night of", geraet: "Device", hmin: "Minimum altitude", art: "Show", hier: "My location",
@@ -89,7 +92,10 @@
       typPl: "planet", typMo: "Moon", typDp: "double star", wertung: "Score",
       erkl: "Sorted by: time window above the minimum altitude in darkness, distance and brightness of the Moon, suitability for the device (field of view, magnification, limiting magnitude) and, for Kiel, the cloud forecast. Positions as in the sky map (checked against JPL SPICE).",
       kachelLeer: "Not much worth observing tonight.", kachelMehr: "All targets for tonight →", jetzt: "now",
-      bewoelkt: "clouds {b} %"
+      bewoelkt: "clouds {b} %", daemmerung: "already in twilight", stativ: "tripod recommended",
+      engNicht: "close pair {s}″ too close", keineVorh: "no forecast", min: "{n} min",
+      wolkenHinweis: "The score includes the cloud forecast: targets in the best gaps come first. With thick cloud, nothing may be worth it.",
+      legHimmel: "day", legDaem: "twilight", legDunkel: "dark", legMond: "Moon above the horizon", legBalken: "target observable (stronger = better)", legBest: "best time"
     }
   };
   const RICHTUNG = { de: ["Norden", "Nordosten", "Osten", "Südosten", "Süden", "Südwesten", "Westen", "Nordwesten"],
@@ -276,6 +282,8 @@
         gf = ok.length ? (ok.length === z.seps.length ? 1 : 0.85) : 0.15;
         const s0 = ok.length ? ok[ok.length - 1] : z.seps[z.seps.length - 1];
         notiz.push((ok.length ? T.trennt : T.trenntNicht).replace("{s}", zahl(s0, s0 < 10 ? 1 : 0)));
+        if (ok.length && ok.length < z.seps.length) { const e = z.seps[z.seps.length - 1]; notiz.push(T.engNicht.replace("{s}", zahl(e, e < 10 ? 1 : 0))); }
+        if (ok.length && g.k === "v_bino") notiz.push(T.stativ);
       }
       if (gf <= 0) continue;
       if (!z.istMond) {
@@ -283,6 +291,7 @@
           T.mondAbst.replace("{w}", Math.round(mondBest)));
         else if (z.art === "ds" && kMitte > 0.2) notiz.push(T.mondUnten);
       }
+      if (best.p.sAlt > -12) notiz.unshift(T.daemmerung);
       const b = bedeckung(best.t);
       if (b != null) notiz.push(T.bewoelkt.replace("{b}", Math.round(b)));
       const stunden = n * SCHRITT / 60;
@@ -353,7 +362,7 @@
     s += `<text x="${L - 6}" y="45" class="zs-l">${sp === "en" ? "Clouds" : "Wolken"}</text>`;
     if (r.wolken) {
       for (let i = 0; i < n - 1; i++) { const b = r.wolken[i]; if (b != null) s += `<rect x="${x(i).toFixed(1)}" y="36" width="${(Bx / (n - 1) + 0.6).toFixed(1)}" height="10" fill="#9aa3b5" opacity="${(b / 100).toFixed(2)}"/>`; }
-    } else s += `<text x="${L + 4}" y="45" class="zs-k">–</text>`;
+    } else s += `<text x="${L + 4}" y="45" class="zs-k">${esc(T.keineVorh)}</text>`;
     // Stundenstriche
     const H = HimmelAnsicht;
     for (let t = Math.ceil(r.t0 / 3600000) * 3600000; t <= r.t1; t += 3600000) {
@@ -377,6 +386,11 @@
     });
     return s + `</svg>`;
   }
+  function legende(T) {
+    const k = (f, t, x) => `<span class="heute-sw" style="background:${f}${x || ""}"></span>${esc(t)}`;
+    return [k("#f2d36b", T.legHimmel), k("linear-gradient(90deg,#8fb3e8,#26386a)", T.legDaem), k("#0b1430", T.legDunkel),
+      k("#e8e4d4", T.legMond), k("var(--link)", T.legBalken), k("var(--marke)", T.legBest, ";width:3px")].join(" ");
+  }
   const kurzName = (z, sp) => z.art === "ds" ? (HimmelAnsicht.messierName([z.m], sp, false) ? "M " + z.m + " " + HimmelAnsicht.messierName([z.m], sp, false) : "M " + z.m) : z.name;
 
   function zeile(e, k, w, sp, nacht, fz, dss, maxWert) {
@@ -386,7 +400,7 @@
     return `<li id="ziel-${k}" class="heute-ziel"><a class="heute-bild" href="${esc(himmelLink(w, sp, nacht, e))}" tabindex="-1" aria-hidden="true">${bild(w, e, dss)}</a>` +
       `<div class="heute-txt"><h3><a href="${esc(himmelLink(w, sp, nacht, e))}">${esc(e.z.name)}</a> <small class="leise">${esc(e.z.typ)}</small>` +
       `<span class="heute-wert" title="${esc(T.wertung)}" aria-label="${esc(T.wertung)} ${sterne}/5">${"★".repeat(sterne)}<span class="leise">${"★".repeat(5 - sterne)}</span></span></h3>` +
-      `<p><b>${esc(T.beste.replace("{z}", fz(b.t)))}</b>, ${esc(hoch)} · ${esc(T.fenster.replace("{a}–{b}", e.spannen.map(x => fz(x[0]) + "–" + fz(x[1])).join(", ")))} (${esc(T.stunden.replace("{n}", (Math.round(e.stunden * 2) / 2).toString().replace(".", sp === "de" ? "," : ".")))})</p>` +
+      `<p><b>${esc(T.beste.replace("{z}", fz(b.t)))}</b>, ${esc(hoch)} · ${esc(T.fenster.replace("{a}–{b}", e.spannen.map(x => fz(x[0]) + "–" + fz(x[1])).join(", ")))} (${esc(e.stunden < 1.5 ? T.min.replace("{n}", Math.round(e.stunden * 60)) : T.stunden.replace("{n}", (Math.round(e.stunden * 2) / 2).toString().replace(".", sp === "de" ? "," : ".")))})</p>` +
       (e.notiz.length ? `<p class="leise">${esc(e.notiz.join(" · "))}</p>` : "") +
       `<p class="heute-link"><a href="${esc(himmelLink(w, sp, nacht, e))}">${esc(T.karte)} →</a></p></div></li>`;
   }
@@ -404,7 +418,8 @@
     if (!r.astro) s += `<p class="heute-hinweis">${esc(r.naut ? T.keinDunkel : T.garNicht)}</p>`;
     if (r.wetterNacht) {
       const n = r.wetterNacht, z = { gruen: "●", gelb: "◐", rot: "○" };
-      s += `<p><span class="ampel ${esc(n.ampel)}"><span class="punkt" aria-hidden="true">${z[n.ampel] || "●"}</span> ${esc(n[sp === "en" ? "satz_en" : "satz_de"] || "")}</span> <small class="leise">(${esc(T.wolken)})</small></p>`;
+      s += `<p><span class="ampel ${esc(n.ampel)}"><span class="punkt" aria-hidden="true">${z[n.ampel] || "●"}</span> ${esc(n[sp === "en" ? "satz_en" : "satz_de"] || "")}</span> <small class="leise">(${esc(T.wolken)})</small></p>` +
+        (n.ampel !== "gruen" ? `<p class="leise" style="font-size:.88rem">${esc(T.wolkenHinweis)}</p>` : "");
     }
     return s;
   }
@@ -455,7 +470,7 @@
       `<label>${esc(T.hmin)} <select name="hmin">${opts([10, 15, 20, 25, 30, 40].map(h => [h, h + "°"]), zust.hmin)}</select></label>` +
       `<label>${esc(T.art)} <select name="art">${opts(["alle", "pl", "ds", "dp"].map(k => [k, T[k]]), zust.art)}</select></label>` +
       `</form><div class="heute-kopf" aria-live="polite"></div><h2>${esc(T.zeitstrahl)}</h2><div class="heute-zsbox"></div>` +
-      `<p class="leise heute-leg">${esc(T.legende)}</p><ol class="heute-liste"></ol><p class="heute-mehrbox"></p>` +
+      `<p class="leise heute-leg">${legende(T)}</p><ol class="heute-liste"></ol><p class="heute-mehrbox"></p>` +
       `<p class="leise">${esc(T.erkl)}</p>`;
     const f = box.querySelector("form"), kopf = box.querySelector(".heute-kopf");
     let daten = null, datenJahre = "";
@@ -527,9 +542,11 @@
       const zust = { ort: ort, datum: datum, geraet: cfg.geraet || "v_dob", hmin: 25, sprache: sp };
       const r = rechne(zust, daten), fz = zeitFmt(ort.tz, sp), top = r.erg.slice(0, 3);
       const wn = r.wetterNacht, wz = { gruen: "●", gelb: "◐", rot: "○" };
-      box.innerHTML = (wn ? `<p style="margin:.2rem 0 .4rem"><span class="ampel ${esc(wn.ampel)}"><span class="punkt" aria-hidden="true">${wz[wn.ampel] || "●"}</span> ${esc(wn[sp === "en" ? "satz_en" : "satz_de"] || "")}</span> <small class="leise">(${esc(T.wolken)})</small></p>` : "") + (top.length ? `<ol class="heute-top">` + top.map(e =>
+      box.innerHTML = (wn ? `<p style="margin:.2rem 0 .4rem"><span class="ampel ${esc(wn.ampel)}"><span class="punkt" aria-hidden="true">${wz[wn.ampel] || "●"}</span> ${esc(wn[sp === "en" ? "satz_en" : "satz_de"] || "")}</span> <small class="leise">(${esc(T.wolken)})</small>` +
+        (wn.ampel !== "gruen" ? `<br><small class="leise">${esc(T.wolkenHinweis)}</small>` : "") + `</p>` : "") + (top.length ? `<ol class="heute-top">` + top.map(e =>
         `<li><a href="${esc(himmelLink(w, sp, zust, e))}">${bild(w, e, daten.dss)}<span><b>${esc(e.z.name)}</b><br>` +
-        `<small>${esc(TX[sp].beste.replace("{z}", fz(e.best.t)))}, ${Math.round(e.best.alt)}° ${esc(richtung(e.best.az, sp))}</small></span></a></li>`).join("") + `</ol>` :
+        `<small>${esc(TX[sp].beste.replace("{z}", fz(e.best.t)))}, ${Math.round(e.best.alt)}° ${esc(richtung(e.best.az, sp))}<br>` +
+        `${esc(TX[sp].fenster.replace("{a}–{b}", e.spannen.map(x => fz(x[0]) + "–" + fz(x[1])).join(", ")))}</small></span></a></li>`).join("") + `</ol>` :
         `<p>${esc(T.kachelLeer)}</p>`) +
         `<p style="font-size:.92rem;margin:.4rem 0 0"><a href="${esc(cfg.ziel || w + (sp === "en" ? "en/" : "") + "heute/")}">${esc(T.kachelMehr)}</a></p>`;
       box.closest("[hidden]") && box.closest("[hidden]").removeAttribute("hidden");

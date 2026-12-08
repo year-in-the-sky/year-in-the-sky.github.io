@@ -40,3 +40,7 @@
 .heute-kachel h2{margin-top:0}
 .heute-kachel .heute-top{grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:.6rem}
 .heute-kachel .heute-top li{background:var(--flaeche);border:1px solid var(--rand);border-radius:6px;padding:.5rem .6rem}
+.heute-sw{display:inline-block;width:14px;height:10px;border-radius:2px;margin:0 .25rem 0 .6rem;vertical-align:middle;border:1px solid var(--rand)}
+.heute-sw:first-child{margin-left:0}
+.heute-zs .zs-a{fill:var(--text);opacity:.75}
+@media (prefers-color-scheme: light){.heute-wert{color:#8a6416}}

@@ -503,7 +503,7 @@
       `<div class="heute-txt"><h3><a href="${esc(himmelLink(w, sp, nacht, e))}">${esc(e.z.name)}</a> <small class="leise">${esc(e.z.typ)}</small>` +
       `<span class="heute-wert" title="${esc(T.wertung)}" aria-label="${esc(T.wertung)} ${sterne}/5">${"★".repeat(sterne)}<span class="leise">${"★".repeat(5 - sterne)}</span></span></h3>` +
       `<p class="heute-eig">${esc(e.eig)}</p>` +
-      `<p><b>${esc(T.beste.replace("{z}", fz(b.t)))}</b>, ${esc(hoch)} · ${esc(T.fenster.replace("{a}–{b}", e.spannen.map(x => fz(x[0]) + "–" + fz(x[1])).join(", ")))} (${esc(e.stunden < 1.5 ? T.min.replace("{n}", Math.round(e.stunden * 60)) : T.stunden.replace("{n}", (Math.round(e.stunden * 2) / 2).toString().replace(".", sp === "de" ? "," : ".")))})</p>` +
+      `<p><b>${esc(T.beste.replace("{z}", fz(b.t)))}</b>, ${esc(hoch)} · ${esc(T.fenster.replace("{a}–{b}", e.spannen.map(x => fz(x[0]) + "–" + fz(x[1] > x[0] ? x[1] : x[0] + SCHRITT * 60000)).join(", ")))} (${esc(e.stunden < 1.5 ? T.min.replace("{n}", Math.round(e.stunden * 60)) : T.stunden.replace("{n}", (Math.round(e.stunden * 2) / 2).toString().replace(".", sp === "de" ? "," : ".")))})</p>` +
       (e.notiz.length ? `<p class="leise">${esc(e.notiz.join(" · "))}</p>` : "") +
       `<p class="heute-link"><a href="${esc(himmelLink(w, sp, nacht, e))}">${esc(T.karte)} →</a></p></div></li>`;
   }
@@ -651,7 +651,7 @@
         (wn.ampel !== "gruen" ? `<br><small class="leise">${esc(T.wolkenHinweis)}</small>` : "") + `</p>` : "") + (top.length ? `<ol class="heute-top">` + top.map(e =>
         `<li><a href="${esc(himmelLink(w, sp, zust, e))}">${bild(w, e, daten.dss)}<span><b>${esc(e.z.name)}</b><br>` +
         `<small>${esc(TX[sp].beste.replace("{z}", fz(e.best.t)))}, ${Math.round(e.best.alt)}° ${esc(richtung(e.best.az, sp))}<br>` +
-        `${esc(TX[sp].fenster.replace("{a}–{b}", e.spannen.map(x => fz(x[0]) + "–" + fz(x[1])).join(", ")))}<br><i>${esc(e.eig)}</i></small></span></a></li>`).join("") + `</ol>` :
+        `${esc(TX[sp].fenster.replace("{a}–{b}", e.spannen.map(x => fz(x[0]) + "–" + fz(x[1] > x[0] ? x[1] : x[0] + SCHRITT * 60000)).join(", ")))}<br><i>${esc(e.eig)}</i></small></span></a></li>`).join("") + `</ol>` :
         `<p>${esc(T.kachelLeer)}</p>`) +
         `<p style="font-size:.92rem;margin:.4rem 0 0"><a href="${esc(cfg.ziel || w + (sp === "en" ? "en/" : "") + "heute/")}">${esc(T.kachelMehr)}</a></p>`;
       box.closest("[hidden]") && box.closest("[hidden]").removeAttribute("hidden");

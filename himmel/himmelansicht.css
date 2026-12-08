@@ -177,3 +177,8 @@ svg.himmel:active { cursor: grabbing; }
 .himmel-steuerung .h-objektwahl input { min-width: 17em; }
 .himmel .h-fotoquelle { fill: #dfe6f3; font-size: 11px; paint-order: stroke; stroke: rgba(5, 7, 13, 0.85); stroke-width: 3px; }
 .himmel-tip .h-dss img { display: block; margin-top: 4px; width: 240px; height: auto; border-radius: 3px; }
+/* Steckbrief aus der Adresse (&hinweis=, z. B. von /heute/): oben links unter der Kopfzeile, bleibt stehen */
+.himmel-steckbrief { position: absolute; left: 8px; top: 30px; z-index: 5; max-width: min(70%, 34rem); display: flex; gap: 8px; align-items: flex-start;
+  background: rgba(12, 16, 28, 0.92); color: #ffe8a8; border: 1px solid #7d6a4a; border-radius: 6px; padding: 6px 8px 6px 10px;
+  font: 14px/1.4 system-ui, sans-serif; }
+.himmel-steckbrief button { flex: none; background: none; border: 0; color: #c8d0e4; font: bold 16px/1 system-ui, sans-serif; cursor: pointer; padding: 0 2px; }

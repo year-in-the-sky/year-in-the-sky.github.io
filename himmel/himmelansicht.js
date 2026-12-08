@@ -43,6 +43,8 @@
   // Standardgeraet: Okular (Teleskop- und Okularbrennweite in mm, Eigengesichtsfeld in Grad) oder Kamera (Sensor in mm,
   // Brennweite = ft); Montierung parallaktisch (Polachse, Norden im Bild fest) oder azimutal (Feld dreht sich)
   const GERAET0 = { art: "okular", ft: 1200, fo: 25, af: 52, sb: 23.5, sh: 15.6, dr: 0, mo: "azimutal", bi: "seitenrichtig" };
+  // Kreisfeld von d Grad, Norden oben (fuer &feld=): Okular mit Eigengesichtsfeld 100 d bei 1000/10 mm
+  function feldGeraet(d) { return { art: "okular", ft: 1000, fo: 10, af: 100 * d, mo: "parallaktisch", bi: "seitenrichtig" }; }
   // Geraetevorlagen der Steuerung (auch fuer heute.js: HimmelAnsicht.VORLAGEN)
   const GERAET_VORLAGEN = {     // Sternwarte: Ritchey-Chretien 406/3250 (f/8) oben in der Liste
     v_stw_vf: { art: "kamera", ft: 3250, sb: 36, sh: 24, dr: 0, mo: "parallaktisch", bi: "seitenrichtig" },
@@ -522,11 +524,14 @@
       this.dssFoto = opt.dssFoto !== false;
       this.fotoHg = !!opt.fotoHg;                   // Foto-Hintergrund der ganzen Karte (Mellinger bzw. DSS2, &foto=1)          // Foto (DSS2 farbig, CDS hips2fits) im Blick durchs Geraet   // Blick durchs Geraet (Maske, Drehung wie im Okular/Sensor)
       this.geraet = Object.assign({}, GERAET0, opt.geraet || {});
+      this.feld = opt.feld || null;                  // &feld=<Grad>: Gesichtsfeld fuer den Blick durchs Geraet (heute.js)
+      if (this.feld) this.geraet = Object.assign({}, this.geraet, feldGeraet(this.feld));
       if (this.auswahl && opt.ansicht === "karte") this.objekt = this.auswahl;
       this.hipIndex = new Map(daten.sterne.map((s, i) => [s[4], i]));
       this.beiAenderung = opt.beiAenderung || null;
       this._fehlt = new Set();
       this._baue();
+      this._steckbrief(opt.hinweis);
       this._jahr();
       this.setzeAnsicht(this.durch ? "horizont" : opt.ansicht || "ganzhimmel");
     }
@@ -583,6 +588,16 @@
         (this.d.deepsky ? `<li class="breit"><span>${T.messier}</span>` + Object.keys(dso).map(k => `<span class="paar">${ic(dso[k])}${T.dso[k]}</span>`).join("") + "</li>" : "") +
         `</ul><p>${T.klick}</p>`;
       this.leg.open = offen;
+    }
+    // Steckbrief (Adresse &hinweis=..., z. B. aus /heute/): bleibender Kasten unten links, schliessbar; nur Text
+    _steckbrief(s) {
+      this.steckbrief = s ? String(s).slice(0, 300) : null;
+      if (!this.steckbrief || !this.svg.parentNode) return;
+      const b = document.createElement("div"), t = document.createElement("span"), x = document.createElement("button");
+      b.className = "himmel-steckbrief"; t.textContent = this.steckbrief;
+      x.type = "button"; x.textContent = "×"; x.setAttribute("aria-label", this.sprache === "en" ? "Close" : "Schließen");
+      x.addEventListener("click", () => { b.remove(); this.steckbrief = null; this._melde && this._melde(); });
+      b.append(t, x); this.svg.parentNode.appendChild(b);
     }
     _hinweis(s) { if (this.hinw) { this.hinw.textContent = s; this.hinw.style.display = s ? "block" : "none"; } }
 
@@ -725,6 +740,9 @@
       if (this.fov) q.set("fov", "1");
       if (this.durch) q.set("durch", "1");
       if (this.fotoHg) q.set("foto", "1");
+      if (!this.dssFoto) q.set("foto", "0");
+      if (this.feld) q.set("feld", String(this.feld));
+      if (this.steckbrief) q.set("hinweis", this.steckbrief);
       return q.toString();
     }
     setzeObjekt(n) { this.objekt = n; if (this.ansicht === "karte") this.setzeAnsicht("karte"); else this.zeichne(); }
@@ -2497,6 +2515,7 @@
     // &geraet=<Vorlage> (z. B. v_stw_vf) aus der Adresse geht vor; wird nicht gespeichert
     const gUrl = (() => { try { return new URLSearchParams(location.search).get("geraet"); } catch (e) { return null; } })();
     if (gUrl && VORLAGEN[gUrl]) h.geraet = Object.assign({}, h.geraet, VORLAGEN[gUrl]);
+    if (h.feld) h.geraet = Object.assign({}, h.geraet, feldGeraet(h.feld));     // &feld= geht vor (nicht gespeichert)
     const texte = () => {
       box.querySelectorAll("[data-t]").forEach(e => { e.textContent = t(e.dataset.t); });
       box.querySelectorAll("[data-a]").forEach(e => { e.setAttribute("aria-label", t(e.dataset.a)); e.title = t(e.dataset.a); });
@@ -2734,6 +2753,11 @@
     if (q.get("fov") === "1") opt.fov = true;
     if (q.get("durch") === "1") opt.durch = true;
     if (q.get("foto") === "1") opt.fotoHg = true;
+    if (q.get("foto") === "0") opt.dssFoto = false;       // kein DSS-Foto im Blick durchs Geraet (Planeten, Mond)
+    const feld = parseFloat(q.get("feld"));
+    if (isFinite(feld) && feld >= 0.005 && feld <= 30) opt.feld = feld;
+    const hw = q.get("hinweis");
+    if (hw) opt.hinweis = hw.slice(0, 300);
     return opt;
   };
   // ?lat=&lon= ohne tz: Zone aus der naechsten Stadt (zonenpunkte.json unter HimmelAnsicht.zonenUrl), Zeit neu lesen
@@ -2761,6 +2785,32 @@
     d._bahnenUrl = u.bahnen;            // Vorlage fuer andere Jahre (bahnen_<J>.json), siehe _jahr()
     return d;
   };
+  // Zustand der Planetenmonde zur Zeit ms (monde_<J>.json): {b: Ringneigung Grad, monde: [{name, zust, schatten}]}
+  // zust: "vor" (vor der Scheibe), "hinter", "finster" (im Planetenschatten), "" (frei); schatten: Mondschatten auf der Scheibe
+  function mondZustand(M, n, ms) {
+    const P = M && M.planeten[n];
+    if (!P) return null;
+    const min = (ms - Date.UTC(M.jahr, 0, 1)) / 60000, x = (min - M.t0) / M.dt;
+    if (!(x >= 1 && x <= M.n - 3)) return null;
+    const i = Math.floor(x), f = x - i;
+    const tx = (min - M.tag_t0) / 1440, ti = Math.max(0, Math.min(P.tag.r.length - 2, Math.floor(tx))), tf = tx - ti;
+    const tag = k => P.tag[k][ti] + tf * (P.tag[k][ti + 1] - P.tag[k][ti]);
+    const pa = tag("pa") * D2R, B = tag("b") * D2R, s = [0, 1, 2].map(j => P.tag.s[3 * ti + j] + tf * (P.tag.s[3 * ti + 3 + j] - P.tag.s[3 * ti + j]));
+    const flach = n === "JUPITER" ? 0.0649 : 0.098, bp = Math.sqrt((1 - flach) ** 2 * Math.cos(B) ** 2 + Math.sin(B) ** 2);
+    const monde = P.monde.map((name, k) => {
+      const a = P.xyz[k], w = j => lagrange4(a[3 * (i - 1) + j], a[3 * i + j], a[3 * (i + 1) + j], a[3 * (i + 2) + j], f);
+      const mx = w(0) / 100, my = w(1) / 100, mz = w(2) / 10;
+      const u = mx * Math.cos(pa) - my * Math.sin(pa), v = mx * Math.sin(pa) + my * Math.cos(pa);
+      const auf = u * u + (v / bp) ** 2 < 1;
+      const sk = mx * s[0] + my * s[1] + mz * s[2], r2 = mx * mx + my * my + mz * mz, disk = sk * sk - r2 + 1;
+      const zust = auf && mz > 0 ? "vor" : auf ? "hinter" : sk < 0 && Math.sqrt(Math.max(0, r2 - sk * sk)) < 1 ? "finster" : "";
+      let schatten = false;
+      if (sk > 0 && disk >= 0) { const tt = sk - Math.sqrt(disk); schatten = tt > 0 && mz - tt * s[2] > 0; }
+      return { name: name, de: MONDNAMEN.de[name] || name, en: MONDNAMEN.en[name] || name, zust: zust, schatten: schatten };
+    });
+    return { b: B * R2D, monde: monde };
+  }
+  HimmelAnsicht.mondZustand = mondZustand;
   HimmelAnsicht.datenAus = datenAus;
   HimmelAnsicht.VORLAGEN = GERAET_VORLAGEN;
   HimmelAnsicht.GERAET0 = GERAET0;

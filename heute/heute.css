@@ -44,3 +44,7 @@
 .heute-sw:first-child{margin-left:0}
 .heute-zs .zs-a{fill:var(--text);opacity:.75}
 @media (prefers-color-scheme: light){.heute-wert{color:#8a6416}}
+.heute-eig{font-weight:600;color:var(--text)}
+.heute-bild img,.heute-bild svg{width:120px;height:90px}
+@media (max-width:520px){.heute-bild img,.heute-bild svg{width:84px;height:63px}}
+.heute-top small.heute-eig{font-weight:400}

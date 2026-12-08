@@ -17,3 +17,10 @@
 .news-mehr{font:inherit;padding:.4rem 1rem;min-height:44px;border:1px solid var(--rand);border-radius:6px;background:var(--flaeche);color:var(--link);cursor:pointer;margin:.5rem 0 1rem}
 .news-mehr:hover{background:var(--rand)}
 .news-quellen{font-size:.9rem;color:var(--leise);border-top:1px solid var(--rand);padding-top:.6rem;margin-top:1.5rem}
+/* Startseite: neueste Meldung als waagerechte Karte */
+.news-start{margin:1.2rem 0}
+.news-start h2{margin-top:0}
+.news-start .news-karte{display:grid;grid-template-columns:260px 1fr;grid-template-rows:auto auto 1fr;column-gap:.2rem;margin:.6rem 0}
+.news-start .news-bild{grid-row:1/4}
+.news-start .news-meta{margin-top:.6rem}
+@media(max-width:560px){.news-start .news-karte{grid-template-columns:1fr}.news-start .news-bild{grid-row:auto}}

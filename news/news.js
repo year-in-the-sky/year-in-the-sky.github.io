@@ -2,7 +2,9 @@
 // (alle drei Feeds senden Access-Control-Allow-Origin: *). Feed-Inhalte sind fremd: nur per textContent einsetzen.
 (function () {
   'use strict';
-  const box = document.getElementById('news');
+  // #news: Seite /news/; #news-start: Startseite, nur die neueste Meldung
+  const start = document.getElementById('news-start');
+  const box = document.getElementById('news') || start;
   if (!box || !window.fetch || !window.DOMParser) return;
   const de = (document.documentElement.lang || 'de') === 'de';
   const TX = de ? {laden: 'Meldungen werden geladen …', mehr: 'Weitere Meldungen', bild: 'Bild', aus: 'Nicht erreichbar: ',
@@ -192,6 +194,10 @@
 
   laden().then(c => {
     status.remove();
+    if (start) {                 // Startseite: neueste Meldung; ohne Meldungen bleibt nur der Link auf /news/
+      if (c.meldungen.length) box.appendChild(karte(auswahl(c.meldungen)[0][0]));
+      return;
+    }
     if (!c.meldungen.length) {
       const p = el('p', 'news-leer', TX.leer + ' ');
       QUELLEN.forEach((q, i) => {

@@ -286,7 +286,9 @@
       const alle = await r.json();
       const tag = alle.reduce((m, x) => x.observed_date > m ? x.observed_date : m, '');
       Z.regTag = tag;
-      Z.regionen = alle.filter(x => x.observed_date === tag && Number.isFinite(x.latitude) &&
+      Z.verlauf = spuren(alle);
+      if (F.zeichnen) F.zeichnen();
+      Z.regionen =alle.filter(x => x.observed_date === tag && Number.isFinite(x.latitude) &&
                                     Number.isFinite(x.carrington_longitude))
                        .sort((a, b) => a.region - b.region);
       regVersuch = 0;
@@ -379,10 +381,194 @@
     ziel.append(liste);
   }
 
+  // ---- Zeitraffer: SDO-Browsebilder (512 px) alle 6 bzw. 12 h, als Daumenkino im Browser ----
+  // NOAA-Gruppen wandern mit: je Region die letzte Meldung (Breite, Carrington-Laenge), sichtbar von einem Tag vor
+  // der ersten bis zwei Tage nach der letzten Meldung; Lage je Bild aus der zeitlich naechsten Meldung und L0 der Bildzeit.
+  function spuren(alle) {
+    const m = new Map();
+    for (const x of alle) {
+      if (!Number.isFinite(x.latitude) || !Number.isFinite(x.carrington_longitude)) continue;
+      const t = Date.parse(x.observed_date + 'T00:00:00Z'), a = m.get(x.region);
+      const rec = {t, b: x.latitude, L: x.carrington_longitude, flaeche: x.area || 0};
+      if (!a) m.set(x.region, {region: x.region, von: t, bis: t, meld: [rec]});
+      else { a.meld.push(rec); a.von = Math.min(a.von, t); a.bis = Math.max(a.bis, t); }
+    }
+    return [...m.values()];
+  }
+  const F = {};
+  function film() {
+    const ziel = document.getElementById('sonne-film');
+    if (!ziel) return;
+    const TF = de ? {spiel: 'Abspielen', pause: 'Anhalten', tage: 'Zeitraum', tempo: 'Tempo', bilder: 'Bilder pro Sekunde',
+                     geladen: 'Bilder geladen', netz: 'Carrington-Netz (dreht mit)', nr: 'NOAA-Gruppen',
+                     regler: 'Bildzeit', laden: 'Lade Bilder …', keine: 'Keine SDO-Bilder erreichbar.',
+                     t: n => n === 27 ? '27 Tage (eine Rotation, alle 12 h)' : `${n} Tage (alle 6 h)`}
+                  : {spiel: 'Play', pause: 'Pause', tage: 'Period', tempo: 'Speed', bilder: 'frames per second',
+                     geladen: 'images loaded', netz: 'Carrington grid (rotates)', nr: 'NOAA groups',
+                     regler: 'Image time', laden: 'Loading images …', keine: 'No SDO images reachable.',
+                     t: n => n === 27 ? '27 days (one rotation, every 12 h)' : `${n} days (every 6 h)`};
+    const S = {tage: 14, fps: 4, netz: true, nr: true, i: 0, bilder: [], lauf: null, gen: 0, sicht: true,
+               will: !matchMedia('(prefers-reduced-motion: reduce)').matches};   // will: Wunsch abzuspielen
+    ziel.textContent = '';
+    const fig = el('figure', {class: 'sonne-bild sonne-film-bild'});
+    const fsvg = sv('svg', {viewBox: '-40 -40 1104 1104', role: 'img', 'aria-label': TF.regler});
+    fig.append(fsvg);
+    const leiste = el('div', {class: 'sonne-film-leiste'});
+    const knopf = el('button', {type: 'button', class: 'sonne-film-knopf', 'aria-pressed': 'false'}, '▶ ' + TF.spiel);
+    const regler = el('input', {type: 'range', min: 0, max: 0, value: 0, step: 1, 'aria-label': TF.regler});
+    const zeit = el('output', {class: 'sonne-film-zeit'});
+    leiste.append(knopf, regler, zeit);
+    const opt = el('div', {class: 'sonne-film-opt'});
+    const wahl = (lab, werte, akt, text, f) => {
+      const s = el('select', {'aria-label': lab});
+      for (const v of werte) { const o = el('option', {value: v}, text(v)); if (v === akt) o.selected = true; s.append(o); }
+      s.addEventListener('change', () => f(+s.value));
+      const l = el('label', null, lab + ' ');
+      l.append(s);
+      opt.append(l);
+    };
+    wahl(TF.tage, [7, 14, 27], S.tage, TF.t, v => { S.tage = v; laden(); });
+    wahl(TF.tempo, [2, 4, 8, 12], S.fps, v => `${v} ${TF.bilder}`, v => { S.fps = v; if (S.lauf) { stop(); start(); } });
+    for (const [k, txt] of [['netz', TF.netz], ['nr', TF.nr]]) {
+      const i = el('input', {type: 'checkbox'});
+      i.checked = S[k];
+      i.addEventListener('change', () => { S[k] = i.checked; zeichnen(); });
+      const l = el('label', {class: 'sonne-haken'});
+      l.append(i, document.createTextNode(' ' + txt));
+      opt.append(l);
+    }
+    const stand = el('p', {class: 'leise sonne-film-stand', 'aria-live': 'polite'}, TF.laden);
+    ziel.append(fig, leiste, opt, stand);
+
+    function zeichnen() {
+      fsvg.textContent = '';
+      const b = S.bilder[S.i];
+      if (!b) return;
+      const e = E.ephem(b.d), r = e.radius / SKALA;
+      const defs = sv('defs'), clip = sv('clipPath', {id: 'sonne-film-clip'});
+      clip.append(sv('circle', {cx: C, cy: C, r: r + 6}));
+      defs.append(clip);
+      fsvg.append(defs, sv('image', {href: b.u, x: 0, y: 0, width: 1024, height: 1024, 'clip-path': 'url(#sonne-film-clip)',
+                                     preserveAspectRatio: 'none'}));
+      if (S.netz) {
+        const linie = (pts, k) => {
+          let d = '', an = false;
+          for (const p of pts) { if (p.z < 0) { an = false; continue; } d += (an ? 'L' : 'M') + p.x.toFixed(1) + ' ' + p.y.toFixed(1); an = true; }
+          if (d) fsvg.append(sv('path', {d, class: k}));
+        };
+        for (let bb = -60; bb <= 60; bb += 30) {
+          const pts = [];
+          for (let l = -90; l <= 90; l += 3) pts.push(proj(bb, l, e, r));
+          linie(pts, bb === 0 ? 'sonne-aequator' : 'sonne-netz');
+        }
+        for (let L = 0; L < 360; L += 30) {            // Carrington-Meridiane: wandern mit der Rotation
+          const l = ((L - e.L0 + 540) % 360) - 180;
+          if (Math.abs(l) > 95) continue;
+          const pts = [];
+          for (let bb = -90; bb <= 90; bb += 3) pts.push(proj(bb, l, e, r));
+          linie(pts, L === 0 ? 'sonne-zm' : 'sonne-netz');
+        }
+      }
+      if (S.nr && Z.verlauf) {
+        const t = b.d.getTime();
+        for (const g of Z.verlauf) {
+          if (t < g.von - 864e5 || t > g.bis + 2 * 864e5) continue;
+          const q = g.meld.reduce((a, x) => Math.abs(x.t - t) < Math.abs(a.t - t) ? x : a);   // zeitlich naechste Meldung
+          const l = ((q.L - e.L0 + 540) % 360) - 180, p = proj(q.b, l, e, r);
+          if (p.z < 0.08) continue;
+          const rr = 16 + Math.min(26, Math.sqrt(q.flaeche) * 1.1);
+          fsvg.append(sv('circle', {cx: p.x, cy: p.y, r: rr, class: 'sonne-gruppe-grund'}),
+                      sv('circle', {cx: p.x, cy: p.y, r: rr, class: 'sonne-gruppe'}));
+          const rechts = p.x < C + r * 0.6;
+          fsvg.append(sv('text', {x: p.x + (rechts ? 1 : -1) * (rr + 6), y: p.y - rr * 0.5, class: 'sonne-nr',
+                                  'text-anchor': rechts ? 'start' : 'end'}, String(nummer(g.region))));
+        }
+      }
+      fsvg.append(sv('text', {x: -20, y: -6, class: 'sonne-film-text'}, utc(b.d)));
+      fsvg.append(sv('text', {x: C, y: C - r - 12, class: 'sonne-film-text sonne-film-n'}, 'N ☉'));
+      fsvg.append(sv('text', {x: C - r - 14, y: C + 10, class: 'sonne-film-text', 'text-anchor': 'end'}, T.O));
+      fsvg.append(sv('text', {x: C + r + 14, y: C + 10, class: 'sonne-film-text', 'text-anchor': 'start'}, T.W));
+      regler.value = S.i;
+      regler.setAttribute('aria-valuetext', utc(b.d));
+      zeit.textContent = utc(b.d);
+      ziel.dataset.bild = S.i;
+    }
+    F.zeichnen = zeichnen;
+    function start() {
+      if (S.bilder.length < 2 || S.lauf || !S.sicht) return;
+      S.lauf = setInterval(() => { S.i = (S.i + 1) % S.bilder.length; zeichnen(); }, 1000 / S.fps);
+      knopf.textContent = '⏸ ' + TF.pause; knopf.setAttribute('aria-pressed', 'true');
+    }
+    function stop() {
+      clearInterval(S.lauf); S.lauf = null;
+      knopf.textContent = '▶ ' + TF.spiel; knopf.setAttribute('aria-pressed', 'false');
+    }
+    knopf.addEventListener('click', () => {
+      S.will = !(S.lauf || (S.will && S.bilder.length < 2));
+      if (S.will) start(); else stop();
+      if (!S.lauf) { knopf.textContent = (S.will ? '⏸ ' + TF.pause : '▶ ' + TF.spiel); knopf.setAttribute('aria-pressed', String(S.will)); }
+    });
+    regler.addEventListener('input', () => { S.will = false; stop(); S.i = +regler.value; zeichnen(); });
+
+    async function eins(d, gen) {                     // Bild zur Sollzeit, sonst 15 oder 30 min spaeter
+      for (const k of [0, 1, 2]) {
+        if (gen !== S.gen) return null;             // Zeitraum gewechselt: nicht weiter abrufen
+        const t = new Date(d.getTime() + k * 9e5);
+        const u = `${SDO}browse/${tagPfad(t)}${tagName(t)}_${zwei(t.getUTCHours())}${zwei(t.getUTCMinutes())}00_512_HMIIF.jpg`;
+        if (await probe(u)) return {u, d: t};
+      }
+      return null;
+    }
+    async function laden() {
+      const lief = S.will;
+      stop();
+      S.will = lief;
+      fsvg.textContent = ''; zeit.textContent = ''; regler.max = 0;
+      const gen = ++S.gen, schritt = (S.tage > 14 ? 12 : 6) * 36e5;
+      const ende = Math.floor((Date.now() - 90 * 6e4) / schritt) * schritt;
+      const soll = [];
+      for (let t = ende - S.tage * 864e5 + schritt; t <= ende; t += schritt) soll.push(new Date(t));
+      const erg = new Array(soll.length).fill(null);
+      let fertig = 0, n = 0;
+      S.bilder = []; S.i = 0;
+      stand.textContent = TF.laden;
+      const arbeit = async () => {                    // vier Abrufe gleichzeitig
+        while (n < soll.length) {
+          const k = n++;
+          erg[k] = await eins(soll[k], gen);
+          if (gen !== S.gen) return;
+          fertig++;
+          stand.textContent = `${fertig} / ${soll.length} ${TF.geladen}`;
+        }
+      };
+      await Promise.all([arbeit(), arbeit(), arbeit(), arbeit()]);
+      if (gen !== S.gen) return;
+      S.bilder = erg.filter(Boolean);
+      regler.max = Math.max(0, S.bilder.length - 1);
+      ziel.dataset.bilder = S.bilder.length;
+      if (!S.bilder.length) { stand.textContent = TF.keine; return; }
+      stand.textContent = `${S.bilder.length} / ${soll.length} ${TF.geladen} · SDO/HMI 512 px`;
+      zeichnen();
+      if (S.will) start();
+    }
+    // erst laden, wenn der Abschnitt in Sicht kommt (bis zu 56 Bilder, ~4 MB)
+    if ('IntersectionObserver' in window) {
+      let erst = true;                                // ausserhalb der Sicht anhalten, beim Zurueckkommen weiter
+      const io = new IntersectionObserver(es => {
+        S.sicht = es[es.length - 1].isIntersecting;
+        if (S.sicht && erst) { erst = false; laden(); }
+        else if (!S.sicht && S.lauf) { clearInterval(S.lauf); S.lauf = null; }
+        else if (S.sicht && S.will) start();
+      }, {rootMargin: '300px'});
+      io.observe(ziel);
+    } else laden();
+  }
+
   zeichne();
   bildLaden();
   regionenLaden();
   archiv();
+  film();
   setInterval(() => { bildLaden(); regionenLaden(); }, 15 * 60e3);
   setInterval(zeichne, 60e3);
 })();

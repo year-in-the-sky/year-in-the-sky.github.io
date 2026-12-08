@@ -50,3 +50,15 @@
 .sonne-quellen{font-size:.9rem;color:var(--leise);border-top:1px solid var(--rand);padding-top:.6rem;margin-top:1.5rem}
 /* Startseite/Neues: Verweis auf die Sonnenseite */
 .sonne-verweis{margin:1rem 0}
+/* Zeitraffer */
+.sonne-film-bild{max-width:640px}
+.sonne-film-text{fill:#e3e7f0;font:600 30px system-ui,sans-serif}
+.sonne-film-n{text-anchor:middle;fill:#ffd27a}
+.sonne-film-leiste{display:flex;align-items:center;gap:.7rem;max-width:640px;margin:.6rem 0 .3rem}
+.sonne-film-leiste input[type=range]{flex:1;min-height:40px}
+.sonne-film-knopf{font:inherit;padding:.35rem .9rem;min-height:44px;min-width:7.5rem;border:1px solid var(--rand);border-radius:6px;background:var(--flaeche);color:var(--link);cursor:pointer}
+.sonne-film-zeit{font-variant-numeric:tabular-nums;font-size:.9rem;white-space:nowrap}
+.sonne-film-opt{display:flex;flex-wrap:wrap;gap:.3rem 1.2rem;align-items:center;max-width:640px;font-size:.92rem}
+.sonne-film-opt select{font:inherit;padding:.25rem;min-height:40px}
+.sonne-film-stand{margin:.3rem 0 0}
+@media(max-width:560px){.sonne-film-leiste{flex-wrap:wrap}.sonne-film-leiste input[type=range]{flex-basis:100%;order:3}}

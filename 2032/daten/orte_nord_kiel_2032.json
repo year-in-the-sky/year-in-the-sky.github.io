@@ -1,0 +1,69 @@
+{
+ "v": 1,
+ "jahr": 2032,
+ "orte": [
+  {
+   "id": "hamburg",
+   "name": "Hamburg",
+   "lat": 53.5511,
+   "lon": 9.9937
+  },
+  {
+   "id": "bremen",
+   "name": "Bremen",
+   "lat": 53.0758,
+   "lon": 8.8072
+  },
+  {
+   "id": "rostock",
+   "name": "Rostock",
+   "lat": 54.0887,
+   "lon": 12.1405
+  }
+ ],
+ "quelle": "NAIF SPICE DE442 · ayear orte_nord.py",
+ "ereignisse": {
+  "mofi-20321018": {
+   "hamburg": {
+    "sicht_von": "2032-10-18T17:23:58Z",
+    "sicht_bis": "2032-10-18T20:41:01Z",
+    "hoehe": 10.7,
+    "azimut": 89
+   },
+   "bremen": {
+    "sicht_von": "2032-10-18T17:23:58Z",
+    "sicht_bis": "2032-10-18T20:41:01Z",
+    "hoehe": 9.9,
+    "azimut": 87
+   },
+   "rostock": {
+    "sicht_von": "2032-10-18T17:23:58Z",
+    "sicht_bis": "2032-10-18T20:41:01Z",
+    "hoehe": 11.9,
+    "azimut": 90
+   },
+   "kiel": {
+    "sicht_von": "2032-10-18T17:23:58Z",
+    "sicht_bis": "2032-10-18T20:41:01Z",
+    "hoehe": 10.8,
+    "azimut": 89
+   }
+  }
+ },
+ "kontrolle": {
+  "mofi-20321018": {
+   "gerechnet": {
+    "sicht_von": "2032-10-18T17:23:58Z",
+    "sicht_bis": "2032-10-18T20:41:01Z",
+    "hoehe": 10.8,
+    "azimut": 89
+   },
+   "katalog": {
+    "sicht_von": "2032-10-18T17:23:58Z",
+    "sicht_bis": "2032-10-18T20:39:58Z",
+    "hoehe": 24.5,
+    "azimut": 109
+   }
+  }
+ }
+}

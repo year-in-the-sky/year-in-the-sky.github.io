@@ -1,0 +1,63 @@
+{
+ "v": 1,
+ "jahr": 2030,
+ "ort": "kiel",
+ "seiten": {
+  "met-qua": {
+   "de": "https://year-in-the-sky.github.io/2030/quadrantiden/",
+   "en": "https://year-in-the-sky.github.io/2030/en/quadrantids/"
+  },
+  "pla-venus-beste-1": {
+   "de": "https://year-in-the-sky.github.io/2030/venus-am-morgenhimmel/",
+   "en": "https://year-in-the-sky.github.io/2030/en/venus-in-the-morning-sky/"
+  },
+  "pla-jupiter-opp": {
+   "de": "https://year-in-the-sky.github.io/2030/jupiter-in-opposition/",
+   "en": "https://year-in-the-sky.github.io/2030/en/jupiter-at-opposition/"
+  },
+  "sofi-20300601": {
+   "de": "https://year-in-the-sky.github.io/2030/sonnenfinsternis-1-juni/",
+   "en": "https://year-in-the-sky.github.io/2030/en/solar-eclipse-1-june/"
+  },
+  "mofi-20300615": {
+   "de": "https://year-in-the-sky.github.io/2030/mondfinsternis-15-juni/",
+   "en": "https://year-in-the-sky.github.io/2030/en/lunar-eclipse-15-june/"
+  },
+  "pla-venus-beste-2": {
+   "de": "https://year-in-the-sky.github.io/2030/venus-am-morgenhimmel-2/",
+   "en": "https://year-in-the-sky.github.io/2030/en/venus-in-the-morning-sky-2/"
+  },
+  "met-sda": {
+   "de": "https://year-in-the-sky.github.io/2030/suedliche-delta-aquariiden/",
+   "en": "https://year-in-the-sky.github.io/2030/en/southern-delta-aquariids/"
+  },
+  "met-per": {
+   "de": "https://year-in-the-sky.github.io/2030/perseiden/",
+   "en": "https://year-in-the-sky.github.io/2030/en/perseids/"
+  },
+  "bed-mond-tianguan-zeta-tau-1": {
+   "de": "https://year-in-the-sky.github.io/2030/mond-bedeckt-tianguan-17-oktober/",
+   "en": "https://year-in-the-sky.github.io/2030/en/moon-occults-tianguan-17-october/"
+  },
+  "met-ori": {
+   "de": "https://year-in-the-sky.github.io/2030/orioniden/",
+   "en": "https://year-in-the-sky.github.io/2030/en/orionids/"
+  },
+  "sofi-20301125": {
+   "de": "https://year-in-the-sky.github.io/2030/sonnenfinsternis-25-november/",
+   "en": "https://year-in-the-sky.github.io/2030/en/solar-eclipse-25-november/"
+  },
+  "pla-saturn-opp": {
+   "de": "https://year-in-the-sky.github.io/2030/saturn-in-opposition/",
+   "en": "https://year-in-the-sky.github.io/2030/en/saturn-at-opposition/"
+  },
+  "mofi-20301209": {
+   "de": "https://year-in-the-sky.github.io/2030/mondfinsternis-9-dezember/",
+   "en": "https://year-in-the-sky.github.io/2030/en/lunar-eclipse-9-december/"
+  },
+  "met-gem": {
+   "de": "https://year-in-the-sky.github.io/2030/geminiden/",
+   "en": "https://year-in-the-sky.github.io/2030/en/geminids/"
+  }
+ }
+}

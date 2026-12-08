@@ -1,0 +1,167 @@
+{
+ "v": 1,
+ "jahr": 2030,
+ "orte": [
+  {
+   "id": "hamburg",
+   "name": "Hamburg",
+   "lat": 53.5511,
+   "lon": 9.9937
+  },
+  {
+   "id": "bremen",
+   "name": "Bremen",
+   "lat": 53.0758,
+   "lon": 8.8072
+  },
+  {
+   "id": "rostock",
+   "name": "Rostock",
+   "lat": 54.0887,
+   "lon": 12.1405
+  }
+ ],
+ "quelle": "NAIF SPICE DE442 · ayear orte_nord.py",
+ "ereignisse": {
+  "sofi-20300601": {
+   "hamburg": {
+    "beginn": "2030-06-01T04:23:37Z",
+    "utc": "2030-06-01T05:23:54Z",
+    "ende": "2030-06-01T06:29:10Z",
+    "groesse": 0.627,
+    "bedeckung": 0.525,
+    "hoehe": 18.5,
+    "azimut": 78
+   },
+   "bremen": {
+    "beginn": "2030-06-01T04:23:18Z",
+    "utc": "2030-06-01T05:23:07Z",
+    "ende": "2030-06-01T06:27:51Z",
+    "groesse": 0.625,
+    "bedeckung": 0.523,
+    "hoehe": 17.6,
+    "azimut": 76
+   },
+   "rostock": {
+    "beginn": "2030-06-01T04:23:42Z",
+    "utc": "2030-06-01T05:24:52Z",
+    "ende": "2030-06-01T06:31:10Z",
+    "groesse": 0.635,
+    "bedeckung": 0.534,
+    "hoehe": 20.0,
+    "azimut": 80
+   },
+   "kiel": {
+    "beginn": "2030-06-01T04:25:01Z",
+    "utc": "2030-06-01T05:25:17Z",
+    "ende": "2030-06-01T06:30:26Z",
+    "groesse": 0.618,
+    "bedeckung": 0.515,
+    "hoehe": 19.0,
+    "azimut": 78
+   }
+  },
+  "bed-mond-tianguan-zeta-tau-1": {
+   "hamburg": {
+    "beginn": "2030-10-16T22:49:32Z",
+    "ende": "2030-10-16T23:52:38Z",
+    "hoehe": 30.7,
+    "azimut": 95
+   },
+   "bremen": {
+    "beginn": "2030-10-16T22:48:15Z",
+    "ende": "2030-10-16T23:50:46Z",
+    "hoehe": 29.8,
+    "azimut": 94
+   },
+   "rostock": {
+    "beginn": "2030-10-16T22:51:38Z",
+    "ende": "2030-10-16T23:55:21Z",
+    "hoehe": 32.2,
+    "azimut": 98
+   },
+   "kiel": {
+    "beginn": "2030-10-16T22:50:28Z",
+    "ende": "2030-10-16T23:54:34Z",
+    "hoehe": 30.9,
+    "azimut": 96
+   }
+  },
+  "mofi-20301209": {
+   "hamburg": {
+    "sicht_von": "2030-12-09T21:40:17Z",
+    "sicht_bis": "2030-12-09T23:15:05Z",
+    "hoehe": 53.5,
+    "azimut": 143
+   },
+   "bremen": {
+    "sicht_von": "2030-12-09T21:40:17Z",
+    "sicht_bis": "2030-12-09T23:15:05Z",
+    "hoehe": 53.4,
+    "azimut": 140
+   },
+   "rostock": {
+    "sicht_von": "2030-12-09T21:40:17Z",
+    "sicht_bis": "2030-12-09T23:15:05Z",
+    "hoehe": 53.8,
+    "azimut": 146
+   },
+   "kiel": {
+    "sicht_von": "2030-12-09T21:40:17Z",
+    "sicht_bis": "2030-12-09T23:15:05Z",
+    "hoehe": 52.9,
+    "azimut": 143
+   }
+  }
+ },
+ "kontrolle": {
+  "sofi-20300601": {
+   "gerechnet": {
+    "beginn": "2030-06-01T04:25:01Z",
+    "utc": "2030-06-01T05:25:17Z",
+    "ende": "2030-06-01T06:30:26Z",
+    "groesse": 0.618,
+    "bedeckung": 0.515,
+    "hoehe": 19.0,
+    "azimut": 78
+   },
+   "katalog": {
+    "beginn": "2030-06-01T04:25:04Z",
+    "utc": "2030-06-01T05:25:04Z",
+    "ende": "2030-06-01T06:30:04Z",
+    "groesse": 0.619,
+    "bedeckung": 0.515,
+    "hoehe": 18.9,
+    "azimut": 78
+   }
+  },
+  "bed-mond-tianguan-zeta-tau-1": {
+   "gerechnet": {
+    "beginn": "2030-10-16T22:50:28Z",
+    "ende": "2030-10-16T23:54:34Z",
+    "hoehe": 30.9,
+    "azimut": 96
+   },
+   "katalog": {
+    "beginn": "2030-10-16T22:50:29Z",
+    "ende": "2030-10-16T23:54:34Z",
+    "hoehe": 30.8,
+    "azimut": 96
+   }
+  },
+  "mofi-20301209": {
+   "gerechnet": {
+    "sicht_von": "2030-12-09T21:40:17Z",
+    "sicht_bis": "2030-12-09T23:15:05Z",
+    "hoehe": 52.9,
+    "azimut": 143
+   },
+   "katalog": {
+    "sicht_von": "2030-12-09T21:40:17Z",
+    "sicht_bis": "2030-12-09T23:14:17Z",
+    "hoehe": 56.1,
+    "azimut": 161
+   }
+  }
+ }
+}

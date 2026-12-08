@@ -1,0 +1,67 @@
+{
+ "v": 1,
+ "jahr": 2039,
+ "ort": "kiel",
+ "seiten": {
+  "met-qua": {
+   "de": "https://year-in-the-sky.github.io/2039/quadrantiden/",
+   "en": "https://year-in-the-sky.github.io/2039/en/quadrantids/"
+  },
+  "pla-jupiter-opp": {
+   "de": "https://year-in-the-sky.github.io/2039/jupiter-in-opposition/",
+   "en": "https://year-in-the-sky.github.io/2039/en/jupiter-at-opposition/"
+  },
+  "pla-saturn-opp": {
+   "de": "https://year-in-the-sky.github.io/2039/saturn-in-opposition/",
+   "en": "https://year-in-the-sky.github.io/2039/en/saturn-at-opposition/"
+  },
+  "bed-mond-acrab-beta-1-sco-1": {
+   "de": "https://year-in-the-sky.github.io/2039/mond-bedeckt-acrab-12-april/",
+   "en": "https://year-in-the-sky.github.io/2039/en/moon-occults-acrab-12-april/"
+  },
+  "pla-venus-beste-1": {
+   "de": "https://year-in-the-sky.github.io/2039/venus-am-abendhimmel/",
+   "en": "https://year-in-the-sky.github.io/2039/en/venus-in-the-evening-sky/"
+  },
+  "mofi-20390606": {
+   "de": "https://year-in-the-sky.github.io/2039/mondfinsternis-6-juni/",
+   "en": "https://year-in-the-sky.github.io/2039/en/lunar-eclipse-6-june/"
+  },
+  "sofi-20390621": {
+   "de": "https://year-in-the-sky.github.io/2039/sonnenfinsternis-21-juni/",
+   "en": "https://year-in-the-sky.github.io/2039/en/solar-eclipse-21-june/"
+  },
+  "met-per": {
+   "de": "https://year-in-the-sky.github.io/2039/perseiden/",
+   "en": "https://year-in-the-sky.github.io/2039/en/perseids/"
+  },
+  "met-ori": {
+   "de": "https://year-in-the-sky.github.io/2039/orioniden/",
+   "en": "https://year-in-the-sky.github.io/2039/en/orionids/"
+  },
+  "pla-venus-beste-2": {
+   "de": "https://year-in-the-sky.github.io/2039/venus-am-morgenhimmel/",
+   "en": "https://year-in-the-sky.github.io/2039/en/venus-in-the-morning-sky/"
+  },
+  "beg-venus-jupiter-1": {
+   "de": "https://year-in-the-sky.github.io/2039/venus-nahe-jupiter-2-november/",
+   "en": "https://year-in-the-sky.github.io/2039/en/venus-near-jupiter-2-november/"
+  },
+  "beg-venus-saturn-1": {
+   "de": "https://year-in-the-sky.github.io/2039/venus-nahe-saturn-15-november/",
+   "en": "https://year-in-the-sky.github.io/2039/en/venus-near-saturn-15-november/"
+  },
+  "mofi-20391130": {
+   "de": "https://year-in-the-sky.github.io/2039/mondfinsternis-30-november/",
+   "en": "https://year-in-the-sky.github.io/2039/en/lunar-eclipse-30-november/"
+  },
+  "met-gem": {
+   "de": "https://year-in-the-sky.github.io/2039/geminiden/",
+   "en": "https://year-in-the-sky.github.io/2039/en/geminids/"
+  },
+  "sofi-20391215": {
+   "de": "https://year-in-the-sky.github.io/2039/sonnenfinsternis-15-dezember/",
+   "en": "https://year-in-the-sky.github.io/2039/en/solar-eclipse-15-december/"
+  }
+ }
+}

@@ -1,0 +1,1945 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Year in the Sky//kiel//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Sky over Kiel – highlights
+X-WR-CALDESC:Sky events 2026–2040, computed for Kiel. https://year-in-the
+ -sky.github.io/
+REFRESH-INTERVAL;VALUE=DURATION:P7D
+X-PUBLISHED-TTL:P7D
+BEGIN:VEVENT
+UID:met-qua-kiel-2026@year-in-the-sky.github.io
+DTSTAMP:20261207T184848Z
+DTSTART:20260104T053000Z
+DTEND:20260104T070000Z
+SUMMARY:Quadrantids: maximum
+DESCRIPTION:Best time: night of 3/4 Jan\, around 7:00\, radiant 73° high. 
+ Zenithal hourly rate 80\; under a dark sky then at most about 77 per hour.
+  Moon 100 % illuminated.\nDirection E\, 73° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2026/en/quadrantids/
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-jupiter-opp-kiel-2026@year-in-the-sky.github.io
+DTSTAMP:20261207T184848Z
+DTSTART:20260109T230000Z
+DTEND:20260110T000000Z
+SUMMARY:Jupiter at opposition (−2.7 mag)
+DESCRIPTION:Jupiter is opposite the Sun\, visible all night and at its brig
+ htest.\nDirection S\, 58° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2026/en/jupiter-at-opposition/
+END:VEVENT
+BEGIN:VEVENT
+UID:bed-mond-regulus-alpha-leo-1-kiel-2026@year-in-the-sky.github.io
+DTSTAMP:20261207T184848Z
+DTSTART:20260329T181933Z
+DTEND:20260329T193143Z
+SUMMARY:Moon occults Regulus α Leo (1.4 mag)
+DESCRIPTION:The star Regulus α Leo disappears at the dark limb behind the 
+ Moon at 20:29 and reappears at the bright limb at 21:26.\nDirection SE\, 3
+ 8° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2026/en/moon-occults-regulus-29-march
+ /
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-venus-beste-1-kiel-2026@year-in-the-sky.github.io
+DTSTAMP:20261207T184848Z
+DTSTART:20260512T193712Z
+DTEND:20260512T203712Z
+SUMMARY:Venus best seen (evening)
+DESCRIPTION:In the evening Venus stays in the sky for 2 h 57 min after suns
+ et. Good time: around 22:07\, with the Sun 7° below the horizon\; Venus i
+ s then 14° high.\nDirection NW\, 14° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2026/en/venus-in-the-evening-sky/
+END:VEVENT
+BEGIN:VEVENT
+UID:beg-venus-jupiter-1-kiel-2026@year-in-the-sky.github.io
+DTSTAMP:20261207T184848Z
+DTSTART:20260609T201509Z
+DTEND:20260609T204509Z
+SUMMARY:Venus near Jupiter
+DESCRIPTION:Closest visible separation 1.6°.\nDirection W\, 16° high\nLoc
+ ation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2026/en/venus-near-jupiter-9-june/
+END:VEVENT
+BEGIN:VEVENT
+UID:sofi-20260812-kiel-2026@year-in-the-sky.github.io
+DTSTAMP:20261207T184848Z
+DTSTART:20260812T171257Z
+DTEND:20260812T182757Z
+SUMMARY:Total solar eclipse\, partial from Kiel
+DESCRIPTION:From Kiel the Moon covers up to 88 % of the Sun's diameter (85 
+ % of its area)\, most at 20:06. The Sun sets during the eclipse. Observe o
+ nly with a certified solar filter.\nDirection W\, 6° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2026/en/solar-eclipse-12-august/
+END:VEVENT
+BEGIN:VEVENT
+UID:met-per-kiel-2026@year-in-the-sky.github.io
+DTSTAMP:20261207T184848Z
+DTSTART:20260813T014000Z
+DTEND:20260813T031000Z
+SUMMARY:Perseids: maximum
+DESCRIPTION:Best time: night of 12/13 Aug\, around 4:00\, radiant 66° high
+ . Zenithal hourly rate 110\; under a dark sky then at most about 100 per h
+ our. Moon 0 % illuminated.\nDirection NE\, 66° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2026/en/perseids/
+END:VEVENT
+BEGIN:VEVENT
+UID:mofi-20260828-kiel-2026@year-in-the-sky.github.io
+DTSTAMP:20261207T184848Z
+DTSTART:20260828T023318Z
+DTEND:20260828T034118Z
+SUMMARY:Partial lunar eclipse
+DESCRIPTION:Magnitude 0.94 (fraction of the Moon's diameter in the umbra)\;
+  visible to the naked eye. Visible from Kiel from 04:33 to 05:41.\nDirecti
+ on SW\, 13° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2026/en/lunar-eclipse-28-august/
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-saturn-opp-kiel-2026@year-in-the-sky.github.io
+DTSTAMP:20261207T184848Z
+DTSTART:20261003T224500Z
+DTEND:20261003T234500Z
+SUMMARY:Saturn at opposition (0.3 mag)
+DESCRIPTION:Saturn is opposite the Sun\, visible all night and at its brigh
+ test.\nDirection S\, 38° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2026/en/saturn-at-opposition/
+END:VEVENT
+BEGIN:VEVENT
+UID:beg-mars-jupiter-1-kiel-2026@year-in-the-sky.github.io
+DTSTAMP:20261207T184848Z
+DTSTART:20261116T015916Z
+DTEND:20261116T022916Z
+SUMMARY:Mars near Jupiter
+DESCRIPTION:Closest visible separation 1.2°.\nDirection E\, 33° high\nLoc
+ ation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2026/en/mars-near-jupiter-16-november
+ /
+END:VEVENT
+BEGIN:VEVENT
+UID:met-gem-kiel-2026@year-in-the-sky.github.io
+DTSTAMP:20261207T184848Z
+DTSTART:20261214T005000Z
+DTEND:20261214T022000Z
+SUMMARY:Geminids: maximum
+DESCRIPTION:Best time: night of 13/14 Dec\, around 2:00\, radiant 69° high
+ . Zenithal hourly rate 150\; under a dark sky then at most about 140 per h
+ our. Moon 20 % illuminated.\nDirection S\, 69° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2026/en/geminids/
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-venus-beste-2-kiel-2026@year-in-the-sky.github.io
+DTSTAMP:20261207T184848Z
+DTSTART:20261217T061308Z
+DTEND:20261217T071308Z
+SUMMARY:Venus best seen (morning)
+DESCRIPTION:In the morning Venus rises 4 h 23 min before the Sun. Good time
+ : around 07:43\, with the Sun 7° below the horizon\; Venus is then 21° h
+ igh.\nDirection SE\, 21° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2026/en/venus-in-the-morning-sky/
+END:VEVENT
+BEGIN:VEVENT
+UID:met-qua-kiel-2027@year-in-the-sky.github.io
+DTSTAMP:20261207T184851Z
+DTSTART:20270104T053000Z
+DTEND:20270104T070000Z
+SUMMARY:Quadrantids: maximum
+DESCRIPTION:Best time: night of 3/4 Jan\, around 7:00\, radiant 73° high. 
+ Zenithal hourly rate 80\; under a dark sky then at most about 77 per hour.
+  Moon 14 % illuminated.\nDirection E\, 73° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2027/en/quadrantids/
+END:VEVENT
+BEGIN:VEVENT
+UID:beg-mond-elnath-beta-tau-1-kiel-2027@year-in-the-sky.github.io
+DTSTAMP:20261207T184851Z
+DTSTART:20270119T221459Z
+DTEND:20270119T224459Z
+SUMMARY:Moon near Elnath β Tau
+DESCRIPTION:Closest visible separation 1.4°.\nDirection SW\, 59° high\nLo
+ cation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2027/en/moon-near-elnath-19-january/
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-jupiter-opp-kiel-2027@year-in-the-sky.github.io
+DTSTAMP:20261207T184851Z
+DTSTART:20270210T230000Z
+DTEND:20270211T000000Z
+SUMMARY:Jupiter at opposition (−2.6 mag)
+DESCRIPTION:Jupiter is opposite the Sun\, visible all night and at its brig
+ htest.\nDirection S\, 51° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2027/en/jupiter-at-opposition/
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-mars-opp-kiel-2027@year-in-the-sky.github.io
+DTSTAMP:20261207T184851Z
+DTSTART:20270219T231500Z
+DTEND:20270220T001500Z
+SUMMARY:Mars at opposition (−1.3 mag)
+DESCRIPTION:Mars is opposite the Sun\, visible all night and at its brighte
+ st.\nDirection S\, 51° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2027/en/mars-at-opposition/
+END:VEVENT
+BEGIN:VEVENT
+UID:mofi-20270220-kiel-2027@year-in-the-sky.github.io
+DTSTAMP:20261207T184851Z
+DTSTART:20270220T223200Z
+DTEND:20270220T235200Z
+SUMMARY:Penumbral lunar eclipse
+DESCRIPTION:Magnitude 0.95: slight dimming at the lunar limb\, just noticea
+ ble around maximum in binoculars or with the naked eye.\nDirection S\, 45
+ ° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2027/en/lunar-eclipse-21-february/
+END:VEVENT
+BEGIN:VEVENT
+UID:met-sda-kiel-2027@year-in-the-sky.github.io
+DTSTAMP:20261207T184851Z
+DTSTART:20270801T005000Z
+DTEND:20270801T022000Z
+SUMMARY:Southern Delta Aquariids: maximum
+DESCRIPTION:Best time: night of 31 Jul/1 Aug\, around 3:00\, radiant 20° h
+ igh. Zenithal hourly rate 25\; under a dark sky then at most about 8 per h
+ our. Moon 4 % illuminated.\nDirection S\, 20° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2027/en/southern-delta-aquariids/
+END:VEVENT
+BEGIN:VEVENT
+UID:sofi-20270802-kiel-2027@year-in-the-sky.github.io
+DTSTAMP:20261207T184851Z
+DTSTART:20270802T081841Z
+DTEND:20270802T100541Z
+SUMMARY:Total solar eclipse\, partial from Kiel
+DESCRIPTION:From Kiel the Moon covers up to 41 % of the Sun's diameter (30 
+ % of its area)\, most at 11:10. Observe only with a certified solar filter
+ .\nDirection SE\, 45° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2027/en/solar-eclipse-2-august/
+END:VEVENT
+BEGIN:VEVENT
+UID:met-per-ausbruch-1-kiel-2027@year-in-the-sky.github.io
+DTSTAMP:20261207T184851Z
+DTSTART:20270812T234600Z
+DTEND:20270813T001600Z
+SUMMARY:Perseids: possible outburst
+DESCRIPTION:Possible\, predicted by the IMO: dust trail of 109P/Swift-Tuttl
+ e (Jenniskens 2006)\, zenithal hourly rate up to about 280\; times 21:18 (
+ up to 20)\, 01:46 (up to 280)\, 09:00 (up to 50). Radiant 48° high in Kie
+ l. Moon 83 % illuminated.\nDirection NE\, 48° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2027/en/perseids-outburst/
+END:VEVENT
+BEGIN:VEVENT
+UID:met-per-kiel-2027@year-in-the-sky.github.io
+DTSTAMP:20261207T184851Z
+DTSTART:20270813T014000Z
+DTEND:20270813T031000Z
+SUMMARY:Perseids: maximum
+DESCRIPTION:Best time: night of 12/13 Aug\, around 4:00\, radiant 66° high
+ . Zenithal hourly rate 110\; under a dark sky then at most about 100 per h
+ our. Moon 83 % illuminated.\nDirection NE\, 66° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2027/en/perseids/
+END:VEVENT
+BEGIN:VEVENT
+UID:bed-mond-alcyone-eta-tau-1-kiel-2027@year-in-the-sky.github.io
+DTSTAMP:20261207T184851Z
+DTSTART:20270824T225023Z
+DTEND:20270824T235211Z
+SUMMARY:Moon occults Alcyone η Tau (2.9 mag)
+DESCRIPTION:The star Alcyone η Tau disappears at the bright limb behind th
+ e Moon at 01:00 and reappears at the dark limb at 01:47.\nDirection E\, 20
+ ° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2027/en/moon-occults-alcyone-25-augus
+ t/
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-saturn-opp-kiel-2027@year-in-the-sky.github.io
+DTSTAMP:20261207T184851Z
+DTSTART:20271017T224500Z
+DTEND:20271017T234500Z
+SUMMARY:Saturn at opposition (0.1 mag)
+DESCRIPTION:Saturn is opposite the Sun\, visible all night and at its brigh
+ test.\nDirection S\, 42° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2027/en/saturn-at-opposition/
+END:VEVENT
+BEGIN:VEVENT
+UID:met-gem-kiel-2027@year-in-the-sky.github.io
+DTSTAMP:20261207T184851Z
+DTSTART:20271215T004000Z
+DTEND:20271215T021000Z
+SUMMARY:Geminids: maximum
+DESCRIPTION:Best time: night of 14/15 Dec\, around 2:00\, radiant 69° high
+ . Zenithal hourly rate 150\; under a dark sky then at most about 140 per h
+ our. Moon 98 % illuminated.\nDirection S\, 69° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2027/en/geminids/
+END:VEVENT
+BEGIN:VEVENT
+UID:met-qua-kiel-2028@year-in-the-sky.github.io
+DTSTAMP:20261207T184853Z
+DTSTART:20280104T053000Z
+DTEND:20280104T070000Z
+SUMMARY:Quadrantids: maximum
+DESCRIPTION:Best time: night of 3/4 Jan\, around 7:00\, radiant 73° high. 
+ Zenithal hourly rate 80\; under a dark sky then at most about 76 per hour.
+  Moon 39 % illuminated.\nDirection E\, 73° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2028/en/quadrantids/
+END:VEVENT
+BEGIN:VEVENT
+UID:mofi-20280112-kiel-2028@year-in-the-sky.github.io
+DTSTAMP:20261207T184853Z
+DTSTART:20280112T034319Z
+DTEND:20280112T044119Z
+SUMMARY:Partial lunar eclipse
+DESCRIPTION:Magnitude 0.07: only a thin edge of the Moon enters the umbra\,
+  visible to the naked eye as a small dark notch.\nDirection W\, 28° high\
+ nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2028/en/lunar-eclipse-12-january/
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-jupiter-opp-kiel-2028@year-in-the-sky.github.io
+DTSTAMP:20261207T184853Z
+DTSTART:20280312T230000Z
+DTEND:20280313T000000Z
+SUMMARY:Jupiter at opposition (−2.5 mag)
+DESCRIPTION:Jupiter is opposite the Sun\, visible all night and at its brig
+ htest.\nDirection S\, 40° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2028/en/jupiter-at-opposition/
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-venus-beste-1-kiel-2028@year-in-the-sky.github.io
+DTSTAMP:20261207T184853Z
+DTSTART:20280330T180607Z
+DTEND:20280330T190607Z
+SUMMARY:Venus best seen (evening)
+DESCRIPTION:In the evening Venus stays in the sky for 4 h 54 min after suns
+ et. Good time: around 20:36\, with the Sun 7° below the horizon\; Venus i
+ s then 33° high.\nDirection W\, 33° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2028/en/venus-in-the-evening-sky/
+END:VEVENT
+BEGIN:VEVENT
+UID:kom-22p-kopff-hell-kiel-2028@year-in-the-sky.github.io
+DTSTAMP:20261207T184853Z
+DTSTART:20280701T000000Z
+DTEND:20280701T003000Z
+SUMMARY:Comet 22P/Kopff visible 3/10–10/21\, up to 4.0 mag
+DESCRIPTION:Predicted with current orbital elements. Brightness uncertain (
+ ± 2 mag)\; a comet is spread out and therefore looks fainter than the num
+ ber suggests.\nDirection SE\, 19° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2028/en/comet-22p-kopff-1-july/
+END:VEVENT
+BEGIN:VEVENT
+UID:met-per-kiel-2028@year-in-the-sky.github.io
+DTSTAMP:20261207T184853Z
+DTSTART:20280813T014000Z
+DTEND:20280813T031000Z
+SUMMARY:Perseids: maximum
+DESCRIPTION:Best time: night of 12/13 Aug\, around 4:00\, radiant 66° high
+ . Zenithal hourly rate 110\; under a dark sky then at most about 101 per h
+ our. Moon 56 % illuminated.\nDirection NE\, 66° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2028/en/perseids/
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-venus-beste-2-kiel-2028@year-in-the-sky.github.io
+DTSTAMP:20261207T184853Z
+DTSTART:20280910T033012Z
+DTEND:20280910T043012Z
+SUMMARY:Venus best seen (morning)
+DESCRIPTION:In the morning Venus rises 4 h 09 min before the Sun. Good time
+ : around 06:00\, with the Sun 7° below the horizon\; Venus is then 28° h
+ igh.\nDirection E\, 28° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2028/en/venus-in-the-morning-sky/
+END:VEVENT
+BEGIN:VEVENT
+UID:met-ori-kiel-2028@year-in-the-sky.github.io
+DTSTAMP:20261207T184853Z
+DTSTART:20281021T031000Z
+DTEND:20281021T044000Z
+SUMMARY:Orionids: maximum
+DESCRIPTION:Best time: night of 20/21 Oct\, around 6:00\, radiant 52° high
+ . Zenithal hourly rate 20\; under a dark sky then at most about 16 per hou
+ r. Moon 11 % illuminated.\nDirection S\, 52° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2028/en/orionids/
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-saturn-opp-kiel-2028@year-in-the-sky.github.io
+DTSTAMP:20261207T184853Z
+DTSTART:20281030T223000Z
+DTEND:20281030T233000Z
+SUMMARY:Saturn at opposition (−0.1 mag)
+DESCRIPTION:Saturn is opposite the Sun\, visible all night and at its brigh
+ test.\nDirection S\, 47° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2028/en/saturn-at-opposition/
+END:VEVENT
+BEGIN:VEVENT
+UID:kom-c-2026-c1-tsuchinshan-hell-kiel-2028@year-in-the-sky.github.io
+DTSTAMP:20261207T184853Z
+DTSTART:20281212T164000Z
+DTEND:20281212T171000Z
+SUMMARY:Comet C/2026 C1 (Tsuchinshan) visible 12/12–12/31\, up to 6.2 mag
+DESCRIPTION:Predicted with current orbital elements. Brightness uncertain (
+ ± 2 mag)\; a comet is spread out and therefore looks fainter than the num
+ ber suggests.\nDirection S\, 11° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2028/en/comet-c-2026-c1-12-december/
+END:VEVENT
+BEGIN:VEVENT
+UID:met-gem-kiel-2028@year-in-the-sky.github.io
+DTSTAMP:20261207T184853Z
+DTSTART:20281214T004000Z
+DTEND:20281214T021000Z
+SUMMARY:Geminids: maximum
+DESCRIPTION:Best time: night of 13/14 Dec\, around 2:00\, radiant 69° high
+ . Zenithal hourly rate 150\; under a dark sky then at most about 140 per h
+ our. Moon 6 % illuminated.\nDirection S\, 69° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2028/en/geminids/
+END:VEVENT
+BEGIN:VEVENT
+UID:mofi-20281231-kiel-2028@year-in-the-sky.github.io
+DTSTAMP:20261207T184853Z
+DTSTART:20281231T154511Z
+DTEND:20281231T183511Z
+SUMMARY:Total lunar eclipse
+DESCRIPTION:Magnitude 1.25 (fraction of the Moon's diameter in the umbra)\;
+  visible to the naked eye. Totality 17:15–18:28. Visible from Kiel from 
+ 16:45 to 19:35.\nDirection E\, 13° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2028/en/lunar-eclipse-31-december/
+END:VEVENT
+BEGIN:VEVENT
+UID:met-qua-kiel-2029@year-in-the-sky.github.io
+DTSTAMP:20261207T184856Z
+DTSTART:20290104T053000Z
+DTEND:20290104T070000Z
+SUMMARY:Quadrantids: maximum
+DESCRIPTION:Best time: night of 3/4 Jan\, around 7:00\, radiant 73° high. 
+ Zenithal hourly rate 80\; under a dark sky then at most about 77 per hour.
+  Moon 88 % illuminated.\nDirection E\, 73° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2029/en/quadrantids/
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-mars-opp-kiel-2029@year-in-the-sky.github.io
+DTSTAMP:20261207T184856Z
+DTSTART:20290324T230000Z
+DTEND:20290325T000000Z
+SUMMARY:Mars at opposition (−1.4 mag)
+DESCRIPTION:Mars is opposite the Sun\, visible all night and at its brighte
+ st.\nDirection S\, 37° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2029/en/mars-at-opposition/
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-jupiter-opp-kiel-2029@year-in-the-sky.github.io
+DTSTAMP:20261207T184856Z
+DTSTART:20290411T230000Z
+DTEND:20290412T000000Z
+SUMMARY:Jupiter at opposition (−2.5 mag)
+DESCRIPTION:Jupiter is opposite the Sun\, visible all night and at its brig
+ htest.\nDirection S\, 28° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2029/en/jupiter-at-opposition/
+END:VEVENT
+BEGIN:VEVENT
+UID:sofi-20290612-kiel-2029@year-in-the-sky.github.io
+DTSTAMP:20261207T184856Z
+DTSTART:20290612T032004Z
+DTEND:20290612T033504Z
+SUMMARY:Partial solar eclipse
+DESCRIPTION:From Kiel the Moon covers up to 14 % of the Sun's diameter (6 %
+  of its area)\, most at 05:20. The Sun rises already eclipsed\; the greate
+ st visible phase is at sunrise. Observe only with a certified solar filter
+ .\nDirection NE\, 3° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2029/en/solar-eclipse-12-june/
+END:VEVENT
+BEGIN:VEVENT
+UID:mofi-20290626-kiel-2029@year-in-the-sky.github.io
+DTSTAMP:20261207T184856Z
+DTSTART:20290626T013155Z
+DTEND:20290626T014555Z
+SUMMARY:Total lunar eclipse
+DESCRIPTION:Magnitude 1.85 (fraction of the Moon's diameter in the umbra)\;
+  visible to the naked eye. Totality 04:30–06:13 (not visible from Kiel).
+  Visible from Kiel from 03:31 to 03:45. The Moon is low (at most 6°)\; a 
+ clear horizon is needed.\nDirection SW\, 6° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2029/en/lunar-eclipse-26-june/
+END:VEVENT
+BEGIN:VEVENT
+UID:met-per-kiel-2029@year-in-the-sky.github.io
+DTSTAMP:20261207T184856Z
+DTSTART:20290813T014000Z
+DTEND:20290813T031000Z
+SUMMARY:Perseids: maximum
+DESCRIPTION:Best time: night of 12/13 Aug\, around 4:00\, radiant 66° high
+ . Zenithal hourly rate 110\; under a dark sky then at most about 100 per h
+ our. Moon 11 % illuminated.\nDirection NE\, 66° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2029/en/perseids/
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-saturn-opp-kiel-2029@year-in-the-sky.github.io
+DTSTAMP:20261207T184856Z
+DTSTART:20291113T223000Z
+DTEND:20291113T233000Z
+SUMMARY:Saturn at opposition (−0.3 mag)
+DESCRIPTION:Saturn is opposite the Sun\, visible all night and at its brigh
+ test.\nDirection S\, 51° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2029/en/saturn-at-opposition/
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-venus-beste-1-kiel-2029@year-in-the-sky.github.io
+DTSTAMP:20261207T184856Z
+DTSTART:20291205T151811Z
+DTEND:20291205T161811Z
+SUMMARY:Venus best seen (evening)
+DESCRIPTION:In the evening Venus stays in the sky for 2 h 30 min after suns
+ et. Good time: around 16:48\, with the Sun 7° below the horizon\; Venus i
+ s then 8° high.\nDirection SW\, 8° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2029/en/venus-in-the-evening-sky/
+END:VEVENT
+BEGIN:VEVENT
+UID:met-gem-kiel-2029@year-in-the-sky.github.io
+DTSTAMP:20261207T184856Z
+DTSTART:20291214T005000Z
+DTEND:20291214T022000Z
+SUMMARY:Geminids: maximum
+DESCRIPTION:Best time: night of 13/14 Dec\, around 2:00\, radiant 69° high
+ . Zenithal hourly rate 150\; under a dark sky then at most about 140 per h
+ our. Moon 61 % illuminated.\nDirection S\, 69° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2029/en/geminids/
+END:VEVENT
+BEGIN:VEVENT
+UID:mofi-20291220-kiel-2029@year-in-the-sky.github.io
+DTSTAMP:20261207T184856Z
+DTSTART:20291220T205453Z
+DTEND:20291221T002853Z
+SUMMARY:Total lunar eclipse
+DESCRIPTION:Magnitude 1.12 (fraction of the Moon's diameter in the umbra)\;
+  visible to the naked eye. Totality 23:14–00:09.\nDirection S\, 58° hig
+ h\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2029/en/lunar-eclipse-20-december/
+END:VEVENT
+BEGIN:VEVENT
+UID:met-qua-kiel-2030@year-in-the-sky.github.io
+DTSTAMP:20261207T184858Z
+DTSTART:20300104T053000Z
+DTEND:20300104T070000Z
+SUMMARY:Quadrantids: maximum
+DESCRIPTION:Best time: night of 3/4 Jan\, around 7:00\, radiant 73° high. 
+ Zenithal hourly rate 80\; under a dark sky then at most about 77 per hour.
+  Moon 0 % illuminated.\nDirection E\, 73° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2030/en/quadrantids/
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-venus-beste-1-kiel-2030@year-in-the-sky.github.io
+DTSTAMP:20261207T184858Z
+DTSTART:20300208T053921Z
+DTEND:20300208T063921Z
+SUMMARY:Venus best seen (morning)
+DESCRIPTION:In the morning Venus rises 2 h 26 min before the Sun. Good time
+ : around 07:09\, with the Sun 7° below the horizon\; Venus is then 11° h
+ igh.\nDirection SE\, 11° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2030/en/venus-in-the-morning-sky/
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-jupiter-opp-kiel-2030@year-in-the-sky.github.io
+DTSTAMP:20261207T184858Z
+DTSTART:20300512T224500Z
+DTEND:20300512T234500Z
+SUMMARY:Jupiter at opposition (−2.5 mag)
+DESCRIPTION:Jupiter is opposite the Sun\, visible all night and at its brig
+ htest.\nDirection S\, 18° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2030/en/jupiter-at-opposition/
+END:VEVENT
+BEGIN:VEVENT
+UID:sofi-20300601-kiel-2030@year-in-the-sky.github.io
+DTSTAMP:20261207T184858Z
+DTSTART:20300601T042504Z
+DTEND:20300601T063004Z
+SUMMARY:Annular solar eclipse\, partial from Kiel
+DESCRIPTION:From Kiel the Moon covers up to 62 % of the Sun's diameter (52 
+ % of its area)\, most at 07:25. Observe only with a certified solar filter
+ .\nDirection E\, 19° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2030/en/solar-eclipse-1-june/
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-venus-beste-2-kiel-2030@year-in-the-sky.github.io
+DTSTAMP:20261207T184858Z
+DTSTART:20300730T020213Z
+DTEND:20300730T030213Z
+SUMMARY:Venus best seen (morning)
+DESCRIPTION:In the morning Venus rises 2 h 00 min before the Sun. Good time
+ : around 04:32\, with the Sun 7° below the horizon\; Venus is then 7° hi
+ gh.\nDirection NE\, 7° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2030/en/venus-in-the-morning-sky-2/
+END:VEVENT
+BEGIN:VEVENT
+UID:met-sda-kiel-2030@year-in-the-sky.github.io
+DTSTAMP:20261207T184858Z
+DTSTART:20300801T005000Z
+DTEND:20300801T022000Z
+SUMMARY:Southern Delta Aquariids: maximum
+DESCRIPTION:Best time: night of 31 Jul/1 Aug\, around 3:00\, radiant 20° h
+ igh. Zenithal hourly rate 25\; under a dark sky then at most about 8 per h
+ our. Moon 2 % illuminated.\nDirection S\, 20° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2030/en/southern-delta-aquariids/
+END:VEVENT
+BEGIN:VEVENT
+UID:met-per-kiel-2030@year-in-the-sky.github.io
+DTSTAMP:20261207T184858Z
+DTSTART:20300813T014000Z
+DTEND:20300813T031000Z
+SUMMARY:Perseids: maximum
+DESCRIPTION:Best time: night of 12/13 Aug\, around 4:00\, radiant 66° high
+ . Zenithal hourly rate 110\; under a dark sky then at most about 100 per h
+ our. Moon 99 % illuminated.\nDirection NE\, 66° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2030/en/perseids/
+END:VEVENT
+BEGIN:VEVENT
+UID:bed-mond-tianguan-zeta-tau-1-kiel-2030@year-in-the-sky.github.io
+DTSTAMP:20261207T184858Z
+DTSTART:20301016T224029Z
+DTEND:20301016T235934Z
+SUMMARY:Moon occults Tianguan ζ Tau (3.0 mag)
+DESCRIPTION:The star Tianguan ζ Tau disappears at the bright limb behind t
+ he Moon at 00:50 and reappears at the dark limb at 01:54.\nDirection E\, 3
+ 1° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2030/en/moon-occults-tianguan-17-octo
+ ber/
+END:VEVENT
+BEGIN:VEVENT
+UID:met-ori-kiel-2030@year-in-the-sky.github.io
+DTSTAMP:20261207T184858Z
+DTSTART:20301022T031000Z
+DTEND:20301022T044000Z
+SUMMARY:Orionids: maximum
+DESCRIPTION:Best time: night of 21/22 Oct\, around 6:00\, radiant 52° high
+ . Zenithal hourly rate 20\; under a dark sky then at most about 16 per hou
+ r. Moon 28 % illuminated.\nDirection S\, 52° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2030/en/orionids/
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-saturn-opp-kiel-2030@year-in-the-sky.github.io
+DTSTAMP:20261207T184858Z
+DTSTART:20301127T223000Z
+DTEND:20301127T233000Z
+SUMMARY:Saturn at opposition (−0.5 mag)
+DESCRIPTION:Saturn is opposite the Sun\, visible all night and at its brigh
+ test.\nDirection S\, 55° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2030/en/saturn-at-opposition/
+END:VEVENT
+BEGIN:VEVENT
+UID:mofi-20301209-kiel-2030@year-in-the-sky.github.io
+DTSTAMP:20261207T184858Z
+DTSTART:20301209T214017Z
+DTEND:20301209T231417Z
+SUMMARY:Penumbral lunar eclipse
+DESCRIPTION:Magnitude 0.97: slight dimming at the lunar limb\, just noticea
+ ble around maximum in binoculars or with the naked eye.\nDirection S\, 56
+ ° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2030/en/lunar-eclipse-9-december/
+END:VEVENT
+BEGIN:VEVENT
+UID:met-gem-kiel-2030@year-in-the-sky.github.io
+DTSTAMP:20261207T184858Z
+DTSTART:20301215T004000Z
+DTEND:20301215T021000Z
+SUMMARY:Geminids: maximum
+DESCRIPTION:Best time: night of 14/15 Dec\, around 2:00\, radiant 69° high
+ . Zenithal hourly rate 150\; under a dark sky then at most about 140 per h
+ our. Moon 80 % illuminated.\nDirection S\, 69° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2030/en/geminids/
+END:VEVENT
+BEGIN:VEVENT
+UID:met-qua-kiel-2031@year-in-the-sky.github.io
+DTSTAMP:20261207T184901Z
+DTSTART:20310104T053000Z
+DTEND:20310104T070000Z
+SUMMARY:Quadrantids: maximum
+DESCRIPTION:Best time: night of 3/4 Jan\, around 7:00\, radiant 73° high. 
+ Zenithal hourly rate 80\; under a dark sky then at most about 77 per hour.
+  Moon 80 % illuminated.\nDirection E\, 73° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2031/en/quadrantids/
+END:VEVENT
+BEGIN:VEVENT
+UID:bed-mond-tianguan-zeta-tau-1-kiel-2031@year-in-the-sky.github.io
+DTSTAMP:20261207T184901Z
+DTSTART:20310106T182343Z
+DTEND:20310106T195329Z
+SUMMARY:Moon occults Tianguan ζ Tau (3.0 mag)
+DESCRIPTION:The star Tianguan ζ Tau disappears at the dark limb behind the
+  Moon at 19:33 and reappears at the bright limb at 20:48.\nDirection E\, 4
+ 0° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2031/en/moon-occults-tianguan-6-janua
+ ry/
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-venus-beste-1-kiel-2031@year-in-the-sky.github.io
+DTSTAMP:20261207T184901Z
+DTSTART:20310426T190126Z
+DTEND:20310426T200126Z
+SUMMARY:Venus best seen (evening)
+DESCRIPTION:In the evening Venus stays in the sky for 4 h 18 min after suns
+ et. Good time: around 21:31\, with the Sun 7° below the horizon\; Venus i
+ s then 26° high.\nDirection W\, 26° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2031/en/venus-in-the-evening-sky/
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-mars-opp-kiel-2031@year-in-the-sky.github.io
+DTSTAMP:20261207T184901Z
+DTSTART:20310504T224500Z
+DTEND:20310504T234500Z
+SUMMARY:Mars at opposition (−1.9 mag)
+DESCRIPTION:Mars is opposite the Sun\, visible all night and at its brighte
+ st.\nDirection S\, 20° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2031/en/mars-at-opposition/
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-jupiter-opp-kiel-2031@year-in-the-sky.github.io
+DTSTAMP:20261207T184901Z
+DTSTART:20310614T224500Z
+DTEND:20310614T234500Z
+SUMMARY:Jupiter at opposition (−2.6 mag)
+DESCRIPTION:Jupiter is opposite the Sun\, visible all night and at its brig
+ htest.\nDirection S\, 13° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2031/en/jupiter-at-opposition/
+END:VEVENT
+BEGIN:VEVENT
+UID:met-per-kiel-2031@year-in-the-sky.github.io
+DTSTAMP:20261207T184901Z
+DTSTART:20310813T014000Z
+DTEND:20310813T031000Z
+SUMMARY:Perseids: maximum
+DESCRIPTION:Best time: night of 12/13 Aug\, around 4:00\, radiant 66° high
+ . Zenithal hourly rate 110\; under a dark sky then at most about 100 per h
+ our. Moon 24 % illuminated.\nDirection NE\, 66° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2031/en/perseids/
+END:VEVENT
+BEGIN:VEVENT
+UID:met-ori-kiel-2031@year-in-the-sky.github.io
+DTSTAMP:20261207T184901Z
+DTSTART:20311022T031000Z
+DTEND:20311022T044000Z
+SUMMARY:Orionids: maximum
+DESCRIPTION:Best time: night of 21/22 Oct\, around 6:00\, radiant 52° high
+ . Zenithal hourly rate 20\; under a dark sky then at most about 16 per hou
+ r. Moon 34 % illuminated.\nDirection S\, 52° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2031/en/orionids/
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-venus-beste-2-kiel-2031@year-in-the-sky.github.io
+DTSTAMP:20261207T184901Z
+DTSTART:20311028T045800Z
+DTEND:20311028T055800Z
+SUMMARY:Venus best seen (morning)
+DESCRIPTION:In the morning Venus rises 4 h 33 min before the Sun. Good time
+ : around 06:28\, with the Sun 7° below the horizon\; Venus is then 31° h
+ igh.\nDirection SE\, 31° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2031/en/venus-in-the-morning-sky/
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-saturn-opp-kiel-2031@year-in-the-sky.github.io
+DTSTAMP:20261207T184901Z
+DTSTART:20311211T224500Z
+DTEND:20311211T234500Z
+SUMMARY:Saturn at opposition (−0.5 mag)
+DESCRIPTION:Saturn is opposite the Sun\, visible all night and at its brigh
+ test.\nDirection S\, 57° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2031/en/saturn-at-opposition/
+END:VEVENT
+BEGIN:VEVENT
+UID:met-gem-kiel-2031@year-in-the-sky.github.io
+DTSTAMP:20261207T184901Z
+DTSTART:20311215T004000Z
+DTEND:20311215T021000Z
+SUMMARY:Geminids: maximum
+DESCRIPTION:Best time: night of 14/15 Dec\, around 2:00\, radiant 69° high
+ . Zenithal hourly rate 150\; under a dark sky then at most about 140 per h
+ our. Moon 0 % illuminated.\nDirection S\, 69° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2031/en/geminids/
+END:VEVENT
+BEGIN:VEVENT
+UID:met-qua-kiel-2032@year-in-the-sky.github.io
+DTSTAMP:20261207T184904Z
+DTSTART:20320104T053000Z
+DTEND:20320104T070000Z
+SUMMARY:Quadrantids: maximum
+DESCRIPTION:Best time: night of 3/4 Jan\, around 7:00\, radiant 73° high. 
+ Zenithal hourly rate 80\; under a dark sky then at most about 76 per hour.
+  Moon 70 % illuminated.\nDirection E\, 73° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2032/en/quadrantids/
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-jupiter-opp-kiel-2032@year-in-the-sky.github.io
+DTSTAMP:20261207T184904Z
+DTSTART:20320718T230000Z
+DTEND:20320719T000000Z
+SUMMARY:Jupiter at opposition (−2.8 mag)
+DESCRIPTION:Jupiter is opposite the Sun\, visible all night and at its brig
+ htest.\nDirection S\, 14° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2032/en/jupiter-at-opposition/
+END:VEVENT
+BEGIN:VEVENT
+UID:met-sda-kiel-2032@year-in-the-sky.github.io
+DTSTAMP:20261207T184904Z
+DTSTART:20320731T005000Z
+DTEND:20320731T022000Z
+SUMMARY:Southern Delta Aquariids: maximum
+DESCRIPTION:Best time: night of 30/31 Jul\, around 3:00\, radiant 20° high
+ . Zenithal hourly rate 25\; under a dark sky then at most about 8 per hour
+ . Moon 35 % illuminated.\nDirection S\, 20° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2032/en/southern-delta-aquariids/
+END:VEVENT
+BEGIN:VEVENT
+UID:met-per-kiel-2032@year-in-the-sky.github.io
+DTSTAMP:20261207T184904Z
+DTSTART:20320813T014000Z
+DTEND:20320813T031000Z
+SUMMARY:Perseids: maximum
+DESCRIPTION:Best time: night of 12/13 Aug\, around 4:00\, radiant 66° high
+ . Zenithal hourly rate 110\; under a dark sky then at most about 101 per h
+ our. Moon 36 % illuminated.\nDirection NE\, 66° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2032/en/perseids/
+END:VEVENT
+BEGIN:VEVENT
+UID:mofi-20321018-kiel-2032@year-in-the-sky.github.io
+DTSTAMP:20261207T184904Z
+DTSTART:20321018T172358Z
+DTEND:20321018T203958Z
+SUMMARY:Total lunar eclipse
+DESCRIPTION:Magnitude 1.11 (fraction of the Moon's diameter in the umbra)\;
+  visible to the naked eye. Totality 20:37–21:27.\nDirection E\, 24° hig
+ h\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2032/en/lunar-eclipse-18-october/
+END:VEVENT
+BEGIN:VEVENT
+UID:met-gem-kiel-2032@year-in-the-sky.github.io
+DTSTAMP:20261207T184904Z
+DTSTART:20321214T004000Z
+DTEND:20321214T021000Z
+SUMMARY:Geminids: maximum
+DESCRIPTION:Best time: night of 13/14 Dec\, around 2:00\, radiant 69° high
+ . Zenithal hourly rate 150\; under a dark sky then at most about 140 per h
+ our. Moon 90 % illuminated.\nDirection S\, 69° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2032/en/geminids/
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-saturn-opp-kiel-2032@year-in-the-sky.github.io
+DTSTAMP:20261207T184904Z
+DTSTART:20321224T224500Z
+DTEND:20321224T234500Z
+SUMMARY:Saturn at opposition (−0.6 mag)
+DESCRIPTION:Saturn is opposite the Sun\, visible all night and at its brigh
+ test.\nDirection S\, 58° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2032/en/saturn-at-opposition/
+END:VEVENT
+BEGIN:VEVENT
+UID:met-qua-kiel-2033@year-in-the-sky.github.io
+DTSTAMP:20261207T184907Z
+DTSTART:20330104T053000Z
+DTEND:20330104T070000Z
+SUMMARY:Quadrantids: maximum
+DESCRIPTION:Best time: night of 3/4 Jan\, around 7:00\, radiant 73° high. 
+ Zenithal hourly rate 80\; under a dark sky then at most about 77 per hour.
+  Moon 8 % illuminated.\nDirection E\, 73° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2033/en/quadrantids/
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-venus-beste-1-kiel-2033@year-in-the-sky.github.io
+DTSTAMP:20261207T184907Z
+DTSTART:20330122T155755Z
+DTEND:20330122T165755Z
+SUMMARY:Venus best seen (evening)
+DESCRIPTION:In the evening Venus stays in the sky for 4 h 34 min after suns
+ et. Good time: around 17:27\, with the Sun 7° below the horizon\; Venus i
+ s then 27° high.\nDirection SW\, 27° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2033/en/venus-in-the-evening-sky/
+END:VEVENT
+BEGIN:VEVENT
+UID:mofi-20330414-kiel-2033@year-in-the-sky.github.io
+DTSTAMP:20261207T184907Z
+DTSTART:20330414T185640Z
+DTEND:20330414T210040Z
+SUMMARY:Total lunar eclipse
+DESCRIPTION:Magnitude 1.10 (fraction of the Moon's diameter in the umbra)\;
+  visible to the naked eye. Totality 20:47–21:38. Visible from Kiel from 
+ 20:56 to 23:00.\nDirection SE\, 7° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2033/en/lunar-eclipse-14-april/
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-mars-opp-kiel-2033@year-in-the-sky.github.io
+DTSTAMP:20261207T184907Z
+DTSTART:20330627T230000Z
+DTEND:20330628T000000Z
+SUMMARY:Mars at opposition (−2.6 mag)
+DESCRIPTION:Mars is opposite the Sun\, visible all night and at its brighte
+ st.\nDirection S\, 8° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2033/en/mars-at-opposition/
+END:VEVENT
+BEGIN:VEVENT
+UID:met-sda-kiel-2033@year-in-the-sky.github.io
+DTSTAMP:20261207T184907Z
+DTSTART:20330731T005000Z
+DTEND:20330731T022000Z
+SUMMARY:Southern Delta Aquariids: maximum
+DESCRIPTION:Best time: night of 30/31 Jul\, around 3:00\, radiant 20° high
+ . Zenithal hourly rate 25\; under a dark sky then at most about 8 per hour
+ . Moon 19 % illuminated.\nDirection S\, 20° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2033/en/southern-delta-aquariids/
+END:VEVENT
+BEGIN:VEVENT
+UID:met-per-kiel-2033@year-in-the-sky.github.io
+DTSTAMP:20261207T184907Z
+DTSTART:20330813T014000Z
+DTEND:20330813T031000Z
+SUMMARY:Perseids: maximum
+DESCRIPTION:Best time: night of 12/13 Aug\, around 4:00\, radiant 66° high
+ . Zenithal hourly rate 110\; under a dark sky then at most about 100 per h
+ our. Moon 94 % illuminated.\nDirection NE\, 66° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2033/en/perseids/
+END:VEVENT
+BEGIN:VEVENT
+UID:beg-venus-saturn-1-kiel-2033@year-in-the-sky.github.io
+DTSTAMP:20261207T184907Z
+DTSTART:20330813T032607Z
+DTEND:20330813T035607Z
+SUMMARY:Venus near Saturn
+DESCRIPTION:Closest visible separation 0.5°.\nDirection E\, 21° high\nLoc
+ ation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2033/en/venus-near-saturn-13-august/
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-venus-beste-2-kiel-2033@year-in-the-sky.github.io
+DTSTAMP:20261207T184907Z
+DTSTART:20330818T024323Z
+DTEND:20330818T034323Z
+SUMMARY:Venus best seen (morning)
+DESCRIPTION:In the morning Venus rises 3 h 13 min before the Sun. Good time
+ : around 05:13\, with the Sun 7° below the horizon\; Venus is then 18° h
+ igh.\nDirection E\, 18° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2033/en/venus-in-the-morning-sky/
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-jupiter-opp-kiel-2033@year-in-the-sky.github.io
+DTSTAMP:20261207T184907Z
+DTSTART:20330824T230000Z
+DTEND:20330825T000000Z
+SUMMARY:Jupiter at opposition (−2.9 mag)
+DESCRIPTION:Jupiter is opposite the Sun\, visible all night and at its brig
+ htest.\nDirection S\, 24° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2033/en/jupiter-at-opposition/
+END:VEVENT
+BEGIN:VEVENT
+UID:met-ori-kiel-2033@year-in-the-sky.github.io
+DTSTAMP:20261207T184907Z
+DTSTART:20331022T031000Z
+DTEND:20331022T044000Z
+SUMMARY:Orionids: maximum
+DESCRIPTION:Best time: night of 21/22 Oct\, around 6:00\, radiant 52° high
+ . Zenithal hourly rate 20\; under a dark sky then at most about 16 per hou
+ r. Moon 2 % illuminated.\nDirection S\, 52° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2033/en/orionids/
+END:VEVENT
+BEGIN:VEVENT
+UID:beg-mars-jupiter-1-kiel-2033@year-in-the-sky.github.io
+DTSTAMP:20261207T184907Z
+DTSTART:20331201T152501Z
+DTEND:20331201T155501Z
+SUMMARY:Mars near Jupiter
+DESCRIPTION:Closest visible separation 0.2°.\nDirection S\, 21° high\nLoc
+ ation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2033/en/mars-near-jupiter-1-december/
+END:VEVENT
+BEGIN:VEVENT
+UID:met-gem-kiel-2033@year-in-the-sky.github.io
+DTSTAMP:20261207T184907Z
+DTSTART:20331214T005000Z
+DTEND:20331214T022000Z
+SUMMARY:Geminids: maximum
+DESCRIPTION:Best time: night of 13/14 Dec\, around 2:00\, radiant 69° high
+ . Zenithal hourly rate 150\; under a dark sky then at most about 140 per h
+ our. Moon 48 % illuminated.\nDirection S\, 69° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2033/en/geminids/
+END:VEVENT
+BEGIN:VEVENT
+UID:met-qua-kiel-2034@year-in-the-sky.github.io
+DTSTAMP:20261207T184909Z
+DTSTART:20340104T053000Z
+DTEND:20340104T070000Z
+SUMMARY:Quadrantids: maximum
+DESCRIPTION:Best time: night of 3/4 Jan\, around 7:00\, radiant 73° high. 
+ Zenithal hourly rate 80\; under a dark sky then at most about 77 per hour.
+  Moon 99 % illuminated.\nDirection E\, 73° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2034/en/quadrantids/
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-saturn-opp-kiel-2034@year-in-the-sky.github.io
+DTSTAMP:20261207T184909Z
+DTSTART:20340107T230000Z
+DTEND:20340108T000000Z
+SUMMARY:Saturn at opposition (−0.5 mag)
+DESCRIPTION:Saturn is opposite the Sun\, visible all night and at its brigh
+ test.\nDirection S\, 58° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2034/en/saturn-at-opposition/
+END:VEVENT
+BEGIN:VEVENT
+UID:bed-mond-aldebaran-alpha-tau-1-kiel-2034@year-in-the-sky.github.io
+DTSTAMP:20261207T184909Z
+DTSTART:20340129T161843Z
+DTEND:20340129T163343Z
+SUMMARY:Moon occults Aldebaran α Tau (0.9 mag)
+DESCRIPTION:The star Aldebaran α Tau reappears at the bright limb from beh
+ ind the Moon at 17:28\; the disappearance is not visible.\nDirection SE\, 
+ 40° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2034/en/moon-occults-aldebaran-29-jan
+ uary/
+END:VEVENT
+BEGIN:VEVENT
+UID:bed-mond-aldebaran-alpha-tau-2-kiel-2034@year-in-the-sky.github.io
+DTSTAMP:20261207T184909Z
+DTSTART:20340225T222633Z
+DTEND:20340225T233824Z
+SUMMARY:Moon occults Aldebaran α Tau (0.9 mag)
+DESCRIPTION:The star Aldebaran α Tau disappears at the dark limb behind th
+ e Moon at 23:36 and reappears at the bright limb at 00:33.\nDirection W\, 
+ 22° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2034/en/moon-occults-aldebaran-25-feb
+ ruary/
+END:VEVENT
+BEGIN:VEVENT
+UID:sofi-20340320-kiel-2034@year-in-the-sky.github.io
+DTSTAMP:20261207T184909Z
+DTSTART:20340320T102036Z
+DTEND:20340320T105136Z
+SUMMARY:Total solar eclipse\, partial from Kiel
+DESCRIPTION:From Kiel the Moon covers up to 2 % of the Sun's diameter (0 % 
+ of its area)\, most at 11:35. Observe only with a certified solar filter.\
+ nDirection S\, 35° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2034/en/solar-eclipse-20-march/
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-venus-beste-1-kiel-2034@year-in-the-sky.github.io
+DTSTAMP:20261207T184909Z
+DTSTART:20340512T193721Z
+DTEND:20340512T203721Z
+SUMMARY:Venus best seen (evening)
+DESCRIPTION:In the evening Venus stays in the sky for 2 h 59 min after suns
+ et. Good time: around 22:07\, with the Sun 7° below the horizon\; Venus i
+ s then 14° high.\nDirection NW\, 14° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2034/en/venus-in-the-evening-sky/
+END:VEVENT
+BEGIN:VEVENT
+UID:met-per-kiel-2034@year-in-the-sky.github.io
+DTSTAMP:20261207T184909Z
+DTSTART:20340813T014000Z
+DTEND:20340813T031000Z
+SUMMARY:Perseids: maximum
+DESCRIPTION:Best time: night of 12/13 Aug\, around 4:00\, radiant 66° high
+ . Zenithal hourly rate 110\; under a dark sky then at most about 100 per h
+ our. Moon 2 % illuminated.\nDirection NE\, 66° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2034/en/perseids/
+END:VEVENT
+BEGIN:VEVENT
+UID:mofi-20340928-kiel-2034@year-in-the-sky.github.io
+DTSTAMP:20261207T184909Z
+DTSTART:20340928T022939Z
+DTEND:20340928T030139Z
+SUMMARY:Partial lunar eclipse
+DESCRIPTION:Magnitude 0.02: only a thin edge of the Moon enters the umbra\,
+  visible to the naked eye as a small dark notch.\nDirection SW\, 20° high
+ \nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2034/en/lunar-eclipse-28-september/
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-jupiter-opp-kiel-2034@year-in-the-sky.github.io
+DTSTAMP:20261207T184909Z
+DTSTART:20341001T224500Z
+DTEND:20341001T234500Z
+SUMMARY:Jupiter at opposition (−2.9 mag)
+DESCRIPTION:Jupiter is opposite the Sun\, visible all night and at its brig
+ htest.\nDirection S\, 38° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2034/en/jupiter-at-opposition/
+END:VEVENT
+BEGIN:VEVENT
+UID:bed-mond-jupiter-1-kiel-2034@year-in-the-sky.github.io
+DTSTAMP:20261207T184909Z
+DTSTART:20341121T231938Z
+DTEND:20341122T001350Z
+SUMMARY:Moon occults Jupiter
+DESCRIPTION:The planet Jupiter disappears at the dark limb behind the Moon 
+ at 00:29 and reappears at the bright limb at 01:08.\nDirection SW\, 17° h
+ igh\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2034/en/moon-occults-jupiter-22-novem
+ ber/
+END:VEVENT
+BEGIN:VEVENT
+UID:met-gem-kiel-2034@year-in-the-sky.github.io
+DTSTAMP:20261207T184909Z
+DTSTART:20341215T004000Z
+DTEND:20341215T021000Z
+SUMMARY:Geminids: maximum
+DESCRIPTION:Best time: night of 14/15 Dec\, around 2:00\, radiant 69° high
+ . Zenithal hourly rate 150\; under a dark sky then at most about 140 per h
+ our. Moon 15 % illuminated.\nDirection S\, 69° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2034/en/geminids/
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-venus-beste-2-kiel-2034@year-in-the-sky.github.io
+DTSTAMP:20261207T184909Z
+DTSTART:20341215T061133Z
+DTEND:20341215T071133Z
+SUMMARY:Venus best seen (morning)
+DESCRIPTION:In the morning Venus rises 4 h 24 min before the Sun. Good time
+ : around 07:41\, with the Sun 7° below the horizon\; Venus is then 22° h
+ igh.\nDirection SE\, 22° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2034/en/venus-in-the-morning-sky/
+END:VEVENT
+BEGIN:VEVENT
+UID:bed-mond-aldebaran-alpha-tau-3-kiel-2034@year-in-the-sky.github.io
+DTSTAMP:20261207T184909Z
+DTSTART:20341223T191553Z
+DTEND:20341223T202104Z
+SUMMARY:Moon occults Aldebaran α Tau (0.9 mag)
+DESCRIPTION:The star Aldebaran α Tau disappears at the dark limb behind th
+ e Moon at 20:25 and reappears at the bright limb at 21:16.\nDirection SE\,
+  43° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2034/en/moon-occults-aldebaran-23-dec
+ ember/
+END:VEVENT
+BEGIN:VEVENT
+UID:met-qua-kiel-2035@year-in-the-sky.github.io
+DTSTAMP:20261207T184912Z
+DTSTART:20350104T053000Z
+DTEND:20350104T070000Z
+SUMMARY:Quadrantids: maximum
+DESCRIPTION:Best time: night of 3/4 Jan\, around 7:00\, radiant 73° high. 
+ Zenithal hourly rate 80\; under a dark sky then at most about 77 per hour.
+  Moon 27 % illuminated.\nDirection E\, 73° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2035/en/quadrantids/
+END:VEVENT
+BEGIN:VEVENT
+UID:beg-mond-venus-1-kiel-2035@year-in-the-sky.github.io
+DTSTAMP:20261207T184912Z
+DTSTART:20350105T071937Z
+DTEND:20350105T074937Z
+SUMMARY:Moon near Venus
+DESCRIPTION:Closest visible separation 0.7°.\nDirection S\, 19° high\nLoc
+ ation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2035/en/moon-near-venus-5-january/
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-saturn-opp-kiel-2035@year-in-the-sky.github.io
+DTSTAMP:20261207T184912Z
+DTSTART:20350121T230000Z
+DTEND:20350122T000000Z
+SUMMARY:Saturn at opposition (−0.3 mag)
+DESCRIPTION:Saturn is opposite the Sun\, visible all night and at its brigh
+ test.\nDirection S\, 56° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2035/en/saturn-at-opposition/
+END:VEVENT
+BEGIN:VEVENT
+UID:met-sda-kiel-2035@year-in-the-sky.github.io
+DTSTAMP:20261207T184912Z
+DTSTART:20350801T005000Z
+DTEND:20350801T022000Z
+SUMMARY:Southern Delta Aquariids: maximum
+DESCRIPTION:Best time: night of 31 Jul/1 Aug\, around 3:00\, radiant 20° h
+ igh. Zenithal hourly rate 25\; under a dark sky then at most about 8 per h
+ our. Moon 12 % illuminated.\nDirection S\, 20° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2035/en/southern-delta-aquariids/
+END:VEVENT
+BEGIN:VEVENT
+UID:met-per-kiel-2035@year-in-the-sky.github.io
+DTSTAMP:20261207T184912Z
+DTSTART:20350813T014000Z
+DTEND:20350813T031000Z
+SUMMARY:Perseids: maximum
+DESCRIPTION:Best time: night of 12/13 Aug\, around 4:00\, radiant 66° high
+ . Zenithal hourly rate 110\; under a dark sky then at most about 100 per h
+ our. Moon 69 % illuminated.\nDirection NE\, 66° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2035/en/perseids/
+END:VEVENT
+BEGIN:VEVENT
+UID:mofi-20350819-kiel-2035@year-in-the-sky.github.io
+DTSTAMP:20261207T184912Z
+DTSTART:20350819T003126Z
+DTEND:20350819T014926Z
+SUMMARY:Partial lunar eclipse
+DESCRIPTION:Magnitude 0.11: only a thin edge of the Moon enters the umbra\,
+  visible to the naked eye as a small dark notch.\nDirection SW\, 19° high
+ \nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2035/en/lunar-eclipse-19-august/
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-mars-opp-kiel-2035@year-in-the-sky.github.io
+DTSTAMP:20261207T184912Z
+DTSTART:20350915T230000Z
+DTEND:20350916T000000Z
+SUMMARY:Mars at opposition (−2.9 mag)
+DESCRIPTION:Mars is opposite the Sun\, visible all night and at its brighte
+ st.\nDirection S\, 28° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2035/en/mars-at-opposition/
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-jupiter-opp-kiel-2035@year-in-the-sky.github.io
+DTSTAMP:20261207T184912Z
+DTSTART:20351107T223000Z
+DTEND:20351107T233000Z
+SUMMARY:Jupiter at opposition (−2.9 mag)
+DESCRIPTION:Jupiter is opposite the Sun\, visible all night and at its brig
+ htest.\nDirection S\, 51° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2035/en/jupiter-at-opposition/
+END:VEVENT
+BEGIN:VEVENT
+UID:bed-mond-porrima-gamma-vir-1-kiel-2035@year-in-the-sky.github.io
+DTSTAMP:20261207T184912Z
+DTSTART:20351125T053527Z
+DTEND:20351125T062038Z
+SUMMARY:Moon occults Porrima γ Vir (2.7 mag)
+DESCRIPTION:The star Porrima γ Vir disappears at the bright limb behind th
+ e Moon at 06:45 and reappears at the dark limb at 07:15.\nDirection SE\, 2
+ 9° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2035/en/moon-occults-porrima-25-novem
+ ber/
+END:VEVENT
+BEGIN:VEVENT
+UID:met-gem-kiel-2035@year-in-the-sky.github.io
+DTSTAMP:20261207T184912Z
+DTSTART:20351215T004000Z
+DTEND:20351215T021000Z
+SUMMARY:Geminids: maximum
+DESCRIPTION:Best time: night of 14/15 Dec\, around 2:00\, radiant 69° high
+ . Zenithal hourly rate 150\; under a dark sky then at most about 140 per h
+ our. Moon 100 % illuminated.\nDirection S\, 69° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2035/en/geminids/
+END:VEVENT
+BEGIN:VEVENT
+UID:met-qua-kiel-2036@year-in-the-sky.github.io
+DTSTAMP:20261207T184915Z
+DTSTART:20360104T053000Z
+DTEND:20360104T070000Z
+SUMMARY:Quadrantids: maximum
+DESCRIPTION:Best time: night of 3/4 Jan\, around 7:00\, radiant 73° high. 
+ Zenithal hourly rate 80\; under a dark sky then at most about 76 per hour.
+  Moon 23 % illuminated.\nDirection E\, 73° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2036/en/quadrantids/
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-saturn-opp-kiel-2036@year-in-the-sky.github.io
+DTSTAMP:20261207T184915Z
+DTSTART:20360204T230000Z
+DTEND:20360205T000000Z
+SUMMARY:Saturn at opposition (−0.1 mag)
+DESCRIPTION:Saturn is opposite the Sun\, visible all night and at its brigh
+ test.\nDirection S\, 53° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2036/en/saturn-at-opposition/
+END:VEVENT
+BEGIN:VEVENT
+UID:mofi-20360211-kiel-2036@year-in-the-sky.github.io
+DTSTAMP:20261207T184915Z
+DTSTART:20360211T203027Z
+DTEND:20360211T235227Z
+SUMMARY:Total lunar eclipse
+DESCRIPTION:Magnitude 1.31 (fraction of the Moon's diameter in the umbra)\;
+  visible to the naked eye. Totality 22:34–23:49.\nDirection SE\, 46° hi
+ gh\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2036/en/lunar-eclipse-11-february/
+END:VEVENT
+BEGIN:VEVENT
+UID:bed-mond-porrima-gamma-vir-1-kiel-2036@year-in-the-sky.github.io
+DTSTAMP:20261207T184915Z
+DTSTART:20360215T044141Z
+DTEND:20360215T060237Z
+SUMMARY:Moon occults Porrima γ Vir (2.7 mag)
+DESCRIPTION:The star Porrima γ Vir disappears at the bright limb behind th
+ e Moon at 05:51 and reappears at the dark limb at 06:57.\nDirection SW\, 2
+ 6° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2036/en/moon-occults-porrima-15-febru
+ ary/
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-venus-beste-1-kiel-2036@year-in-the-sky.github.io
+DTSTAMP:20261207T184915Z
+DTSTART:20360328T180210Z
+DTEND:20360328T190210Z
+SUMMARY:Venus best seen (evening)
+DESCRIPTION:In the evening Venus stays in the sky for 4 h 53 min after suns
+ et. Good time: around 19:32\, with the Sun 7° below the horizon\; Venus i
+ s then 33° high.\nDirection W\, 33° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2036/en/venus-in-the-evening-sky/
+END:VEVENT
+BEGIN:VEVENT
+UID:bed-mond-porrima-gamma-vir-2-kiel-2036@year-in-the-sky.github.io
+DTSTAMP:20261207T184915Z
+DTSTART:20360410T004821Z
+DTEND:20360410T021032Z
+SUMMARY:Moon occults Porrima γ Vir (2.7 mag)
+DESCRIPTION:The star Porrima γ Vir disappears at the bright limb behind th
+ e Moon at 02:58 and reappears at the bright limb at 04:05.\nDirection SW\,
+  28° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2036/en/moon-occults-porrima-10-april
+ /
+END:VEVENT
+BEGIN:VEVENT
+UID:mofi-20360807-kiel-2036@year-in-the-sky.github.io
+DTSTAMP:20261207T184915Z
+DTSTART:20360807T005512Z
+DTEND:20360807T030112Z
+SUMMARY:Total lunar eclipse
+DESCRIPTION:Magnitude 1.46 (fraction of the Moon's diameter in the umbra)\;
+  visible to the naked eye. Totality 04:03–05:39. Visible from Kiel from 
+ 02:55 to 05:01.\nDirection SW\, 6° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2036/en/lunar-eclipse-7-august/
+END:VEVENT
+BEGIN:VEVENT
+UID:met-per-kiel-2036@year-in-the-sky.github.io
+DTSTAMP:20261207T184915Z
+DTSTART:20360813T014000Z
+DTEND:20360813T031000Z
+SUMMARY:Perseids: maximum
+DESCRIPTION:Best time: night of 12/13 Aug\, around 4:00\, radiant 66° high
+ . Zenithal hourly rate 110\; under a dark sky then at most about 101 per h
+ our. Moon 72 % illuminated.\nDirection NE\, 66° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2036/en/perseids/
+END:VEVENT
+BEGIN:VEVENT
+UID:sofi-20360821-kiel-2036@year-in-the-sky.github.io
+DTSTAMP:20261207T184915Z
+DTSTART:20360821T171036Z
+DTEND:20360821T180736Z
+SUMMARY:Partial solar eclipse
+DESCRIPTION:From Kiel the Moon covers up to 74 % of the Sun's diameter (68 
+ % of its area)\, most at 20:00. The Sun sets during the eclipse. Observe o
+ nly with a certified solar filter.\nDirection W\, 4° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2036/en/solar-eclipse-21-august/
+END:VEVENT
+BEGIN:VEVENT
+UID:kom-141p-machholz-hell-kiel-2036@year-in-the-sky.github.io
+DTSTAMP:20261207T184915Z
+DTSTART:20361122T164000Z
+DTEND:20361122T171000Z
+SUMMARY:Comet 141P/Machholz visible 10/17–11/22\, up to 6.0 mag
+DESCRIPTION:Predicted with current orbital elements. Brightness uncertain (
+ ± 2 mag)\; a comet is spread out and therefore looks fainter than the num
+ ber suggests.\nDirection SW\, 11° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2036/en/comet-141p-machholz-22-novemb
+ er/
+END:VEVENT
+BEGIN:VEVENT
+UID:bed-mond-saturn-1-kiel-2036@year-in-the-sky.github.io
+DTSTAMP:20261207T184915Z
+DTSTART:20361209T051548Z
+DTEND:20361209T063932Z
+SUMMARY:Moon occults Saturn
+DESCRIPTION:The planet Saturn disappears at the bright limb behind the Moon
+  at 06:25 and reappears at the dark limb at 07:34.\nDirection S\, 46° hig
+ h\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2036/en/moon-occults-saturn-9-decembe
+ r/
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-jupiter-opp-kiel-2036@year-in-the-sky.github.io
+DTSTAMP:20261207T184915Z
+DTSTART:20361212T224500Z
+DTEND:20361212T234500Z
+SUMMARY:Jupiter at opposition (−2.8 mag)
+DESCRIPTION:Jupiter is opposite the Sun\, visible all night and at its brig
+ htest.\nDirection S\, 58° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2036/en/jupiter-at-opposition/
+END:VEVENT
+BEGIN:VEVENT
+UID:met-gem-kiel-2036@year-in-the-sky.github.io
+DTSTAMP:20261207T184915Z
+DTSTART:20361214T004000Z
+DTEND:20361214T021000Z
+SUMMARY:Geminids: maximum
+DESCRIPTION:Best time: night of 13/14 Dec\, around 2:00\, radiant 69° high
+ . Zenithal hourly rate 150\; under a dark sky then at most about 140 per h
+ our. Moon 15 % illuminated.\nDirection S\, 69° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2036/en/geminids/
+END:VEVENT
+BEGIN:VEVENT
+UID:met-qua-kiel-2037@year-in-the-sky.github.io
+DTSTAMP:20261207T184918Z
+DTSTART:20370104T053000Z
+DTEND:20370104T070000Z
+SUMMARY:Quadrantids: maximum
+DESCRIPTION:Best time: night of 3/4 Jan\, around 7:00\, radiant 73° high. 
+ Zenithal hourly rate 80\; under a dark sky then at most about 77 per hour.
+  Moon 96 % illuminated.\nDirection E\, 73° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2037/en/quadrantids/
+END:VEVENT
+BEGIN:VEVENT
+UID:sofi-20370116-kiel-2037@year-in-the-sky.github.io
+DTSTAMP:20261207T184918Z
+DTSTART:20370116T080446Z
+DTEND:20370116T104946Z
+SUMMARY:Partial solar eclipse
+DESCRIPTION:From Kiel the Moon covers up to 64 % of the Sun's diameter (53 
+ % of its area)\, most at 10:22. The Sun rises already eclipsed. Observe on
+ ly with a certified solar filter.\nDirection SE\, 10° high\nLocation: Kie
+ l
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2037/en/solar-eclipse-16-january/
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-saturn-opp-kiel-2037@year-in-the-sky.github.io
+DTSTAMP:20261207T184918Z
+DTSTART:20370217T230000Z
+DTEND:20370218T000000Z
+SUMMARY:Saturn at opposition (0.1 mag)
+DESCRIPTION:Saturn is opposite the Sun\, visible all night and at its brigh
+ test.\nDirection S\, 49° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2037/en/saturn-at-opposition/
+END:VEVENT
+BEGIN:VEVENT
+UID:met-per-kiel-2037@year-in-the-sky.github.io
+DTSTAMP:20261207T184918Z
+DTSTART:20370813T014000Z
+DTEND:20370813T031000Z
+SUMMARY:Perseids: maximum
+DESCRIPTION:Best time: night of 12/13 Aug\, around 4:00\, radiant 66° high
+ . Zenithal hourly rate 110\; under a dark sky then at most about 100 per h
+ our. Moon 3 % illuminated.\nDirection NE\, 66° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2037/en/perseids/
+END:VEVENT
+BEGIN:VEVENT
+UID:bed-mond-jupiter-1-kiel-2037@year-in-the-sky.github.io
+DTSTAMP:20261207T184918Z
+DTSTART:20371031T031720Z
+DTEND:20371031T044219Z
+SUMMARY:Moon occults Jupiter
+DESCRIPTION:The planet Jupiter disappears at the bright limb behind the Moo
+ n at 04:27 and reappears at the dark limb at 05:37.\nDirection SE\, 53° h
+ igh\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2037/en/moon-occults-jupiter-31-octob
+ er/
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-mars-opp-kiel-2037@year-in-the-sky.github.io
+DTSTAMP:20261207T184918Z
+DTSTART:20371118T223000Z
+DTEND:20371118T233000Z
+SUMMARY:Mars at opposition (−2.2 mag)
+DESCRIPTION:Mars is opposite the Sun\, visible all night and at its brighte
+ st.\nDirection S\, 56° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2037/en/mars-at-opposition/
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-venus-beste-2-kiel-2037@year-in-the-sky.github.io
+DTSTAMP:20261207T184918Z
+DTSTART:20371203T151859Z
+DTEND:20371203T161859Z
+SUMMARY:Venus best seen (evening)
+DESCRIPTION:In the evening Venus stays in the sky for 2 h 22 min after suns
+ et. Good time: around 16:48\, with the Sun 7° below the horizon\; Venus i
+ s then 7° high.\nDirection SW\, 7° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2037/en/venus-in-the-evening-sky/
+END:VEVENT
+BEGIN:VEVENT
+UID:met-gem-kiel-2037@year-in-the-sky.github.io
+DTSTAMP:20261207T184918Z
+DTSTART:20371214T005000Z
+DTEND:20371214T022000Z
+SUMMARY:Geminids: maximum
+DESCRIPTION:Best time: night of 13/14 Dec\, around 2:00\, radiant 69° high
+ . Zenithal hourly rate 150\; under a dark sky then at most about 140 per h
+ our. Moon 43 % illuminated.\nDirection S\, 69° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2037/en/geminids/
+END:VEVENT
+BEGIN:VEVENT
+UID:met-qua-kiel-2038@year-in-the-sky.github.io
+DTSTAMP:20261207T184920Z
+DTSTART:20380104T053000Z
+DTEND:20380104T070000Z
+SUMMARY:Quadrantids: maximum
+DESCRIPTION:Best time: night of 3/4 Jan\, around 7:00\, radiant 73° high. 
+ Zenithal hourly rate 80\; under a dark sky then at most about 77 per hour.
+  Moon 3 % illuminated.\nDirection E\, 73° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2038/en/quadrantids/
+END:VEVENT
+BEGIN:VEVENT
+UID:sofi-20380105-kiel-2038@year-in-the-sky.github.io
+DTSTAMP:20261207T184920Z
+DTSTART:20380105T140102Z
+DTEND:20380105T143402Z
+SUMMARY:Annular solar eclipse\, partial from Kiel
+DESCRIPTION:From Kiel the Moon covers up to 14 % of the Sun's diameter (6 %
+  of its area)\, most at 15:34. The Sun sets during the eclipse\; the great
+ est visible phase is at sunset. Observe only with a certified solar filter
+ .\nDirection SW\, 3° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2038/en/solar-eclipse-5-january/
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-jupiter-opp-kiel-2038@year-in-the-sky.github.io
+DTSTAMP:20261207T184920Z
+DTSTART:20380114T230000Z
+DTEND:20380115T000000Z
+SUMMARY:Jupiter at opposition (−2.7 mag)
+DESCRIPTION:Jupiter is opposite the Sun\, visible all night and at its brig
+ htest.\nDirection S\, 57° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2038/en/jupiter-at-opposition/
+END:VEVENT
+BEGIN:VEVENT
+UID:mofi-20380121-kiel-2038@year-in-the-sky.github.io
+DTSTAMP:20261207T184920Z
+DTSTART:20380121T030701Z
+DTEND:20380121T042901Z
+SUMMARY:Penumbral lunar eclipse
+DESCRIPTION:Magnitude 0.93: slight dimming at the lunar limb\, just noticea
+ ble around maximum in binoculars or with the naked eye.\nDirection W\, 31
+ ° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2038/en/lunar-eclipse-21-january/
+END:VEVENT
+BEGIN:VEVENT
+UID:beg-mond-saturn-1-kiel-2038@year-in-the-sky.github.io
+DTSTAMP:20261207T184920Z
+DTSTART:20380124T063349Z
+DTEND:20380124T070349Z
+SUMMARY:Moon near Saturn
+DESCRIPTION:Closest visible separation 1.5°.\nDirection W\, 22° high\nLoc
+ ation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2038/en/moon-near-saturn-24-january/
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-venus-beste-1-kiel-2038@year-in-the-sky.github.io
+DTSTAMP:20261207T184920Z
+DTSTART:20380206T054244Z
+DTEND:20380206T064244Z
+SUMMARY:Venus best seen (morning)
+DESCRIPTION:In the morning Venus rises 2 h 29 min before the Sun. Good time
+ : around 07:12\, with the Sun 7° below the horizon\; Venus is then 11° h
+ igh.\nDirection SE\, 11° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2038/en/venus-in-the-morning-sky/
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-saturn-opp-kiel-2038@year-in-the-sky.github.io
+DTSTAMP:20261207T184920Z
+DTSTART:20380302T230000Z
+DTEND:20380303T000000Z
+SUMMARY:Saturn at opposition (0.4 mag)
+DESCRIPTION:Saturn is opposite the Sun\, visible all night and at its brigh
+ test.\nDirection S\, 44° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2038/en/saturn-at-opposition/
+END:VEVENT
+BEGIN:VEVENT
+UID:bed-mond-tianguan-zeta-tau-1-kiel-2038@year-in-the-sky.github.io
+DTSTAMP:20261207T184920Z
+DTSTART:20380507T194432Z
+DTEND:20380507T205056Z
+SUMMARY:Moon occults Tianguan ζ Tau (3.0 mag)
+DESCRIPTION:The star Tianguan ζ Tau disappears at the dark limb behind the
+  Moon at 21:54 and reappears at the bright limb at 22:45.\nDirection W\, 1
+ 7° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2038/en/moon-occults-tianguan-7-may/
+END:VEVENT
+BEGIN:VEVENT
+UID:sofi-20380702-kiel-2038@year-in-the-sky.github.io
+DTSTAMP:20261207T184920Z
+DTSTART:20380702T135146Z
+DTEND:20380702T143146Z
+SUMMARY:Annular solar eclipse\, partial from Kiel
+DESCRIPTION:From Kiel the Moon covers up to 4 % of the Sun's diameter (1 % 
+ of its area)\, most at 16:11. Observe only with a certified solar filter.\
+ nDirection SW\, 46° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2038/en/solar-eclipse-2-july/
+END:VEVENT
+BEGIN:VEVENT
+UID:met-per-kiel-2038@year-in-the-sky.github.io
+DTSTAMP:20261207T184920Z
+DTSTART:20380813T014000Z
+DTEND:20380813T031000Z
+SUMMARY:Perseids: maximum
+DESCRIPTION:Best time: night of 12/13 Aug\, around 4:00\, radiant 66° high
+ . Zenithal hourly rate 110\; under a dark sky then at most about 100 per h
+ our. Moon 95 % illuminated.\nDirection NE\, 66° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2038/en/perseids/
+END:VEVENT
+BEGIN:VEVENT
+UID:met-gem-kiel-2038@year-in-the-sky.github.io
+DTSTAMP:20261207T184920Z
+DTSTART:20381215T004000Z
+DTEND:20381215T021000Z
+SUMMARY:Geminids: maximum
+DESCRIPTION:Best time: night of 14/15 Dec\, around 2:00\, radiant 69° high
+ . Zenithal hourly rate 150\; under a dark sky then at most about 140 per h
+ our. Moon 91 % illuminated.\nDirection S\, 69° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2038/en/geminids/
+END:VEVENT
+BEGIN:VEVENT
+UID:met-qua-kiel-2039@year-in-the-sky.github.io
+DTSTAMP:20261207T184923Z
+DTSTART:20390104T053000Z
+DTEND:20390104T070000Z
+SUMMARY:Quadrantids: maximum
+DESCRIPTION:Best time: night of 3/4 Jan\, around 7:00\, radiant 73° high. 
+ Zenithal hourly rate 80\; under a dark sky then at most about 77 per hour.
+  Moon 65 % illuminated.\nDirection E\, 73° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2039/en/quadrantids/
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-jupiter-opp-kiel-2039@year-in-the-sky.github.io
+DTSTAMP:20261207T184923Z
+DTSTART:20390214T230000Z
+DTEND:20390215T000000Z
+SUMMARY:Jupiter at opposition (−2.5 mag)
+DESCRIPTION:Jupiter is opposite the Sun\, visible all night and at its brig
+ htest.\nDirection S\, 49° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2039/en/jupiter-at-opposition/
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-saturn-opp-kiel-2039@year-in-the-sky.github.io
+DTSTAMP:20261207T184923Z
+DTSTART:20390316T230000Z
+DTEND:20390317T000000Z
+SUMMARY:Saturn at opposition (0.6 mag)
+DESCRIPTION:Saturn is opposite the Sun\, visible all night and at its brigh
+ test.\nDirection S\, 40° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2039/en/saturn-at-opposition/
+END:VEVENT
+BEGIN:VEVENT
+UID:bed-mond-acrab-beta-1-sco-1-kiel-2039@year-in-the-sky.github.io
+DTSTAMP:20261207T184923Z
+DTSTART:20390412T015209Z
+DTEND:20390412T025631Z
+SUMMARY:Moon occults Acrab β1 Sco (2.6 mag)
+DESCRIPTION:The star Acrab β1 Sco disappears at the bright limb behind the
+  Moon at 04:02 and reappears at the dark limb at 04:51.\nDirection S\, 16
+ ° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2039/en/moon-occults-acrab-12-april/
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-venus-beste-1-kiel-2039@year-in-the-sky.github.io
+DTSTAMP:20261207T184923Z
+DTSTART:20390425T185919Z
+DTEND:20390425T195919Z
+SUMMARY:Venus best seen (evening)
+DESCRIPTION:In the evening Venus stays in the sky for 4 h 20 min after suns
+ et. Good time: around 21:29\, with the Sun 7° below the horizon\; Venus i
+ s then 26° high.\nDirection W\, 26° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2039/en/venus-in-the-evening-sky/
+END:VEVENT
+BEGIN:VEVENT
+UID:sofi-20390621-kiel-2039@year-in-the-sky.github.io
+DTSTAMP:20261207T184923Z
+DTSTART:20390621T172545Z
+DTEND:20390621T192245Z
+SUMMARY:Annular solar eclipse\, partial from Kiel
+DESCRIPTION:From Kiel the Moon covers up to 83 % of the Sun's diameter (77 
+ % of its area)\, most at 20:27. The Sun sets during the eclipse. Observe o
+ nly with a certified solar filter.\nDirection NW\, 10° high\nLocation: Ki
+ el
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2039/en/solar-eclipse-21-june/
+END:VEVENT
+BEGIN:VEVENT
+UID:met-per-kiel-2039@year-in-the-sky.github.io
+DTSTAMP:20261207T184923Z
+DTSTART:20390813T014000Z
+DTEND:20390813T031000Z
+SUMMARY:Perseids: maximum
+DESCRIPTION:Best time: night of 12/13 Aug\, around 4:00\, radiant 66° high
+ . Zenithal hourly rate 110\; under a dark sky then at most about 100 per h
+ our. Moon 40 % illuminated.\nDirection NE\, 66° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2039/en/perseids/
+END:VEVENT
+BEGIN:VEVENT
+UID:met-ori-kiel-2039@year-in-the-sky.github.io
+DTSTAMP:20261207T184923Z
+DTSTART:20391022T031000Z
+DTEND:20391022T044000Z
+SUMMARY:Orionids: maximum
+DESCRIPTION:Best time: night of 21/22 Oct\, around 6:00\, radiant 52° high
+ . Zenithal hourly rate 20\; under a dark sky then at most about 16 per hou
+ r. Moon 22 % illuminated.\nDirection S\, 52° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2039/en/orionids/
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-venus-beste-2-kiel-2039@year-in-the-sky.github.io
+DTSTAMP:20261207T184923Z
+DTSTART:20391026T045426Z
+DTEND:20391026T055426Z
+SUMMARY:Venus best seen (morning)
+DESCRIPTION:In the morning Venus rises 4 h 32 min before the Sun. Good time
+ : around 07:24\, with the Sun 7° below the horizon\; Venus is then 31° h
+ igh.\nDirection SE\, 31° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2039/en/venus-in-the-morning-sky/
+END:VEVENT
+BEGIN:VEVENT
+UID:beg-venus-jupiter-1-kiel-2039@year-in-the-sky.github.io
+DTSTAMP:20261207T184923Z
+DTSTART:20391102T060255Z
+DTEND:20391102T063255Z
+SUMMARY:Venus near Jupiter
+DESCRIPTION:Closest visible separation 0.3°.\nDirection SE\, 32° high\nLo
+ cation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2039/en/venus-near-jupiter-2-november
+ /
+END:VEVENT
+BEGIN:VEVENT
+UID:beg-venus-saturn-1-kiel-2039@year-in-the-sky.github.io
+DTSTAMP:20261207T184923Z
+DTSTART:20391115T063002Z
+DTEND:20391115T070002Z
+SUMMARY:Venus near Saturn
+DESCRIPTION:Closest visible separation 0.6°.\nDirection SE\, 30° high\nLo
+ cation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2039/en/venus-near-saturn-15-november
+ /
+END:VEVENT
+BEGIN:VEVENT
+UID:mofi-20391130-kiel-2039@year-in-the-sky.github.io
+DTSTAMP:20261207T184923Z
+DTSTART:20391130T154544Z
+DTEND:20391130T183744Z
+SUMMARY:Partial lunar eclipse
+DESCRIPTION:Magnitude 0.95 (fraction of the Moon's diameter in the umbra)\;
+  visible to the naked eye. Visible from Kiel from 16:45 to 19:37.\nDirecti
+ on E\, 14° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2039/en/lunar-eclipse-30-november/
+END:VEVENT
+BEGIN:VEVENT
+UID:met-gem-kiel-2039@year-in-the-sky.github.io
+DTSTAMP:20261207T184923Z
+DTSTART:20391215T004000Z
+DTEND:20391215T021000Z
+SUMMARY:Geminids: maximum
+DESCRIPTION:Best time: night of 14/15 Dec\, around 2:00\, radiant 69° high
+ . Zenithal hourly rate 150\; under a dark sky then at most about 140 per h
+ our. Moon 1 % illuminated.\nDirection S\, 69° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2039/en/geminids/
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-mars-opp-kiel-2040@year-in-the-sky.github.io
+DTSTAMP:20261207T184926Z
+DTSTART:20400102T230000Z
+DTEND:20400103T000000Z
+SUMMARY:Mars at opposition (−1.6 mag)
+DESCRIPTION:Mars is opposite the Sun\, visible all night and at its brighte
+ st.\nDirection S\, 62° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2040/en/mars-at-opposition/
+END:VEVENT
+BEGIN:VEVENT
+UID:met-qua-kiel-2040@year-in-the-sky.github.io
+DTSTAMP:20261207T184926Z
+DTSTART:20400105T053000Z
+DTEND:20400105T070000Z
+SUMMARY:Quadrantids: maximum
+DESCRIPTION:Best time: night of 4/5 Jan\, around 7:00\, radiant 74° high. 
+ Zenithal hourly rate 80\; under a dark sky then at most about 77 per hour.
+  Moon 76 % illuminated.\nDirection E\, 74° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2040/en/quadrantids/
+END:VEVENT
+BEGIN:VEVENT
+UID:beg-mond-saturn-2-kiel-2040@year-in-the-sky.github.io
+DTSTAMP:20261207T184926Z
+DTSTART:20400203T064555Z
+DTEND:20400203T071555Z
+SUMMARY:Moon near Saturn
+DESCRIPTION:Closest visible separation 1.2°.\nDirection SW\, 19° high\nLo
+ cation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2040/en/moon-near-saturn-3-february/
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-jupiter-opp-kiel-2040@year-in-the-sky.github.io
+DTSTAMP:20261207T184926Z
+DTSTART:20400316T230000Z
+DTEND:20400317T000000Z
+SUMMARY:Jupiter at opposition (−2.5 mag)
+DESCRIPTION:Jupiter is opposite the Sun\, visible all night and at its brig
+ htest.\nDirection S\, 38° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2040/en/jupiter-at-opposition/
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-saturn-opp-kiel-2040@year-in-the-sky.github.io
+DTSTAMP:20261207T184926Z
+DTSTART:20400328T230000Z
+DTEND:20400329T000000Z
+SUMMARY:Saturn at opposition (0.4 mag)
+DESCRIPTION:Saturn is opposite the Sun\, visible all night and at its brigh
+ test.\nDirection S\, 35° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2040/en/saturn-at-opposition/
+END:VEVENT
+BEGIN:VEVENT
+UID:met-per-kiel-2040@year-in-the-sky.github.io
+DTSTAMP:20261207T184926Z
+DTSTART:20400813T014000Z
+DTEND:20400813T031000Z
+SUMMARY:Perseids: maximum
+DESCRIPTION:Best time: night of 12/13 Aug\, around 4:00\, radiant 66° high
+ . Zenithal hourly rate 110\; under a dark sky then at most about 101 per h
+ our. Moon 21 % illuminated.\nDirection NE\, 66° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2040/en/perseids/
+END:VEVENT
+BEGIN:VEVENT
+UID:mofi-20401118-kiel-2040@year-in-the-sky.github.io
+DTSTAMP:20261207T184926Z
+DTSTART:20401118T171246Z
+DTEND:20401118T205246Z
+SUMMARY:Total lunar eclipse
+DESCRIPTION:Magnitude 1.41 (fraction of the Moon's diameter in the umbra)\;
+  visible to the naked eye. Totality 19:18–20:48.\nDirection E\, 32° hig
+ h\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2040/en/lunar-eclipse-18-november/
+END:VEVENT
+BEGIN:VEVENT
+UID:met-gem-kiel-2040@year-in-the-sky.github.io
+DTSTAMP:20261207T184926Z
+DTSTART:20401214T004000Z
+DTEND:20401214T021000Z
+SUMMARY:Geminids: maximum
+DESCRIPTION:Best time: night of 13/14 Dec\, around 2:00\, radiant 69° high
+ . Zenithal hourly rate 150\; under a dark sky then at most about 140 per h
+ our. Moon 80 % illuminated.\nDirection S\, 69° high\nLocation: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2040/en/geminids/
+END:VEVENT
+END:VCALENDAR

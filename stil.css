@@ -194,3 +194,10 @@ footer.fuss a{color:var(--link)}
 .ms-legende{display:flex;flex-wrap:wrap;gap:.3rem 1rem;font-size:.9rem;color:var(--leise)}
 .ms-legende svg{vertical-align:-1px}
 .ms-hinweise li{margin:.5rem 0}
+/* Ereignisseiten (/<J>/<slug>/) */
+.einleitung{font-size:1.05rem;line-height:1.55}
+a.knopf{display:inline-block;padding:.45rem .95rem;border:1px solid var(--link);border-radius:6px;text-decoration:none;font-weight:600;margin-right:.6rem}
+a.knopf:hover{background:var(--flaeche)}
+table.nord{border-collapse:collapse;margin:.4rem 0;font-size:.95rem;display:block;overflow-x:auto}
+table.nord th,table.nord td{padding:.3rem .8rem .3rem 0;text-align:left;border-bottom:1px solid var(--rand);white-space:nowrap}
+table.nord th{color:var(--leise);font-weight:600}

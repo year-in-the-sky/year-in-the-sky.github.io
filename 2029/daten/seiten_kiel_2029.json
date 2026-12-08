@@ -1,0 +1,59 @@
+{
+ "v": 1,
+ "jahr": 2029,
+ "ort": "kiel",
+ "seiten": {
+  "met-qua": {
+   "de": "https://year-in-the-sky.github.io/2029/quadrantiden/",
+   "en": "https://year-in-the-sky.github.io/2029/en/quadrantids/"
+  },
+  "sofi-20290114": {
+   "de": "https://year-in-the-sky.github.io/2029/sonnenfinsternis-14-januar/",
+   "en": "https://year-in-the-sky.github.io/2029/en/solar-eclipse-14-january/"
+  },
+  "pla-mars-opp": {
+   "de": "https://year-in-the-sky.github.io/2029/mars-in-opposition/",
+   "en": "https://year-in-the-sky.github.io/2029/en/mars-at-opposition/"
+  },
+  "pla-jupiter-opp": {
+   "de": "https://year-in-the-sky.github.io/2029/jupiter-in-opposition/",
+   "en": "https://year-in-the-sky.github.io/2029/en/jupiter-at-opposition/"
+  },
+  "sofi-20290612": {
+   "de": "https://year-in-the-sky.github.io/2029/sonnenfinsternis-12-juni/",
+   "en": "https://year-in-the-sky.github.io/2029/en/solar-eclipse-12-june/"
+  },
+  "mofi-20290626": {
+   "de": "https://year-in-the-sky.github.io/2029/mondfinsternis-26-juni/",
+   "en": "https://year-in-the-sky.github.io/2029/en/lunar-eclipse-26-june/"
+  },
+  "sofi-20290711": {
+   "de": "https://year-in-the-sky.github.io/2029/sonnenfinsternis-11-juli/",
+   "en": "https://year-in-the-sky.github.io/2029/en/solar-eclipse-11-july/"
+  },
+  "met-per": {
+   "de": "https://year-in-the-sky.github.io/2029/perseiden/",
+   "en": "https://year-in-the-sky.github.io/2029/en/perseids/"
+  },
+  "pla-saturn-opp": {
+   "de": "https://year-in-the-sky.github.io/2029/saturn-in-opposition/",
+   "en": "https://year-in-the-sky.github.io/2029/en/saturn-at-opposition/"
+  },
+  "sofi-20291205": {
+   "de": "https://year-in-the-sky.github.io/2029/sonnenfinsternis-5-dezember/",
+   "en": "https://year-in-the-sky.github.io/2029/en/solar-eclipse-5-december/"
+  },
+  "pla-venus-beste-1": {
+   "de": "https://year-in-the-sky.github.io/2029/venus-am-abendhimmel/",
+   "en": "https://year-in-the-sky.github.io/2029/en/venus-in-the-evening-sky/"
+  },
+  "met-gem": {
+   "de": "https://year-in-the-sky.github.io/2029/geminiden/",
+   "en": "https://year-in-the-sky.github.io/2029/en/geminids/"
+  },
+  "mofi-20291220": {
+   "de": "https://year-in-the-sky.github.io/2029/mondfinsternis-20-dezember/",
+   "en": "https://year-in-the-sky.github.io/2029/en/lunar-eclipse-20-december/"
+  }
+ }
+}

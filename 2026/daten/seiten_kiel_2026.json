@@ -1,0 +1,63 @@
+{
+ "v": 1,
+ "jahr": 2026,
+ "ort": "kiel",
+ "seiten": {
+  "met-qua": {
+   "de": "https://year-in-the-sky.github.io/2026/quadrantiden/",
+   "en": "https://year-in-the-sky.github.io/2026/en/quadrantids/"
+  },
+  "pla-jupiter-opp": {
+   "de": "https://year-in-the-sky.github.io/2026/jupiter-in-opposition/",
+   "en": "https://year-in-the-sky.github.io/2026/en/jupiter-at-opposition/"
+  },
+  "sofi-20260217": {
+   "de": "https://year-in-the-sky.github.io/2026/sonnenfinsternis-17-februar/",
+   "en": "https://year-in-the-sky.github.io/2026/en/solar-eclipse-17-february/"
+  },
+  "mofi-20260303": {
+   "de": "https://year-in-the-sky.github.io/2026/mondfinsternis-3-maerz/",
+   "en": "https://year-in-the-sky.github.io/2026/en/lunar-eclipse-3-march/"
+  },
+  "bed-mond-regulus-alpha-leo-1": {
+   "de": "https://year-in-the-sky.github.io/2026/mond-bedeckt-regulus-29-maerz/",
+   "en": "https://year-in-the-sky.github.io/2026/en/moon-occults-regulus-29-march/"
+  },
+  "pla-venus-beste-1": {
+   "de": "https://year-in-the-sky.github.io/2026/venus-am-abendhimmel/",
+   "en": "https://year-in-the-sky.github.io/2026/en/venus-in-the-evening-sky/"
+  },
+  "beg-venus-jupiter-1": {
+   "de": "https://year-in-the-sky.github.io/2026/venus-nahe-jupiter-9-juni/",
+   "en": "https://year-in-the-sky.github.io/2026/en/venus-near-jupiter-9-june/"
+  },
+  "sofi-20260812": {
+   "de": "https://year-in-the-sky.github.io/2026/sonnenfinsternis-12-august/",
+   "en": "https://year-in-the-sky.github.io/2026/en/solar-eclipse-12-august/"
+  },
+  "met-per": {
+   "de": "https://year-in-the-sky.github.io/2026/perseiden/",
+   "en": "https://year-in-the-sky.github.io/2026/en/perseids/"
+  },
+  "mofi-20260828": {
+   "de": "https://year-in-the-sky.github.io/2026/mondfinsternis-28-august/",
+   "en": "https://year-in-the-sky.github.io/2026/en/lunar-eclipse-28-august/"
+  },
+  "pla-saturn-opp": {
+   "de": "https://year-in-the-sky.github.io/2026/saturn-in-opposition/",
+   "en": "https://year-in-the-sky.github.io/2026/en/saturn-at-opposition/"
+  },
+  "beg-mars-jupiter-1": {
+   "de": "https://year-in-the-sky.github.io/2026/mars-nahe-jupiter-16-november/",
+   "en": "https://year-in-the-sky.github.io/2026/en/mars-near-jupiter-16-november/"
+  },
+  "met-gem": {
+   "de": "https://year-in-the-sky.github.io/2026/geminiden/",
+   "en": "https://year-in-the-sky.github.io/2026/en/geminids/"
+  },
+  "pla-venus-beste-2": {
+   "de": "https://year-in-the-sky.github.io/2026/venus-am-morgenhimmel/",
+   "en": "https://year-in-the-sky.github.io/2026/en/venus-in-the-morning-sky/"
+  }
+ }
+}

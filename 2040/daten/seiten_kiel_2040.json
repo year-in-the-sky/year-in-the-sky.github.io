@@ -1,0 +1,51 @@
+{
+ "v": 1,
+ "jahr": 2040,
+ "ort": "kiel",
+ "seiten": {
+  "pla-mars-opp": {
+   "de": "https://year-in-the-sky.github.io/2040/mars-in-opposition/",
+   "en": "https://year-in-the-sky.github.io/2040/en/mars-at-opposition/"
+  },
+  "met-qua": {
+   "de": "https://year-in-the-sky.github.io/2040/quadrantiden/",
+   "en": "https://year-in-the-sky.github.io/2040/en/quadrantids/"
+  },
+  "beg-mond-saturn-2": {
+   "de": "https://year-in-the-sky.github.io/2040/mond-nahe-saturn-3-februar/",
+   "en": "https://year-in-the-sky.github.io/2040/en/moon-near-saturn-3-february/"
+  },
+  "pla-jupiter-opp": {
+   "de": "https://year-in-the-sky.github.io/2040/jupiter-in-opposition/",
+   "en": "https://year-in-the-sky.github.io/2040/en/jupiter-at-opposition/"
+  },
+  "pla-saturn-opp": {
+   "de": "https://year-in-the-sky.github.io/2040/saturn-in-opposition/",
+   "en": "https://year-in-the-sky.github.io/2040/en/saturn-at-opposition/"
+  },
+  "sofi-20400511": {
+   "de": "https://year-in-the-sky.github.io/2040/sonnenfinsternis-11-mai/",
+   "en": "https://year-in-the-sky.github.io/2040/en/solar-eclipse-11-may/"
+  },
+  "mofi-20400526": {
+   "de": "https://year-in-the-sky.github.io/2040/mondfinsternis-26-mai/",
+   "en": "https://year-in-the-sky.github.io/2040/en/lunar-eclipse-26-may/"
+  },
+  "met-per": {
+   "de": "https://year-in-the-sky.github.io/2040/perseiden/",
+   "en": "https://year-in-the-sky.github.io/2040/en/perseids/"
+  },
+  "sofi-20401104": {
+   "de": "https://year-in-the-sky.github.io/2040/sonnenfinsternis-4-november/",
+   "en": "https://year-in-the-sky.github.io/2040/en/solar-eclipse-4-november/"
+  },
+  "mofi-20401118": {
+   "de": "https://year-in-the-sky.github.io/2040/mondfinsternis-18-november/",
+   "en": "https://year-in-the-sky.github.io/2040/en/lunar-eclipse-18-november/"
+  },
+  "met-gem": {
+   "de": "https://year-in-the-sky.github.io/2040/geminiden/",
+   "en": "https://year-in-the-sky.github.io/2040/en/geminids/"
+  }
+ }
+}

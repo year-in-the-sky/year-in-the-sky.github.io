@@ -1,0 +1,1939 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Year in the Sky//kiel//DE
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Himmel über Kiel – Höhepunkte
+X-WR-CALDESC:Himmelsereignisse 2026–2040, gerechnet für Kiel. https://ye
+ ar-in-the-sky.github.io/
+REFRESH-INTERVAL;VALUE=DURATION:P7D
+X-PUBLISHED-TTL:P7D
+BEGIN:VEVENT
+UID:met-qua-kiel-2026@year-in-the-sky.github.io
+DTSTAMP:20261207T184848Z
+DTSTART:20260104T053000Z
+DTEND:20260104T070000Z
+SUMMARY:Quadrantiden: Maximum
+DESCRIPTION:Beste Zeit: Nacht 3./4. Jan.\, etwa 7 Uhr\, Radiant 73° hoch. 
+ Zenitstundenrate 80\; unter dunklem Himmel dann höchstens etwa 77 je Stun
+ de. Mond 100 % beleuchtet.\nRichtung O\, 73° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2026/quadrantiden/
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-jupiter-opp-kiel-2026@year-in-the-sky.github.io
+DTSTAMP:20261207T184848Z
+DTSTART:20260109T230000Z
+DTEND:20260110T000000Z
+SUMMARY:Jupiter in Opposition (−2\,7 mag)
+DESCRIPTION:Jupiter steht der Sonne gegenüber\, ist die ganze Nacht zu seh
+ en und am hellsten.\nRichtung S\, 58° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2026/jupiter-in-opposition/
+END:VEVENT
+BEGIN:VEVENT
+UID:bed-mond-regulus-alpha-leo-1-kiel-2026@year-in-the-sky.github.io
+DTSTAMP:20261207T184848Z
+DTSTART:20260329T181933Z
+DTEND:20260329T193143Z
+SUMMARY:Mond bedeckt Regulus α Leo (1\,4 mag)
+DESCRIPTION:Der Stern Regulus α Leo verschwindet um 20:29 am dunklen Rand 
+ hinter dem Mond und taucht um 21:26 am hellen Rand wieder auf.\nRichtung S
+ O\, 38° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2026/mond-bedeckt-regulus-29-maerz/
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-venus-beste-1-kiel-2026@year-in-the-sky.github.io
+DTSTAMP:20261207T184848Z
+DTSTART:20260512T193712Z
+DTEND:20260512T203712Z
+SUMMARY:Venus am besten zu sehen (abends)
+DESCRIPTION:Venus steht abends nach Sonnenuntergang noch 2 h 57 min am Himm
+ el. Gute Zeit: gegen 22:07\, wenn die Sonne 7° unter dem Horizont steht\;
+  Venus dann 14° hoch.\nRichtung NW\, 14° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2026/venus-am-abendhimmel/
+END:VEVENT
+BEGIN:VEVENT
+UID:beg-venus-jupiter-1-kiel-2026@year-in-the-sky.github.io
+DTSTAMP:20261207T184848Z
+DTSTART:20260609T201509Z
+DTEND:20260609T204509Z
+SUMMARY:Venus nahe Jupiter
+DESCRIPTION:Kleinster sichtbarer Abstand 1\,6°.\nRichtung W\, 16° hoch\nO
+ rt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2026/venus-nahe-jupiter-9-juni/
+END:VEVENT
+BEGIN:VEVENT
+UID:sofi-20260812-kiel-2026@year-in-the-sky.github.io
+DTSTAMP:20261207T184848Z
+DTSTART:20260812T171257Z
+DTEND:20260812T182757Z
+SUMMARY:Totale Sonnenfinsternis\, in Kiel partiell
+DESCRIPTION:In Kiel bedeckt der Mond bis zu 88 % des Sonnendurchmessers (85
+  % der Sonnenfläche)\, am meisten um 20:06. Die Sonne geht während der F
+ insternis unter. Nur mit zertifiziertem Sonnenfilter beobachten.\nRichtung
+  W\, 6° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2026/sonnenfinsternis-12-august/
+END:VEVENT
+BEGIN:VEVENT
+UID:met-per-kiel-2026@year-in-the-sky.github.io
+DTSTAMP:20261207T184848Z
+DTSTART:20260813T014000Z
+DTEND:20260813T031000Z
+SUMMARY:Perseiden: Maximum
+DESCRIPTION:Beste Zeit: Nacht 12./13. Aug.\, etwa 4 Uhr\, Radiant 66° hoch
+ . Zenitstundenrate 110\; unter dunklem Himmel dann höchstens etwa 100 je 
+ Stunde. Mond 0 % beleuchtet.\nRichtung NO\, 66° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2026/perseiden/
+END:VEVENT
+BEGIN:VEVENT
+UID:mofi-20260828-kiel-2026@year-in-the-sky.github.io
+DTSTAMP:20261207T184848Z
+DTSTART:20260828T023318Z
+DTEND:20260828T034118Z
+SUMMARY:Partielle Mondfinsternis
+DESCRIPTION:Größe 0\,94 (Anteil des Monddurchmessers im Kernschatten)\; m
+ it bloßem Auge zu sehen. In Kiel zu sehen von 04:33 bis 05:41.\nRichtung 
+ SW\, 13° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2026/mondfinsternis-28-august/
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-saturn-opp-kiel-2026@year-in-the-sky.github.io
+DTSTAMP:20261207T184848Z
+DTSTART:20261003T224500Z
+DTEND:20261003T234500Z
+SUMMARY:Saturn in Opposition (0\,3 mag)
+DESCRIPTION:Saturn steht der Sonne gegenüber\, ist die ganze Nacht zu sehe
+ n und am hellsten.\nRichtung S\, 38° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2026/saturn-in-opposition/
+END:VEVENT
+BEGIN:VEVENT
+UID:beg-mars-jupiter-1-kiel-2026@year-in-the-sky.github.io
+DTSTAMP:20261207T184848Z
+DTSTART:20261116T015916Z
+DTEND:20261116T022916Z
+SUMMARY:Mars nahe Jupiter
+DESCRIPTION:Kleinster sichtbarer Abstand 1\,2°.\nRichtung O\, 33° hoch\nO
+ rt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2026/mars-nahe-jupiter-16-november/
+END:VEVENT
+BEGIN:VEVENT
+UID:met-gem-kiel-2026@year-in-the-sky.github.io
+DTSTAMP:20261207T184848Z
+DTSTART:20261214T005000Z
+DTEND:20261214T022000Z
+SUMMARY:Geminiden: Maximum
+DESCRIPTION:Beste Zeit: Nacht 13./14. Dez.\, etwa 2 Uhr\, Radiant 69° hoch
+ . Zenitstundenrate 150\; unter dunklem Himmel dann höchstens etwa 140 je 
+ Stunde. Mond 20 % beleuchtet.\nRichtung S\, 69° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2026/geminiden/
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-venus-beste-2-kiel-2026@year-in-the-sky.github.io
+DTSTAMP:20261207T184848Z
+DTSTART:20261217T061308Z
+DTEND:20261217T071308Z
+SUMMARY:Venus am besten zu sehen (morgens)
+DESCRIPTION:Venus geht morgens 4 h 23 min vor der Sonne auf. Gute Zeit: geg
+ en 07:43\, wenn die Sonne 7° unter dem Horizont steht\; Venus dann 21° h
+ och.\nRichtung SO\, 21° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2026/venus-am-morgenhimmel/
+END:VEVENT
+BEGIN:VEVENT
+UID:met-qua-kiel-2027@year-in-the-sky.github.io
+DTSTAMP:20261207T184851Z
+DTSTART:20270104T053000Z
+DTEND:20270104T070000Z
+SUMMARY:Quadrantiden: Maximum
+DESCRIPTION:Beste Zeit: Nacht 3./4. Jan.\, etwa 7 Uhr\, Radiant 73° hoch. 
+ Zenitstundenrate 80\; unter dunklem Himmel dann höchstens etwa 77 je Stun
+ de. Mond 14 % beleuchtet.\nRichtung O\, 73° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2027/quadrantiden/
+END:VEVENT
+BEGIN:VEVENT
+UID:beg-mond-elnath-beta-tau-1-kiel-2027@year-in-the-sky.github.io
+DTSTAMP:20261207T184851Z
+DTSTART:20270119T221459Z
+DTEND:20270119T224459Z
+SUMMARY:Mond nahe Elnath β Tau
+DESCRIPTION:Kleinster sichtbarer Abstand 1\,4°.\nRichtung SW\, 59° hoch\n
+ Ort: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2027/mond-nahe-elnath-19-januar/
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-jupiter-opp-kiel-2027@year-in-the-sky.github.io
+DTSTAMP:20261207T184851Z
+DTSTART:20270210T230000Z
+DTEND:20270211T000000Z
+SUMMARY:Jupiter in Opposition (−2\,6 mag)
+DESCRIPTION:Jupiter steht der Sonne gegenüber\, ist die ganze Nacht zu seh
+ en und am hellsten.\nRichtung S\, 51° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2027/jupiter-in-opposition/
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-mars-opp-kiel-2027@year-in-the-sky.github.io
+DTSTAMP:20261207T184851Z
+DTSTART:20270219T231500Z
+DTEND:20270220T001500Z
+SUMMARY:Mars in Opposition (−1\,3 mag)
+DESCRIPTION:Mars steht der Sonne gegenüber\, ist die ganze Nacht zu sehen 
+ und am hellsten.\nRichtung S\, 51° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2027/mars-in-opposition/
+END:VEVENT
+BEGIN:VEVENT
+UID:mofi-20270220-kiel-2027@year-in-the-sky.github.io
+DTSTAMP:20261207T184851Z
+DTSTART:20270220T223200Z
+DTEND:20270220T235200Z
+SUMMARY:Halbschatten-Mondfinsternis
+DESCRIPTION:Größe 0\,95: leichte Abdunklung am Mondrand\, im Fernglas ode
+ r mit bloßem Auge zum Maximum gerade zu bemerken.\nRichtung S\, 45° hoch
+ \nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2027/mondfinsternis-21-februar/
+END:VEVENT
+BEGIN:VEVENT
+UID:met-sda-kiel-2027@year-in-the-sky.github.io
+DTSTAMP:20261207T184851Z
+DTSTART:20270801T005000Z
+DTEND:20270801T022000Z
+SUMMARY:Südliche Delta-Aquariiden: Maximum
+DESCRIPTION:Beste Zeit: Nacht 31. Juli/1. Aug.\, etwa 3 Uhr\, Radiant 20° 
+ hoch. Zenitstundenrate 25\; unter dunklem Himmel dann höchstens etwa 8 je
+  Stunde. Mond 4 % beleuchtet.\nRichtung S\, 20° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2027/suedliche-delta-aquariiden/
+END:VEVENT
+BEGIN:VEVENT
+UID:sofi-20270802-kiel-2027@year-in-the-sky.github.io
+DTSTAMP:20261207T184851Z
+DTSTART:20270802T081841Z
+DTEND:20270802T100541Z
+SUMMARY:Totale Sonnenfinsternis\, in Kiel partiell
+DESCRIPTION:In Kiel bedeckt der Mond bis zu 41 % des Sonnendurchmessers (30
+  % der Sonnenfläche)\, am meisten um 11:10. Nur mit zertifiziertem Sonnen
+ filter beobachten.\nRichtung SO\, 45° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2027/sonnenfinsternis-2-august/
+END:VEVENT
+BEGIN:VEVENT
+UID:met-per-ausbruch-1-kiel-2027@year-in-the-sky.github.io
+DTSTAMP:20261207T184851Z
+DTSTART:20270812T234600Z
+DTEND:20270813T001600Z
+SUMMARY:Perseiden: möglicher Ausbruch
+DESCRIPTION:Möglich\, Vorhersage der IMO: Staubspur von 109P/Swift-Tuttle 
+ (Jenniskens 2006)\, Zenitstundenrate bis etwa 280\; Zeitpunkte 21:18 Uhr (
+ bis 20)\, 01:46 Uhr (bis 280)\, 09:00 Uhr (bis 50). Radiant in Kiel 48° h
+ och. Mond 83 % beleuchtet.\nRichtung NO\, 48° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2027/perseiden-ausbruch/
+END:VEVENT
+BEGIN:VEVENT
+UID:met-per-kiel-2027@year-in-the-sky.github.io
+DTSTAMP:20261207T184851Z
+DTSTART:20270813T014000Z
+DTEND:20270813T031000Z
+SUMMARY:Perseiden: Maximum
+DESCRIPTION:Beste Zeit: Nacht 12./13. Aug.\, etwa 4 Uhr\, Radiant 66° hoch
+ . Zenitstundenrate 110\; unter dunklem Himmel dann höchstens etwa 100 je 
+ Stunde. Mond 83 % beleuchtet.\nRichtung NO\, 66° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2027/perseiden/
+END:VEVENT
+BEGIN:VEVENT
+UID:bed-mond-alcyone-eta-tau-1-kiel-2027@year-in-the-sky.github.io
+DTSTAMP:20261207T184851Z
+DTSTART:20270824T225023Z
+DTEND:20270824T235211Z
+SUMMARY:Mond bedeckt Alcyone η Tau (2\,9 mag)
+DESCRIPTION:Der Stern Alcyone η Tau verschwindet um 01:00 am hellen Rand h
+ inter dem Mond und taucht um 01:47 am dunklen Rand wieder auf.\nRichtung O
+ \, 20° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2027/mond-bedeckt-alcyone-25-august/
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-saturn-opp-kiel-2027@year-in-the-sky.github.io
+DTSTAMP:20261207T184851Z
+DTSTART:20271017T224500Z
+DTEND:20271017T234500Z
+SUMMARY:Saturn in Opposition (0\,1 mag)
+DESCRIPTION:Saturn steht der Sonne gegenüber\, ist die ganze Nacht zu sehe
+ n und am hellsten.\nRichtung S\, 42° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2027/saturn-in-opposition/
+END:VEVENT
+BEGIN:VEVENT
+UID:met-gem-kiel-2027@year-in-the-sky.github.io
+DTSTAMP:20261207T184851Z
+DTSTART:20271215T004000Z
+DTEND:20271215T021000Z
+SUMMARY:Geminiden: Maximum
+DESCRIPTION:Beste Zeit: Nacht 14./15. Dez.\, etwa 2 Uhr\, Radiant 69° hoch
+ . Zenitstundenrate 150\; unter dunklem Himmel dann höchstens etwa 140 je 
+ Stunde. Mond 98 % beleuchtet.\nRichtung S\, 69° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2027/geminiden/
+END:VEVENT
+BEGIN:VEVENT
+UID:met-qua-kiel-2028@year-in-the-sky.github.io
+DTSTAMP:20261207T184853Z
+DTSTART:20280104T053000Z
+DTEND:20280104T070000Z
+SUMMARY:Quadrantiden: Maximum
+DESCRIPTION:Beste Zeit: Nacht 3./4. Jan.\, etwa 7 Uhr\, Radiant 73° hoch. 
+ Zenitstundenrate 80\; unter dunklem Himmel dann höchstens etwa 76 je Stun
+ de. Mond 39 % beleuchtet.\nRichtung O\, 73° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2028/quadrantiden/
+END:VEVENT
+BEGIN:VEVENT
+UID:mofi-20280112-kiel-2028@year-in-the-sky.github.io
+DTSTAMP:20261207T184853Z
+DTSTART:20280112T034319Z
+DTEND:20280112T044119Z
+SUMMARY:Partielle Mondfinsternis
+DESCRIPTION:Größe 0\,07: nur ein schmaler Rand des Mondes tritt in den Ke
+ rnschatten\, mit bloßem Auge als kleine dunkle Delle zu sehen.\nRichtung 
+ W\, 28° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2028/mondfinsternis-12-januar/
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-jupiter-opp-kiel-2028@year-in-the-sky.github.io
+DTSTAMP:20261207T184853Z
+DTSTART:20280312T230000Z
+DTEND:20280313T000000Z
+SUMMARY:Jupiter in Opposition (−2\,5 mag)
+DESCRIPTION:Jupiter steht der Sonne gegenüber\, ist die ganze Nacht zu seh
+ en und am hellsten.\nRichtung S\, 40° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2028/jupiter-in-opposition/
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-venus-beste-1-kiel-2028@year-in-the-sky.github.io
+DTSTAMP:20261207T184853Z
+DTSTART:20280330T180607Z
+DTEND:20280330T190607Z
+SUMMARY:Venus am besten zu sehen (abends)
+DESCRIPTION:Venus steht abends nach Sonnenuntergang noch 4 h 54 min am Himm
+ el. Gute Zeit: gegen 20:36\, wenn die Sonne 7° unter dem Horizont steht\;
+  Venus dann 33° hoch.\nRichtung W\, 33° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2028/venus-am-abendhimmel/
+END:VEVENT
+BEGIN:VEVENT
+UID:kom-22p-kopff-hell-kiel-2028@year-in-the-sky.github.io
+DTSTAMP:20261207T184853Z
+DTSTART:20280701T000000Z
+DTEND:20280701T003000Z
+SUMMARY:Komet 22P/Kopff sichtbar 10.3.–21.10.\, bis 4\,0 mag
+DESCRIPTION:Vorausrechnung mit heutigen Bahnelementen. Helligkeit unsicher 
+ (± 2 mag)\; ein Komet wirkt flächig und daher schwächer\, als die Zahl 
+ sagt.\nRichtung SO\, 19° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2028/komet-22p-kopff-1-juli/
+END:VEVENT
+BEGIN:VEVENT
+UID:met-per-kiel-2028@year-in-the-sky.github.io
+DTSTAMP:20261207T184853Z
+DTSTART:20280813T014000Z
+DTEND:20280813T031000Z
+SUMMARY:Perseiden: Maximum
+DESCRIPTION:Beste Zeit: Nacht 12./13. Aug.\, etwa 4 Uhr\, Radiant 66° hoch
+ . Zenitstundenrate 110\; unter dunklem Himmel dann höchstens etwa 101 je 
+ Stunde. Mond 56 % beleuchtet.\nRichtung NO\, 66° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2028/perseiden/
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-venus-beste-2-kiel-2028@year-in-the-sky.github.io
+DTSTAMP:20261207T184853Z
+DTSTART:20280910T033012Z
+DTEND:20280910T043012Z
+SUMMARY:Venus am besten zu sehen (morgens)
+DESCRIPTION:Venus geht morgens 4 h 09 min vor der Sonne auf. Gute Zeit: geg
+ en 06:00\, wenn die Sonne 7° unter dem Horizont steht\; Venus dann 28° h
+ och.\nRichtung O\, 28° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2028/venus-am-morgenhimmel/
+END:VEVENT
+BEGIN:VEVENT
+UID:met-ori-kiel-2028@year-in-the-sky.github.io
+DTSTAMP:20261207T184853Z
+DTSTART:20281021T031000Z
+DTEND:20281021T044000Z
+SUMMARY:Orioniden: Maximum
+DESCRIPTION:Beste Zeit: Nacht 20./21. Okt.\, etwa 6 Uhr\, Radiant 52° hoch
+ . Zenitstundenrate 20\; unter dunklem Himmel dann höchstens etwa 16 je St
+ unde. Mond 11 % beleuchtet.\nRichtung S\, 52° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2028/orioniden/
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-saturn-opp-kiel-2028@year-in-the-sky.github.io
+DTSTAMP:20261207T184853Z
+DTSTART:20281030T223000Z
+DTEND:20281030T233000Z
+SUMMARY:Saturn in Opposition (−0\,1 mag)
+DESCRIPTION:Saturn steht der Sonne gegenüber\, ist die ganze Nacht zu sehe
+ n und am hellsten.\nRichtung S\, 47° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2028/saturn-in-opposition/
+END:VEVENT
+BEGIN:VEVENT
+UID:kom-c-2026-c1-tsuchinshan-hell-kiel-2028@year-in-the-sky.github.io
+DTSTAMP:20261207T184853Z
+DTSTART:20281212T164000Z
+DTEND:20281212T171000Z
+SUMMARY:Komet C/2026 C1 (Tsuchinshan) sichtbar 12.12.–31.12.\, bis 6\,2 m
+ ag
+DESCRIPTION:Vorausrechnung mit heutigen Bahnelementen. Helligkeit unsicher 
+ (± 2 mag)\; ein Komet wirkt flächig und daher schwächer\, als die Zahl 
+ sagt.\nRichtung S\, 11° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2028/komet-c-2026-c1-12-dezember/
+END:VEVENT
+BEGIN:VEVENT
+UID:met-gem-kiel-2028@year-in-the-sky.github.io
+DTSTAMP:20261207T184853Z
+DTSTART:20281214T004000Z
+DTEND:20281214T021000Z
+SUMMARY:Geminiden: Maximum
+DESCRIPTION:Beste Zeit: Nacht 13./14. Dez.\, etwa 2 Uhr\, Radiant 69° hoch
+ . Zenitstundenrate 150\; unter dunklem Himmel dann höchstens etwa 140 je 
+ Stunde. Mond 6 % beleuchtet.\nRichtung S\, 69° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2028/geminiden/
+END:VEVENT
+BEGIN:VEVENT
+UID:mofi-20281231-kiel-2028@year-in-the-sky.github.io
+DTSTAMP:20261207T184853Z
+DTSTART:20281231T154511Z
+DTEND:20281231T183511Z
+SUMMARY:Totale Mondfinsternis
+DESCRIPTION:Größe 1\,25 (Anteil des Monddurchmessers im Kernschatten)\; m
+ it bloßem Auge zu sehen. Totalität 17:15–18:28. In Kiel zu sehen von 1
+ 6:45 bis 19:35.\nRichtung O\, 13° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2028/mondfinsternis-31-dezember/
+END:VEVENT
+BEGIN:VEVENT
+UID:met-qua-kiel-2029@year-in-the-sky.github.io
+DTSTAMP:20261207T184856Z
+DTSTART:20290104T053000Z
+DTEND:20290104T070000Z
+SUMMARY:Quadrantiden: Maximum
+DESCRIPTION:Beste Zeit: Nacht 3./4. Jan.\, etwa 7 Uhr\, Radiant 73° hoch. 
+ Zenitstundenrate 80\; unter dunklem Himmel dann höchstens etwa 77 je Stun
+ de. Mond 88 % beleuchtet.\nRichtung O\, 73° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2029/quadrantiden/
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-mars-opp-kiel-2029@year-in-the-sky.github.io
+DTSTAMP:20261207T184856Z
+DTSTART:20290324T230000Z
+DTEND:20290325T000000Z
+SUMMARY:Mars in Opposition (−1\,4 mag)
+DESCRIPTION:Mars steht der Sonne gegenüber\, ist die ganze Nacht zu sehen 
+ und am hellsten.\nRichtung S\, 37° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2029/mars-in-opposition/
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-jupiter-opp-kiel-2029@year-in-the-sky.github.io
+DTSTAMP:20261207T184856Z
+DTSTART:20290411T230000Z
+DTEND:20290412T000000Z
+SUMMARY:Jupiter in Opposition (−2\,5 mag)
+DESCRIPTION:Jupiter steht der Sonne gegenüber\, ist die ganze Nacht zu seh
+ en und am hellsten.\nRichtung S\, 28° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2029/jupiter-in-opposition/
+END:VEVENT
+BEGIN:VEVENT
+UID:sofi-20290612-kiel-2029@year-in-the-sky.github.io
+DTSTAMP:20261207T184856Z
+DTSTART:20290612T032004Z
+DTEND:20290612T033504Z
+SUMMARY:Partielle Sonnenfinsternis
+DESCRIPTION:In Kiel bedeckt der Mond bis zu 14 % des Sonnendurchmessers (6 
+ % der Sonnenfläche)\, am meisten um 05:20. Die Sonne geht schon verfinste
+ rt auf\; die größte sichtbare Phase ist bei Sonnenaufgang. Nur mit zerti
+ fiziertem Sonnenfilter beobachten.\nRichtung NO\, 3° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2029/sonnenfinsternis-12-juni/
+END:VEVENT
+BEGIN:VEVENT
+UID:mofi-20290626-kiel-2029@year-in-the-sky.github.io
+DTSTAMP:20261207T184856Z
+DTSTART:20290626T013155Z
+DTEND:20290626T014555Z
+SUMMARY:Totale Mondfinsternis
+DESCRIPTION:Größe 1\,85 (Anteil des Monddurchmessers im Kernschatten)\; m
+ it bloßem Auge zu sehen. Totalität 04:30–06:13 (in Kiel nicht zu sehen
+ ). In Kiel zu sehen von 03:31 bis 03:45. Der Mond steht dabei tief (höchs
+ tens 6°)\, freie Sicht zum Horizont nötig.\nRichtung SW\, 6° hoch\nOrt:
+  Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2029/mondfinsternis-26-juni/
+END:VEVENT
+BEGIN:VEVENT
+UID:met-per-kiel-2029@year-in-the-sky.github.io
+DTSTAMP:20261207T184856Z
+DTSTART:20290813T014000Z
+DTEND:20290813T031000Z
+SUMMARY:Perseiden: Maximum
+DESCRIPTION:Beste Zeit: Nacht 12./13. Aug.\, etwa 4 Uhr\, Radiant 66° hoch
+ . Zenitstundenrate 110\; unter dunklem Himmel dann höchstens etwa 100 je 
+ Stunde. Mond 11 % beleuchtet.\nRichtung NO\, 66° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2029/perseiden/
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-saturn-opp-kiel-2029@year-in-the-sky.github.io
+DTSTAMP:20261207T184856Z
+DTSTART:20291113T223000Z
+DTEND:20291113T233000Z
+SUMMARY:Saturn in Opposition (−0\,3 mag)
+DESCRIPTION:Saturn steht der Sonne gegenüber\, ist die ganze Nacht zu sehe
+ n und am hellsten.\nRichtung S\, 51° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2029/saturn-in-opposition/
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-venus-beste-1-kiel-2029@year-in-the-sky.github.io
+DTSTAMP:20261207T184856Z
+DTSTART:20291205T151811Z
+DTEND:20291205T161811Z
+SUMMARY:Venus am besten zu sehen (abends)
+DESCRIPTION:Venus steht abends nach Sonnenuntergang noch 2 h 30 min am Himm
+ el. Gute Zeit: gegen 16:48\, wenn die Sonne 7° unter dem Horizont steht\;
+  Venus dann 8° hoch.\nRichtung SW\, 8° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2029/venus-am-abendhimmel/
+END:VEVENT
+BEGIN:VEVENT
+UID:met-gem-kiel-2029@year-in-the-sky.github.io
+DTSTAMP:20261207T184856Z
+DTSTART:20291214T005000Z
+DTEND:20291214T022000Z
+SUMMARY:Geminiden: Maximum
+DESCRIPTION:Beste Zeit: Nacht 13./14. Dez.\, etwa 2 Uhr\, Radiant 69° hoch
+ . Zenitstundenrate 150\; unter dunklem Himmel dann höchstens etwa 140 je 
+ Stunde. Mond 61 % beleuchtet.\nRichtung S\, 69° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2029/geminiden/
+END:VEVENT
+BEGIN:VEVENT
+UID:mofi-20291220-kiel-2029@year-in-the-sky.github.io
+DTSTAMP:20261207T184856Z
+DTSTART:20291220T205453Z
+DTEND:20291221T002853Z
+SUMMARY:Totale Mondfinsternis
+DESCRIPTION:Größe 1\,12 (Anteil des Monddurchmessers im Kernschatten)\; m
+ it bloßem Auge zu sehen. Totalität 23:14–00:09.\nRichtung S\, 58° hoc
+ h\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2029/mondfinsternis-20-dezember/
+END:VEVENT
+BEGIN:VEVENT
+UID:met-qua-kiel-2030@year-in-the-sky.github.io
+DTSTAMP:20261207T184858Z
+DTSTART:20300104T053000Z
+DTEND:20300104T070000Z
+SUMMARY:Quadrantiden: Maximum
+DESCRIPTION:Beste Zeit: Nacht 3./4. Jan.\, etwa 7 Uhr\, Radiant 73° hoch. 
+ Zenitstundenrate 80\; unter dunklem Himmel dann höchstens etwa 77 je Stun
+ de. Mond 0 % beleuchtet.\nRichtung O\, 73° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2030/quadrantiden/
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-venus-beste-1-kiel-2030@year-in-the-sky.github.io
+DTSTAMP:20261207T184858Z
+DTSTART:20300208T053921Z
+DTEND:20300208T063921Z
+SUMMARY:Venus am besten zu sehen (morgens)
+DESCRIPTION:Venus geht morgens 2 h 26 min vor der Sonne auf. Gute Zeit: geg
+ en 07:09\, wenn die Sonne 7° unter dem Horizont steht\; Venus dann 11° h
+ och.\nRichtung SO\, 11° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2030/venus-am-morgenhimmel/
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-jupiter-opp-kiel-2030@year-in-the-sky.github.io
+DTSTAMP:20261207T184858Z
+DTSTART:20300512T224500Z
+DTEND:20300512T234500Z
+SUMMARY:Jupiter in Opposition (−2\,5 mag)
+DESCRIPTION:Jupiter steht der Sonne gegenüber\, ist die ganze Nacht zu seh
+ en und am hellsten.\nRichtung S\, 18° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2030/jupiter-in-opposition/
+END:VEVENT
+BEGIN:VEVENT
+UID:sofi-20300601-kiel-2030@year-in-the-sky.github.io
+DTSTAMP:20261207T184858Z
+DTSTART:20300601T042504Z
+DTEND:20300601T063004Z
+SUMMARY:Ringförmige Sonnenfinsternis\, in Kiel partiell
+DESCRIPTION:In Kiel bedeckt der Mond bis zu 62 % des Sonnendurchmessers (52
+  % der Sonnenfläche)\, am meisten um 07:25. Nur mit zertifiziertem Sonnen
+ filter beobachten.\nRichtung O\, 19° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2030/sonnenfinsternis-1-juni/
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-venus-beste-2-kiel-2030@year-in-the-sky.github.io
+DTSTAMP:20261207T184858Z
+DTSTART:20300730T020213Z
+DTEND:20300730T030213Z
+SUMMARY:Venus am besten zu sehen (morgens)
+DESCRIPTION:Venus geht morgens 2 h 00 min vor der Sonne auf. Gute Zeit: geg
+ en 04:32\, wenn die Sonne 7° unter dem Horizont steht\; Venus dann 7° ho
+ ch.\nRichtung NO\, 7° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2030/venus-am-morgenhimmel-2/
+END:VEVENT
+BEGIN:VEVENT
+UID:met-sda-kiel-2030@year-in-the-sky.github.io
+DTSTAMP:20261207T184858Z
+DTSTART:20300801T005000Z
+DTEND:20300801T022000Z
+SUMMARY:Südliche Delta-Aquariiden: Maximum
+DESCRIPTION:Beste Zeit: Nacht 31. Juli/1. Aug.\, etwa 3 Uhr\, Radiant 20° 
+ hoch. Zenitstundenrate 25\; unter dunklem Himmel dann höchstens etwa 8 je
+  Stunde. Mond 2 % beleuchtet.\nRichtung S\, 20° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2030/suedliche-delta-aquariiden/
+END:VEVENT
+BEGIN:VEVENT
+UID:met-per-kiel-2030@year-in-the-sky.github.io
+DTSTAMP:20261207T184858Z
+DTSTART:20300813T014000Z
+DTEND:20300813T031000Z
+SUMMARY:Perseiden: Maximum
+DESCRIPTION:Beste Zeit: Nacht 12./13. Aug.\, etwa 4 Uhr\, Radiant 66° hoch
+ . Zenitstundenrate 110\; unter dunklem Himmel dann höchstens etwa 100 je 
+ Stunde. Mond 99 % beleuchtet.\nRichtung NO\, 66° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2030/perseiden/
+END:VEVENT
+BEGIN:VEVENT
+UID:bed-mond-tianguan-zeta-tau-1-kiel-2030@year-in-the-sky.github.io
+DTSTAMP:20261207T184858Z
+DTSTART:20301016T224029Z
+DTEND:20301016T235934Z
+SUMMARY:Mond bedeckt Tianguan ζ Tau (3\,0 mag)
+DESCRIPTION:Der Stern Tianguan ζ Tau verschwindet um 00:50 am hellen Rand 
+ hinter dem Mond und taucht um 01:54 am dunklen Rand wieder auf.\nRichtung 
+ O\, 31° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2030/mond-bedeckt-tianguan-17-oktober
+ /
+END:VEVENT
+BEGIN:VEVENT
+UID:met-ori-kiel-2030@year-in-the-sky.github.io
+DTSTAMP:20261207T184858Z
+DTSTART:20301022T031000Z
+DTEND:20301022T044000Z
+SUMMARY:Orioniden: Maximum
+DESCRIPTION:Beste Zeit: Nacht 21./22. Okt.\, etwa 6 Uhr\, Radiant 52° hoch
+ . Zenitstundenrate 20\; unter dunklem Himmel dann höchstens etwa 16 je St
+ unde. Mond 28 % beleuchtet.\nRichtung S\, 52° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2030/orioniden/
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-saturn-opp-kiel-2030@year-in-the-sky.github.io
+DTSTAMP:20261207T184858Z
+DTSTART:20301127T223000Z
+DTEND:20301127T233000Z
+SUMMARY:Saturn in Opposition (−0\,5 mag)
+DESCRIPTION:Saturn steht der Sonne gegenüber\, ist die ganze Nacht zu sehe
+ n und am hellsten.\nRichtung S\, 55° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2030/saturn-in-opposition/
+END:VEVENT
+BEGIN:VEVENT
+UID:mofi-20301209-kiel-2030@year-in-the-sky.github.io
+DTSTAMP:20261207T184858Z
+DTSTART:20301209T214017Z
+DTEND:20301209T231417Z
+SUMMARY:Halbschatten-Mondfinsternis
+DESCRIPTION:Größe 0\,97: leichte Abdunklung am Mondrand\, im Fernglas ode
+ r mit bloßem Auge zum Maximum gerade zu bemerken.\nRichtung S\, 56° hoch
+ \nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2030/mondfinsternis-9-dezember/
+END:VEVENT
+BEGIN:VEVENT
+UID:met-gem-kiel-2030@year-in-the-sky.github.io
+DTSTAMP:20261207T184858Z
+DTSTART:20301215T004000Z
+DTEND:20301215T021000Z
+SUMMARY:Geminiden: Maximum
+DESCRIPTION:Beste Zeit: Nacht 14./15. Dez.\, etwa 2 Uhr\, Radiant 69° hoch
+ . Zenitstundenrate 150\; unter dunklem Himmel dann höchstens etwa 140 je 
+ Stunde. Mond 80 % beleuchtet.\nRichtung S\, 69° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2030/geminiden/
+END:VEVENT
+BEGIN:VEVENT
+UID:met-qua-kiel-2031@year-in-the-sky.github.io
+DTSTAMP:20261207T184901Z
+DTSTART:20310104T053000Z
+DTEND:20310104T070000Z
+SUMMARY:Quadrantiden: Maximum
+DESCRIPTION:Beste Zeit: Nacht 3./4. Jan.\, etwa 7 Uhr\, Radiant 73° hoch. 
+ Zenitstundenrate 80\; unter dunklem Himmel dann höchstens etwa 77 je Stun
+ de. Mond 80 % beleuchtet.\nRichtung O\, 73° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2031/quadrantiden/
+END:VEVENT
+BEGIN:VEVENT
+UID:bed-mond-tianguan-zeta-tau-1-kiel-2031@year-in-the-sky.github.io
+DTSTAMP:20261207T184901Z
+DTSTART:20310106T182343Z
+DTEND:20310106T195329Z
+SUMMARY:Mond bedeckt Tianguan ζ Tau (3\,0 mag)
+DESCRIPTION:Der Stern Tianguan ζ Tau verschwindet um 19:33 am dunklen Rand
+  hinter dem Mond und taucht um 20:48 am hellen Rand wieder auf.\nRichtung 
+ O\, 40° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2031/mond-bedeckt-tianguan-6-januar/
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-venus-beste-1-kiel-2031@year-in-the-sky.github.io
+DTSTAMP:20261207T184901Z
+DTSTART:20310426T190126Z
+DTEND:20310426T200126Z
+SUMMARY:Venus am besten zu sehen (abends)
+DESCRIPTION:Venus steht abends nach Sonnenuntergang noch 4 h 18 min am Himm
+ el. Gute Zeit: gegen 21:31\, wenn die Sonne 7° unter dem Horizont steht\;
+  Venus dann 26° hoch.\nRichtung W\, 26° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2031/venus-am-abendhimmel/
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-mars-opp-kiel-2031@year-in-the-sky.github.io
+DTSTAMP:20261207T184901Z
+DTSTART:20310504T224500Z
+DTEND:20310504T234500Z
+SUMMARY:Mars in Opposition (−1\,9 mag)
+DESCRIPTION:Mars steht der Sonne gegenüber\, ist die ganze Nacht zu sehen 
+ und am hellsten.\nRichtung S\, 20° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2031/mars-in-opposition/
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-jupiter-opp-kiel-2031@year-in-the-sky.github.io
+DTSTAMP:20261207T184901Z
+DTSTART:20310614T224500Z
+DTEND:20310614T234500Z
+SUMMARY:Jupiter in Opposition (−2\,6 mag)
+DESCRIPTION:Jupiter steht der Sonne gegenüber\, ist die ganze Nacht zu seh
+ en und am hellsten.\nRichtung S\, 13° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2031/jupiter-in-opposition/
+END:VEVENT
+BEGIN:VEVENT
+UID:met-per-kiel-2031@year-in-the-sky.github.io
+DTSTAMP:20261207T184901Z
+DTSTART:20310813T014000Z
+DTEND:20310813T031000Z
+SUMMARY:Perseiden: Maximum
+DESCRIPTION:Beste Zeit: Nacht 12./13. Aug.\, etwa 4 Uhr\, Radiant 66° hoch
+ . Zenitstundenrate 110\; unter dunklem Himmel dann höchstens etwa 100 je 
+ Stunde. Mond 24 % beleuchtet.\nRichtung NO\, 66° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2031/perseiden/
+END:VEVENT
+BEGIN:VEVENT
+UID:met-ori-kiel-2031@year-in-the-sky.github.io
+DTSTAMP:20261207T184901Z
+DTSTART:20311022T031000Z
+DTEND:20311022T044000Z
+SUMMARY:Orioniden: Maximum
+DESCRIPTION:Beste Zeit: Nacht 21./22. Okt.\, etwa 6 Uhr\, Radiant 52° hoch
+ . Zenitstundenrate 20\; unter dunklem Himmel dann höchstens etwa 16 je St
+ unde. Mond 34 % beleuchtet.\nRichtung S\, 52° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2031/orioniden/
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-venus-beste-2-kiel-2031@year-in-the-sky.github.io
+DTSTAMP:20261207T184901Z
+DTSTART:20311028T045800Z
+DTEND:20311028T055800Z
+SUMMARY:Venus am besten zu sehen (morgens)
+DESCRIPTION:Venus geht morgens 4 h 33 min vor der Sonne auf. Gute Zeit: geg
+ en 06:28\, wenn die Sonne 7° unter dem Horizont steht\; Venus dann 31° h
+ och.\nRichtung SO\, 31° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2031/venus-am-morgenhimmel/
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-saturn-opp-kiel-2031@year-in-the-sky.github.io
+DTSTAMP:20261207T184901Z
+DTSTART:20311211T224500Z
+DTEND:20311211T234500Z
+SUMMARY:Saturn in Opposition (−0\,5 mag)
+DESCRIPTION:Saturn steht der Sonne gegenüber\, ist die ganze Nacht zu sehe
+ n und am hellsten.\nRichtung S\, 57° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2031/saturn-in-opposition/
+END:VEVENT
+BEGIN:VEVENT
+UID:met-gem-kiel-2031@year-in-the-sky.github.io
+DTSTAMP:20261207T184901Z
+DTSTART:20311215T004000Z
+DTEND:20311215T021000Z
+SUMMARY:Geminiden: Maximum
+DESCRIPTION:Beste Zeit: Nacht 14./15. Dez.\, etwa 2 Uhr\, Radiant 69° hoch
+ . Zenitstundenrate 150\; unter dunklem Himmel dann höchstens etwa 140 je 
+ Stunde. Mond 0 % beleuchtet.\nRichtung S\, 69° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2031/geminiden/
+END:VEVENT
+BEGIN:VEVENT
+UID:met-qua-kiel-2032@year-in-the-sky.github.io
+DTSTAMP:20261207T184904Z
+DTSTART:20320104T053000Z
+DTEND:20320104T070000Z
+SUMMARY:Quadrantiden: Maximum
+DESCRIPTION:Beste Zeit: Nacht 3./4. Jan.\, etwa 7 Uhr\, Radiant 73° hoch. 
+ Zenitstundenrate 80\; unter dunklem Himmel dann höchstens etwa 76 je Stun
+ de. Mond 70 % beleuchtet.\nRichtung O\, 73° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2032/quadrantiden/
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-jupiter-opp-kiel-2032@year-in-the-sky.github.io
+DTSTAMP:20261207T184904Z
+DTSTART:20320718T230000Z
+DTEND:20320719T000000Z
+SUMMARY:Jupiter in Opposition (−2\,8 mag)
+DESCRIPTION:Jupiter steht der Sonne gegenüber\, ist die ganze Nacht zu seh
+ en und am hellsten.\nRichtung S\, 14° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2032/jupiter-in-opposition/
+END:VEVENT
+BEGIN:VEVENT
+UID:met-sda-kiel-2032@year-in-the-sky.github.io
+DTSTAMP:20261207T184904Z
+DTSTART:20320731T005000Z
+DTEND:20320731T022000Z
+SUMMARY:Südliche Delta-Aquariiden: Maximum
+DESCRIPTION:Beste Zeit: Nacht 30./31. Juli\, etwa 3 Uhr\, Radiant 20° hoch
+ . Zenitstundenrate 25\; unter dunklem Himmel dann höchstens etwa 8 je Stu
+ nde. Mond 35 % beleuchtet.\nRichtung S\, 20° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2032/suedliche-delta-aquariiden/
+END:VEVENT
+BEGIN:VEVENT
+UID:met-per-kiel-2032@year-in-the-sky.github.io
+DTSTAMP:20261207T184904Z
+DTSTART:20320813T014000Z
+DTEND:20320813T031000Z
+SUMMARY:Perseiden: Maximum
+DESCRIPTION:Beste Zeit: Nacht 12./13. Aug.\, etwa 4 Uhr\, Radiant 66° hoch
+ . Zenitstundenrate 110\; unter dunklem Himmel dann höchstens etwa 101 je 
+ Stunde. Mond 36 % beleuchtet.\nRichtung NO\, 66° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2032/perseiden/
+END:VEVENT
+BEGIN:VEVENT
+UID:mofi-20321018-kiel-2032@year-in-the-sky.github.io
+DTSTAMP:20261207T184904Z
+DTSTART:20321018T172358Z
+DTEND:20321018T203958Z
+SUMMARY:Totale Mondfinsternis
+DESCRIPTION:Größe 1\,11 (Anteil des Monddurchmessers im Kernschatten)\; m
+ it bloßem Auge zu sehen. Totalität 20:37–21:27.\nRichtung O\, 24° hoc
+ h\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2032/mondfinsternis-18-oktober/
+END:VEVENT
+BEGIN:VEVENT
+UID:met-gem-kiel-2032@year-in-the-sky.github.io
+DTSTAMP:20261207T184904Z
+DTSTART:20321214T004000Z
+DTEND:20321214T021000Z
+SUMMARY:Geminiden: Maximum
+DESCRIPTION:Beste Zeit: Nacht 13./14. Dez.\, etwa 2 Uhr\, Radiant 69° hoch
+ . Zenitstundenrate 150\; unter dunklem Himmel dann höchstens etwa 140 je 
+ Stunde. Mond 90 % beleuchtet.\nRichtung S\, 69° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2032/geminiden/
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-saturn-opp-kiel-2032@year-in-the-sky.github.io
+DTSTAMP:20261207T184904Z
+DTSTART:20321224T224500Z
+DTEND:20321224T234500Z
+SUMMARY:Saturn in Opposition (−0\,6 mag)
+DESCRIPTION:Saturn steht der Sonne gegenüber\, ist die ganze Nacht zu sehe
+ n und am hellsten.\nRichtung S\, 58° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2032/saturn-in-opposition/
+END:VEVENT
+BEGIN:VEVENT
+UID:met-qua-kiel-2033@year-in-the-sky.github.io
+DTSTAMP:20261207T184907Z
+DTSTART:20330104T053000Z
+DTEND:20330104T070000Z
+SUMMARY:Quadrantiden: Maximum
+DESCRIPTION:Beste Zeit: Nacht 3./4. Jan.\, etwa 7 Uhr\, Radiant 73° hoch. 
+ Zenitstundenrate 80\; unter dunklem Himmel dann höchstens etwa 77 je Stun
+ de. Mond 8 % beleuchtet.\nRichtung O\, 73° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2033/quadrantiden/
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-venus-beste-1-kiel-2033@year-in-the-sky.github.io
+DTSTAMP:20261207T184907Z
+DTSTART:20330122T155755Z
+DTEND:20330122T165755Z
+SUMMARY:Venus am besten zu sehen (abends)
+DESCRIPTION:Venus steht abends nach Sonnenuntergang noch 4 h 34 min am Himm
+ el. Gute Zeit: gegen 17:27\, wenn die Sonne 7° unter dem Horizont steht\;
+  Venus dann 27° hoch.\nRichtung SW\, 27° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2033/venus-am-abendhimmel/
+END:VEVENT
+BEGIN:VEVENT
+UID:mofi-20330414-kiel-2033@year-in-the-sky.github.io
+DTSTAMP:20261207T184907Z
+DTSTART:20330414T185640Z
+DTEND:20330414T210040Z
+SUMMARY:Totale Mondfinsternis
+DESCRIPTION:Größe 1\,10 (Anteil des Monddurchmessers im Kernschatten)\; m
+ it bloßem Auge zu sehen. Totalität 20:47–21:38. In Kiel zu sehen von 2
+ 0:56 bis 23:00.\nRichtung SO\, 7° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2033/mondfinsternis-14-april/
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-mars-opp-kiel-2033@year-in-the-sky.github.io
+DTSTAMP:20261207T184907Z
+DTSTART:20330627T230000Z
+DTEND:20330628T000000Z
+SUMMARY:Mars in Opposition (−2\,6 mag)
+DESCRIPTION:Mars steht der Sonne gegenüber\, ist die ganze Nacht zu sehen 
+ und am hellsten.\nRichtung S\, 8° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2033/mars-in-opposition/
+END:VEVENT
+BEGIN:VEVENT
+UID:met-sda-kiel-2033@year-in-the-sky.github.io
+DTSTAMP:20261207T184907Z
+DTSTART:20330731T005000Z
+DTEND:20330731T022000Z
+SUMMARY:Südliche Delta-Aquariiden: Maximum
+DESCRIPTION:Beste Zeit: Nacht 30./31. Juli\, etwa 3 Uhr\, Radiant 20° hoch
+ . Zenitstundenrate 25\; unter dunklem Himmel dann höchstens etwa 8 je Stu
+ nde. Mond 19 % beleuchtet.\nRichtung S\, 20° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2033/suedliche-delta-aquariiden/
+END:VEVENT
+BEGIN:VEVENT
+UID:met-per-kiel-2033@year-in-the-sky.github.io
+DTSTAMP:20261207T184907Z
+DTSTART:20330813T014000Z
+DTEND:20330813T031000Z
+SUMMARY:Perseiden: Maximum
+DESCRIPTION:Beste Zeit: Nacht 12./13. Aug.\, etwa 4 Uhr\, Radiant 66° hoch
+ . Zenitstundenrate 110\; unter dunklem Himmel dann höchstens etwa 100 je 
+ Stunde. Mond 94 % beleuchtet.\nRichtung NO\, 66° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2033/perseiden/
+END:VEVENT
+BEGIN:VEVENT
+UID:beg-venus-saturn-1-kiel-2033@year-in-the-sky.github.io
+DTSTAMP:20261207T184907Z
+DTSTART:20330813T032607Z
+DTEND:20330813T035607Z
+SUMMARY:Venus nahe Saturn
+DESCRIPTION:Kleinster sichtbarer Abstand 0\,5°.\nRichtung O\, 21° hoch\nO
+ rt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2033/venus-nahe-saturn-13-august/
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-venus-beste-2-kiel-2033@year-in-the-sky.github.io
+DTSTAMP:20261207T184907Z
+DTSTART:20330818T024323Z
+DTEND:20330818T034323Z
+SUMMARY:Venus am besten zu sehen (morgens)
+DESCRIPTION:Venus geht morgens 3 h 13 min vor der Sonne auf. Gute Zeit: geg
+ en 05:13\, wenn die Sonne 7° unter dem Horizont steht\; Venus dann 18° h
+ och.\nRichtung O\, 18° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2033/venus-am-morgenhimmel/
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-jupiter-opp-kiel-2033@year-in-the-sky.github.io
+DTSTAMP:20261207T184907Z
+DTSTART:20330824T230000Z
+DTEND:20330825T000000Z
+SUMMARY:Jupiter in Opposition (−2\,9 mag)
+DESCRIPTION:Jupiter steht der Sonne gegenüber\, ist die ganze Nacht zu seh
+ en und am hellsten.\nRichtung S\, 24° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2033/jupiter-in-opposition/
+END:VEVENT
+BEGIN:VEVENT
+UID:met-ori-kiel-2033@year-in-the-sky.github.io
+DTSTAMP:20261207T184907Z
+DTSTART:20331022T031000Z
+DTEND:20331022T044000Z
+SUMMARY:Orioniden: Maximum
+DESCRIPTION:Beste Zeit: Nacht 21./22. Okt.\, etwa 6 Uhr\, Radiant 52° hoch
+ . Zenitstundenrate 20\; unter dunklem Himmel dann höchstens etwa 16 je St
+ unde. Mond 2 % beleuchtet.\nRichtung S\, 52° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2033/orioniden/
+END:VEVENT
+BEGIN:VEVENT
+UID:beg-mars-jupiter-1-kiel-2033@year-in-the-sky.github.io
+DTSTAMP:20261207T184907Z
+DTSTART:20331201T152501Z
+DTEND:20331201T155501Z
+SUMMARY:Mars nahe Jupiter
+DESCRIPTION:Kleinster sichtbarer Abstand 0\,2°.\nRichtung S\, 21° hoch\nO
+ rt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2033/mars-nahe-jupiter-1-dezember/
+END:VEVENT
+BEGIN:VEVENT
+UID:met-gem-kiel-2033@year-in-the-sky.github.io
+DTSTAMP:20261207T184907Z
+DTSTART:20331214T005000Z
+DTEND:20331214T022000Z
+SUMMARY:Geminiden: Maximum
+DESCRIPTION:Beste Zeit: Nacht 13./14. Dez.\, etwa 2 Uhr\, Radiant 69° hoch
+ . Zenitstundenrate 150\; unter dunklem Himmel dann höchstens etwa 140 je 
+ Stunde. Mond 48 % beleuchtet.\nRichtung S\, 69° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2033/geminiden/
+END:VEVENT
+BEGIN:VEVENT
+UID:met-qua-kiel-2034@year-in-the-sky.github.io
+DTSTAMP:20261207T184909Z
+DTSTART:20340104T053000Z
+DTEND:20340104T070000Z
+SUMMARY:Quadrantiden: Maximum
+DESCRIPTION:Beste Zeit: Nacht 3./4. Jan.\, etwa 7 Uhr\, Radiant 73° hoch. 
+ Zenitstundenrate 80\; unter dunklem Himmel dann höchstens etwa 77 je Stun
+ de. Mond 99 % beleuchtet.\nRichtung O\, 73° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2034/quadrantiden/
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-saturn-opp-kiel-2034@year-in-the-sky.github.io
+DTSTAMP:20261207T184909Z
+DTSTART:20340107T230000Z
+DTEND:20340108T000000Z
+SUMMARY:Saturn in Opposition (−0\,5 mag)
+DESCRIPTION:Saturn steht der Sonne gegenüber\, ist die ganze Nacht zu sehe
+ n und am hellsten.\nRichtung S\, 58° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2034/saturn-in-opposition/
+END:VEVENT
+BEGIN:VEVENT
+UID:bed-mond-aldebaran-alpha-tau-1-kiel-2034@year-in-the-sky.github.io
+DTSTAMP:20261207T184909Z
+DTSTART:20340129T161843Z
+DTEND:20340129T163343Z
+SUMMARY:Mond bedeckt Aldebaran α Tau (0\,9 mag)
+DESCRIPTION:Der Stern Aldebaran α Tau taucht um 17:28 am hellen Rand hinte
+ r dem Mond wieder auf\; der Eintritt ist nicht zu sehen.\nRichtung SO\, 40
+ ° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2034/mond-bedeckt-aldebaran-29-januar
+ /
+END:VEVENT
+BEGIN:VEVENT
+UID:bed-mond-aldebaran-alpha-tau-2-kiel-2034@year-in-the-sky.github.io
+DTSTAMP:20261207T184909Z
+DTSTART:20340225T222633Z
+DTEND:20340225T233824Z
+SUMMARY:Mond bedeckt Aldebaran α Tau (0\,9 mag)
+DESCRIPTION:Der Stern Aldebaran α Tau verschwindet um 23:36 am dunklen Ran
+ d hinter dem Mond und taucht um 00:33 am hellen Rand wieder auf.\nRichtung
+  W\, 22° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2034/mond-bedeckt-aldebaran-25-februa
+ r/
+END:VEVENT
+BEGIN:VEVENT
+UID:sofi-20340320-kiel-2034@year-in-the-sky.github.io
+DTSTAMP:20261207T184909Z
+DTSTART:20340320T102036Z
+DTEND:20340320T105136Z
+SUMMARY:Totale Sonnenfinsternis\, in Kiel partiell
+DESCRIPTION:In Kiel bedeckt der Mond bis zu 2 % des Sonnendurchmessers (0 %
+  der Sonnenfläche)\, am meisten um 11:35. Nur mit zertifiziertem Sonnenfi
+ lter beobachten.\nRichtung S\, 35° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2034/sonnenfinsternis-20-maerz/
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-venus-beste-1-kiel-2034@year-in-the-sky.github.io
+DTSTAMP:20261207T184909Z
+DTSTART:20340512T193721Z
+DTEND:20340512T203721Z
+SUMMARY:Venus am besten zu sehen (abends)
+DESCRIPTION:Venus steht abends nach Sonnenuntergang noch 2 h 59 min am Himm
+ el. Gute Zeit: gegen 22:07\, wenn die Sonne 7° unter dem Horizont steht\;
+  Venus dann 14° hoch.\nRichtung NW\, 14° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2034/venus-am-abendhimmel/
+END:VEVENT
+BEGIN:VEVENT
+UID:met-per-kiel-2034@year-in-the-sky.github.io
+DTSTAMP:20261207T184909Z
+DTSTART:20340813T014000Z
+DTEND:20340813T031000Z
+SUMMARY:Perseiden: Maximum
+DESCRIPTION:Beste Zeit: Nacht 12./13. Aug.\, etwa 4 Uhr\, Radiant 66° hoch
+ . Zenitstundenrate 110\; unter dunklem Himmel dann höchstens etwa 100 je 
+ Stunde. Mond 2 % beleuchtet.\nRichtung NO\, 66° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2034/perseiden/
+END:VEVENT
+BEGIN:VEVENT
+UID:mofi-20340928-kiel-2034@year-in-the-sky.github.io
+DTSTAMP:20261207T184909Z
+DTSTART:20340928T022939Z
+DTEND:20340928T030139Z
+SUMMARY:Partielle Mondfinsternis
+DESCRIPTION:Größe 0\,02: nur ein schmaler Rand des Mondes tritt in den Ke
+ rnschatten\, mit bloßem Auge als kleine dunkle Delle zu sehen.\nRichtung 
+ SW\, 20° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2034/mondfinsternis-28-september/
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-jupiter-opp-kiel-2034@year-in-the-sky.github.io
+DTSTAMP:20261207T184909Z
+DTSTART:20341001T224500Z
+DTEND:20341001T234500Z
+SUMMARY:Jupiter in Opposition (−2\,9 mag)
+DESCRIPTION:Jupiter steht der Sonne gegenüber\, ist die ganze Nacht zu seh
+ en und am hellsten.\nRichtung S\, 38° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2034/jupiter-in-opposition/
+END:VEVENT
+BEGIN:VEVENT
+UID:bed-mond-jupiter-1-kiel-2034@year-in-the-sky.github.io
+DTSTAMP:20261207T184909Z
+DTSTART:20341121T231938Z
+DTEND:20341122T001350Z
+SUMMARY:Mond bedeckt Jupiter
+DESCRIPTION:Der Planet Jupiter verschwindet um 00:29 am dunklen Rand hinter
+  dem Mond und taucht um 01:08 am hellen Rand wieder auf.\nRichtung SW\, 17
+ ° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2034/mond-bedeckt-jupiter-22-november
+ /
+END:VEVENT
+BEGIN:VEVENT
+UID:met-gem-kiel-2034@year-in-the-sky.github.io
+DTSTAMP:20261207T184909Z
+DTSTART:20341215T004000Z
+DTEND:20341215T021000Z
+SUMMARY:Geminiden: Maximum
+DESCRIPTION:Beste Zeit: Nacht 14./15. Dez.\, etwa 2 Uhr\, Radiant 69° hoch
+ . Zenitstundenrate 150\; unter dunklem Himmel dann höchstens etwa 140 je 
+ Stunde. Mond 15 % beleuchtet.\nRichtung S\, 69° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2034/geminiden/
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-venus-beste-2-kiel-2034@year-in-the-sky.github.io
+DTSTAMP:20261207T184909Z
+DTSTART:20341215T061133Z
+DTEND:20341215T071133Z
+SUMMARY:Venus am besten zu sehen (morgens)
+DESCRIPTION:Venus geht morgens 4 h 24 min vor der Sonne auf. Gute Zeit: geg
+ en 07:41\, wenn die Sonne 7° unter dem Horizont steht\; Venus dann 22° h
+ och.\nRichtung SO\, 22° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2034/venus-am-morgenhimmel/
+END:VEVENT
+BEGIN:VEVENT
+UID:bed-mond-aldebaran-alpha-tau-3-kiel-2034@year-in-the-sky.github.io
+DTSTAMP:20261207T184909Z
+DTSTART:20341223T191553Z
+DTEND:20341223T202104Z
+SUMMARY:Mond bedeckt Aldebaran α Tau (0\,9 mag)
+DESCRIPTION:Der Stern Aldebaran α Tau verschwindet um 20:25 am dunklen Ran
+ d hinter dem Mond und taucht um 21:16 am hellen Rand wieder auf.\nRichtung
+  SO\, 43° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2034/mond-bedeckt-aldebaran-23-dezemb
+ er/
+END:VEVENT
+BEGIN:VEVENT
+UID:met-qua-kiel-2035@year-in-the-sky.github.io
+DTSTAMP:20261207T184912Z
+DTSTART:20350104T053000Z
+DTEND:20350104T070000Z
+SUMMARY:Quadrantiden: Maximum
+DESCRIPTION:Beste Zeit: Nacht 3./4. Jan.\, etwa 7 Uhr\, Radiant 73° hoch. 
+ Zenitstundenrate 80\; unter dunklem Himmel dann höchstens etwa 77 je Stun
+ de. Mond 27 % beleuchtet.\nRichtung O\, 73° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2035/quadrantiden/
+END:VEVENT
+BEGIN:VEVENT
+UID:beg-mond-venus-1-kiel-2035@year-in-the-sky.github.io
+DTSTAMP:20261207T184912Z
+DTSTART:20350105T071937Z
+DTEND:20350105T074937Z
+SUMMARY:Mond nahe Venus
+DESCRIPTION:Kleinster sichtbarer Abstand 0\,7°.\nRichtung S\, 19° hoch\nO
+ rt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2035/mond-nahe-venus-5-januar/
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-saturn-opp-kiel-2035@year-in-the-sky.github.io
+DTSTAMP:20261207T184912Z
+DTSTART:20350121T230000Z
+DTEND:20350122T000000Z
+SUMMARY:Saturn in Opposition (−0\,3 mag)
+DESCRIPTION:Saturn steht der Sonne gegenüber\, ist die ganze Nacht zu sehe
+ n und am hellsten.\nRichtung S\, 56° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2035/saturn-in-opposition/
+END:VEVENT
+BEGIN:VEVENT
+UID:met-sda-kiel-2035@year-in-the-sky.github.io
+DTSTAMP:20261207T184912Z
+DTSTART:20350801T005000Z
+DTEND:20350801T022000Z
+SUMMARY:Südliche Delta-Aquariiden: Maximum
+DESCRIPTION:Beste Zeit: Nacht 31. Juli/1. Aug.\, etwa 3 Uhr\, Radiant 20° 
+ hoch. Zenitstundenrate 25\; unter dunklem Himmel dann höchstens etwa 8 je
+  Stunde. Mond 12 % beleuchtet.\nRichtung S\, 20° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2035/suedliche-delta-aquariiden/
+END:VEVENT
+BEGIN:VEVENT
+UID:met-per-kiel-2035@year-in-the-sky.github.io
+DTSTAMP:20261207T184912Z
+DTSTART:20350813T014000Z
+DTEND:20350813T031000Z
+SUMMARY:Perseiden: Maximum
+DESCRIPTION:Beste Zeit: Nacht 12./13. Aug.\, etwa 4 Uhr\, Radiant 66° hoch
+ . Zenitstundenrate 110\; unter dunklem Himmel dann höchstens etwa 100 je 
+ Stunde. Mond 69 % beleuchtet.\nRichtung NO\, 66° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2035/perseiden/
+END:VEVENT
+BEGIN:VEVENT
+UID:mofi-20350819-kiel-2035@year-in-the-sky.github.io
+DTSTAMP:20261207T184912Z
+DTSTART:20350819T003126Z
+DTEND:20350819T014926Z
+SUMMARY:Partielle Mondfinsternis
+DESCRIPTION:Größe 0\,11: nur ein schmaler Rand des Mondes tritt in den Ke
+ rnschatten\, mit bloßem Auge als kleine dunkle Delle zu sehen.\nRichtung 
+ SW\, 19° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2035/mondfinsternis-19-august/
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-mars-opp-kiel-2035@year-in-the-sky.github.io
+DTSTAMP:20261207T184912Z
+DTSTART:20350915T230000Z
+DTEND:20350916T000000Z
+SUMMARY:Mars in Opposition (−2\,9 mag)
+DESCRIPTION:Mars steht der Sonne gegenüber\, ist die ganze Nacht zu sehen 
+ und am hellsten.\nRichtung S\, 28° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2035/mars-in-opposition/
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-jupiter-opp-kiel-2035@year-in-the-sky.github.io
+DTSTAMP:20261207T184912Z
+DTSTART:20351107T223000Z
+DTEND:20351107T233000Z
+SUMMARY:Jupiter in Opposition (−2\,9 mag)
+DESCRIPTION:Jupiter steht der Sonne gegenüber\, ist die ganze Nacht zu seh
+ en und am hellsten.\nRichtung S\, 51° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2035/jupiter-in-opposition/
+END:VEVENT
+BEGIN:VEVENT
+UID:bed-mond-porrima-gamma-vir-1-kiel-2035@year-in-the-sky.github.io
+DTSTAMP:20261207T184912Z
+DTSTART:20351125T053527Z
+DTEND:20351125T062038Z
+SUMMARY:Mond bedeckt Porrima γ Vir (2\,7 mag)
+DESCRIPTION:Der Stern Porrima γ Vir verschwindet um 06:45 am hellen Rand h
+ inter dem Mond und taucht um 07:15 am dunklen Rand wieder auf.\nRichtung S
+ O\, 29° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2035/mond-bedeckt-porrima-25-november
+ /
+END:VEVENT
+BEGIN:VEVENT
+UID:met-gem-kiel-2035@year-in-the-sky.github.io
+DTSTAMP:20261207T184912Z
+DTSTART:20351215T004000Z
+DTEND:20351215T021000Z
+SUMMARY:Geminiden: Maximum
+DESCRIPTION:Beste Zeit: Nacht 14./15. Dez.\, etwa 2 Uhr\, Radiant 69° hoch
+ . Zenitstundenrate 150\; unter dunklem Himmel dann höchstens etwa 140 je 
+ Stunde. Mond 100 % beleuchtet.\nRichtung S\, 69° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2035/geminiden/
+END:VEVENT
+BEGIN:VEVENT
+UID:met-qua-kiel-2036@year-in-the-sky.github.io
+DTSTAMP:20261207T184915Z
+DTSTART:20360104T053000Z
+DTEND:20360104T070000Z
+SUMMARY:Quadrantiden: Maximum
+DESCRIPTION:Beste Zeit: Nacht 3./4. Jan.\, etwa 7 Uhr\, Radiant 73° hoch. 
+ Zenitstundenrate 80\; unter dunklem Himmel dann höchstens etwa 76 je Stun
+ de. Mond 23 % beleuchtet.\nRichtung O\, 73° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2036/quadrantiden/
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-saturn-opp-kiel-2036@year-in-the-sky.github.io
+DTSTAMP:20261207T184915Z
+DTSTART:20360204T230000Z
+DTEND:20360205T000000Z
+SUMMARY:Saturn in Opposition (−0\,1 mag)
+DESCRIPTION:Saturn steht der Sonne gegenüber\, ist die ganze Nacht zu sehe
+ n und am hellsten.\nRichtung S\, 53° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2036/saturn-in-opposition/
+END:VEVENT
+BEGIN:VEVENT
+UID:mofi-20360211-kiel-2036@year-in-the-sky.github.io
+DTSTAMP:20261207T184915Z
+DTSTART:20360211T203027Z
+DTEND:20360211T235227Z
+SUMMARY:Totale Mondfinsternis
+DESCRIPTION:Größe 1\,31 (Anteil des Monddurchmessers im Kernschatten)\; m
+ it bloßem Auge zu sehen. Totalität 22:34–23:49.\nRichtung SO\, 46° ho
+ ch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2036/mondfinsternis-11-februar/
+END:VEVENT
+BEGIN:VEVENT
+UID:bed-mond-porrima-gamma-vir-1-kiel-2036@year-in-the-sky.github.io
+DTSTAMP:20261207T184915Z
+DTSTART:20360215T044141Z
+DTEND:20360215T060237Z
+SUMMARY:Mond bedeckt Porrima γ Vir (2\,7 mag)
+DESCRIPTION:Der Stern Porrima γ Vir verschwindet um 05:51 am hellen Rand h
+ inter dem Mond und taucht um 06:57 am dunklen Rand wieder auf.\nRichtung S
+ W\, 26° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2036/mond-bedeckt-porrima-15-februar/
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-venus-beste-1-kiel-2036@year-in-the-sky.github.io
+DTSTAMP:20261207T184915Z
+DTSTART:20360328T180210Z
+DTEND:20360328T190210Z
+SUMMARY:Venus am besten zu sehen (abends)
+DESCRIPTION:Venus steht abends nach Sonnenuntergang noch 4 h 53 min am Himm
+ el. Gute Zeit: gegen 19:32\, wenn die Sonne 7° unter dem Horizont steht\;
+  Venus dann 33° hoch.\nRichtung W\, 33° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2036/venus-am-abendhimmel/
+END:VEVENT
+BEGIN:VEVENT
+UID:bed-mond-porrima-gamma-vir-2-kiel-2036@year-in-the-sky.github.io
+DTSTAMP:20261207T184915Z
+DTSTART:20360410T004821Z
+DTEND:20360410T021032Z
+SUMMARY:Mond bedeckt Porrima γ Vir (2\,7 mag)
+DESCRIPTION:Der Stern Porrima γ Vir verschwindet um 02:58 am hellen Rand h
+ inter dem Mond und taucht um 04:05 am hellen Rand wieder auf.\nRichtung SW
+ \, 28° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2036/mond-bedeckt-porrima-10-april/
+END:VEVENT
+BEGIN:VEVENT
+UID:mofi-20360807-kiel-2036@year-in-the-sky.github.io
+DTSTAMP:20261207T184915Z
+DTSTART:20360807T005512Z
+DTEND:20360807T030112Z
+SUMMARY:Totale Mondfinsternis
+DESCRIPTION:Größe 1\,46 (Anteil des Monddurchmessers im Kernschatten)\; m
+ it bloßem Auge zu sehen. Totalität 04:03–05:39. In Kiel zu sehen von 0
+ 2:55 bis 05:01.\nRichtung SW\, 6° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2036/mondfinsternis-7-august/
+END:VEVENT
+BEGIN:VEVENT
+UID:met-per-kiel-2036@year-in-the-sky.github.io
+DTSTAMP:20261207T184915Z
+DTSTART:20360813T014000Z
+DTEND:20360813T031000Z
+SUMMARY:Perseiden: Maximum
+DESCRIPTION:Beste Zeit: Nacht 12./13. Aug.\, etwa 4 Uhr\, Radiant 66° hoch
+ . Zenitstundenrate 110\; unter dunklem Himmel dann höchstens etwa 101 je 
+ Stunde. Mond 72 % beleuchtet.\nRichtung NO\, 66° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2036/perseiden/
+END:VEVENT
+BEGIN:VEVENT
+UID:sofi-20360821-kiel-2036@year-in-the-sky.github.io
+DTSTAMP:20261207T184915Z
+DTSTART:20360821T171036Z
+DTEND:20360821T180736Z
+SUMMARY:Partielle Sonnenfinsternis
+DESCRIPTION:In Kiel bedeckt der Mond bis zu 74 % des Sonnendurchmessers (68
+  % der Sonnenfläche)\, am meisten um 20:00. Die Sonne geht während der F
+ insternis unter. Nur mit zertifiziertem Sonnenfilter beobachten.\nRichtung
+  W\, 4° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2036/sonnenfinsternis-21-august/
+END:VEVENT
+BEGIN:VEVENT
+UID:kom-141p-machholz-hell-kiel-2036@year-in-the-sky.github.io
+DTSTAMP:20261207T184915Z
+DTSTART:20361122T164000Z
+DTEND:20361122T171000Z
+SUMMARY:Komet 141P/Machholz sichtbar 17.10.–22.11.\, bis 6\,0 mag
+DESCRIPTION:Vorausrechnung mit heutigen Bahnelementen. Helligkeit unsicher 
+ (± 2 mag)\; ein Komet wirkt flächig und daher schwächer\, als die Zahl 
+ sagt.\nRichtung SW\, 11° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2036/komet-141p-machholz-22-november/
+END:VEVENT
+BEGIN:VEVENT
+UID:bed-mond-saturn-1-kiel-2036@year-in-the-sky.github.io
+DTSTAMP:20261207T184915Z
+DTSTART:20361209T051548Z
+DTEND:20361209T063932Z
+SUMMARY:Mond bedeckt Saturn
+DESCRIPTION:Der Planet Saturn verschwindet um 06:25 am hellen Rand hinter d
+ em Mond und taucht um 07:34 am dunklen Rand wieder auf.\nRichtung S\, 46°
+  hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2036/mond-bedeckt-saturn-9-dezember/
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-jupiter-opp-kiel-2036@year-in-the-sky.github.io
+DTSTAMP:20261207T184915Z
+DTSTART:20361212T224500Z
+DTEND:20361212T234500Z
+SUMMARY:Jupiter in Opposition (−2\,8 mag)
+DESCRIPTION:Jupiter steht der Sonne gegenüber\, ist die ganze Nacht zu seh
+ en und am hellsten.\nRichtung S\, 58° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2036/jupiter-in-opposition/
+END:VEVENT
+BEGIN:VEVENT
+UID:met-gem-kiel-2036@year-in-the-sky.github.io
+DTSTAMP:20261207T184915Z
+DTSTART:20361214T004000Z
+DTEND:20361214T021000Z
+SUMMARY:Geminiden: Maximum
+DESCRIPTION:Beste Zeit: Nacht 13./14. Dez.\, etwa 2 Uhr\, Radiant 69° hoch
+ . Zenitstundenrate 150\; unter dunklem Himmel dann höchstens etwa 140 je 
+ Stunde. Mond 15 % beleuchtet.\nRichtung S\, 69° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2036/geminiden/
+END:VEVENT
+BEGIN:VEVENT
+UID:met-qua-kiel-2037@year-in-the-sky.github.io
+DTSTAMP:20261207T184918Z
+DTSTART:20370104T053000Z
+DTEND:20370104T070000Z
+SUMMARY:Quadrantiden: Maximum
+DESCRIPTION:Beste Zeit: Nacht 3./4. Jan.\, etwa 7 Uhr\, Radiant 73° hoch. 
+ Zenitstundenrate 80\; unter dunklem Himmel dann höchstens etwa 77 je Stun
+ de. Mond 96 % beleuchtet.\nRichtung O\, 73° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2037/quadrantiden/
+END:VEVENT
+BEGIN:VEVENT
+UID:sofi-20370116-kiel-2037@year-in-the-sky.github.io
+DTSTAMP:20261207T184918Z
+DTSTART:20370116T080446Z
+DTEND:20370116T104946Z
+SUMMARY:Partielle Sonnenfinsternis
+DESCRIPTION:In Kiel bedeckt der Mond bis zu 64 % des Sonnendurchmessers (53
+  % der Sonnenfläche)\, am meisten um 10:22. Die Sonne geht schon verfinst
+ ert auf. Nur mit zertifiziertem Sonnenfilter beobachten.\nRichtung SO\, 10
+ ° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2037/sonnenfinsternis-16-januar/
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-saturn-opp-kiel-2037@year-in-the-sky.github.io
+DTSTAMP:20261207T184918Z
+DTSTART:20370217T230000Z
+DTEND:20370218T000000Z
+SUMMARY:Saturn in Opposition (0\,1 mag)
+DESCRIPTION:Saturn steht der Sonne gegenüber\, ist die ganze Nacht zu sehe
+ n und am hellsten.\nRichtung S\, 49° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2037/saturn-in-opposition/
+END:VEVENT
+BEGIN:VEVENT
+UID:met-per-kiel-2037@year-in-the-sky.github.io
+DTSTAMP:20261207T184918Z
+DTSTART:20370813T014000Z
+DTEND:20370813T031000Z
+SUMMARY:Perseiden: Maximum
+DESCRIPTION:Beste Zeit: Nacht 12./13. Aug.\, etwa 4 Uhr\, Radiant 66° hoch
+ . Zenitstundenrate 110\; unter dunklem Himmel dann höchstens etwa 100 je 
+ Stunde. Mond 3 % beleuchtet.\nRichtung NO\, 66° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2037/perseiden/
+END:VEVENT
+BEGIN:VEVENT
+UID:bed-mond-jupiter-1-kiel-2037@year-in-the-sky.github.io
+DTSTAMP:20261207T184918Z
+DTSTART:20371031T031720Z
+DTEND:20371031T044219Z
+SUMMARY:Mond bedeckt Jupiter
+DESCRIPTION:Der Planet Jupiter verschwindet um 04:27 am hellen Rand hinter 
+ dem Mond und taucht um 05:37 am dunklen Rand wieder auf.\nRichtung SO\, 53
+ ° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2037/mond-bedeckt-jupiter-31-oktober/
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-mars-opp-kiel-2037@year-in-the-sky.github.io
+DTSTAMP:20261207T184918Z
+DTSTART:20371118T223000Z
+DTEND:20371118T233000Z
+SUMMARY:Mars in Opposition (−2\,2 mag)
+DESCRIPTION:Mars steht der Sonne gegenüber\, ist die ganze Nacht zu sehen 
+ und am hellsten.\nRichtung S\, 56° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2037/mars-in-opposition/
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-venus-beste-2-kiel-2037@year-in-the-sky.github.io
+DTSTAMP:20261207T184918Z
+DTSTART:20371203T151859Z
+DTEND:20371203T161859Z
+SUMMARY:Venus am besten zu sehen (abends)
+DESCRIPTION:Venus steht abends nach Sonnenuntergang noch 2 h 22 min am Himm
+ el. Gute Zeit: gegen 16:48\, wenn die Sonne 7° unter dem Horizont steht\;
+  Venus dann 7° hoch.\nRichtung SW\, 7° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2037/venus-am-abendhimmel/
+END:VEVENT
+BEGIN:VEVENT
+UID:met-gem-kiel-2037@year-in-the-sky.github.io
+DTSTAMP:20261207T184918Z
+DTSTART:20371214T005000Z
+DTEND:20371214T022000Z
+SUMMARY:Geminiden: Maximum
+DESCRIPTION:Beste Zeit: Nacht 13./14. Dez.\, etwa 2 Uhr\, Radiant 69° hoch
+ . Zenitstundenrate 150\; unter dunklem Himmel dann höchstens etwa 140 je 
+ Stunde. Mond 43 % beleuchtet.\nRichtung S\, 69° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2037/geminiden/
+END:VEVENT
+BEGIN:VEVENT
+UID:met-qua-kiel-2038@year-in-the-sky.github.io
+DTSTAMP:20261207T184920Z
+DTSTART:20380104T053000Z
+DTEND:20380104T070000Z
+SUMMARY:Quadrantiden: Maximum
+DESCRIPTION:Beste Zeit: Nacht 3./4. Jan.\, etwa 7 Uhr\, Radiant 73° hoch. 
+ Zenitstundenrate 80\; unter dunklem Himmel dann höchstens etwa 77 je Stun
+ de. Mond 3 % beleuchtet.\nRichtung O\, 73° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2038/quadrantiden/
+END:VEVENT
+BEGIN:VEVENT
+UID:sofi-20380105-kiel-2038@year-in-the-sky.github.io
+DTSTAMP:20261207T184920Z
+DTSTART:20380105T140102Z
+DTEND:20380105T143402Z
+SUMMARY:Ringförmige Sonnenfinsternis\, in Kiel partiell
+DESCRIPTION:In Kiel bedeckt der Mond bis zu 14 % des Sonnendurchmessers (6 
+ % der Sonnenfläche)\, am meisten um 15:34. Die Sonne geht während der Fi
+ nsternis unter\; die größte sichtbare Phase ist bei Sonnenuntergang. Nur
+  mit zertifiziertem Sonnenfilter beobachten.\nRichtung SW\, 3° hoch\nOrt:
+  Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2038/sonnenfinsternis-5-januar/
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-jupiter-opp-kiel-2038@year-in-the-sky.github.io
+DTSTAMP:20261207T184920Z
+DTSTART:20380114T230000Z
+DTEND:20380115T000000Z
+SUMMARY:Jupiter in Opposition (−2\,7 mag)
+DESCRIPTION:Jupiter steht der Sonne gegenüber\, ist die ganze Nacht zu seh
+ en und am hellsten.\nRichtung S\, 57° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2038/jupiter-in-opposition/
+END:VEVENT
+BEGIN:VEVENT
+UID:mofi-20380121-kiel-2038@year-in-the-sky.github.io
+DTSTAMP:20261207T184920Z
+DTSTART:20380121T030701Z
+DTEND:20380121T042901Z
+SUMMARY:Halbschatten-Mondfinsternis
+DESCRIPTION:Größe 0\,93: leichte Abdunklung am Mondrand\, im Fernglas ode
+ r mit bloßem Auge zum Maximum gerade zu bemerken.\nRichtung W\, 31° hoch
+ \nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2038/mondfinsternis-21-januar/
+END:VEVENT
+BEGIN:VEVENT
+UID:beg-mond-saturn-1-kiel-2038@year-in-the-sky.github.io
+DTSTAMP:20261207T184920Z
+DTSTART:20380124T063349Z
+DTEND:20380124T070349Z
+SUMMARY:Mond nahe Saturn
+DESCRIPTION:Kleinster sichtbarer Abstand 1\,5°.\nRichtung W\, 22° hoch\nO
+ rt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2038/mond-nahe-saturn-24-januar/
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-venus-beste-1-kiel-2038@year-in-the-sky.github.io
+DTSTAMP:20261207T184920Z
+DTSTART:20380206T054244Z
+DTEND:20380206T064244Z
+SUMMARY:Venus am besten zu sehen (morgens)
+DESCRIPTION:Venus geht morgens 2 h 29 min vor der Sonne auf. Gute Zeit: geg
+ en 07:12\, wenn die Sonne 7° unter dem Horizont steht\; Venus dann 11° h
+ och.\nRichtung SO\, 11° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2038/venus-am-morgenhimmel/
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-saturn-opp-kiel-2038@year-in-the-sky.github.io
+DTSTAMP:20261207T184920Z
+DTSTART:20380302T230000Z
+DTEND:20380303T000000Z
+SUMMARY:Saturn in Opposition (0\,4 mag)
+DESCRIPTION:Saturn steht der Sonne gegenüber\, ist die ganze Nacht zu sehe
+ n und am hellsten.\nRichtung S\, 44° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2038/saturn-in-opposition/
+END:VEVENT
+BEGIN:VEVENT
+UID:bed-mond-tianguan-zeta-tau-1-kiel-2038@year-in-the-sky.github.io
+DTSTAMP:20261207T184920Z
+DTSTART:20380507T194432Z
+DTEND:20380507T205056Z
+SUMMARY:Mond bedeckt Tianguan ζ Tau (3\,0 mag)
+DESCRIPTION:Der Stern Tianguan ζ Tau verschwindet um 21:54 am dunklen Rand
+  hinter dem Mond und taucht um 22:45 am hellen Rand wieder auf.\nRichtung 
+ W\, 17° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2038/mond-bedeckt-tianguan-7-mai/
+END:VEVENT
+BEGIN:VEVENT
+UID:sofi-20380702-kiel-2038@year-in-the-sky.github.io
+DTSTAMP:20261207T184920Z
+DTSTART:20380702T135146Z
+DTEND:20380702T143146Z
+SUMMARY:Ringförmige Sonnenfinsternis\, in Kiel partiell
+DESCRIPTION:In Kiel bedeckt der Mond bis zu 4 % des Sonnendurchmessers (1 %
+  der Sonnenfläche)\, am meisten um 16:11. Nur mit zertifiziertem Sonnenfi
+ lter beobachten.\nRichtung SW\, 46° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2038/sonnenfinsternis-2-juli/
+END:VEVENT
+BEGIN:VEVENT
+UID:met-per-kiel-2038@year-in-the-sky.github.io
+DTSTAMP:20261207T184920Z
+DTSTART:20380813T014000Z
+DTEND:20380813T031000Z
+SUMMARY:Perseiden: Maximum
+DESCRIPTION:Beste Zeit: Nacht 12./13. Aug.\, etwa 4 Uhr\, Radiant 66° hoch
+ . Zenitstundenrate 110\; unter dunklem Himmel dann höchstens etwa 100 je 
+ Stunde. Mond 95 % beleuchtet.\nRichtung NO\, 66° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2038/perseiden/
+END:VEVENT
+BEGIN:VEVENT
+UID:met-gem-kiel-2038@year-in-the-sky.github.io
+DTSTAMP:20261207T184920Z
+DTSTART:20381215T004000Z
+DTEND:20381215T021000Z
+SUMMARY:Geminiden: Maximum
+DESCRIPTION:Beste Zeit: Nacht 14./15. Dez.\, etwa 2 Uhr\, Radiant 69° hoch
+ . Zenitstundenrate 150\; unter dunklem Himmel dann höchstens etwa 140 je 
+ Stunde. Mond 91 % beleuchtet.\nRichtung S\, 69° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2038/geminiden/
+END:VEVENT
+BEGIN:VEVENT
+UID:met-qua-kiel-2039@year-in-the-sky.github.io
+DTSTAMP:20261207T184923Z
+DTSTART:20390104T053000Z
+DTEND:20390104T070000Z
+SUMMARY:Quadrantiden: Maximum
+DESCRIPTION:Beste Zeit: Nacht 3./4. Jan.\, etwa 7 Uhr\, Radiant 73° hoch. 
+ Zenitstundenrate 80\; unter dunklem Himmel dann höchstens etwa 77 je Stun
+ de. Mond 65 % beleuchtet.\nRichtung O\, 73° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2039/quadrantiden/
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-jupiter-opp-kiel-2039@year-in-the-sky.github.io
+DTSTAMP:20261207T184923Z
+DTSTART:20390214T230000Z
+DTEND:20390215T000000Z
+SUMMARY:Jupiter in Opposition (−2\,5 mag)
+DESCRIPTION:Jupiter steht der Sonne gegenüber\, ist die ganze Nacht zu seh
+ en und am hellsten.\nRichtung S\, 49° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2039/jupiter-in-opposition/
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-saturn-opp-kiel-2039@year-in-the-sky.github.io
+DTSTAMP:20261207T184923Z
+DTSTART:20390316T230000Z
+DTEND:20390317T000000Z
+SUMMARY:Saturn in Opposition (0\,6 mag)
+DESCRIPTION:Saturn steht der Sonne gegenüber\, ist die ganze Nacht zu sehe
+ n und am hellsten.\nRichtung S\, 40° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2039/saturn-in-opposition/
+END:VEVENT
+BEGIN:VEVENT
+UID:bed-mond-acrab-beta-1-sco-1-kiel-2039@year-in-the-sky.github.io
+DTSTAMP:20261207T184923Z
+DTSTART:20390412T015209Z
+DTEND:20390412T025631Z
+SUMMARY:Mond bedeckt Acrab β1 Sco (2\,6 mag)
+DESCRIPTION:Der Stern Acrab β1 Sco verschwindet um 04:02 am hellen Rand hi
+ nter dem Mond und taucht um 04:51 am dunklen Rand wieder auf.\nRichtung S\
+ , 16° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2039/mond-bedeckt-acrab-12-april/
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-venus-beste-1-kiel-2039@year-in-the-sky.github.io
+DTSTAMP:20261207T184923Z
+DTSTART:20390425T185919Z
+DTEND:20390425T195919Z
+SUMMARY:Venus am besten zu sehen (abends)
+DESCRIPTION:Venus steht abends nach Sonnenuntergang noch 4 h 20 min am Himm
+ el. Gute Zeit: gegen 21:29\, wenn die Sonne 7° unter dem Horizont steht\;
+  Venus dann 26° hoch.\nRichtung W\, 26° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2039/venus-am-abendhimmel/
+END:VEVENT
+BEGIN:VEVENT
+UID:sofi-20390621-kiel-2039@year-in-the-sky.github.io
+DTSTAMP:20261207T184923Z
+DTSTART:20390621T172545Z
+DTEND:20390621T192245Z
+SUMMARY:Ringförmige Sonnenfinsternis\, in Kiel partiell
+DESCRIPTION:In Kiel bedeckt der Mond bis zu 83 % des Sonnendurchmessers (77
+  % der Sonnenfläche)\, am meisten um 20:27. Die Sonne geht während der F
+ insternis unter. Nur mit zertifiziertem Sonnenfilter beobachten.\nRichtung
+  NW\, 10° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2039/sonnenfinsternis-21-juni/
+END:VEVENT
+BEGIN:VEVENT
+UID:met-per-kiel-2039@year-in-the-sky.github.io
+DTSTAMP:20261207T184923Z
+DTSTART:20390813T014000Z
+DTEND:20390813T031000Z
+SUMMARY:Perseiden: Maximum
+DESCRIPTION:Beste Zeit: Nacht 12./13. Aug.\, etwa 4 Uhr\, Radiant 66° hoch
+ . Zenitstundenrate 110\; unter dunklem Himmel dann höchstens etwa 100 je 
+ Stunde. Mond 40 % beleuchtet.\nRichtung NO\, 66° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2039/perseiden/
+END:VEVENT
+BEGIN:VEVENT
+UID:met-ori-kiel-2039@year-in-the-sky.github.io
+DTSTAMP:20261207T184923Z
+DTSTART:20391022T031000Z
+DTEND:20391022T044000Z
+SUMMARY:Orioniden: Maximum
+DESCRIPTION:Beste Zeit: Nacht 21./22. Okt.\, etwa 6 Uhr\, Radiant 52° hoch
+ . Zenitstundenrate 20\; unter dunklem Himmel dann höchstens etwa 16 je St
+ unde. Mond 22 % beleuchtet.\nRichtung S\, 52° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2039/orioniden/
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-venus-beste-2-kiel-2039@year-in-the-sky.github.io
+DTSTAMP:20261207T184923Z
+DTSTART:20391026T045426Z
+DTEND:20391026T055426Z
+SUMMARY:Venus am besten zu sehen (morgens)
+DESCRIPTION:Venus geht morgens 4 h 32 min vor der Sonne auf. Gute Zeit: geg
+ en 07:24\, wenn die Sonne 7° unter dem Horizont steht\; Venus dann 31° h
+ och.\nRichtung SO\, 31° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2039/venus-am-morgenhimmel/
+END:VEVENT
+BEGIN:VEVENT
+UID:beg-venus-jupiter-1-kiel-2039@year-in-the-sky.github.io
+DTSTAMP:20261207T184923Z
+DTSTART:20391102T060255Z
+DTEND:20391102T063255Z
+SUMMARY:Venus nahe Jupiter
+DESCRIPTION:Kleinster sichtbarer Abstand 0\,3°.\nRichtung SO\, 32° hoch\n
+ Ort: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2039/venus-nahe-jupiter-2-november/
+END:VEVENT
+BEGIN:VEVENT
+UID:beg-venus-saturn-1-kiel-2039@year-in-the-sky.github.io
+DTSTAMP:20261207T184923Z
+DTSTART:20391115T063002Z
+DTEND:20391115T070002Z
+SUMMARY:Venus nahe Saturn
+DESCRIPTION:Kleinster sichtbarer Abstand 0\,6°.\nRichtung SO\, 30° hoch\n
+ Ort: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2039/venus-nahe-saturn-15-november/
+END:VEVENT
+BEGIN:VEVENT
+UID:mofi-20391130-kiel-2039@year-in-the-sky.github.io
+DTSTAMP:20261207T184923Z
+DTSTART:20391130T154544Z
+DTEND:20391130T183744Z
+SUMMARY:Partielle Mondfinsternis
+DESCRIPTION:Größe 0\,95 (Anteil des Monddurchmessers im Kernschatten)\; m
+ it bloßem Auge zu sehen. In Kiel zu sehen von 16:45 bis 19:37.\nRichtung 
+ O\, 14° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2039/mondfinsternis-30-november/
+END:VEVENT
+BEGIN:VEVENT
+UID:met-gem-kiel-2039@year-in-the-sky.github.io
+DTSTAMP:20261207T184923Z
+DTSTART:20391215T004000Z
+DTEND:20391215T021000Z
+SUMMARY:Geminiden: Maximum
+DESCRIPTION:Beste Zeit: Nacht 14./15. Dez.\, etwa 2 Uhr\, Radiant 69° hoch
+ . Zenitstundenrate 150\; unter dunklem Himmel dann höchstens etwa 140 je 
+ Stunde. Mond 1 % beleuchtet.\nRichtung S\, 69° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2039/geminiden/
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-mars-opp-kiel-2040@year-in-the-sky.github.io
+DTSTAMP:20261207T184926Z
+DTSTART:20400102T230000Z
+DTEND:20400103T000000Z
+SUMMARY:Mars in Opposition (−1\,6 mag)
+DESCRIPTION:Mars steht der Sonne gegenüber\, ist die ganze Nacht zu sehen 
+ und am hellsten.\nRichtung S\, 62° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2040/mars-in-opposition/
+END:VEVENT
+BEGIN:VEVENT
+UID:met-qua-kiel-2040@year-in-the-sky.github.io
+DTSTAMP:20261207T184926Z
+DTSTART:20400105T053000Z
+DTEND:20400105T070000Z
+SUMMARY:Quadrantiden: Maximum
+DESCRIPTION:Beste Zeit: Nacht 4./5. Jan.\, etwa 7 Uhr\, Radiant 74° hoch. 
+ Zenitstundenrate 80\; unter dunklem Himmel dann höchstens etwa 77 je Stun
+ de. Mond 76 % beleuchtet.\nRichtung O\, 74° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2040/quadrantiden/
+END:VEVENT
+BEGIN:VEVENT
+UID:beg-mond-saturn-2-kiel-2040@year-in-the-sky.github.io
+DTSTAMP:20261207T184926Z
+DTSTART:20400203T064555Z
+DTEND:20400203T071555Z
+SUMMARY:Mond nahe Saturn
+DESCRIPTION:Kleinster sichtbarer Abstand 1\,2°.\nRichtung SW\, 19° hoch\n
+ Ort: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2040/mond-nahe-saturn-3-februar/
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-jupiter-opp-kiel-2040@year-in-the-sky.github.io
+DTSTAMP:20261207T184926Z
+DTSTART:20400316T230000Z
+DTEND:20400317T000000Z
+SUMMARY:Jupiter in Opposition (−2\,5 mag)
+DESCRIPTION:Jupiter steht der Sonne gegenüber\, ist die ganze Nacht zu seh
+ en und am hellsten.\nRichtung S\, 38° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2040/jupiter-in-opposition/
+END:VEVENT
+BEGIN:VEVENT
+UID:pla-saturn-opp-kiel-2040@year-in-the-sky.github.io
+DTSTAMP:20261207T184926Z
+DTSTART:20400328T230000Z
+DTEND:20400329T000000Z
+SUMMARY:Saturn in Opposition (0\,4 mag)
+DESCRIPTION:Saturn steht der Sonne gegenüber\, ist die ganze Nacht zu sehe
+ n und am hellsten.\nRichtung S\, 35° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2040/saturn-in-opposition/
+END:VEVENT
+BEGIN:VEVENT
+UID:met-per-kiel-2040@year-in-the-sky.github.io
+DTSTAMP:20261207T184926Z
+DTSTART:20400813T014000Z
+DTEND:20400813T031000Z
+SUMMARY:Perseiden: Maximum
+DESCRIPTION:Beste Zeit: Nacht 12./13. Aug.\, etwa 4 Uhr\, Radiant 66° hoch
+ . Zenitstundenrate 110\; unter dunklem Himmel dann höchstens etwa 101 je 
+ Stunde. Mond 21 % beleuchtet.\nRichtung NO\, 66° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2040/perseiden/
+END:VEVENT
+BEGIN:VEVENT
+UID:mofi-20401118-kiel-2040@year-in-the-sky.github.io
+DTSTAMP:20261207T184926Z
+DTSTART:20401118T171246Z
+DTEND:20401118T205246Z
+SUMMARY:Totale Mondfinsternis
+DESCRIPTION:Größe 1\,41 (Anteil des Monddurchmessers im Kernschatten)\; m
+ it bloßem Auge zu sehen. Totalität 19:18–20:48.\nRichtung O\, 32° hoc
+ h\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2040/mondfinsternis-18-november/
+END:VEVENT
+BEGIN:VEVENT
+UID:met-gem-kiel-2040@year-in-the-sky.github.io
+DTSTAMP:20261207T184926Z
+DTSTART:20401214T004000Z
+DTEND:20401214T021000Z
+SUMMARY:Geminiden: Maximum
+DESCRIPTION:Beste Zeit: Nacht 13./14. Dez.\, etwa 2 Uhr\, Radiant 69° hoch
+ . Zenitstundenrate 150\; unter dunklem Himmel dann höchstens etwa 140 je 
+ Stunde. Mond 80 % beleuchtet.\nRichtung S\, 69° hoch\nOrt: Kiel
+LOCATION:Kiel
+URL:https://year-in-the-sky.github.io/2040/geminiden/
+END:VEVENT
+END:VCALENDAR

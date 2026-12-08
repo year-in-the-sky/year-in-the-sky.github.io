@@ -1,0 +1,253 @@
+{
+ "v": 1,
+ "jahr": 2036,
+ "orte": [
+  {
+   "id": "hamburg",
+   "name": "Hamburg",
+   "lat": 53.5511,
+   "lon": 9.9937
+  },
+  {
+   "id": "bremen",
+   "name": "Bremen",
+   "lat": 53.0758,
+   "lon": 8.8072
+  },
+  {
+   "id": "rostock",
+   "name": "Rostock",
+   "lat": 54.0887,
+   "lon": 12.1405
+  }
+ ],
+ "quelle": "NAIF SPICE DE442 · ayear orte_nord.py",
+ "ereignisse": {
+  "mofi-20360211": {
+   "hamburg": {
+    "sicht_von": "2036-02-11T20:30:27Z",
+    "sicht_bis": "2036-02-11T23:53:26Z",
+    "hoehe": 36.2,
+    "azimut": 121
+   },
+   "bremen": {
+    "sicht_von": "2036-02-11T20:30:27Z",
+    "sicht_bis": "2036-02-11T23:53:26Z",
+    "hoehe": 35.8,
+    "azimut": 119
+   },
+   "rostock": {
+    "sicht_von": "2036-02-11T20:30:27Z",
+    "sicht_bis": "2036-02-11T23:53:26Z",
+    "hoehe": 37.0,
+    "azimut": 124
+   },
+   "kiel": {
+    "sicht_von": "2036-02-11T20:30:27Z",
+    "sicht_bis": "2036-02-11T23:53:26Z",
+    "hoehe": 35.9,
+    "azimut": 122
+   }
+  },
+  "bed-mond-porrima-gamma-vir-1": {
+   "hamburg": {
+    "beginn": "2036-02-15T04:52:49Z",
+    "ende": "2036-02-15T05:58:49Z",
+    "hoehe": 26.8,
+    "azimut": 223
+   },
+   "bremen": {
+    "beginn": "2036-02-15T04:52:30Z",
+    "ende": "2036-02-15T05:58:42Z",
+    "hoehe": 27.7,
+    "azimut": 222
+   },
+   "rostock": {
+    "beginn": "2036-02-15T04:53:52Z",
+    "ende": "2036-02-15T05:59:26Z",
+    "hoehe": 25.5,
+    "azimut": 225
+   },
+   "kiel": {
+    "beginn": "2036-02-15T04:51:44Z",
+    "ende": "2036-02-15T05:57:42Z",
+    "hoehe": 26.3,
+    "azimut": 222
+   }
+  },
+  "bed-mond-porrima-gamma-vir-2": {
+   "hamburg": {
+    "beginn": "2036-04-10T00:59:18Z",
+    "ende": "2036-04-10T02:06:46Z",
+    "hoehe": 28.5,
+    "azimut": 218
+   },
+   "bremen": {
+    "beginn": "2036-04-10T00:58:43Z",
+    "ende": "2036-04-10T02:06:39Z",
+    "hoehe": 29.3,
+    "azimut": 217
+   },
+   "rostock": {
+    "beginn": "2036-04-10T01:00:43Z",
+    "ende": "2036-04-10T02:07:23Z",
+    "hoehe": 27.1,
+    "azimut": 221
+   },
+   "kiel": {
+    "beginn": "2036-04-10T00:58:25Z",
+    "ende": "2036-04-10T02:05:35Z",
+    "hoehe": 27.9,
+    "azimut": 218
+   }
+  },
+  "mofi-20360807": {
+   "hamburg": {
+    "sicht_von": "2036-08-07T00:55:12Z",
+    "sicht_bis": "2036-08-07T03:08:39Z",
+    "hoehe": 16.5,
+    "azimut": 203
+   },
+   "bremen": {
+    "sicht_von": "2036-08-07T00:55:12Z",
+    "sicht_bis": "2036-08-07T03:16:06Z",
+    "hoehe": 17.3,
+    "azimut": 202
+   },
+   "rostock": {
+    "sicht_von": "2036-08-07T00:55:12Z",
+    "sicht_bis": "2036-08-07T02:56:45Z",
+    "hoehe": 15.5,
+    "azimut": 205
+   },
+   "kiel": {
+    "sicht_von": "2036-08-07T00:55:12Z",
+    "sicht_bis": "2036-08-07T03:03:35Z",
+    "hoehe": 15.8,
+    "azimut": 204
+   }
+  },
+  "sofi-20360821": {
+   "hamburg": {
+    "beginn": "2036-08-21T17:11:41Z",
+    "utc": "2036-08-21T18:02:16Z",
+    "ende": "2036-08-21T18:08:43Z",
+    "groesse": 0.73,
+    "bedeckung": 0.671,
+    "hoehe": 3.9,
+    "azimut": 285,
+    "horizont": "untergang"
+   },
+   "bremen": {
+    "beginn": "2036-08-21T17:12:40Z",
+    "utc": "2036-08-21T18:03:18Z",
+    "ende": "2036-08-21T18:12:32Z",
+    "groesse": 0.722,
+    "bedeckung": 0.661,
+    "hoehe": 4.3,
+    "azimut": 284,
+    "horizont": "untergang"
+   },
+   "rostock": {
+    "beginn": "2036-08-21T17:10:29Z",
+    "utc": "2036-08-21T18:00:53Z",
+    "ende": "2036-08-21T18:01:12Z",
+    "groesse": 0.741,
+    "bedeckung": 0.685,
+    "hoehe": 3.0,
+    "azimut": 286,
+    "horizont": "untergang"
+   },
+   "kiel": {
+    "beginn": "2036-08-21T17:10:13Z",
+    "utc": "2036-08-21T18:01:00Z",
+    "ende": "2036-08-21T18:09:31Z",
+    "groesse": 0.738,
+    "bedeckung": 0.682,
+    "hoehe": 4.1,
+    "azimut": 285,
+    "horizont": "untergang"
+   }
+  }
+ },
+ "kontrolle": {
+  "mofi-20360211": {
+   "gerechnet": {
+    "sicht_von": "2036-02-11T20:30:27Z",
+    "sicht_bis": "2036-02-11T23:53:26Z",
+    "hoehe": 35.9,
+    "azimut": 122
+   },
+   "katalog": {
+    "sicht_von": "2036-02-11T20:30:27Z",
+    "sicht_bis": "2036-02-11T23:52:27Z",
+    "hoehe": 45.6,
+    "azimut": 151
+   }
+  },
+  "bed-mond-porrima-gamma-vir-1": {
+   "gerechnet": {
+    "beginn": "2036-02-15T04:51:44Z",
+    "ende": "2036-02-15T05:57:42Z",
+    "hoehe": 26.3,
+    "azimut": 222
+   },
+   "katalog": {
+    "beginn": "2036-02-15T04:51:41Z",
+    "ende": "2036-02-15T05:57:37Z",
+    "hoehe": 26.3,
+    "azimut": 222
+   }
+  },
+  "bed-mond-porrima-gamma-vir-2": {
+   "gerechnet": {
+    "beginn": "2036-04-10T00:58:25Z",
+    "ende": "2036-04-10T02:05:35Z",
+    "hoehe": 27.9,
+    "azimut": 218
+   },
+   "katalog": {
+    "beginn": "2036-04-10T00:58:21Z",
+    "ende": "2036-04-10T02:05:32Z",
+    "hoehe": 27.8,
+    "azimut": 218
+   }
+  },
+  "mofi-20360807": {
+   "gerechnet": {
+    "sicht_von": "2036-08-07T00:55:12Z",
+    "sicht_bis": "2036-08-07T03:03:35Z",
+    "hoehe": 15.8,
+    "azimut": 204
+   },
+   "katalog": {
+    "sicht_von": "2036-08-07T00:55:12Z",
+    "sicht_bis": "2036-08-07T03:01:12Z",
+    "hoehe": 6.2,
+    "azimut": 229
+   }
+  },
+  "sofi-20360821": {
+   "gerechnet": {
+    "beginn": "2036-08-21T17:10:13Z",
+    "utc": "2036-08-21T18:01:00Z",
+    "ende": "2036-08-21T18:09:31Z",
+    "groesse": 0.738,
+    "bedeckung": 0.682,
+    "hoehe": 4.1,
+    "azimut": 285,
+    "horizont": "untergang"
+   },
+   "katalog": {
+    "beginn": "2036-08-21T17:10:36Z",
+    "utc": "2036-08-21T18:00:36Z",
+    "ende": "2036-08-21T18:07:36Z",
+    "groesse": 0.738,
+    "bedeckung": 0.682,
+    "hoehe": 4.0,
+    "azimut": 285,
+    "horizont": "untergang"
+   }
+  }
+ }
+}

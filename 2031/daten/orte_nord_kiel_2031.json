@@ -1,0 +1,69 @@
+{
+ "v": 1,
+ "jahr": 2031,
+ "orte": [
+  {
+   "id": "hamburg",
+   "name": "Hamburg",
+   "lat": 53.5511,
+   "lon": 9.9937
+  },
+  {
+   "id": "bremen",
+   "name": "Bremen",
+   "lat": 53.0758,
+   "lon": 8.8072
+  },
+  {
+   "id": "rostock",
+   "name": "Rostock",
+   "lat": 54.0887,
+   "lon": 12.1405
+  }
+ ],
+ "quelle": "NAIF SPICE DE442 · ayear orte_nord.py",
+ "ereignisse": {
+  "bed-mond-tianguan-zeta-tau-1": {
+   "hamburg": {
+    "beginn": "2031-01-06T18:32:36Z",
+    "ende": "2031-01-06T19:47:07Z",
+    "hoehe": 40.1,
+    "azimut": 110
+   },
+   "bremen": {
+    "beginn": "2031-01-06T18:30:55Z",
+    "ende": "2031-01-06T19:44:57Z",
+    "hoehe": 39.4,
+    "azimut": 108
+   },
+   "rostock": {
+    "beginn": "2031-01-06T18:35:19Z",
+    "ende": "2031-01-06T19:50:33Z",
+    "hoehe": 41.5,
+    "azimut": 113
+   },
+   "kiel": {
+    "beginn": "2031-01-06T18:33:42Z",
+    "ende": "2031-01-06T19:48:29Z",
+    "hoehe": 40.1,
+    "azimut": 111
+   }
+  }
+ },
+ "kontrolle": {
+  "bed-mond-tianguan-zeta-tau-1": {
+   "gerechnet": {
+    "beginn": "2031-01-06T18:33:42Z",
+    "ende": "2031-01-06T19:48:29Z",
+    "hoehe": 40.1,
+    "azimut": 111
+   },
+   "katalog": {
+    "beginn": "2031-01-06T18:33:43Z",
+    "ende": "2031-01-06T19:48:29Z",
+    "hoehe": 40.1,
+    "azimut": 111
+   }
+  }
+ }
+}

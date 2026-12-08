@@ -1,0 +1,67 @@
+{
+ "v": 1,
+ "jahr": 2031,
+ "ort": "kiel",
+ "seiten": {
+  "met-qua": {
+   "de": "https://year-in-the-sky.github.io/2031/quadrantiden/",
+   "en": "https://year-in-the-sky.github.io/2031/en/quadrantids/"
+  },
+  "bed-mond-tianguan-zeta-tau-1": {
+   "de": "https://year-in-the-sky.github.io/2031/mond-bedeckt-tianguan-6-januar/",
+   "en": "https://year-in-the-sky.github.io/2031/en/moon-occults-tianguan-6-january/"
+  },
+  "pla-venus-beste-1": {
+   "de": "https://year-in-the-sky.github.io/2031/venus-am-abendhimmel/",
+   "en": "https://year-in-the-sky.github.io/2031/en/venus-in-the-evening-sky/"
+  },
+  "pla-mars-opp": {
+   "de": "https://year-in-the-sky.github.io/2031/mars-in-opposition/",
+   "en": "https://year-in-the-sky.github.io/2031/en/mars-at-opposition/"
+  },
+  "mofi-20310507": {
+   "de": "https://year-in-the-sky.github.io/2031/mondfinsternis-7-mai/",
+   "en": "https://year-in-the-sky.github.io/2031/en/lunar-eclipse-7-may/"
+  },
+  "sofi-20310521": {
+   "de": "https://year-in-the-sky.github.io/2031/sonnenfinsternis-21-mai/",
+   "en": "https://year-in-the-sky.github.io/2031/en/solar-eclipse-21-may/"
+  },
+  "mofi-20310605": {
+   "de": "https://year-in-the-sky.github.io/2031/mondfinsternis-5-juni/",
+   "en": "https://year-in-the-sky.github.io/2031/en/lunar-eclipse-5-june/"
+  },
+  "pla-jupiter-opp": {
+   "de": "https://year-in-the-sky.github.io/2031/jupiter-in-opposition/",
+   "en": "https://year-in-the-sky.github.io/2031/en/jupiter-at-opposition/"
+  },
+  "met-per": {
+   "de": "https://year-in-the-sky.github.io/2031/perseiden/",
+   "en": "https://year-in-the-sky.github.io/2031/en/perseids/"
+  },
+  "met-ori": {
+   "de": "https://year-in-the-sky.github.io/2031/orioniden/",
+   "en": "https://year-in-the-sky.github.io/2031/en/orionids/"
+  },
+  "pla-venus-beste-2": {
+   "de": "https://year-in-the-sky.github.io/2031/venus-am-morgenhimmel/",
+   "en": "https://year-in-the-sky.github.io/2031/en/venus-in-the-morning-sky/"
+  },
+  "mofi-20311030": {
+   "de": "https://year-in-the-sky.github.io/2031/mondfinsternis-30-oktober/",
+   "en": "https://year-in-the-sky.github.io/2031/en/lunar-eclipse-30-october/"
+  },
+  "sofi-20311114": {
+   "de": "https://year-in-the-sky.github.io/2031/sonnenfinsternis-14-november/",
+   "en": "https://year-in-the-sky.github.io/2031/en/solar-eclipse-14-november/"
+  },
+  "pla-saturn-opp": {
+   "de": "https://year-in-the-sky.github.io/2031/saturn-in-opposition/",
+   "en": "https://year-in-the-sky.github.io/2031/en/saturn-at-opposition/"
+  },
+  "met-gem": {
+   "de": "https://year-in-the-sky.github.io/2031/geminiden/",
+   "en": "https://year-in-the-sky.github.io/2031/en/geminids/"
+  }
+ }
+}

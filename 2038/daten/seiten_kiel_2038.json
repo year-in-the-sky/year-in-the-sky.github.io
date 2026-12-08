@@ -1,0 +1,67 @@
+{
+ "v": 1,
+ "jahr": 2038,
+ "ort": "kiel",
+ "seiten": {
+  "met-qua": {
+   "de": "https://year-in-the-sky.github.io/2038/quadrantiden/",
+   "en": "https://year-in-the-sky.github.io/2038/en/quadrantids/"
+  },
+  "sofi-20380105": {
+   "de": "https://year-in-the-sky.github.io/2038/sonnenfinsternis-5-januar/",
+   "en": "https://year-in-the-sky.github.io/2038/en/solar-eclipse-5-january/"
+  },
+  "pla-jupiter-opp": {
+   "de": "https://year-in-the-sky.github.io/2038/jupiter-in-opposition/",
+   "en": "https://year-in-the-sky.github.io/2038/en/jupiter-at-opposition/"
+  },
+  "mofi-20380121": {
+   "de": "https://year-in-the-sky.github.io/2038/mondfinsternis-21-januar/",
+   "en": "https://year-in-the-sky.github.io/2038/en/lunar-eclipse-21-january/"
+  },
+  "beg-mond-saturn-1": {
+   "de": "https://year-in-the-sky.github.io/2038/mond-nahe-saturn-24-januar/",
+   "en": "https://year-in-the-sky.github.io/2038/en/moon-near-saturn-24-january/"
+  },
+  "pla-venus-beste-1": {
+   "de": "https://year-in-the-sky.github.io/2038/venus-am-morgenhimmel/",
+   "en": "https://year-in-the-sky.github.io/2038/en/venus-in-the-morning-sky/"
+  },
+  "pla-saturn-opp": {
+   "de": "https://year-in-the-sky.github.io/2038/saturn-in-opposition/",
+   "en": "https://year-in-the-sky.github.io/2038/en/saturn-at-opposition/"
+  },
+  "bed-mond-tianguan-zeta-tau-1": {
+   "de": "https://year-in-the-sky.github.io/2038/mond-bedeckt-tianguan-7-mai/",
+   "en": "https://year-in-the-sky.github.io/2038/en/moon-occults-tianguan-7-may/"
+  },
+  "mofi-20380617": {
+   "de": "https://year-in-the-sky.github.io/2038/mondfinsternis-17-juni/",
+   "en": "https://year-in-the-sky.github.io/2038/en/lunar-eclipse-17-june/"
+  },
+  "sofi-20380702": {
+   "de": "https://year-in-the-sky.github.io/2038/sonnenfinsternis-2-juli/",
+   "en": "https://year-in-the-sky.github.io/2038/en/solar-eclipse-2-july/"
+  },
+  "mofi-20380716": {
+   "de": "https://year-in-the-sky.github.io/2038/mondfinsternis-16-juli/",
+   "en": "https://year-in-the-sky.github.io/2038/en/lunar-eclipse-16-july/"
+  },
+  "met-per": {
+   "de": "https://year-in-the-sky.github.io/2038/perseiden/",
+   "en": "https://year-in-the-sky.github.io/2038/en/perseids/"
+  },
+  "mofi-20381211": {
+   "de": "https://year-in-the-sky.github.io/2038/mondfinsternis-11-dezember/",
+   "en": "https://year-in-the-sky.github.io/2038/en/lunar-eclipse-11-december/"
+  },
+  "met-gem": {
+   "de": "https://year-in-the-sky.github.io/2038/geminiden/",
+   "en": "https://year-in-the-sky.github.io/2038/en/geminids/"
+  },
+  "sofi-20381226": {
+   "de": "https://year-in-the-sky.github.io/2038/sonnenfinsternis-26-dezember/",
+   "en": "https://year-in-the-sky.github.io/2038/en/solar-eclipse-26-december/"
+  }
+ }
+}

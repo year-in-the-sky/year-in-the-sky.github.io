@@ -1,0 +1,67 @@
+{
+ "v": 1,
+ "jahr": 2036,
+ "ort": "kiel",
+ "seiten": {
+  "met-qua": {
+   "de": "https://year-in-the-sky.github.io/2036/quadrantiden/",
+   "en": "https://year-in-the-sky.github.io/2036/en/quadrantids/"
+  },
+  "pla-saturn-opp": {
+   "de": "https://year-in-the-sky.github.io/2036/saturn-in-opposition/",
+   "en": "https://year-in-the-sky.github.io/2036/en/saturn-at-opposition/"
+  },
+  "mofi-20360211": {
+   "de": "https://year-in-the-sky.github.io/2036/mondfinsternis-11-februar/",
+   "en": "https://year-in-the-sky.github.io/2036/en/lunar-eclipse-11-february/"
+  },
+  "bed-mond-porrima-gamma-vir-1": {
+   "de": "https://year-in-the-sky.github.io/2036/mond-bedeckt-porrima-15-februar/",
+   "en": "https://year-in-the-sky.github.io/2036/en/moon-occults-porrima-15-february/"
+  },
+  "sofi-20360227": {
+   "de": "https://year-in-the-sky.github.io/2036/sonnenfinsternis-27-februar/",
+   "en": "https://year-in-the-sky.github.io/2036/en/solar-eclipse-27-february/"
+  },
+  "pla-venus-beste-1": {
+   "de": "https://year-in-the-sky.github.io/2036/venus-am-abendhimmel/",
+   "en": "https://year-in-the-sky.github.io/2036/en/venus-in-the-evening-sky/"
+  },
+  "bed-mond-porrima-gamma-vir-2": {
+   "de": "https://year-in-the-sky.github.io/2036/mond-bedeckt-porrima-10-april/",
+   "en": "https://year-in-the-sky.github.io/2036/en/moon-occults-porrima-10-april/"
+  },
+  "sofi-20360723": {
+   "de": "https://year-in-the-sky.github.io/2036/sonnenfinsternis-23-juli/",
+   "en": "https://year-in-the-sky.github.io/2036/en/solar-eclipse-23-july/"
+  },
+  "mofi-20360807": {
+   "de": "https://year-in-the-sky.github.io/2036/mondfinsternis-7-august/",
+   "en": "https://year-in-the-sky.github.io/2036/en/lunar-eclipse-7-august/"
+  },
+  "met-per": {
+   "de": "https://year-in-the-sky.github.io/2036/perseiden/",
+   "en": "https://year-in-the-sky.github.io/2036/en/perseids/"
+  },
+  "sofi-20360821": {
+   "de": "https://year-in-the-sky.github.io/2036/sonnenfinsternis-21-august/",
+   "en": "https://year-in-the-sky.github.io/2036/en/solar-eclipse-21-august/"
+  },
+  "kom-141p-machholz-hell": {
+   "de": "https://year-in-the-sky.github.io/2036/komet-141p-machholz-22-november/",
+   "en": "https://year-in-the-sky.github.io/2036/en/comet-141p-machholz-22-november/"
+  },
+  "bed-mond-saturn-1": {
+   "de": "https://year-in-the-sky.github.io/2036/mond-bedeckt-saturn-9-dezember/",
+   "en": "https://year-in-the-sky.github.io/2036/en/moon-occults-saturn-9-december/"
+  },
+  "pla-jupiter-opp": {
+   "de": "https://year-in-the-sky.github.io/2036/jupiter-in-opposition/",
+   "en": "https://year-in-the-sky.github.io/2036/en/jupiter-at-opposition/"
+  },
+  "met-gem": {
+   "de": "https://year-in-the-sky.github.io/2036/geminiden/",
+   "en": "https://year-in-the-sky.github.io/2036/en/geminids/"
+  }
+ }
+}

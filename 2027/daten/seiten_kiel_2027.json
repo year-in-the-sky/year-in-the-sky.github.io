@@ -1,0 +1,67 @@
+{
+ "v": 1,
+ "jahr": 2027,
+ "ort": "kiel",
+ "seiten": {
+  "met-qua": {
+   "de": "https://year-in-the-sky.github.io/2027/quadrantiden/",
+   "en": "https://year-in-the-sky.github.io/2027/en/quadrantids/"
+  },
+  "beg-mond-elnath-beta-tau-1": {
+   "de": "https://year-in-the-sky.github.io/2027/mond-nahe-elnath-19-januar/",
+   "en": "https://year-in-the-sky.github.io/2027/en/moon-near-elnath-19-january/"
+  },
+  "sofi-20270206": {
+   "de": "https://year-in-the-sky.github.io/2027/sonnenfinsternis-6-februar/",
+   "en": "https://year-in-the-sky.github.io/2027/en/solar-eclipse-6-february/"
+  },
+  "pla-jupiter-opp": {
+   "de": "https://year-in-the-sky.github.io/2027/jupiter-in-opposition/",
+   "en": "https://year-in-the-sky.github.io/2027/en/jupiter-at-opposition/"
+  },
+  "pla-mars-opp": {
+   "de": "https://year-in-the-sky.github.io/2027/mars-in-opposition/",
+   "en": "https://year-in-the-sky.github.io/2027/en/mars-at-opposition/"
+  },
+  "mofi-20270220": {
+   "de": "https://year-in-the-sky.github.io/2027/mondfinsternis-21-februar/",
+   "en": "https://year-in-the-sky.github.io/2027/en/lunar-eclipse-21-february/"
+  },
+  "mofi-20270718": {
+   "de": "https://year-in-the-sky.github.io/2027/mondfinsternis-18-juli/",
+   "en": "https://year-in-the-sky.github.io/2027/en/lunar-eclipse-18-july/"
+  },
+  "met-sda": {
+   "de": "https://year-in-the-sky.github.io/2027/suedliche-delta-aquariiden/",
+   "en": "https://year-in-the-sky.github.io/2027/en/southern-delta-aquariids/"
+  },
+  "sofi-20270802": {
+   "de": "https://year-in-the-sky.github.io/2027/sonnenfinsternis-2-august/",
+   "en": "https://year-in-the-sky.github.io/2027/en/solar-eclipse-2-august/"
+  },
+  "met-per-ausbruch-1": {
+   "de": "https://year-in-the-sky.github.io/2027/perseiden-ausbruch/",
+   "en": "https://year-in-the-sky.github.io/2027/en/perseids-outburst/"
+  },
+  "met-per": {
+   "de": "https://year-in-the-sky.github.io/2027/perseiden/",
+   "en": "https://year-in-the-sky.github.io/2027/en/perseids/"
+  },
+  "mofi-20270817": {
+   "de": "https://year-in-the-sky.github.io/2027/mondfinsternis-17-august/",
+   "en": "https://year-in-the-sky.github.io/2027/en/lunar-eclipse-17-august/"
+  },
+  "bed-mond-alcyone-eta-tau-1": {
+   "de": "https://year-in-the-sky.github.io/2027/mond-bedeckt-alcyone-25-august/",
+   "en": "https://year-in-the-sky.github.io/2027/en/moon-occults-alcyone-25-august/"
+  },
+  "pla-saturn-opp": {
+   "de": "https://year-in-the-sky.github.io/2027/saturn-in-opposition/",
+   "en": "https://year-in-the-sky.github.io/2027/en/saturn-at-opposition/"
+  },
+  "met-gem": {
+   "de": "https://year-in-the-sky.github.io/2027/geminiden/",
+   "en": "https://year-in-the-sky.github.io/2027/en/geminids/"
+  }
+ }
+}

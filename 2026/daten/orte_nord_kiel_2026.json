@@ -1,0 +1,173 @@
+{
+ "v": 1,
+ "jahr": 2026,
+ "orte": [
+  {
+   "id": "hamburg",
+   "name": "Hamburg",
+   "lat": 53.5511,
+   "lon": 9.9937
+  },
+  {
+   "id": "bremen",
+   "name": "Bremen",
+   "lat": 53.0758,
+   "lon": 8.8072
+  },
+  {
+   "id": "rostock",
+   "name": "Rostock",
+   "lat": 54.0887,
+   "lon": 12.1405
+  }
+ ],
+ "quelle": "NAIF SPICE DE442 · ayear orte_nord.py",
+ "ereignisse": {
+  "bed-mond-regulus-alpha-leo-1": {
+   "hamburg": {
+    "beginn": "2026-03-29T18:28:04Z",
+    "ende": "2026-03-29T19:27:45Z",
+    "hoehe": 38.6,
+    "azimut": 130
+   },
+   "bremen": {
+    "beginn": "2026-03-29T18:25:58Z",
+    "ende": "2026-03-29T19:27:29Z",
+    "hoehe": 38.1,
+    "azimut": 127
+   },
+   "rostock": {
+    "beginn": "2026-03-29T18:31:38Z",
+    "ende": "2026-03-29T19:28:27Z",
+    "hoehe": 39.5,
+    "azimut": 133
+   },
+   "kiel": {
+    "beginn": "2026-03-29T18:29:29Z",
+    "ende": "2026-03-29T19:26:41Z",
+    "hoehe": 38.3,
+    "azimut": 131
+   }
+  },
+  "sofi-20260812": {
+   "hamburg": {
+    "beginn": "2026-08-12T17:14:02Z",
+    "utc": "2026-08-12T18:07:47Z",
+    "ende": "2026-08-12T18:28:34Z",
+    "groesse": 0.878,
+    "bedeckung": 0.854,
+    "hoehe": 5.8,
+    "azimut": 287,
+    "horizont": "untergang"
+   },
+   "bremen": {
+    "beginn": "2026-08-12T17:14:54Z",
+    "utc": "2026-08-12T18:08:52Z",
+    "ende": "2026-08-12T18:32:04Z",
+    "groesse": 0.884,
+    "bedeckung": 0.861,
+    "hoehe": 6.2,
+    "azimut": 287,
+    "horizont": "untergang"
+   },
+   "rostock": {
+    "beginn": "2026-08-12T17:12:58Z",
+    "utc": "2026-08-12T18:06:19Z",
+    "ende": "2026-08-12T18:21:25Z",
+    "groesse": 0.87,
+    "bedeckung": 0.844,
+    "hoehe": 5.0,
+    "azimut": 289,
+    "horizont": "untergang"
+   },
+   "kiel": {
+    "beginn": "2026-08-12T17:12:39Z",
+    "utc": "2026-08-12T18:06:28Z",
+    "ende": "2026-08-12T18:29:55Z",
+    "groesse": 0.875,
+    "bedeckung": 0.849,
+    "hoehe": 6.1,
+    "azimut": 287,
+    "horizont": "untergang"
+   }
+  },
+  "mofi-20260828": {
+   "hamburg": {
+    "sicht_von": "2026-08-28T02:33:18Z",
+    "sicht_bis": "2026-08-28T03:46:30Z",
+    "hoehe": 13.6,
+    "azimut": 230
+   },
+   "bremen": {
+    "sicht_von": "2026-08-28T02:33:18Z",
+    "sicht_bis": "2026-08-28T03:53:02Z",
+    "hoehe": 14.4,
+    "azimut": 229
+   },
+   "rostock": {
+    "sicht_von": "2026-08-28T02:33:18Z",
+    "sicht_bis": "2026-08-28T03:35:39Z",
+    "hoehe": 12.3,
+    "azimut": 232
+   },
+   "kiel": {
+    "sicht_von": "2026-08-28T02:33:18Z",
+    "sicht_bis": "2026-08-28T03:43:07Z",
+    "hoehe": 13.0,
+    "azimut": 230
+   }
+  }
+ },
+ "kontrolle": {
+  "bed-mond-regulus-alpha-leo-1": {
+   "gerechnet": {
+    "beginn": "2026-03-29T18:29:29Z",
+    "ende": "2026-03-29T19:26:41Z",
+    "hoehe": 38.3,
+    "azimut": 131
+   },
+   "katalog": {
+    "beginn": "2026-03-29T18:29:33Z",
+    "ende": "2026-03-29T19:26:43Z",
+    "hoehe": 38.3,
+    "azimut": 131
+   }
+  },
+  "sofi-20260812": {
+   "gerechnet": {
+    "beginn": "2026-08-12T17:12:39Z",
+    "utc": "2026-08-12T18:06:28Z",
+    "ende": "2026-08-12T18:29:55Z",
+    "groesse": 0.875,
+    "bedeckung": 0.849,
+    "hoehe": 6.1,
+    "azimut": 287,
+    "horizont": "untergang"
+   },
+   "katalog": {
+    "beginn": "2026-08-12T17:12:57Z",
+    "utc": "2026-08-12T18:06:57Z",
+    "ende": "2026-08-12T18:27:57Z",
+    "groesse": 0.875,
+    "bedeckung": 0.849,
+    "hoehe": 5.9,
+    "azimut": 287,
+    "horizont": "untergang"
+   }
+  },
+  "mofi-20260828": {
+   "gerechnet": {
+    "sicht_von": "2026-08-28T02:33:18Z",
+    "sicht_bis": "2026-08-28T03:43:07Z",
+    "hoehe": 13.0,
+    "azimut": 230
+   },
+   "katalog": {
+    "sicht_von": "2026-08-28T02:33:18Z",
+    "sicht_bis": "2026-08-28T03:41:18Z",
+    "hoehe": 12.9,
+    "azimut": 230
+   }
+  }
+ }
+}

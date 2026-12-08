@@ -1,0 +1,47 @@
+{
+ "v": 1,
+ "jahr": 2032,
+ "ort": "kiel",
+ "seiten": {
+  "met-qua": {
+   "de": "https://year-in-the-sky.github.io/2032/quadrantiden/",
+   "en": "https://year-in-the-sky.github.io/2032/en/quadrantids/"
+  },
+  "mofi-20320425": {
+   "de": "https://year-in-the-sky.github.io/2032/mondfinsternis-25-april/",
+   "en": "https://year-in-the-sky.github.io/2032/en/lunar-eclipse-25-april/"
+  },
+  "sofi-20320509": {
+   "de": "https://year-in-the-sky.github.io/2032/sonnenfinsternis-9-mai/",
+   "en": "https://year-in-the-sky.github.io/2032/en/solar-eclipse-9-may/"
+  },
+  "pla-jupiter-opp": {
+   "de": "https://year-in-the-sky.github.io/2032/jupiter-in-opposition/",
+   "en": "https://year-in-the-sky.github.io/2032/en/jupiter-at-opposition/"
+  },
+  "met-sda": {
+   "de": "https://year-in-the-sky.github.io/2032/suedliche-delta-aquariiden/",
+   "en": "https://year-in-the-sky.github.io/2032/en/southern-delta-aquariids/"
+  },
+  "met-per": {
+   "de": "https://year-in-the-sky.github.io/2032/perseiden/",
+   "en": "https://year-in-the-sky.github.io/2032/en/perseids/"
+  },
+  "mofi-20321018": {
+   "de": "https://year-in-the-sky.github.io/2032/mondfinsternis-18-oktober/",
+   "en": "https://year-in-the-sky.github.io/2032/en/lunar-eclipse-18-october/"
+  },
+  "sofi-20321103": {
+   "de": "https://year-in-the-sky.github.io/2032/sonnenfinsternis-3-november/",
+   "en": "https://year-in-the-sky.github.io/2032/en/solar-eclipse-3-november/"
+  },
+  "met-gem": {
+   "de": "https://year-in-the-sky.github.io/2032/geminiden/",
+   "en": "https://year-in-the-sky.github.io/2032/en/geminids/"
+  },
+  "pla-saturn-opp": {
+   "de": "https://year-in-the-sky.github.io/2032/saturn-in-opposition/",
+   "en": "https://year-in-the-sky.github.io/2032/en/saturn-at-opposition/"
+  }
+ }
+}

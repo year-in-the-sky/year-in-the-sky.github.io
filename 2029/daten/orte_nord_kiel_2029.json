@@ -1,0 +1,173 @@
+{
+ "v": 1,
+ "jahr": 2029,
+ "orte": [
+  {
+   "id": "hamburg",
+   "name": "Hamburg",
+   "lat": 53.5511,
+   "lon": 9.9937
+  },
+  {
+   "id": "bremen",
+   "name": "Bremen",
+   "lat": 53.0758,
+   "lon": 8.8072
+  },
+  {
+   "id": "rostock",
+   "name": "Rostock",
+   "lat": 54.0887,
+   "lon": 12.1405
+  }
+ ],
+ "quelle": "NAIF SPICE DE442 · ayear orte_nord.py",
+ "ereignisse": {
+  "sofi-20290612": {
+   "hamburg": {
+    "beginn": "2029-06-12T03:22:17Z",
+    "utc": "2029-06-12T03:22:17Z",
+    "ende": "2029-06-12T03:34:27Z",
+    "groesse": 0.113,
+    "bedeckung": 0.044,
+    "hoehe": 3.0,
+    "azimut": 53,
+    "horizont": "aufgang"
+   },
+   "bremen": {
+    "beginn": "2029-06-12T03:29:23Z",
+    "utc": "2029-06-12T03:29:23Z",
+    "ende": "2029-06-12T03:34:34Z",
+    "groesse": 0.053,
+    "bedeckung": 0.014,
+    "hoehe": 3.0,
+    "azimut": 54,
+    "horizont": "aufgang"
+   },
+   "rostock": {
+    "beginn": "2029-06-12T03:10:57Z",
+    "utc": "2029-06-12T03:10:57Z",
+    "ende": "2029-06-12T03:33:37Z",
+    "groesse": 0.172,
+    "bedeckung": 0.083,
+    "hoehe": 3.0,
+    "azimut": 53,
+    "horizont": "aufgang"
+   },
+   "kiel": {
+    "beginn": "2029-06-12T03:17:31Z",
+    "utc": "2029-06-12T03:17:31Z",
+    "ende": "2029-06-12T03:35:57Z",
+    "groesse": 0.159,
+    "bedeckung": 0.073,
+    "hoehe": 3.0,
+    "azimut": 53,
+    "horizont": "aufgang"
+   }
+  },
+  "mofi-20290626": {
+   "hamburg": {
+    "sicht_von": "2029-06-26T01:31:55Z",
+    "sicht_bis": "2029-06-26T01:57:10Z",
+    "hoehe": 6.9,
+    "azimut": 211
+   },
+   "bremen": {
+    "sicht_von": "2029-06-26T01:31:55Z",
+    "sicht_bis": "2029-06-26T02:06:44Z",
+    "hoehe": 7.7,
+    "azimut": 210
+   },
+   "rostock": {
+    "sicht_von": "2029-06-26T01:31:55Z",
+    "sicht_bis": "2029-06-26T01:42:40Z",
+    "hoehe": 5.8,
+    "azimut": 212
+   },
+   "kiel": {
+    "sicht_von": "2029-06-26T01:31:55Z",
+    "sicht_bis": "2029-06-26T01:48:22Z",
+    "hoehe": 6.2,
+    "azimut": 211
+   }
+  },
+  "mofi-20291220": {
+   "hamburg": {
+    "sicht_von": "2029-12-20T20:54:53Z",
+    "sicht_bis": "2029-12-21T00:29:15Z",
+    "hoehe": 49.3,
+    "azimut": 125
+   },
+   "bremen": {
+    "sicht_von": "2029-12-20T20:54:53Z",
+    "sicht_bis": "2029-12-21T00:29:15Z",
+    "hoehe": 49.0,
+    "azimut": 124
+   },
+   "rostock": {
+    "sicht_von": "2029-12-20T20:54:53Z",
+    "sicht_bis": "2029-12-21T00:29:15Z",
+    "hoehe": 50.0,
+    "azimut": 129
+   },
+   "kiel": {
+    "sicht_von": "2029-12-20T20:54:53Z",
+    "sicht_bis": "2029-12-21T00:29:15Z",
+    "hoehe": 48.9,
+    "azimut": 126
+   }
+  }
+ },
+ "kontrolle": {
+  "sofi-20290612": {
+   "gerechnet": {
+    "beginn": "2029-06-12T03:17:31Z",
+    "utc": "2029-06-12T03:17:31Z",
+    "ende": "2029-06-12T03:35:57Z",
+    "groesse": 0.159,
+    "bedeckung": 0.073,
+    "hoehe": 3.0,
+    "azimut": 53,
+    "horizont": "aufgang"
+   },
+   "katalog": {
+    "beginn": "2029-06-12T03:20:04Z",
+    "utc": "2029-06-12T03:20:04Z",
+    "ende": "2029-06-12T03:35:04Z",
+    "groesse": 0.142,
+    "bedeckung": 0.062,
+    "hoehe": 3.1,
+    "azimut": 53,
+    "horizont": "aufgang"
+   }
+  },
+  "mofi-20290626": {
+   "gerechnet": {
+    "sicht_von": "2029-06-26T01:31:55Z",
+    "sicht_bis": "2029-06-26T01:48:22Z",
+    "hoehe": 6.2,
+    "azimut": 211
+   },
+   "katalog": {
+    "sicht_von": "2029-06-26T01:31:55Z",
+    "sicht_bis": "2029-06-26T01:45:55Z",
+    "hoehe": 6.1,
+    "azimut": 211
+   }
+  },
+  "mofi-20291220": {
+   "gerechnet": {
+    "sicht_von": "2029-12-20T20:54:53Z",
+    "sicht_bis": "2029-12-21T00:29:15Z",
+    "hoehe": 48.9,
+    "azimut": 126
+   },
+   "katalog": {
+    "sicht_von": "2029-12-20T20:54:53Z",
+    "sicht_bis": "2029-12-21T00:28:53Z",
+    "hoehe": 57.6,
+    "azimut": 165
+   }
+  }
+ }
+}

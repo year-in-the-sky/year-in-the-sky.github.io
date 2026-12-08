@@ -1,0 +1,67 @@
+{
+ "v": 1,
+ "jahr": 2034,
+ "ort": "kiel",
+ "seiten": {
+  "met-qua": {
+   "de": "https://year-in-the-sky.github.io/2034/quadrantiden/",
+   "en": "https://year-in-the-sky.github.io/2034/en/quadrantids/"
+  },
+  "pla-saturn-opp": {
+   "de": "https://year-in-the-sky.github.io/2034/saturn-in-opposition/",
+   "en": "https://year-in-the-sky.github.io/2034/en/saturn-at-opposition/"
+  },
+  "bed-mond-aldebaran-alpha-tau-1": {
+   "de": "https://year-in-the-sky.github.io/2034/mond-bedeckt-aldebaran-29-januar/",
+   "en": "https://year-in-the-sky.github.io/2034/en/moon-occults-aldebaran-29-january/"
+  },
+  "bed-mond-aldebaran-alpha-tau-2": {
+   "de": "https://year-in-the-sky.github.io/2034/mond-bedeckt-aldebaran-25-februar/",
+   "en": "https://year-in-the-sky.github.io/2034/en/moon-occults-aldebaran-25-february/"
+  },
+  "sofi-20340320": {
+   "de": "https://year-in-the-sky.github.io/2034/sonnenfinsternis-20-maerz/",
+   "en": "https://year-in-the-sky.github.io/2034/en/solar-eclipse-20-march/"
+  },
+  "mofi-20340403": {
+   "de": "https://year-in-the-sky.github.io/2034/mondfinsternis-3-april/",
+   "en": "https://year-in-the-sky.github.io/2034/en/lunar-eclipse-3-april/"
+  },
+  "pla-venus-beste-1": {
+   "de": "https://year-in-the-sky.github.io/2034/venus-am-abendhimmel/",
+   "en": "https://year-in-the-sky.github.io/2034/en/venus-in-the-evening-sky/"
+  },
+  "met-per": {
+   "de": "https://year-in-the-sky.github.io/2034/perseiden/",
+   "en": "https://year-in-the-sky.github.io/2034/en/perseids/"
+  },
+  "sofi-20340912": {
+   "de": "https://year-in-the-sky.github.io/2034/sonnenfinsternis-12-september/",
+   "en": "https://year-in-the-sky.github.io/2034/en/solar-eclipse-12-september/"
+  },
+  "mofi-20340928": {
+   "de": "https://year-in-the-sky.github.io/2034/mondfinsternis-28-september/",
+   "en": "https://year-in-the-sky.github.io/2034/en/lunar-eclipse-28-september/"
+  },
+  "pla-jupiter-opp": {
+   "de": "https://year-in-the-sky.github.io/2034/jupiter-in-opposition/",
+   "en": "https://year-in-the-sky.github.io/2034/en/jupiter-at-opposition/"
+  },
+  "bed-mond-jupiter-1": {
+   "de": "https://year-in-the-sky.github.io/2034/mond-bedeckt-jupiter-22-november/",
+   "en": "https://year-in-the-sky.github.io/2034/en/moon-occults-jupiter-22-november/"
+  },
+  "met-gem": {
+   "de": "https://year-in-the-sky.github.io/2034/geminiden/",
+   "en": "https://year-in-the-sky.github.io/2034/en/geminids/"
+  },
+  "pla-venus-beste-2": {
+   "de": "https://year-in-the-sky.github.io/2034/venus-am-morgenhimmel/",
+   "en": "https://year-in-the-sky.github.io/2034/en/venus-in-the-morning-sky/"
+  },
+  "bed-mond-aldebaran-alpha-tau-3": {
+   "de": "https://year-in-the-sky.github.io/2034/mond-bedeckt-aldebaran-23-dezember/",
+   "en": "https://year-in-the-sky.github.io/2034/en/moon-occults-aldebaran-23-december/"
+  }
+ }
+}

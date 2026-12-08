@@ -1,0 +1,67 @@
+{
+ "v": 1,
+ "jahr": 2033,
+ "ort": "kiel",
+ "seiten": {
+  "met-qua": {
+   "de": "https://year-in-the-sky.github.io/2033/quadrantiden/",
+   "en": "https://year-in-the-sky.github.io/2033/en/quadrantids/"
+  },
+  "pla-venus-beste-1": {
+   "de": "https://year-in-the-sky.github.io/2033/venus-am-abendhimmel/",
+   "en": "https://year-in-the-sky.github.io/2033/en/venus-in-the-evening-sky/"
+  },
+  "sofi-20330330": {
+   "de": "https://year-in-the-sky.github.io/2033/sonnenfinsternis-30-maerz/",
+   "en": "https://year-in-the-sky.github.io/2033/en/solar-eclipse-30-march/"
+  },
+  "mofi-20330414": {
+   "de": "https://year-in-the-sky.github.io/2033/mondfinsternis-14-april/",
+   "en": "https://year-in-the-sky.github.io/2033/en/lunar-eclipse-14-april/"
+  },
+  "pla-mars-opp": {
+   "de": "https://year-in-the-sky.github.io/2033/mars-in-opposition/",
+   "en": "https://year-in-the-sky.github.io/2033/en/mars-at-opposition/"
+  },
+  "met-sda": {
+   "de": "https://year-in-the-sky.github.io/2033/suedliche-delta-aquariiden/",
+   "en": "https://year-in-the-sky.github.io/2033/en/southern-delta-aquariids/"
+  },
+  "met-per": {
+   "de": "https://year-in-the-sky.github.io/2033/perseiden/",
+   "en": "https://year-in-the-sky.github.io/2033/en/perseids/"
+  },
+  "beg-venus-saturn-1": {
+   "de": "https://year-in-the-sky.github.io/2033/venus-nahe-saturn-13-august/",
+   "en": "https://year-in-the-sky.github.io/2033/en/venus-near-saturn-13-august/"
+  },
+  "pla-venus-beste-2": {
+   "de": "https://year-in-the-sky.github.io/2033/venus-am-morgenhimmel/",
+   "en": "https://year-in-the-sky.github.io/2033/en/venus-in-the-morning-sky/"
+  },
+  "pla-jupiter-opp": {
+   "de": "https://year-in-the-sky.github.io/2033/jupiter-in-opposition/",
+   "en": "https://year-in-the-sky.github.io/2033/en/jupiter-at-opposition/"
+  },
+  "sofi-20330923": {
+   "de": "https://year-in-the-sky.github.io/2033/sonnenfinsternis-23-september/",
+   "en": "https://year-in-the-sky.github.io/2033/en/solar-eclipse-23-september/"
+  },
+  "mofi-20331008": {
+   "de": "https://year-in-the-sky.github.io/2033/mondfinsternis-8-oktober/",
+   "en": "https://year-in-the-sky.github.io/2033/en/lunar-eclipse-8-october/"
+  },
+  "met-ori": {
+   "de": "https://year-in-the-sky.github.io/2033/orioniden/",
+   "en": "https://year-in-the-sky.github.io/2033/en/orionids/"
+  },
+  "beg-mars-jupiter-1": {
+   "de": "https://year-in-the-sky.github.io/2033/mars-nahe-jupiter-1-dezember/",
+   "en": "https://year-in-the-sky.github.io/2033/en/mars-near-jupiter-1-december/"
+  },
+  "met-gem": {
+   "de": "https://year-in-the-sky.github.io/2033/geminiden/",
+   "en": "https://year-in-the-sky.github.io/2033/en/geminids/"
+  }
+ }
+}

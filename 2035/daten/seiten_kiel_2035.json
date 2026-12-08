@@ -1,0 +1,59 @@
+{
+ "v": 1,
+ "jahr": 2035,
+ "ort": "kiel",
+ "seiten": {
+  "met-qua": {
+   "de": "https://year-in-the-sky.github.io/2035/quadrantiden/",
+   "en": "https://year-in-the-sky.github.io/2035/en/quadrantids/"
+  },
+  "beg-mond-venus-1": {
+   "de": "https://year-in-the-sky.github.io/2035/mond-nahe-venus-5-januar/",
+   "en": "https://year-in-the-sky.github.io/2035/en/moon-near-venus-5-january/"
+  },
+  "pla-saturn-opp": {
+   "de": "https://year-in-the-sky.github.io/2035/saturn-in-opposition/",
+   "en": "https://year-in-the-sky.github.io/2035/en/saturn-at-opposition/"
+  },
+  "mofi-20350222": {
+   "de": "https://year-in-the-sky.github.io/2035/mondfinsternis-22-februar/",
+   "en": "https://year-in-the-sky.github.io/2035/en/lunar-eclipse-22-february/"
+  },
+  "sofi-20350309": {
+   "de": "https://year-in-the-sky.github.io/2035/sonnenfinsternis-10-maerz/",
+   "en": "https://year-in-the-sky.github.io/2035/en/solar-eclipse-10-march/"
+  },
+  "met-sda": {
+   "de": "https://year-in-the-sky.github.io/2035/suedliche-delta-aquariiden/",
+   "en": "https://year-in-the-sky.github.io/2035/en/southern-delta-aquariids/"
+  },
+  "met-per": {
+   "de": "https://year-in-the-sky.github.io/2035/perseiden/",
+   "en": "https://year-in-the-sky.github.io/2035/en/perseids/"
+  },
+  "mofi-20350819": {
+   "de": "https://year-in-the-sky.github.io/2035/mondfinsternis-19-august/",
+   "en": "https://year-in-the-sky.github.io/2035/en/lunar-eclipse-19-august/"
+  },
+  "sofi-20350902": {
+   "de": "https://year-in-the-sky.github.io/2035/sonnenfinsternis-2-september/",
+   "en": "https://year-in-the-sky.github.io/2035/en/solar-eclipse-2-september/"
+  },
+  "pla-mars-opp": {
+   "de": "https://year-in-the-sky.github.io/2035/mars-in-opposition/",
+   "en": "https://year-in-the-sky.github.io/2035/en/mars-at-opposition/"
+  },
+  "pla-jupiter-opp": {
+   "de": "https://year-in-the-sky.github.io/2035/jupiter-in-opposition/",
+   "en": "https://year-in-the-sky.github.io/2035/en/jupiter-at-opposition/"
+  },
+  "bed-mond-porrima-gamma-vir-1": {
+   "de": "https://year-in-the-sky.github.io/2035/mond-bedeckt-porrima-25-november/",
+   "en": "https://year-in-the-sky.github.io/2035/en/moon-occults-porrima-25-november/"
+  },
+  "met-gem": {
+   "de": "https://year-in-the-sky.github.io/2035/geminiden/",
+   "en": "https://year-in-the-sky.github.io/2035/en/geminids/"
+  }
+ }
+}

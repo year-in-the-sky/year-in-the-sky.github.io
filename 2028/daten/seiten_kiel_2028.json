@@ -1,0 +1,67 @@
+{
+ "v": 1,
+ "jahr": 2028,
+ "ort": "kiel",
+ "seiten": {
+  "met-qua": {
+   "de": "https://year-in-the-sky.github.io/2028/quadrantiden/",
+   "en": "https://year-in-the-sky.github.io/2028/en/quadrantids/"
+  },
+  "mofi-20280112": {
+   "de": "https://year-in-the-sky.github.io/2028/mondfinsternis-12-januar/",
+   "en": "https://year-in-the-sky.github.io/2028/en/lunar-eclipse-12-january/"
+  },
+  "sofi-20280126": {
+   "de": "https://year-in-the-sky.github.io/2028/sonnenfinsternis-26-januar/",
+   "en": "https://year-in-the-sky.github.io/2028/en/solar-eclipse-26-january/"
+  },
+  "pla-jupiter-opp": {
+   "de": "https://year-in-the-sky.github.io/2028/jupiter-in-opposition/",
+   "en": "https://year-in-the-sky.github.io/2028/en/jupiter-at-opposition/"
+  },
+  "pla-venus-beste-1": {
+   "de": "https://year-in-the-sky.github.io/2028/venus-am-abendhimmel/",
+   "en": "https://year-in-the-sky.github.io/2028/en/venus-in-the-evening-sky/"
+  },
+  "kom-22p-kopff-hell": {
+   "de": "https://year-in-the-sky.github.io/2028/komet-22p-kopff-1-juli/",
+   "en": "https://year-in-the-sky.github.io/2028/en/comet-22p-kopff-1-july/"
+  },
+  "mofi-20280706": {
+   "de": "https://year-in-the-sky.github.io/2028/mondfinsternis-6-juli/",
+   "en": "https://year-in-the-sky.github.io/2028/en/lunar-eclipse-6-july/"
+  },
+  "sofi-20280722": {
+   "de": "https://year-in-the-sky.github.io/2028/sonnenfinsternis-22-juli/",
+   "en": "https://year-in-the-sky.github.io/2028/en/solar-eclipse-22-july/"
+  },
+  "met-per": {
+   "de": "https://year-in-the-sky.github.io/2028/perseiden/",
+   "en": "https://year-in-the-sky.github.io/2028/en/perseids/"
+  },
+  "pla-venus-beste-2": {
+   "de": "https://year-in-the-sky.github.io/2028/venus-am-morgenhimmel/",
+   "en": "https://year-in-the-sky.github.io/2028/en/venus-in-the-morning-sky/"
+  },
+  "met-ori": {
+   "de": "https://year-in-the-sky.github.io/2028/orioniden/",
+   "en": "https://year-in-the-sky.github.io/2028/en/orionids/"
+  },
+  "pla-saturn-opp": {
+   "de": "https://year-in-the-sky.github.io/2028/saturn-in-opposition/",
+   "en": "https://year-in-the-sky.github.io/2028/en/saturn-at-opposition/"
+  },
+  "kom-c-2026-c1-tsuchinshan-hell": {
+   "de": "https://year-in-the-sky.github.io/2028/komet-c-2026-c1-12-dezember/",
+   "en": "https://year-in-the-sky.github.io/2028/en/comet-c-2026-c1-12-december/"
+  },
+  "met-gem": {
+   "de": "https://year-in-the-sky.github.io/2028/geminiden/",
+   "en": "https://year-in-the-sky.github.io/2028/en/geminids/"
+  },
+  "mofi-20281231": {
+   "de": "https://year-in-the-sky.github.io/2028/mondfinsternis-31-dezember/",
+   "en": "https://year-in-the-sky.github.io/2028/en/lunar-eclipse-31-december/"
+  }
+ }
+}

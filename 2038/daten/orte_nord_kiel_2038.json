@@ -1,0 +1,271 @@
+{
+ "v": 1,
+ "jahr": 2038,
+ "orte": [
+  {
+   "id": "hamburg",
+   "name": "Hamburg",
+   "lat": 53.5511,
+   "lon": 9.9937
+  },
+  {
+   "id": "bremen",
+   "name": "Bremen",
+   "lat": 53.0758,
+   "lon": 8.8072
+  },
+  {
+   "id": "rostock",
+   "name": "Rostock",
+   "lat": 54.0887,
+   "lon": 12.1405
+  }
+ ],
+ "quelle": "NAIF SPICE DE442 · ayear orte_nord.py",
+ "ereignisse": {
+  "sofi-20380105": {
+   "hamburg": {
+    "beginn": "2038-01-05T14:00:30Z",
+    "utc": "2038-01-05T14:43:16Z",
+    "ende": "2038-01-05T14:43:17Z",
+    "groesse": 0.16,
+    "bedeckung": 0.074,
+    "hoehe": 3.0,
+    "azimut": 225,
+    "horizont": "untergang"
+   },
+   "bremen": {
+    "beginn": "2038-01-05T13:59:57Z",
+    "utc": "2038-01-05T14:43:09Z",
+    "ende": "2038-01-05T14:51:14Z",
+    "groesse": 0.158,
+    "bedeckung": 0.073,
+    "hoehe": 3.8,
+    "azimut": 224,
+    "horizont": "untergang"
+   },
+   "rostock": {
+    "beginn": "2038-01-05T14:01:19Z",
+    "utc": "2038-01-05T14:30:56Z",
+    "ende": "2038-01-05T14:30:57Z",
+    "groesse": 0.149,
+    "bedeckung": 0.067,
+    "hoehe": 3.0,
+    "azimut": 224,
+    "horizont": "untergang"
+   },
+   "kiel": {
+    "beginn": "2038-01-05T14:00:44Z",
+    "utc": "2038-01-05T14:37:01Z",
+    "ende": "2038-01-05T14:37:02Z",
+    "groesse": 0.149,
+    "bedeckung": 0.066,
+    "hoehe": 3.0,
+    "azimut": 223,
+    "horizont": "untergang"
+   }
+  },
+  "mofi-20380121": {
+   "hamburg": {
+    "sicht_von": "2038-01-21T03:07:01Z",
+    "sicht_bis": "2038-01-21T04:30:29Z",
+    "hoehe": 37.0,
+    "azimut": 253
+   },
+   "bremen": {
+    "sicht_von": "2038-01-21T03:07:01Z",
+    "sicht_bis": "2038-01-21T04:30:29Z",
+    "hoehe": 37.8,
+    "azimut": 253
+   },
+   "rostock": {
+    "sicht_von": "2038-01-21T03:07:01Z",
+    "sicht_bis": "2038-01-21T04:30:29Z",
+    "hoehe": 35.6,
+    "azimut": 255
+   },
+   "kiel": {
+    "sicht_von": "2038-01-21T03:07:01Z",
+    "sicht_bis": "2038-01-21T04:30:29Z",
+    "hoehe": 36.7,
+    "azimut": 253
+   }
+  },
+  "bed-mond-tianguan-zeta-tau-1": {
+   "hamburg": {
+    "beginn": "2038-05-07T19:56:10Z",
+    "ende": "2038-05-07T20:46:40Z",
+    "hoehe": 17.0,
+    "azimut": 283
+   },
+   "bremen": {
+    "beginn": "2038-05-07T19:57:24Z",
+    "ende": "2038-05-07T20:47:05Z",
+    "hoehe": 17.4,
+    "azimut": 283
+   },
+   "rostock": {
+    "beginn": "2038-05-07T19:54:38Z",
+    "ende": "2038-05-07T20:46:03Z",
+    "hoehe": 16.1,
+    "azimut": 284
+   },
+   "kiel": {
+    "beginn": "2038-05-07T19:54:31Z",
+    "ende": "2038-05-07T20:45:56Z",
+    "hoehe": 17.3,
+    "azimut": 283
+   }
+  },
+  "sofi-20380702": {
+   "hamburg": {
+    "beginn": "2038-07-02T13:46:47Z",
+    "utc": "2038-07-02T14:12:33Z",
+    "ende": "2038-07-02T14:37:40Z",
+    "groesse": 0.054,
+    "bedeckung": 0.015,
+    "hoehe": 46.1,
+    "azimut": 243
+   },
+   "bremen": {
+    "beginn": "2038-07-02T13:42:07Z",
+    "utc": "2038-07-02T14:12:00Z",
+    "ende": "2038-07-02T14:41:02Z",
+    "groesse": 0.073,
+    "bedeckung": 0.023,
+    "hoehe": 47.0,
+    "azimut": 242
+   },
+   "rostock": {
+    "beginn": "2038-07-02T13:55:06Z",
+    "utc": "2038-07-02T14:13:48Z",
+    "ende": "2038-07-02T14:32:11Z",
+    "groesse": 0.029,
+    "bedeckung": 0.006,
+    "hoehe": 44.5,
+    "azimut": 245
+   },
+   "kiel": {
+    "beginn": "2038-07-02T13:51:04Z",
+    "utc": "2038-07-02T14:11:45Z",
+    "ende": "2038-07-02T14:32:01Z",
+    "groesse": 0.035,
+    "bedeckung": 0.008,
+    "hoehe": 45.7,
+    "azimut": 242
+   }
+  },
+  "mofi-20381211": {
+   "hamburg": {
+    "sicht_von": "2038-12-11T16:59:55Z",
+    "sicht_bis": "2038-12-11T18:27:52Z",
+    "hoehe": 14.9,
+    "azimut": 74
+   },
+   "bremen": {
+    "sicht_von": "2038-12-11T16:59:55Z",
+    "sicht_bis": "2038-12-11T18:27:52Z",
+    "hoehe": 14.0,
+    "azimut": 73
+   },
+   "rostock": {
+    "sicht_von": "2038-12-11T16:59:55Z",
+    "sicht_bis": "2038-12-11T18:27:52Z",
+    "hoehe": 16.2,
+    "azimut": 76
+   },
+   "kiel": {
+    "sicht_von": "2038-12-11T16:59:55Z",
+    "sicht_bis": "2038-12-11T18:27:52Z",
+    "hoehe": 15.2,
+    "azimut": 74
+   }
+  }
+ },
+ "kontrolle": {
+  "sofi-20380105": {
+   "gerechnet": {
+    "beginn": "2038-01-05T14:00:44Z",
+    "utc": "2038-01-05T14:37:01Z",
+    "ende": "2038-01-05T14:37:02Z",
+    "groesse": 0.149,
+    "bedeckung": 0.066,
+    "hoehe": 3.0,
+    "azimut": 223,
+    "horizont": "untergang"
+   },
+   "katalog": {
+    "beginn": "2038-01-05T14:01:02Z",
+    "utc": "2038-01-05T14:34:02Z",
+    "ende": "2038-01-05T14:34:02Z",
+    "groesse": 0.144,
+    "bedeckung": 0.064,
+    "hoehe": 3.1,
+    "azimut": 223,
+    "horizont": "untergang"
+   }
+  },
+  "mofi-20380121": {
+   "gerechnet": {
+    "sicht_von": "2038-01-21T03:07:01Z",
+    "sicht_bis": "2038-01-21T04:30:29Z",
+    "hoehe": 36.7,
+    "azimut": 253
+   },
+   "katalog": {
+    "sicht_von": "2038-01-21T03:07:01Z",
+    "sicht_bis": "2038-01-21T04:29:01Z",
+    "hoehe": 30.8,
+    "azimut": 262
+   }
+  },
+  "bed-mond-tianguan-zeta-tau-1": {
+   "gerechnet": {
+    "beginn": "2038-05-07T19:54:31Z",
+    "ende": "2038-05-07T20:45:56Z",
+    "hoehe": 17.3,
+    "azimut": 283
+   },
+   "katalog": {
+    "beginn": "2038-05-07T19:54:32Z",
+    "ende": "2038-05-07T20:45:56Z",
+    "hoehe": 17.2,
+    "azimut": 283
+   }
+  },
+  "sofi-20380702": {
+   "gerechnet": {
+    "beginn": "2038-07-02T13:51:04Z",
+    "utc": "2038-07-02T14:11:45Z",
+    "ende": "2038-07-02T14:32:01Z",
+    "groesse": 0.035,
+    "bedeckung": 0.008,
+    "hoehe": 45.7,
+    "azimut": 242
+   },
+   "katalog": {
+    "beginn": "2038-07-02T13:51:46Z",
+    "utc": "2038-07-02T14:11:46Z",
+    "ende": "2038-07-02T14:31:46Z",
+    "groesse": 0.035,
+    "bedeckung": 0.008,
+    "hoehe": 45.7,
+    "azimut": 242
+   }
+  },
+  "mofi-20381211": {
+   "gerechnet": {
+    "sicht_von": "2038-12-11T16:59:55Z",
+    "sicht_bis": "2038-12-11T18:27:52Z",
+    "hoehe": 15.2,
+    "azimut": 74
+   },
+   "katalog": {
+    "sicht_von": "2038-12-11T16:59:55Z",
+    "sicht_bis": "2038-12-11T18:25:55Z",
+    "hoehe": 21.3,
+    "azimut": 83
+   }
+  }
+ }
+}

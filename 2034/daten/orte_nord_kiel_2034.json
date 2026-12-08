@@ -1,0 +1,247 @@
+{
+ "v": 1,
+ "jahr": 2034,
+ "orte": [
+  {
+   "id": "hamburg",
+   "name": "Hamburg",
+   "lat": 53.5511,
+   "lon": 9.9937
+  },
+  {
+   "id": "bremen",
+   "name": "Bremen",
+   "lat": 53.0758,
+   "lon": 8.8072
+  },
+  {
+   "id": "rostock",
+   "name": "Rostock",
+   "lat": 54.0887,
+   "lon": 12.1405
+  }
+ ],
+ "quelle": "NAIF SPICE DE442 · ayear orte_nord.py",
+ "ereignisse": {
+  "bed-mond-aldebaran-alpha-tau-1": {
+   "hamburg": {
+    "beginn": "2034-01-29T15:29:00Z",
+    "ende": "2034-01-29T16:26:55Z",
+    "hoehe": 32.2,
+    "azimut": 106
+   },
+   "bremen": {
+    "beginn": "2034-01-29T15:27:36Z",
+    "ende": "2034-01-29T16:25:08Z",
+    "hoehe": 31.4,
+    "azimut": 105
+   },
+   "rostock": {
+    "beginn": "2034-01-29T15:31:17Z",
+    "ende": "2034-01-29T16:29:30Z",
+    "hoehe": 33.5,
+    "azimut": 109
+   },
+   "kiel": {
+    "beginn": "2034-01-29T15:30:00Z",
+    "ende": "2034-01-29T16:28:43Z",
+    "hoehe": 32.2,
+    "azimut": 107
+   }
+  },
+  "bed-mond-aldebaran-alpha-tau-2": {
+   "hamburg": {
+    "beginn": "2034-02-25T22:37:30Z",
+    "ende": "2034-02-25T23:34:35Z",
+    "hoehe": 21.5,
+    "azimut": 269
+   },
+   "bremen": {
+    "beginn": "2034-02-25T22:37:45Z",
+    "ende": "2034-02-25T23:35:19Z",
+    "hoehe": 22.2,
+    "azimut": 268
+   },
+   "rostock": {
+    "beginn": "2034-02-25T22:37:28Z",
+    "ende": "2034-02-25T23:33:40Z",
+    "hoehe": 20.3,
+    "azimut": 270
+   },
+   "kiel": {
+    "beginn": "2034-02-25T22:36:33Z",
+    "ende": "2034-02-25T23:33:23Z",
+    "hoehe": 21.5,
+    "azimut": 269
+   }
+  },
+  "sofi-20340320": {
+   "hamburg": {
+    "beginn": "2034-03-20T10:16:13Z",
+    "utc": "2034-03-20T10:35:33Z",
+    "ende": "2034-03-20T10:55:00Z",
+    "groesse": 0.035,
+    "bedeckung": 0.008,
+    "hoehe": 35.4,
+    "azimut": 164
+   },
+   "bremen": {
+    "beginn": "2034-03-20T10:14:45Z",
+    "utc": "2034-03-20T10:33:35Z",
+    "ende": "2034-03-20T10:52:33Z",
+    "groesse": 0.033,
+    "bedeckung": 0.007,
+    "hoehe": 35.5,
+    "azimut": 162
+   },
+   "rostock": {
+    "beginn": "2034-03-20T10:17:22Z",
+    "utc": "2034-03-20T10:38:47Z",
+    "ende": "2034-03-20T11:00:18Z",
+    "groesse": 0.043,
+    "bedeckung": 0.011,
+    "hoehe": 35.3,
+    "azimut": 168
+   },
+   "kiel": {
+    "beginn": "2034-03-20T10:20:15Z",
+    "utc": "2034-03-20T10:36:22Z",
+    "ende": "2034-03-20T10:52:34Z",
+    "groesse": 0.025,
+    "bedeckung": 0.005,
+    "hoehe": 34.7,
+    "azimut": 165
+   }
+  },
+  "mofi-20340928": {
+   "hamburg": {
+    "sicht_von": "2034-09-28T02:29:39Z",
+    "sicht_bis": "2034-09-28T03:03:28Z",
+    "hoehe": 22.7,
+    "azimut": 236
+   },
+   "bremen": {
+    "sicht_von": "2034-09-28T02:29:39Z",
+    "sicht_bis": "2034-09-28T03:03:28Z",
+    "hoehe": 23.5,
+    "azimut": 235
+   },
+   "rostock": {
+    "sicht_von": "2034-09-28T02:29:39Z",
+    "sicht_bis": "2034-09-28T03:03:28Z",
+    "hoehe": 21.3,
+    "azimut": 238
+   },
+   "kiel": {
+    "sicht_von": "2034-09-28T02:29:39Z",
+    "sicht_bis": "2034-09-28T03:03:28Z",
+    "hoehe": 22.1,
+    "azimut": 236
+   }
+  },
+  "bed-mond-aldebaran-alpha-tau-3": {
+   "hamburg": {
+    "beginn": "2034-12-23T19:23:54Z",
+    "ende": "2034-12-23T20:16:00Z",
+    "hoehe": 43.5,
+    "azimut": 129
+   },
+   "bremen": {
+    "beginn": "2034-12-23T19:22:03Z",
+    "ende": "2034-12-23T20:14:21Z",
+    "hoehe": 43.0,
+    "azimut": 127
+   },
+   "rostock": {
+    "beginn": "2034-12-23T19:26:30Z",
+    "ende": "2034-12-23T20:18:58Z",
+    "hoehe": 44.4,
+    "azimut": 133
+   },
+   "kiel": {
+    "beginn": "2034-12-23T19:25:53Z",
+    "ende": "2034-12-23T20:16:04Z",
+    "hoehe": 43.3,
+    "azimut": 130
+   }
+  }
+ },
+ "kontrolle": {
+  "bed-mond-aldebaran-alpha-tau-1": {
+   "gerechnet": {
+    "beginn": "2034-01-29T15:30:00Z",
+    "ende": "2034-01-29T16:28:43Z",
+    "hoehe": 32.2,
+    "azimut": 107
+   },
+   "katalog": {
+    "beginn": null,
+    "ende": "2034-01-29T16:28:43Z",
+    "hoehe": 39.8,
+    "azimut": 121
+   }
+  },
+  "bed-mond-aldebaran-alpha-tau-2": {
+   "gerechnet": {
+    "beginn": "2034-02-25T22:36:33Z",
+    "ende": "2034-02-25T23:33:23Z",
+    "hoehe": 21.5,
+    "azimut": 269
+   },
+   "katalog": {
+    "beginn": "2034-02-25T22:36:33Z",
+    "ende": "2034-02-25T23:33:24Z",
+    "hoehe": 21.5,
+    "azimut": 269
+   }
+  },
+  "sofi-20340320": {
+   "gerechnet": {
+    "beginn": "2034-03-20T10:20:15Z",
+    "utc": "2034-03-20T10:36:22Z",
+    "ende": "2034-03-20T10:52:34Z",
+    "groesse": 0.025,
+    "bedeckung": 0.005,
+    "hoehe": 34.7,
+    "azimut": 165
+   },
+   "katalog": {
+    "beginn": "2034-03-20T10:20:36Z",
+    "utc": "2034-03-20T10:35:36Z",
+    "ende": "2034-03-20T10:51:36Z",
+    "groesse": 0.024,
+    "bedeckung": 0.005,
+    "hoehe": 34.6,
+    "azimut": 164
+   }
+  },
+  "mofi-20340928": {
+   "gerechnet": {
+    "sicht_von": "2034-09-28T02:29:39Z",
+    "sicht_bis": "2034-09-28T03:03:28Z",
+    "hoehe": 22.1,
+    "azimut": 236
+   },
+   "katalog": {
+    "sicht_von": "2034-09-28T02:29:39Z",
+    "sicht_bis": "2034-09-28T03:01:39Z",
+    "hoehe": 20.2,
+    "azimut": 240
+   }
+  },
+  "bed-mond-aldebaran-alpha-tau-3": {
+   "gerechnet": {
+    "beginn": "2034-12-23T19:25:53Z",
+    "ende": "2034-12-23T20:16:04Z",
+    "hoehe": 43.3,
+    "azimut": 130
+   },
+   "katalog": {
+    "beginn": "2034-12-23T19:25:53Z",
+    "ende": "2034-12-23T20:16:04Z",
+    "hoehe": 43.3,
+    "azimut": 130
+   }
+  }
+ }
+}

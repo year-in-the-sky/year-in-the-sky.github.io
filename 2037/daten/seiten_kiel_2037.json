@@ -1,0 +1,51 @@
+{
+ "v": 1,
+ "jahr": 2037,
+ "ort": "kiel",
+ "seiten": {
+  "met-qua": {
+   "de": "https://year-in-the-sky.github.io/2037/quadrantiden/",
+   "en": "https://year-in-the-sky.github.io/2037/en/quadrantids/"
+  },
+  "sofi-20370116": {
+   "de": "https://year-in-the-sky.github.io/2037/sonnenfinsternis-16-januar/",
+   "en": "https://year-in-the-sky.github.io/2037/en/solar-eclipse-16-january/"
+  },
+  "mofi-20370131": {
+   "de": "https://year-in-the-sky.github.io/2037/mondfinsternis-31-januar/",
+   "en": "https://year-in-the-sky.github.io/2037/en/lunar-eclipse-31-january/"
+  },
+  "pla-saturn-opp": {
+   "de": "https://year-in-the-sky.github.io/2037/saturn-in-opposition/",
+   "en": "https://year-in-the-sky.github.io/2037/en/saturn-at-opposition/"
+  },
+  "sofi-20370713": {
+   "de": "https://year-in-the-sky.github.io/2037/sonnenfinsternis-13-juli/",
+   "en": "https://year-in-the-sky.github.io/2037/en/solar-eclipse-13-july/"
+  },
+  "mofi-20370727": {
+   "de": "https://year-in-the-sky.github.io/2037/mondfinsternis-27-juli/",
+   "en": "https://year-in-the-sky.github.io/2037/en/lunar-eclipse-27-july/"
+  },
+  "met-per": {
+   "de": "https://year-in-the-sky.github.io/2037/perseiden/",
+   "en": "https://year-in-the-sky.github.io/2037/en/perseids/"
+  },
+  "bed-mond-jupiter-1": {
+   "de": "https://year-in-the-sky.github.io/2037/mond-bedeckt-jupiter-31-oktober/",
+   "en": "https://year-in-the-sky.github.io/2037/en/moon-occults-jupiter-31-october/"
+  },
+  "pla-mars-opp": {
+   "de": "https://year-in-the-sky.github.io/2037/mars-in-opposition/",
+   "en": "https://year-in-the-sky.github.io/2037/en/mars-at-opposition/"
+  },
+  "pla-venus-beste-2": {
+   "de": "https://year-in-the-sky.github.io/2037/venus-am-abendhimmel/",
+   "en": "https://year-in-the-sky.github.io/2037/en/venus-in-the-evening-sky/"
+  },
+  "met-gem": {
+   "de": "https://year-in-the-sky.github.io/2037/geminiden/",
+   "en": "https://year-in-the-sky.github.io/2037/en/geminids/"
+  }
+ }
+}

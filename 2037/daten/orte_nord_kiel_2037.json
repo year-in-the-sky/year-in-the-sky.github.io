@@ -1,0 +1,91 @@
+{
+ "v": 1,
+ "jahr": 2037,
+ "orte": [
+  {
+   "id": "hamburg",
+   "name": "Hamburg",
+   "lat": 53.5511,
+   "lon": 9.9937
+  },
+  {
+   "id": "bremen",
+   "name": "Bremen",
+   "lat": 53.0758,
+   "lon": 8.8072
+  },
+  {
+   "id": "rostock",
+   "name": "Rostock",
+   "lat": 54.0887,
+   "lon": 12.1405
+  }
+ ],
+ "quelle": "NAIF SPICE DE442 · ayear orte_nord.py",
+ "ereignisse": {
+  "sofi-20370116": {
+   "hamburg": {
+    "beginn": "2037-01-16T08:00:31Z",
+    "utc": "2037-01-16T09:22:04Z",
+    "ende": "2037-01-16T10:49:43Z",
+    "groesse": 0.632,
+    "bedeckung": 0.526,
+    "hoehe": 10.8,
+    "azimut": 150
+   },
+   "bremen": {
+    "beginn": "2037-01-16T07:59:54Z",
+    "utc": "2037-01-16T09:19:56Z",
+    "ende": "2037-01-16T10:47:19Z",
+    "groesse": 0.625,
+    "bedeckung": 0.518,
+    "hoehe": 10.6,
+    "azimut": 148,
+    "horizont": "aufgang"
+   },
+   "rostock": {
+    "beginn": "2037-01-16T08:02:59Z",
+    "utc": "2037-01-16T09:25:33Z",
+    "ende": "2037-01-16T10:53:43Z",
+    "groesse": 0.641,
+    "bedeckung": 0.537,
+    "hoehe": 11.1,
+    "azimut": 153
+   },
+   "kiel": {
+    "beginn": "2037-01-16T08:02:01Z",
+    "utc": "2037-01-16T09:23:13Z",
+    "ende": "2037-01-16T10:50:37Z",
+    "groesse": 0.639,
+    "bedeckung": 0.534,
+    "hoehe": 10.2,
+    "azimut": 150,
+    "horizont": "aufgang"
+   }
+  }
+ },
+ "kontrolle": {
+  "sofi-20370116": {
+   "gerechnet": {
+    "beginn": "2037-01-16T08:02:01Z",
+    "utc": "2037-01-16T09:23:13Z",
+    "ende": "2037-01-16T10:50:37Z",
+    "groesse": 0.639,
+    "bedeckung": 0.534,
+    "hoehe": 10.2,
+    "azimut": 150,
+    "horizont": "aufgang"
+   },
+   "katalog": {
+    "beginn": "2037-01-16T08:04:46Z",
+    "utc": "2037-01-16T09:22:46Z",
+    "ende": "2037-01-16T10:49:46Z",
+    "groesse": 0.639,
+    "bedeckung": 0.534,
+    "hoehe": 10.1,
+    "azimut": 150,
+    "horizont": "aufgang"
+   }
+  }
+ }
+}

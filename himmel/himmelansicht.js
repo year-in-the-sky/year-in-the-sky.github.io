@@ -2468,6 +2468,9 @@
     });
     const gMerk = speicher("himmel-geraet");
     if (gMerk && typeof gMerk === "object") h.geraet = Object.assign({}, h.geraet, gMerk);
+    // &geraet=<Vorlage> (z. B. v_stw_vf) aus der Adresse geht vor; wird nicht gespeichert
+    const gUrl = (() => { try { return new URLSearchParams(location.search).get("geraet"); } catch (e) { return null; } })();
+    if (gUrl && VORLAGEN[gUrl]) h.geraet = Object.assign({}, h.geraet, VORLAGEN[gUrl]);
     const texte = () => {
       box.querySelectorAll("[data-t]").forEach(e => { e.textContent = t(e.dataset.t); });
       box.querySelectorAll("[data-a]").forEach(e => { e.setAttribute("aria-label", t(e.dataset.a)); e.title = t(e.dataset.a); });
@@ -2660,7 +2663,7 @@
     q("ansicht").value = h.ansicht;
     q("deepsky").checked = !!h.optionen.deepsky;
     q("fotohg").addEventListener("change", () => h.setzeFotoHg(q("fotohg").checked));
-    texte(); zeigeOrt(); zeigeZeit(); karteZeigen(); gWahl(); zeigeGeraet();
+    texte(); zeigeOrt(); zeigeZeit(); karteZeigen(); gWahl(); if (gUrl && VORLAGEN[gUrl]) q("gwahl").value = gUrl; zeigeGeraet();
     if (h.fov || h.auswahl) h.zeichne();
     // Gesichtsfeld und Drehung aendern sich mit der Zeit: Info nachfuehren
     h._feldInfo = feldInfo;

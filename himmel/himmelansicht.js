@@ -611,9 +611,22 @@
         box.insertAdjacentElement("afterend", this.leg);
       }
       this._texteUI();
-      let zug = null, start = null;
-      s.addEventListener("pointerdown", e => { zug = { x: e.clientX, y: e.clientY }; start = zug; s.setPointerCapture(e.pointerId); });
+      // Zeiger: einer zieht, zwei zoomen (Pinch um die Mitte der Finger); gezeichnet wird hoechstens einmal je Frame (_bald)
+      let zug = null, start = null, pinch = null;
+      const pz = new Map(), abst = () => { const [a, b] = [...pz.values()]; return Math.hypot(a.x - b.x, a.y - b.y); };
+      s.addEventListener("pointerdown", e => {
+        pz.set(e.pointerId, { x: e.clientX, y: e.clientY }); try { s.setPointerCapture(e.pointerId); } catch (x) { /* ohne Capture weiter */ }
+        if (pz.size === 2) { pinch = { d: abst() || 1 }; zug = null; start = null; this.tip.style.display = "none"; }
+        else if (pz.size === 1) { zug = { x: e.clientX, y: e.clientY }; start = zug; }
+      });
+      const los = e => {
+        pz.delete(e.pointerId);
+        if (pinch) { if (pz.size < 2) pinch = null; else pinch.d = abst() || 1; zug = null; start = null; return true; }
+        return false;
+      };
+      s.addEventListener("pointercancel", e => { los(e); zug = null; start = null; });
       s.addEventListener("pointerup", e => {
+        if (los(e)) return;
         const klick = start && Math.hypot(e.clientX - start.x, e.clientY - start.y) < 6;
         zug = null; start = null;
         if (this._gedreht) { this._gedreht = false; this._melde(); }
@@ -623,6 +636,14 @@
         }
       });
       s.addEventListener("pointermove", e => {
+        if (pz.has(e.pointerId)) pz.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        if (pinch) {
+          if (pz.size < 2) return;
+          const d = abst(), [a, b] = [...pz.values()];
+          if (d > 0) this._zoom({ clientX: (a.x + b.x) / 2, clientY: (a.y + b.y) / 2, faktor: d / pinch.d });
+          pinch.d = d || pinch.d;
+          return;
+        }
         if (zug) {
           if (start && Math.hypot(e.clientX - start.x, e.clientY - start.y) < 6) return;
           this._ziehe(e.clientX - zug.x, e.clientY - zug.y); zug = { x: e.clientX, y: e.clientY }; this.tip.style.display = "none";
@@ -795,21 +816,21 @@
     }
     _foto() {
       if (!this.dssFoto || !this._durchJetzt) return;
-      const p = this._dp, fd = this._fd, F = (fd.art === "okular" ? fd.d : Math.hypot(fd.b, fd.h)) * 1.04;
+      const p = this._dp, fd = this._fd, Fd = (fd.art === "okular" ? fd.d : Math.hypot(fd.b, fd.h)) * 1.04, F = Fd * 1.5;
       const f = j2000NachDatum(this.jd);
-      // Bildmitte nach J2000 (Umkehrung durch Iteration); neue Abfrage nur, wenn sich Feld oder Mitte merklich aendern
+      // Bildmitte nach J2000 (Umkehrung durch Iteration)
       let ra = p.ra, de = p.dec;
       for (let i = 0; i < 3; i++) { const [r2, d2] = f(ra, de); ra += ((p.ra - r2 + 540) % 360) - 180; de += p.dec - d2; }
       ra = (ra + 360) % 360;
-      const px = Math.max(200, Math.min(1000, Math.round(F * D2R * this.s / 100) * 100));
+      const px = Math.max(200, Math.min(1000, Math.round(F * D2R * this.s / 100) * 100)), soll = { Fd, F, px, ra, de };
+      // Das geladene Bild bleibt stehen (wird mitskaliert und mitgedreht), solange es passt; sonst 300 ms nach der letzten
+      // Aenderung ein neues vorladen und erst nach dem Dekodieren tauschen (kein leeres Bild beim Zoomen)
       const alt = this._fotoAbf;
-      if (!alt || alt.F !== F || alt.px !== px || winkel(alt.ra, alt.de, ra, de) > F / 20) {
-        this._fotoAbf = { F, px, ra, de };
-        const el2 = document.createElementNS(NS, "image");
-        el2.setAttribute("href", `${HIPS2FITS}&ra=${ra.toFixed(5)}&dec=${de.toFixed(5)}&fov=${F.toFixed(4)}&width=${px}&height=${px}`);
-        el2.setAttribute("x", -px / 2); el2.setAttribute("y", -px / 2); el2.setAttribute("width", px); el2.setAttribute("height", px);
-        el2.setAttribute("preserveAspectRatio", "none"); el2.setAttribute("class", "h-foto");
-        this._fotoEl = el2;
+      const passt = alt && alt.Fd === Fd && winkel(alt.ra, alt.de, ra, de) <= Fd / 20 && (alt.px >= 0.75 * px || alt.px >= 1000);
+      if (!alt) { this._fotoAbf = soll; this._fotoEl = this._fotoBild(soll); }
+      else if (passt) { clearTimeout(this._fotoT); this._fotoLaedt = null; }   // veralteten Wunsch verwerfen
+      else if (!(alt.Fd === Fd && winkel(alt.ra, alt.de, ra, de) <= Fd / 20 && (alt.px >= 0.75 * px || alt.px >= 1000))) {
+        clearTimeout(this._fotoT); this._fotoT = setTimeout(() => this._fotoLaden(soll), 300);
       }
       const a = this._fotoAbf, [rd, dd] = f(a.ra, a.de), q = this._radec(rd, dd);
       if (!q.p) return;
@@ -824,6 +845,26 @@
       this._fotoEl.setAttribute("transform", `matrix(${m})`);
       this.g.foto.appendChild(this._fotoEl);
       this._fotoTeil = true;
+    }
+    _fotoUrl(a) { return `${HIPS2FITS}&ra=${a.ra.toFixed(5)}&dec=${a.de.toFixed(5)}&fov=${a.F.toFixed(4)}&width=${a.px}&height=${a.px}`; }
+    _fotoBild(a) {
+      const b = document.createElementNS(NS, "image");
+      b.setAttribute("href", this._fotoUrl(a));
+      b.setAttribute("x", -a.px / 2); b.setAttribute("y", -a.px / 2); b.setAttribute("width", a.px); b.setAttribute("height", a.px);
+      b.setAttribute("preserveAspectRatio", "none"); b.setAttribute("class", "h-foto");
+      return b;
+    }
+    _fotoLaden(a) {
+      const url = this._fotoUrl(a);
+      this._fotoFehl = this._fotoFehl || new Set();
+      if (this._fotoLaedt === url || this._fotoFehl.has(url)) return;
+      this._fotoLaedt = url;
+      const img = new Image();
+      img.src = url;
+      img.decode().then(() => {
+        if (this._fotoLaedt !== url) return;
+        this._fotoLaedt = null; this._fotoAbf = a; this._fotoEl = this._fotoBild(a); this._bald();
+      }).catch(() => { this._fotoFehl.add(url); if (this._fotoLaedt === url) this._fotoLaedt = null; });
     }
     _inOben(fn) { const t = this.g.text; this.g.text = this.g.oben; try { fn(); } finally { this.g.text = t; } }
     _durchMaske() {                      // dunkle Maske ausserhalb von Okularkreis/Sensor, Rand, Richtungspfeile N/O/Zenit
@@ -1053,18 +1094,21 @@
         this.lat0 = Math.max(this.ansicht === "horizont" ? -10 : -89, Math.min(89, this.lat0 + dy * R2D / this.s));
         if (this.ansicht === "horizont") { this.lon0h = this.lon0; this.lat0h = this.lat0; this._gedreht = true; }
       }
-      this.zeichne();
+      this._bald();
+    }
+    _bald() {                            // neu zeichnen hoechstens einmal je Bild (Ziehen, Pinch, Mausrad)
+      if (!this._raf) this._raf = requestAnimationFrame(() => { this._raf = 0; this.zeichne(); });
     }
     _zoom(e) {
       const r = this.svg.getBoundingClientRect();
       const mx = e.clientX == null ? 0 : e.clientX - r.left - this.W / 2, my = e.clientX == null ? 0 : e.clientY - r.top - this.H / 2;
       if (this._durchJetzt) {
-        this.dz = Math.max(0.25, Math.min(40, this.dz * (e.faktor || Math.exp(-e.deltaY * 0.0015)))); this.zeichne(); return;
+        this.dz = Math.max(0.25, Math.min(40, this.dz * (e.faktor || Math.exp(-e.deltaY * 0.0015)))); this._bald(); return;
       }
       const f = e.faktor || Math.exp(-e.deltaY * 0.0015), z = Math.max(0.5, Math.min(ZOOM_MAX, this.zoomf * f)), g = z / this.zoomf;
       this.zoomf = z;
       this.tx = mx - (mx - this.tx) * g; this.ty = my - (my - this.ty) * g;
-      this.zeichne();
+      this._bald();
     }
     _hover(e) {
       if (!this.treffer) return;

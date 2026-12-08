@@ -508,7 +508,8 @@
       this.folgen = !!opt.folgen;
       this.fov = !!opt.fov;
       this.durch = !!opt.durch && !!this.auswahl; this.dz = 1;
-      this.dssFoto = opt.dssFoto !== false;          // Foto (DSS2 farbig, CDS hips2fits) im Blick durchs Geraet   // Blick durchs Geraet (Maske, Drehung wie im Okular/Sensor)
+      this.dssFoto = opt.dssFoto !== false;
+      this.fotoHg = !!opt.fotoHg;                   // Foto-Hintergrund der ganzen Karte (Mellinger bzw. DSS2, &foto=1)          // Foto (DSS2 farbig, CDS hips2fits) im Blick durchs Geraet   // Blick durchs Geraet (Maske, Drehung wie im Okular/Sensor)
       this.geraet = Object.assign({}, GERAET0, opt.geraet || {});
       if (this.auswahl && opt.ansicht === "karte") this.objekt = this.auswahl;
       this.hipIndex = new Map(daten.sterne.map((s, i) => [s[4], i]));
@@ -712,6 +713,7 @@
       if (this.folgen) q.set("folgen", "1");
       if (this.fov) q.set("fov", "1");
       if (this.durch) q.set("durch", "1");
+      if (this.fotoHg) q.set("foto", "1");
       return q.toString();
     }
     setzeObjekt(n) { this.objekt = n; if (this.ansicht === "karte") this.setzeAnsicht("karte"); else this.zeichne(); }
@@ -846,6 +848,69 @@
       this.g.foto.appendChild(this._fotoEl);
       this._fotoTeil = true;
     }
+    // Foto-Hintergrund: die Karte ist stereographisch um (lon0, lat0); ein STG-Ausschnitt um denselben Tangentialpunkt
+    // unterscheidet sich davon nur durch Drehung/Spiegelung -> dieselbe Matrix aus Nord- und Ostrichtung wie beim Geraetefoto
+    _fotoHg() {
+      const W = this.W, H = this.H, aeq = this.rahmen === "aeq";
+      let sa = 1;
+      if (this.sonne) {                                  // Tag aus, Daemmerung blasser
+        const hs = azalt(this.sonne.ra, this.sonne.dec, this.lst, this.ort.lat)[1];
+        if (hs > 0) return;
+        sa = Math.min(1, -hs / 12);
+      }
+      let rd, dd;
+      if (aeq) { rd = this.lon0; dd = this.lat0; }
+      else [rd, dd] = aequatorial(this.lon0, this.lat0 - refraktion(this.lat0), this.lst, this.ort.lat);
+      const q = this._radec(rd, dd);
+      if (!q.p) return;
+      let md = 0;
+      for (const [x, y] of [[0, 0], [W, 0], [0, H], [W, H]]) md = Math.max(md, Math.hypot(x - q.p[0], y - q.p[1]));
+      const jeGrad = this.s * D2R, Fn = Math.min(240, 2 * md / jeGrad);
+      const f = j2000NachDatum(this.jd);
+      let ra = rd, de = dd;
+      for (let i = 0; i < 3; i++) { const [r2, d2] = f(ra, de); ra += ((rd - r2 + 540) % 360) - 180; de += dd - d2; }
+      ra = (ra + 360) % 360;
+      const F = Math.min(240, Fn * 1.5), hips = Fn > 10 ? "CDS%2FP%2FMellinger%2Fcolor" : "CDS%2FP%2FDSS2%2Fcolor";
+      const px = Math.max(400, Math.min(1400, Math.round(F * jeGrad / 100) * 100));
+      const soll = { F, px, ra, de, hips }, alt = this._hgAbf;
+      const passt = alt && alt.hips === hips && alt.F >= Fn && winkel(alt.ra, alt.de, ra, de) <= Math.max(0.2, (alt.F - Fn) / 2) &&
+        alt.px / alt.F >= 0.6 * Math.min(jeGrad, 1400 / F);
+      if (!alt) { this._hgAbf = soll; this._hgEl = this._hgBild(soll); }
+      else if (passt) { clearTimeout(this._hgT); this._hgLaedt = null; }
+      else { clearTimeout(this._hgT); this._hgT = setTimeout(() => this._hgLaden(soll), 300); }
+      const a = this._hgAbf, [r0, d0] = f(a.ra, a.de), q0 = this._radec(r0, d0);
+      if (!q0.p) return;
+      const h = 0.05, qn = this._radec(r0, d0 + (d0 > 89 ? -h : h)), qe = this._radec(r0 + h / Math.max(0.02, Math.cos(d0 * D2R)), d0);
+      if (!qn.p || !qe.p) return;
+      const vz = d0 > 89 ? -1 : 1;
+      let nx = (qn.p[0] - q0.p[0]) * vz, ny = (qn.p[1] - q0.p[1]) * vz, ex = qe.p[0] - q0.p[0], ey = qe.p[1] - q0.p[1];
+      const ln = Math.hypot(nx, ny), le = Math.hypot(ex, ey);
+      if (!(ln > 0 && le > 0)) return;
+      nx /= ln; ny /= ln; ex /= le; ey /= le;
+      const k = jeGrad * a.F / a.px, m = [-k * ex, -k * ey, -k * nx, -k * ny, q0.p[0], q0.p[1]].map(v => v.toFixed(4)).join(" ");
+      this._hgEl.setAttribute("transform", `matrix(${m})`);
+      this._hgEl.setAttribute("opacity", (0.85 * sa).toFixed(2));
+      this.g.foto.appendChild(this._hgEl);
+      this._hgTeil = a.hips;
+    }
+    _hgUrl(a) {
+      return `https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=${a.hips}&projection=STG&coordsys=icrs&format=jpg` +
+        `&ra=${a.ra.toFixed(4)}&dec=${a.de.toFixed(4)}&fov=${a.F.toFixed(3)}&width=${a.px}&height=${a.px}`;
+    }
+    _hgBild(a) { const b = this._fotoBild(a); b.setAttribute("href", this._hgUrl(a)); return b; }
+    _hgLaden(a) {
+      const url = this._hgUrl(a);
+      this._fotoFehl = this._fotoFehl || new Set();
+      if (this._hgLaedt === url || this._fotoFehl.has(url)) return;
+      this._hgLaedt = url;
+      const img = new Image();
+      img.src = url;
+      img.decode().then(() => {
+        if (this._hgLaedt !== url) return;
+        this._hgLaedt = null; this._hgAbf = a; this._hgEl = this._hgBild(a); this._bald();
+      }).catch(() => { this._fotoFehl.add(url); if (this._hgLaedt === url) this._hgLaedt = null; });
+    }
+    setzeFotoHg(an) { this.fotoHg = !!an; this.zeichne(); this._melde(); }
     _fotoUrl(a) { return `${HIPS2FITS}&ra=${a.ra.toFixed(5)}&dec=${a.de.toFixed(5)}&fov=${a.F.toFixed(4)}&width=${a.px}&height=${a.px}`; }
     _fotoBild(a) {
       const b = document.createElementNS(NS, "image");
@@ -1150,8 +1215,10 @@
       this._sperren();
       this._grund();
       this._fotoTeil = false;
+      this._hgTeil = false;
       if (this._durchJetzt) this._foto();
-      if (this.d.milch && this.optionen.milch !== false) this._milchstrasse();
+      else if (this.fotoHg) this._fotoHg();
+      if (!this._hgTeil && this.d.milch && this.optionen.milch !== false) this._milchstrasse();
       if (this.optionen.polarlicht && this.rahmen === "hor") this._polarlicht();
       if (this.optionen.raster) this._raster();
       if (this.optionen.grenzen) this._grenzen();
@@ -1169,6 +1236,8 @@
       if (this.optionen.namen) { this._bildnamen(); this._sternnamen(); this._deepskyNamen(); }
       if (this.zusatz) this.zusatz(this, this.g.zusatz);   // Overlay des Aufrufers (z. B. Satellitenspuren /sat/)
       if (this._durchJetzt) this._durchMaske();
+      else if (this._hgTeil) this._text(this.W / 2, this.H - 6, (this.sprache === "en" ? "Photo: " : "Foto: ") + (this._hgTeil.includes("Mellinger") ? "Mellinger (Milky Way Panorama), CDS" :
+        "DSS STScI/NASA, CDS"), "h-fotoquelle", "middle", false);
       // Legende nur mit dem, was gerade zu sehen ist (Milchstrasse, Radianten)
       const leg = `${!!this._durchJetzt}|${!!this.g.milch.firstChild}|${!!this.g.radiant.firstChild}|${!!this.g.polar.firstChild}`;
       if (leg !== this._legZustand) { this._legZustand = leg; this._texteUI(); }
@@ -2156,7 +2225,7 @@
     const T = { de: { ort: "Ort suchen", eigen: "eigener Ort", br: "Breite", la: "Länge", hoehe: "Höhe m", zone: "Zeitzone",
       datum: "Datum", zeit: "Ortszeit", jetzt: "jetzt", ansicht: "Ansicht", ganz: "ganzer Himmel", hor: "Horizont",
       karte: "Aufsuchkarte", objekt: "Objekt", linien: "Sternbilder", grenzen: "Grenzen", namen: "Namen", spiel: "▶", polar: "Polarlicht (Schätzung)",
-      deepsky: "Messier", kalL: "Kalender öffnen", tagR: "Tag im Jahr", minR: "Uhrzeit", spielL: "Zeit laufen lassen", jetztL: "Zeit auf jetzt setzen",
+      deepsky: "Messier", fotohg: "Foto-Hintergrund", kalL: "Kalender öffnen", tagR: "Tag im Jahr", minR: "Uhrzeit", spielL: "Zeit laufen lassen", jetztL: "Zeit auf jetzt setzen",
       fBr: "Breite: Zahl von −90 bis 90 (Nord positiv), z. B. 54,33", fLa: "Länge: Zahl von −180 bis 180 (Ost positiv), z. B. 10,18",
       fTz: "Zeitzone unbekannt: IANA-Name wie Europe/Berlin oder America/New_York", fH: "Höhe: Zahl in Metern",
       letzt: ". Die Karte zeigt weiter den letzten gültigen Ort mit dessen Zeitzone.",
@@ -2182,7 +2251,7 @@
       en: { ort: "Find place", eigen: "custom place", br: "Latitude", la: "Longitude", hoehe: "Height m", zone: "Time zone",
       datum: "Date", zeit: "Local time", jetzt: "now", ansicht: "View", ganz: "whole sky", hor: "horizon",
       karte: "finder chart", objekt: "Object", linien: "Constellations", grenzen: "Boundaries", namen: "Names", spiel: "▶", polar: "Aurora (estimate)",
-      deepsky: "Messier", kalL: "Open calendar", tagR: "Day of the year", minR: "Time of day", spielL: "Run time", jetztL: "Set time to now",
+      deepsky: "Messier", fotohg: "Photo background", kalL: "Open calendar", tagR: "Day of the year", minR: "Time of day", spielL: "Run time", jetztL: "Set time to now",
       fBr: "Latitude: number from −90 to 90 (north positive), e.g. 54.33", fLa: "Longitude: number from −180 to 180 (east positive), e.g. 10.18",
       fTz: "Unknown time zone: IANA name such as Europe/Berlin or America/New_York", fH: "Height: number in metres",
       letzt: ". The map still shows the last valid place and its time zone.",
@@ -2249,6 +2318,7 @@
         <label${h.d.grenzen && h.d.grenzen.length ? "" : ' style="display:none"'}><input name="grenzen" type="checkbox"> <span data-t="grenzen"></span></label>
         <label><input name="namen" type="checkbox" checked> <span data-t="namen"></span></label>
         <label${h.d.deepsky ? "" : ' style="display:none"'}><input name="deepsky" type="checkbox"${h.optionen.deepsky ? " checked" : ""}> <span data-t="deepsky"></span></label>
+        <label><input name="fotohg" type="checkbox"${h.fotoHg ? " checked" : ""}> <span data-t="fotohg"></span></label>
         <label class="h-polarwahl" style="display:none"><input name="polarlicht" type="checkbox"${h.optionen.polarlicht ? " checked" : ""}> <span data-t="polar"></span></label>
       </div>
       <div class="zeile h-objektzeile">
@@ -2589,6 +2659,7 @@
     h.beiPolarlicht = polarWahl;
     q("ansicht").value = h.ansicht;
     q("deepsky").checked = !!h.optionen.deepsky;
+    q("fotohg").addEventListener("change", () => h.setzeFotoHg(q("fotohg").checked));
     texte(); zeigeOrt(); zeigeZeit(); karteZeigen(); gWahl(); zeigeGeraet();
     if (h.fov || h.auswahl) h.zeichne();
     // Gesichtsfeld und Drehung aendern sich mit der Zeit: Info nachfuehren
@@ -2633,6 +2704,7 @@
     if (q.get("folgen") === "1") opt.folgen = true;
     if (q.get("fov") === "1") opt.fov = true;
     if (q.get("durch") === "1") opt.durch = true;
+    if (q.get("foto") === "1") opt.fotoHg = true;
     return opt;
   };
   // ?lat=&lon= ohne tz: Zone aus der naechsten Stadt (zonenpunkte.json unter HimmelAnsicht.zonenUrl), Zeit neu lesen

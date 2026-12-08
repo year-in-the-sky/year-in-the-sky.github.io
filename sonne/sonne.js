@@ -411,8 +411,13 @@
                will: !matchMedia('(prefers-reduced-motion: reduce)').matches};   // will: Wunsch abzuspielen
     ziel.textContent = '';
     const fig = el('figure', {class: 'sonne-bild sonne-film-bild'});
+    // Bild im Canvas (vorgeladen und dekodiert, Wechsel ohne Leerbild), Netz und Gruppen als SVG darueber
+    const lw = el('canvas', {class: 'sonne-film-lw', width: 1104, height: 1104, 'aria-hidden': 'true'});
+    const ctx = lw.getContext('2d');
     const fsvg = sv('svg', {viewBox: '-40 -40 1104 1104', role: 'img', 'aria-label': TF.regler});
-    fig.append(fsvg);
+    const dyn = sv('g'), fest = sv('g');
+    fsvg.append(dyn, fest);
+    fig.append(lw, fsvg);
     const leiste = el('div', {class: 'sonne-film-leiste'});
     const knopf = el('button', {type: 'button', class: 'sonne-film-knopf', 'aria-pressed': 'false'}, '▶ ' + TF.spiel);
     const regler = el('input', {type: 'range', min: 0, max: 0, value: 0, step: 1, 'aria-label': TF.regler});
@@ -440,21 +445,23 @@
     const stand = el('p', {class: 'leise sonne-film-stand', 'aria-live': 'polite'}, TF.laden);
     ziel.append(fig, leiste, opt, stand);
 
+    let festR = null;
+    function leeren() { ctx.clearRect(0, 0, 1104, 1104); dyn.textContent = ''; fest.textContent = ''; festR = null; }
     function zeichnen() {
-      fsvg.textContent = '';
       const b = S.bilder[S.i];
       if (!b) return;
       const e = E.ephem(b.d), r = e.radius / SKALA;
-      const defs = sv('defs'), clip = sv('clipPath', {id: 'sonne-film-clip'});
-      clip.append(sv('circle', {cx: C, cy: C, r: r + 6}));
-      defs.append(clip);
-      fsvg.append(defs, sv('image', {href: b.u, x: 0, y: 0, width: 1024, height: 1024, 'clip-path': 'url(#sonne-film-clip)',
-                                     preserveAspectRatio: 'none'}));
+      ctx.clearRect(0, 0, 1104, 1104);               // synchron aus dem dekodierten Bild: kein Flackern
+      ctx.save();
+      ctx.beginPath(); ctx.arc(C + 40, C + 40, r + 6, 0, 2 * Math.PI); ctx.clip();
+      ctx.drawImage(b.img, 40, 40, 1024, 1024);
+      ctx.restore();
+      const neu = document.createDocumentFragment();
       if (S.netz) {
         const linie = (pts, k) => {
           let d = '', an = false;
           for (const p of pts) { if (p.z < 0) { an = false; continue; } d += (an ? 'L' : 'M') + p.x.toFixed(1) + ' ' + p.y.toFixed(1); an = true; }
-          if (d) fsvg.append(sv('path', {d, class: k}));
+          if (d) neu.append(sv('path', {d, class: k}));
         };
         for (let bb = -60; bb <= 60; bb += 30) {
           const pts = [];
@@ -477,17 +484,21 @@
           const l = ((q.L - e.L0 + 540) % 360) - 180, p = proj(q.b, l, e, r);
           if (p.z < 0.08) continue;
           const rr = 16 + Math.min(26, Math.sqrt(q.flaeche) * 1.1);
-          fsvg.append(sv('circle', {cx: p.x, cy: p.y, r: rr, class: 'sonne-gruppe-grund'}),
+          neu.append(sv('circle', {cx: p.x, cy: p.y, r: rr, class: 'sonne-gruppe-grund'}),
                       sv('circle', {cx: p.x, cy: p.y, r: rr, class: 'sonne-gruppe'}));
-          const rechts = p.x < C + r * 0.6;
-          fsvg.append(sv('text', {x: p.x + (rechts ? 1 : -1) * (rr + 6), y: p.y - rr * 0.5, class: 'sonne-nr',
-                                  'text-anchor': rechts ? 'start' : 'end'}, String(nummer(g.region))));
+          neu.append(sv('text', {x: p.x, y: p.y - rr - 8, class: 'sonne-nr', 'text-anchor': 'middle'},   // fest ueber dem Kreis: springt nicht
+                        String(nummer(g.region))));
         }
       }
-      fsvg.append(sv('text', {x: -20, y: -6, class: 'sonne-film-text'}, utc(b.d)));
-      fsvg.append(sv('text', {x: C, y: C - r - 12, class: 'sonne-film-text sonne-film-n'}, 'N ☉'));
-      fsvg.append(sv('text', {x: C - r - 14, y: C + 10, class: 'sonne-film-text', 'text-anchor': 'end'}, T.O));
-      fsvg.append(sv('text', {x: C + r + 14, y: C + 10, class: 'sonne-film-text', 'text-anchor': 'start'}, T.W));
+      neu.append(sv('text', {x: -20, y: -6, class: 'sonne-film-text'}, utc(b.d)));
+      dyn.replaceChildren(neu);                      // Netz und Gruppen in einem Schritt tauschen
+      if (festR === null || Math.abs(festR - r) > 1) {   // Beschriftung bleibt stehen
+        festR = r;
+        fest.replaceChildren(
+          sv('text', {x: C, y: C - r - 12, class: 'sonne-film-text sonne-film-n'}, 'N ☉'),
+          sv('text', {x: C - r - 14, y: C + 10, class: 'sonne-film-text', 'text-anchor': 'end'}, T.O),
+          sv('text', {x: C + r + 14, y: C + 10, class: 'sonne-film-text', 'text-anchor': 'start'}, T.W));
+      }
       regler.value = S.i;
       regler.setAttribute('aria-valuetext', utc(b.d));
       zeit.textContent = utc(b.d);
@@ -510,12 +521,25 @@
     });
     regler.addEventListener('input', () => { S.will = false; stop(); S.i = +regler.value; zeichnen(); });
 
+    function bildHolen(u) {                         // laden und dekodieren, Bild behalten
+      return new Promise(res => {
+        const i = new Image();
+        const uhr = setTimeout(() => { i.src = ''; res(null); }, 15e3);
+        i.onload = () => {
+          clearTimeout(uhr);
+          (i.decode ? i.decode() : Promise.resolve()).then(() => res(i), () => res(i));
+        };
+        i.onerror = () => { clearTimeout(uhr); res(null); };
+        i.src = u;
+      });
+    }
     async function eins(d, gen) {                     // Bild zur Sollzeit, sonst 15 oder 30 min spaeter
       for (const k of [0, 1, 2]) {
         if (gen !== S.gen) return null;             // Zeitraum gewechselt: nicht weiter abrufen
         const t = new Date(d.getTime() + k * 9e5);
         const u = `${SDO}browse/${tagPfad(t)}${tagName(t)}_${zwei(t.getUTCHours())}${zwei(t.getUTCMinutes())}00_512_HMIIF.jpg`;
-        if (await probe(u)) return {u, d: t};
+        const img = await bildHolen(u);
+        if (img) return {u, d: t, img};
       }
       return null;
     }
@@ -523,7 +547,7 @@
       const lief = S.will;
       stop();
       S.will = lief;
-      fsvg.textContent = ''; zeit.textContent = ''; regler.max = 0;
+      leeren(); zeit.textContent = ''; regler.max = 0;
       const gen = ++S.gen, schritt = (S.tage > 14 ? 12 : 6) * 36e5;
       const ende = Math.floor((Date.now() - 90 * 6e4) / schritt) * schritt;
       const soll = [];

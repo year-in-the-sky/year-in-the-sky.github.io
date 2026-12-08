@@ -51,7 +51,9 @@
 /* Startseite/Neues: Verweis auf die Sonnenseite */
 .sonne-verweis{margin:1rem 0}
 /* Zeitraffer */
-.sonne-film-bild{max-width:640px}
+.sonne-film-bild{max-width:640px;position:relative}
+.sonne-film-lw{display:block;width:100%;height:auto;aspect-ratio:1}
+.sonne-film-bild svg{position:absolute;inset:.4rem;width:calc(100% - .8rem);height:auto}
 .sonne-film-text{fill:#e3e7f0;font:600 30px system-ui,sans-serif}
 .sonne-film-n{text-anchor:middle;fill:#ffd27a}
 .sonne-film-leiste{display:flex;align-items:center;gap:.7rem;max-width:640px;margin:.6rem 0 .3rem}

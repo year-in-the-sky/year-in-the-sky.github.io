@@ -1,0 +1,176 @@
+{
+ "v": 1,
+ "beispiel": true,
+ "erzeugt": "2026-12-08T13:32:01Z",
+ "takt_min": 30,
+ "quellen": [
+  {
+   "id": "swpc-rtsw-mag",
+   "name": "NOAA SWPC Echtzeit-Sonnenwind (Magnetfeld)",
+   "name_en": "NOAA SWPC real-time solar wind (magnetic field)",
+   "gruppe": "seite",
+   "url": "https://services.swpc.noaa.gov/json/rtsw/rtsw_mag_1m.json",
+   "ampel": "grau"
+  },
+  {
+   "id": "swpc-rtsw-wind",
+   "name": "NOAA SWPC Echtzeit-Sonnenwind (Plasma)",
+   "name_en": "NOAA SWPC real-time solar wind (plasma)",
+   "gruppe": "seite",
+   "url": "https://services.swpc.noaa.gov/json/rtsw/rtsw_wind_1m.json",
+   "ampel": "grau"
+  },
+  {
+   "id": "swpc-propagiert",
+   "name": "NOAA SWPC Sonnenwind an der Erde (propagiert)",
+   "name_en": "NOAA SWPC solar wind propagated to Earth",
+   "gruppe": "wyse",
+   "url": "https://services.swpc.noaa.gov/products/geospace/propagated-solar-wind-1-hour.json",
+   "ampel": "grau"
+  },
+  {
+   "id": "swpc-wind-kurz",
+   "name": "NOAA SWPC Sonnenwind-Kurzfassung",
+   "name_en": "NOAA SWPC solar wind summary",
+   "gruppe": "seite",
+   "url": "https://services.swpc.noaa.gov/products/summary/solar-wind-speed.json",
+   "ampel": "grau"
+  },
+  {
+   "id": "swpc-kp-vorhersage",
+   "name": "NOAA SWPC Kp-Vorhersage",
+   "name_en": "NOAA SWPC Kp forecast",
+   "gruppe": "wyse",
+   "url": "https://services.swpc.noaa.gov/products/noaa-planetary-k-index-forecast.json",
+   "ampel": "grau"
+  },
+  {
+   "id": "swpc-ovation",
+   "name": "NOAA SWPC OVATION-Polarlichtoval",
+   "name_en": "NOAA SWPC OVATION aurora oval",
+   "gruppe": "wyse",
+   "url": "https://services.swpc.noaa.gov/json/ovation_aurora_latest.json",
+   "ampel": "grau"
+  },
+  {
+   "id": "swpc-regionen",
+   "name": "NOAA SWPC Sonnenflecken-Regionen",
+   "name_en": "NOAA SWPC solar regions",
+   "gruppe": "seite",
+   "url": "https://services.swpc.noaa.gov/json/solar_regions.json",
+   "ampel": "grau"
+  },
+  {
+   "id": "gfz-hp30",
+   "name": "GFZ Potsdam Hp30-Index",
+   "name_en": "GFZ Potsdam Hp30 index",
+   "gruppe": "wyse",
+   "url": "https://kp.gfz.de/app/json/",
+   "ampel": "grau"
+  },
+  {
+   "id": "sdo-bild",
+   "name": "NASA SDO Sonnenbild (HMI)",
+   "name_en": "NASA SDO solar image (HMI)",
+   "gruppe": "seite",
+   "url": "https://sdo.gsfc.nasa.gov/assets/img/latest/latest_1024_HMIIF.jpg",
+   "ampel": "grau"
+  },
+  {
+   "id": "nasa-news",
+   "name": "NASA News-Feed",
+   "name_en": "NASA news feed",
+   "gruppe": "seite",
+   "url": "https://www.nasa.gov/news-release/feed/",
+   "ampel": "grau"
+  },
+  {
+   "id": "esahubble-news",
+   "name": "ESA/Hubble News-Feed",
+   "name_en": "ESA/Hubble news feed",
+   "gruppe": "seite",
+   "url": "https://esahubble.org/news/feed/",
+   "ampel": "grau"
+  },
+  {
+   "id": "esawebb-news",
+   "name": "ESA/Webb News-Feed",
+   "name_en": "ESA/Webb news feed",
+   "gruppe": "seite",
+   "url": "https://esawebb.org/news/feed/",
+   "ampel": "grau"
+  },
+  {
+   "id": "cds-hips2fits",
+   "name": "CDS hips2fits (DSS-Himmelsbilder)",
+   "name_en": "CDS hips2fits (DSS sky images)",
+   "gruppe": "seite",
+   "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits",
+   "ampel": "grau"
+  },
+  {
+   "id": "osm-kacheln",
+   "name": "OpenStreetMap-Kacheln",
+   "name_en": "OpenStreetMap tiles",
+   "gruppe": "seite",
+   "url": "https://tile.openstreetmap.org/0/0/0.png",
+   "ampel": "grau"
+  },
+  {
+   "id": "openmeteo-icon",
+   "name": "Open-Meteo DWD ICON (Bewölkung)",
+   "name_en": "Open-Meteo DWD ICON (cloud cover)",
+   "gruppe": "wyse",
+   "url": "https://api.open-meteo.com/v1/dwd-icon",
+   "ampel": "grau"
+  },
+  {
+   "id": "openmeteo-welt",
+   "name": "Open-Meteo Weltmodell (Bewölkung)",
+   "name_en": "Open-Meteo global model (cloud cover)",
+   "gruppe": "wyse",
+   "url": "https://api.open-meteo.com/v1/forecast",
+   "ampel": "grau"
+  },
+  {
+   "id": "openmeteo-luft",
+   "name": "Open-Meteo CAMS (Luft, Staub)",
+   "name_en": "Open-Meteo CAMS (air, dust)",
+   "gruppe": "wyse",
+   "url": "https://air-quality-api.open-meteo.com/v1/air-quality",
+   "ampel": "grau"
+  },
+  {
+   "id": "celestrak",
+   "name": "CelesTrak (Server erreichbar)",
+   "name_en": "CelesTrak (server reachable)",
+   "gruppe": "wyse",
+   "url": "https://celestrak.org/NORAD/elements/",
+   "ampel": "grau"
+  },
+  {
+   "id": "naif-erde",
+   "name": "NASA NAIF Erdorientierung (SPICE)",
+   "name_en": "NASA NAIF Earth orientation (SPICE)",
+   "gruppe": "wyse",
+   "url": "https://naif.jpl.nasa.gov/pub/naif/generic_kernels/pck/earth_latest_high_prec.bpc",
+   "ampel": "grau"
+  },
+  {
+   "id": "jpl-horizons",
+   "name": "JPL Horizons",
+   "name_en": "JPL Horizons",
+   "gruppe": "bau",
+   "url": "https://ssd.jpl.nasa.gov/api/horizons.api",
+   "ampel": "grau"
+  },
+  {
+   "id": "mpc-kometen",
+   "name": "Minor Planet Center Kometenbahnen",
+   "name_en": "Minor Planet Center comet orbits",
+   "gruppe": "bau",
+   "url": "https://www.minorplanetcenter.net/iau/MPCORB/CometEls.txt",
+   "ampel": "grau"
+  }
+ ]
+}

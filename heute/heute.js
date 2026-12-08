@@ -175,15 +175,26 @@
 
     // Dunkelheitsfaktor je Zielart
     const ohneAstro = !astro;
+    // Nutzbares Fenster: Deep-Sky nur astronomisch dunkel (Sonne < -18°), Doppelsterne und aeussere
+    // Planeten hoechstens nautische Daemmerung (< -12°). Gibt es das Fenster in dieser Nacht nicht
+    // (Sommer im Norden), gilt die naechstdunklere Stufe. Merkur/Venus leben von der Daemmerung, der Mond bis -6°.
     const dunkelF = (p, art) => {
       if (art === "ds") {
         if (p.sAlt < -18) return 1;
-        if (p.sAlt < -12) return ohneAstro ? 0.6 : 0.5;
+        if (!ohneAstro) return 0;
+        if (p.sAlt < -12) return 0.6;
         if (p.sAlt < -9 && !naut) return 0.25;       // Hochsommer weit im Norden: nicht einmal nautisch
         return 0;
       }
-      if (art === "oc") return p.sAlt < -18 ? 1 : p.sAlt < -12 ? 0.85 : p.sAlt < -8 ? 0.4 : 0;   // helle offene Haufen
-      return p.sAlt < -12 ? 1 : p.sAlt < -6 ? 0.85 : p.sAlt < -3 ? 0.4 : 0;     // Mond, Planeten, Doppelsterne
+      if (art === "oc") {                             // helle offene Haufen
+        if (p.sAlt < -18) return 1;
+        if (!ohneAstro) return 0;
+        return p.sAlt < -12 ? 0.85 : p.sAlt < -8 && !naut ? 0.4 : 0;
+      }
+      if (art === "dm") return p.sAlt < -12 ? 1 : p.sAlt < -6 ? 0.85 : p.sAlt < -3 ? 0.4 : 0;   // Merkur, Venus
+      if (art === "mo") return p.sAlt < -12 ? 1 : p.sAlt < -6 ? 0.85 : 0;
+      if (p.sAlt < -12) return 1;                     // Doppelsterne, aeussere Planeten
+      return !naut && p.sAlt < -6 ? 0.85 : 0;
     };
 
     const ziele = [];
@@ -224,7 +235,8 @@
         const [az, a0] = R.azalt(q.ra, q.dec, p.lst, ort.lat), alt = a0 + R.refraktion(a0);
         let s = 0, mondW = null;
         if (alt >= hmin) {
-          const df = dunkelF(p, z.art === "ds" ? (z.mag < 5.5 && (z.dso === "OC" || z.dso === "AS") ? "oc" : "ds") : "hell");
+          const df = dunkelF(p, z.art === "ds" ? (z.mag < 5.5 && (z.dso === "OC" || z.dso === "AS") ? "oc" : "ds") :
+            z.istMond ? "mo" : z.planet === "MERKUR" || z.planet === "VENUS" ? "dm" : "hell");
           if (df > 0) {
             const hf = 0.6 + 0.4 * Math.min(1, (alt - hmin) / 30);
             let mf = 1;

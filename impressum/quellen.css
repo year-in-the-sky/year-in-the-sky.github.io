@@ -18,3 +18,4 @@
   .qm tr{border:1px solid var(--rand);border-radius:6px;margin:.5rem 0;padding:.3rem .5rem;position:relative;padding-left:2rem}
   .qm td{border:0;padding:.1rem 0}.qm td.qm-a{position:absolute;left:.5rem;top:.45rem;width:auto}
   .qm td.qm-n{font-weight:600}}
+.qm-wo{color:var(--leise);font-weight:400;font-size:.85rem}

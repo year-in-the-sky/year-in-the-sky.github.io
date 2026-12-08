@@ -1,0 +1,42 @@
+/* heute.css - "Was lohnt sich heute?" (/heute/) und Startseiten-Kachel */
+.heute-form{display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:flex-end;margin:1rem 0}
+.heute-form label{display:flex;flex-direction:column;font-size:.85rem;gap:.15rem;color:var(--leise)}
+.heute-form input,.heute-form select,.heute-form button{font:inherit;font-size:.95rem;padding:.3rem .45rem;border:1px solid var(--rand);border-radius:4px;background:var(--grund);color:var(--text)}
+.heute-form label{max-width:100%}
+.heute-form select,.heute-form input{max-width:100%}
+.heute-form input[name=ort]{min-width:min(12rem,100%)}
+.heute-form button,.heute-mehrbox button{cursor:pointer}
+.heute-mehrbox button{font:inherit;padding:.35rem .8rem;border:1px solid var(--rand);border-radius:4px;background:var(--flaeche);color:var(--link)}
+.heute-kopf h2{margin:.6rem 0 .2rem}
+.heute-kopf p{margin:.3rem 0}
+.heute-hinweis{background:var(--hinweis);border:1px solid var(--hinweisrand);border-radius:6px;padding:.5rem .8rem;list-style:none}
+.heute-zsbox{overflow-x:auto}
+.heute-zs{width:100%;min-width:640px;height:auto;display:block;font-family:inherit}
+.heute-zs .zs-l{font-size:12px;fill:var(--text);text-anchor:end}
+.heute-zs .zs-n{fill:var(--link)}
+.heute-zs .zs-k,.heute-zs .zs-a{font-size:11px;fill:var(--leise)}
+.heute-zs .zs-a{text-anchor:middle}
+.heute-zs .zs-g{stroke:var(--rand);stroke-width:1}
+.heute-zs .zs-b{fill:var(--link)}
+.heute-zs .zs-best{stroke:var(--marke);stroke-width:2.5}
+.heute-zs .zs-j{stroke:var(--fokus);stroke-width:1.5;stroke-dasharray:3 3}
+.heute-leg{font-size:.85rem;margin:.3rem 0 1rem}
+.heute-liste{list-style:none;padding:0;margin:0;display:grid;gap:.6rem}
+.heute-ziel{display:flex;gap:.8rem;align-items:flex-start;background:var(--flaeche);border:1px solid var(--rand);border-radius:6px;padding:.6rem .8rem;scroll-margin-top:1rem}
+.heute-ziel:target{outline:2px solid var(--fokus)}
+.heute-bild img,.heute-bild svg,.heute-top img,.heute-top svg{display:block;width:72px;height:54px;object-fit:cover;border-radius:4px;background:#0a1022}
+.heute-txt{flex:1;min-width:0}
+.heute-txt h3{margin:0 0 .2rem;font-size:1.02rem;display:flex;flex-wrap:wrap;gap:.2rem .5rem;align-items:baseline}
+.heute-txt h3 small{font-weight:400;font-size:.85rem}
+.heute-txt p{margin:.15rem 0;font-size:.92rem}
+.heute-wert{margin-left:auto;color:var(--gold);letter-spacing:.05em;font-size:.9rem;white-space:nowrap}
+.heute-wert .leise{opacity:.35;color:inherit}
+.heute-link{font-size:.88rem}
+.heute-top{list-style:none;padding:0;margin:.3rem 0 0;display:grid;gap:.45rem}
+.heute-top a{display:flex;gap:.6rem;align-items:center;text-decoration:none;color:var(--text)}
+.heute-top a b{color:var(--link)}
+.heute-top small{color:var(--leise)}
+.heute-kachel{margin:1.2rem 0}
+.heute-kachel h2{margin-top:0}
+.heute-kachel .heute-top{grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:.6rem}
+.heute-kachel .heute-top li{background:var(--flaeche);border:1px solid var(--rand);border-radius:6px;padding:.5rem .6rem}

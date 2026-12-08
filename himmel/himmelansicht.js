@@ -43,6 +43,17 @@
   // Standardgeraet: Okular (Teleskop- und Okularbrennweite in mm, Eigengesichtsfeld in Grad) oder Kamera (Sensor in mm,
   // Brennweite = ft); Montierung parallaktisch (Polachse, Norden im Bild fest) oder azimutal (Feld dreht sich)
   const GERAET0 = { art: "okular", ft: 1200, fo: 25, af: 52, sb: 23.5, sh: 15.6, dr: 0, mo: "azimutal", bi: "seitenrichtig" };
+  // Geraetevorlagen der Steuerung (auch fuer heute.js: HimmelAnsicht.VORLAGEN)
+  const GERAET_VORLAGEN = {     // Sternwarte: Ritchey-Chretien 406/3250 (f/8) oben in der Liste
+    v_stw_vf: { art: "kamera", ft: 3250, sb: 36, sh: 24, dr: 0, mo: "parallaktisch", bi: "seitenrichtig" },
+    v_stw_apsc: { art: "kamera", ft: 3250, sb: 23.5, sh: 15.6, dr: 0, mo: "parallaktisch", bi: "seitenrichtig" },
+    v_stw_canon: { art: "kamera", ft: 3250, sb: 22.3, sh: 14.9, dr: 0, mo: "parallaktisch", bi: "seitenrichtig" },
+    v_stw_ok40: { art: "okular", ft: 3250, fo: 40, af: 70, mo: "parallaktisch", bi: "gespiegelt" },
+    v_bino: { art: "okular", ft: 250, fo: 25, af: 65, mo: "azimutal", bi: "seitenrichtig" },
+    v_dob: { art: "okular", ft: 1200, fo: 25, af: 52, mo: "azimutal", bi: "gedreht" }, v_dob2: { art: "okular", ft: 1200, fo: 10, af: 52, mo: "azimutal", bi: "gedreht" },
+    v_refr: { art: "kamera", ft: 480, sb: 23.5, sh: 15.6, dr: 0, mo: "parallaktisch", bi: "seitenrichtig" },
+    v_tele: { art: "kamera", ft: 300, sb: 36, sh: 24, dr: 0, mo: "parallaktisch", bi: "seitenrichtig" },
+    v_sct: { art: "kamera", ft: 2032, sb: 5.6, sh: 3.2, dr: 0, mo: "azimutal", bi: "seitenrichtig" } };
 
   // ------------------------------------------------------------ Zeit und Zeitzonen
   function jdAusMs(ms) { return ms / 86400000 + 2440587.5; }
@@ -2419,16 +2430,7 @@
     q("oweg").addEventListener("click", () => { h.waehle(null); objHinweis(null); });
     h.beiAuswahl = () => { zeigeAuswahl(); q("ansicht").value = h.ansicht; q("durch").checked = !!h.durch; };
     // ---- Geraet: Vorlagen und eigene (localStorage "himmel-geraete"), aktuelle Einstellung "himmel-geraet"
-    const VORLAGEN = {     // Sternwarte: Ritchey-Chretien 406/3250 (f/8) oben in der Liste
-      v_stw_vf: { art: "kamera", ft: 3250, sb: 36, sh: 24, dr: 0, mo: "parallaktisch", bi: "seitenrichtig" },
-      v_stw_apsc: { art: "kamera", ft: 3250, sb: 23.5, sh: 15.6, dr: 0, mo: "parallaktisch", bi: "seitenrichtig" },
-      v_stw_canon: { art: "kamera", ft: 3250, sb: 22.3, sh: 14.9, dr: 0, mo: "parallaktisch", bi: "seitenrichtig" },
-      v_stw_ok40: { art: "okular", ft: 3250, fo: 40, af: 70, mo: "parallaktisch", bi: "gespiegelt" },
-      v_bino: { art: "okular", ft: 250, fo: 25, af: 65, mo: "azimutal", bi: "seitenrichtig" },
-      v_dob: { art: "okular", ft: 1200, fo: 25, af: 52, mo: "azimutal", bi: "gedreht" }, v_dob2: { art: "okular", ft: 1200, fo: 10, af: 52, mo: "azimutal", bi: "gedreht" },
-      v_refr: { art: "kamera", ft: 480, sb: 23.5, sh: 15.6, dr: 0, mo: "parallaktisch", bi: "seitenrichtig" },
-      v_tele: { art: "kamera", ft: 300, sb: 36, sh: 24, dr: 0, mo: "parallaktisch", bi: "seitenrichtig" },
-      v_sct: { art: "kamera", ft: 2032, sb: 5.6, sh: 3.2, dr: 0, mo: "azimutal", bi: "seitenrichtig" } };
+    const VORLAGEN = GERAET_VORLAGEN;
     const speicher = (k, v) => { try { if (v === undefined) return JSON.parse(localStorage.getItem(k) || "null"); localStorage.setItem(k, JSON.stringify(v)); } catch (e) { return null; } };
     let eigene = speicher("himmel-geraete") || {};
     const gFelder = ["ft", "fo", "af", "sb", "sh", "dr"];
@@ -2760,6 +2762,11 @@
     return d;
   };
   HimmelAnsicht.datenAus = datenAus;
+  HimmelAnsicht.VORLAGEN = GERAET_VORLAGEN;
+  HimmelAnsicht.GERAET0 = GERAET0;
+  HimmelAnsicht.messierName = messierName;
+  HimmelAnsicht.winkel = winkel;
+  HimmelAnsicht.DSO_TXT = DSO_TXT;
   HimmelAnsicht.orteNorm = orteNorm;
   HimmelAnsicht.orteZusammen = orteZusammen;
   HimmelAnsicht.zoneFuer = zoneFuer;

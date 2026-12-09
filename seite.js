@@ -418,3 +418,12 @@ const YIS = (() => {
     else det.addEventListener('toggle', () => { if (det.open) { zeichne(svg); pruefe(svg); } });
   }
 })();
+
+// Navigation "Planeten": auf die interaktive Sichtbarkeit des laufenden Jahres zeigen (gebaut ist das Baujahr)
+(() => {
+  const a = document.querySelector('nav.kopfnav a[data-planeten]');
+  if (!a) return;
+  const [von, bis] = a.dataset.planeten.split(' ').map(Number);
+  const j = Math.min(bis, Math.max(von, new Date().getFullYear()));
+  a.setAttribute('href', a.getAttribute('href').replace(/(^|\/)\d{4}\//, `$1${j}/`));
+})();

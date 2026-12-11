@@ -1,0 +1,73 @@
+/* Sonnensystem-Explorer /sonnensystem/ (Farben der Seite aus stil.css; die 3D-Buehne ist immer dunkel) */
+.ss{margin:1rem 0 0}
+.ss-buehne{position:relative;height:min(78vh,760px);min-height:420px;background:#02040a;border-radius:10px;overflow:hidden;
+  color:#e3e7f0;font-size:.9rem;touch-action:none;user-select:none;-webkit-user-select:none}
+.ss-buehne.voll,.ss-buehne:fullscreen{position:fixed;inset:0;height:100%;min-height:0;border-radius:0;z-index:1000}
+.ss-canvas{display:block;width:100%;height:100%;cursor:grab}
+.ss-canvas:active{cursor:grabbing}
+.ss-marken{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.ss-m{position:absolute;left:0;top:0;pointer-events:auto;background:none;border:0;padding:0;margin:0;color:#e3e7f0;
+  font:500 12.5px/1 system-ui,sans-serif;cursor:pointer;white-space:nowrap;will-change:transform}
+.ss-m i{position:absolute;left:-4px;top:-4px;width:8px;height:8px;border-radius:50%;background:var(--f);box-shadow:0 0 6px var(--f)}
+.ss-m::before{content:"";position:absolute;left:-14px;top:-14px;width:28px;height:28px}
+.ss-m span{position:absolute;left:8px;top:-7px;text-shadow:0 0 3px #000,0 0 6px #000;opacity:.92}
+.ss-m.gross i{display:none}
+.ss-m.gross span{left:var(--off)}
+.ss-m.still span{display:none}
+.ss-m.an span{color:#fff;font-weight:700;opacity:1}
+.ss-m.an i{outline:2px solid #fff;outline-offset:2px}
+.ss-mond i,.ss-asteroid i{width:6px;height:6px;left:-3px;top:-3px;box-shadow:none}
+.ss-mond span,.ss-asteroid span,.ss-komet span{font-size:11.5px;opacity:.8}
+.ss-mission i{border-radius:1px;transform:rotate(45deg)}
+.ss-mission span{color:var(--f)}
+.ss-planet span,.ss-sonne span{font-size:13.5px;font-weight:600}
+.ss-oben{position:absolute;left:0;right:0;top:0;display:flex;flex-wrap:wrap;gap:.4rem .6rem;align-items:center;padding:.55rem .6rem;
+  background:linear-gradient(#02040acc,#02040a00);pointer-events:none}
+.ss-oben>*{pointer-events:auto}
+.ss-zeit{display:flex;gap:.4rem;align-items:center;margin-right:auto}
+.ss-datum{font-variant-numeric:tabular-nums;font-weight:600;font-size:.95rem;text-shadow:0 0 4px #000}
+.ss [hidden]{display:none!important}
+.ss-buehne button:not(.ss-m),.ss-buehne select{font:inherit;color:#e3e7f0;background:#121a2ecc;border:1px solid #33416a;border-radius:6px;
+  min-height:40px;padding:0 .7rem;cursor:pointer}
+.ss-buehne button:not(.ss-m):hover,.ss-buehne select:hover{border-color:#6f86c4}
+.ss-buehne button[aria-pressed=true]{background:#2a4c9a}
+.ss-objekt{max-width:13rem}
+.ss-knoepfe{display:flex;gap:.4rem}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.ss-unten{position:absolute;left:0;right:0;bottom:0;display:flex;gap:.4rem;align-items:center;padding:.5rem .6rem .6rem;
+  background:linear-gradient(#02040a00,#02040acc)}
+.ss-unten button{min-width:44px;padding:0 .5rem;font-size:1rem}
+.ss-tempo{min-width:6.2rem;text-align:center;font-variant-numeric:tabular-nums;text-shadow:0 0 4px #000}
+.ss-regler{flex:1;min-width:6rem;accent-color:#9fc1ff;height:40px}
+.ss-ebenen{position:absolute;right:.6rem;top:3.6rem;background:#0c1222ee;border:1px solid #33416a;border-radius:8px;padding:.5rem .8rem;
+  display:grid;gap:.1rem;z-index:3}
+.ss-ebenen label{display:flex;gap:.5rem;align-items:center;min-height:36px;cursor:pointer}
+.ss-info{position:absolute;left:.6rem;top:3.8rem;width:min(22rem,calc(100% - 1.2rem));max-height:calc(100% - 9rem);overflow:auto;
+  background:#0c1222e6;border:1px solid #33416a;border-radius:8px;padding:.6rem .8rem;z-index:2;user-select:text;-webkit-user-select:text}
+.ss-info h3{margin:0 1.8rem .1rem 0;font-size:1.1rem;border-left:4px solid var(--f);padding-left:.5rem}
+.ss-info p{margin:.35rem 0}
+.ss-info .ss-art{color:#aab3c5;margin:0}
+.ss-info dl{display:grid;grid-template-columns:auto 1fr;gap:.15rem .7rem;margin:.5rem 0 .2rem}
+.ss-info dt{color:#aab3c5}.ss-info dd{margin:0;font-variant-numeric:tabular-nums}
+.ss-info .ss-klein{font-size:.8rem;color:#aab3c5}
+.ss-info .ss-zu{position:absolute;right:.35rem;top:.35rem;min-height:36px;min-width:36px;padding:0;font-size:1.2rem;line-height:1}
+.ss-laden{position:absolute;inset:0;display:grid;place-items:center;margin:0;color:#c8d0e4;text-align:center;padding:1rem}
+@media(max-width:640px){
+  .ss-buehne{height:min(82vh,680px);font-size:.85rem}
+  .ss-oben{padding:.4rem}
+  .ss-zeit{width:100%}
+  .ss-objekt{max-width:9.5rem}
+  .ss-info{top:auto;bottom:4.3rem;max-height:54%;font-size:.86rem;padding-bottom:.7rem}
+  .ss-info .ss-klein{font-size:.74rem}
+  .ss-ebenen{top:6.2rem}
+  .ss-tempo{min-width:4.8rem;font-size:.8rem}
+}
+/* Text unter der Ansicht */
+.ss-tabelle{width:100%;border-collapse:collapse;font-size:.93rem}
+.ss-tabelle th,.ss-tabelle td{text-align:left;padding:.4rem .5rem;border-bottom:1px solid var(--rand);vertical-align:top}
+.ss-tabelle thead th{background:var(--tabkopf)}
+.ss-tabelle td{font-variant-numeric:tabular-nums}
+.ss-tabelle .art{color:var(--leise);font-size:.85rem;display:block;font-weight:400}
+@media(max-width:600px){.ss-tabelle .weg{display:none}}
+.ss-faq h3{margin-top:1.2rem}
+.ss-quellen{font-size:.9rem;color:var(--leise)}

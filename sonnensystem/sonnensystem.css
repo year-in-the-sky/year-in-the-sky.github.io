@@ -49,7 +49,7 @@
   background:#0c1222e6;border:1px solid #33416a;border-radius:8px;padding:.6rem .8rem;z-index:2;user-select:text;-webkit-user-select:text}
 .ss-info h3{margin:0 1.8rem .1rem 0;font-size:1.1rem;border-left:4px solid var(--f);padding-left:.5rem}
 .ss-info p{margin:.35rem 0}
-.ss-info .ss-art{color:#aab3c5;margin:0}
+.ss-info .ss-art{color:#aab3c5;margin:0;padding-right:2.4rem}
 .ss-info dl{display:grid;grid-template-columns:auto 1fr;gap:.15rem .7rem;margin:.5rem 0 .2rem}
 .ss-info dt{color:#aab3c5}.ss-info dd{margin:0;font-variant-numeric:tabular-nums}
 .ss-info .ss-klein{font-size:.8rem;color:#aab3c5}
@@ -63,7 +63,7 @@
   .ss-info{top:auto;bottom:4.3rem;max-height:54%;font-size:.86rem;padding-bottom:.7rem}
   .ss-info .ss-klein{font-size:.74rem}
   .ss-ebenen{top:6.2rem}
-  .ss-tempo{min-width:4.8rem;font-size:.8rem}
+  .ss-tempo{min-width:4.8rem;font-size:.8rem}.ss-regler{min-width:2.5rem}
 }
 /* Text unter der Ansicht */
 .ss-tabelle{width:100%;border-collapse:collapse;font-size:.93rem}
@@ -74,3 +74,6 @@
 @media(max-width:600px){.ss-tabelle .weg{display:none}}
 .ss-faq h3{margin-top:1.2rem}
 .ss-quellen{font-size:.9rem;color:var(--leise)}
+.ss-g-gem{color:#ffd9a0;font-style:italic}.ss-info .gem-knoepfe{margin:.5rem 0 0;display:flex;gap:.8rem;align-items:center;flex-wrap:wrap}
+.ss-info .gem-knoepfe button{font:inherit;padding:.25rem .7rem;border-radius:6px;border:1px solid #5d6b8f;background:#1c2540;color:#e8eeff;cursor:pointer}
+.ss-info .gem-knoepfe a{color:#ffd9a0}

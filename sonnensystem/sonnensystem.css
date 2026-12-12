@@ -14,7 +14,7 @@
 .ss-m.gross i{display:none}
 .ss-g{position:absolute;left:0;top:0;pointer-events:none;white-space:nowrap;font-size:.8rem;line-height:1;color:#c0cff0;
   text-shadow:0 0 3px #000,0 0 6px #000;margin:-.4rem 0 0 .25rem}
-.ss-g-0{color:#ffd58f;font-weight:600}.ss-g-p{color:#bfe3ff}.ss-g-r{opacity:.85}
+.ss-g-0{color:#ffd58f;font-weight:600}.ss-g-u{display:block;margin-top:.2em;font-size:.72rem;font-weight:400}.ss-g-p{color:#bfe3ff}.ss-g-r{opacity:.85}
 .ss-m.gross span{left:var(--off)}
 .ss-m.still span{display:none}
 .ss-m.an span{color:#fff;font-weight:700;opacity:1}

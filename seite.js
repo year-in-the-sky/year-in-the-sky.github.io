@@ -32,8 +32,14 @@ const YIS = (() => {
   const loc = lang === 'de' ? 'de-DE' : 'en-GB';
   let TZ = 'Europe/Berlin';
   const fmt = o => new Intl.DateTimeFormat(loc, {timeZone: TZ, ...o});
-  const heuteISO = () => new Intl.DateTimeFormat('sv-SE', {timeZone: TZ, year: 'numeric', month: '2-digit',
-    day: '2-digit'}).format(new Date());                   // Datum am Ort, nicht in der Zone des Besuchers
+  const heuteISO = (d = new Date()) => new Intl.DateTimeFormat('sv-SE', {timeZone: TZ, year: 'numeric', month: '2-digit',
+    day: '2-digit'}).format(d);                            // Datum am Ort, nicht in der Zone des Besuchers
+  // Abenddatum der laufenden Beobachtungsnacht: bis 7 Uhr Ortszeit gilt noch die Nacht, die gestern Abend begann
+  const nachtISO = () => {
+    const d = new Date();
+    const h = +new Intl.DateTimeFormat('en-GB', {timeZone: TZ, hour: '2-digit', hourCycle: 'h23'}).format(d);
+    return heuteISO(h < 7 ? new Date(+d - 864e5) : d);
+  };
   const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
   const zahl = (x, n = 0) => x.toFixed(n).replace('.', lang === 'de' ? ',' : '.').replace('-', '−');
 
@@ -155,7 +161,7 @@ const YIS = (() => {
     TZ = cfg.tz || TZ;
     const fTag = fmt({day: 'numeric', month: 'short'}), fWt = fmt({weekday: 'short'});
     const fZeit = fmt({hour: '2-digit', minute: '2-digit'});
-    const heute = heuteISO();
+    const heute = nachtISO();                               // laufende Nacht (nach Mitternacht die von gestern Abend)
     const j = +heute.slice(0, 4);
     const pre = cfg.wurzel;
     const daten = (await Promise.all([j, j + 1].filter(x => cfg.jahre.includes(x))

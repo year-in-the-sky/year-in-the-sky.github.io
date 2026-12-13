@@ -14,7 +14,7 @@ const YIS = (() => {
          ausr: {auge: 'bloßes Auge', filter: 'Sonnenfilter', fernglas: 'Fernglas', teleskop: 'Teleskop'},
          zeit: {abend: 'abends', nacht: 'nachts', morgen: 'morgens', ganz: 'die ganze Nacht'}, nacht: 'Nacht',
          satZeit: 'Uhrzeit: höchster Stand am Himmel', keinePl: 'keine hellen Planeten', ab: 'ab', bis: 'bis', spaeter: 'später',
-         wetter: 'Beobachtungswetter', heuteN: 'heute', alleWetter: 'Wolken, Seeing und Mond Stunde für Stunde →',
+         wetter: 'Beobachtungswetter', heuteN: 'heute', alleWetter: 'Wolken, Seeing und Mond Stunde für Stunde →', wolkenBild: 'Wolken im Satellitenbild →',
          ampel: {gruen: 'gut', gelb: 'mäßig', rot: 'schlecht'}, unsicher: 'unsicher', polarlicht: 'Polarlicht (Schätzung)', plWolken: 'Für Polarlicht zählen nur tiefe und mittlere Wolken; dünne hohe Schleier lassen es meist durch.', plErkl: 'Wie die Polarlicht-Schätzung entsteht'},
     en: {von: 'of', ereignisse: 'events', keine: 'No further events in the computed years.',
          dunkel: 'Astronomically dark', davon: 'of which', ohneMond: 'without Moon', keineDunkel:
@@ -27,7 +27,7 @@ const YIS = (() => {
          zeit: {abend: 'in the evening', nacht: 'around midnight', morgen: 'in the morning', ganz: 'all night'},
          nacht: 'night', satZeit: 'time: highest point in the sky', keinePl: 'no bright planets', ab: 'from',
          bis: 'until', spaeter: 'later', wetter: 'Observing weather', heuteN: 'tonight',
-         alleWetter: 'Clouds, seeing and Moon hour by hour →', ampel: {gruen: 'good', gelb: 'fair', rot: 'poor'},
+         alleWetter: 'Clouds, seeing and Moon hour by hour →', wolkenBild: 'Clouds in the satellite image →', ampel: {gruen: 'good', gelb: 'fair', rot: 'poor'},
          unsicher: 'uncertain', polarlicht: 'Aurora (estimate)', plWolken: 'For aurora only low and mid-level clouds count; thin high veils usually let it through.', plErkl: 'How the aurora estimate works'}}[lang];
   const loc = lang === 'de' ? 'de-DE' : 'en-GB';
   let TZ = 'Europe/Berlin';
@@ -306,7 +306,8 @@ const YIS = (() => {
         '<p style="margin:.3rem 0 0;font-size:.85rem">' +
         (naechte.some(n => n.polarlicht && ['gruen', 'gelb'].includes(n.polarlicht.ampel) && n.ampel !== 'gruen') ? esc(L.plWolken) + ' ' : '') +
         `<a href="${esc(cfg.wetterseite.replace(/#.*$/, '#polarlicht'))}">${L.plErkl}</a></p>` : '') +
-      `<p style="margin:.4rem 0 0;font-size:.9rem"><a href="${esc(cfg.wetterseite)}">${L.alleWetter}</a></p>`;
+      `<p style="margin:.3rem 0 0;font-size:.9rem;line-height:2"><a href="${esc(cfg.wetterseite)}">${L.alleWetter}</a>` +
+      (cfg.wolkenseite ? `<br><a href="${esc(cfg.wolkenseite)}">${L.wolkenBild}</a>` : '') + '</p>';
     return true;
   }
   async function satelliten(cfg, h, fZeit) {

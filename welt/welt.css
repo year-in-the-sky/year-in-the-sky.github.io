@@ -150,3 +150,6 @@ table.w-sat,.w-sat tbody{display:block}.w-sat thead{display:none}.w-sat tr{displ
 [dir=rtl] .w-streifen{direction:ltr}
 @media(max-width:699px){.w-wetter{grid-template-columns:minmax(0,1fr)}.w-wg{padding:.9rem}.w-stunden th:first-child{min-width:5.4rem}}
 @media(prefers-color-scheme:dark){.w-himmel{background:linear-gradient(#8f99ad,#78839a) top/100% var(--b) no-repeat,#0a1a4a}}
+/* Himmelskarte: Ort und Zeit stehen schon darueber; auf dem Handy Knoepfe unter die Karte */
+#w-karte-box .h-kopfgrund,#w-karte-box .h-kopf{display:none}
+@media(max-width:480px){#w-karte-box{aspect-ratio:auto;padding-bottom:52px}#w-karte-box svg.himmel{display:block;width:100%;height:auto;aspect-ratio:1}#w-karte-box .himmel-zoom{flex-direction:row;bottom:4px;right:auto;left:50%;transform:translateX(-50%)}}

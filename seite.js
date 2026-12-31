@@ -477,8 +477,8 @@ const YIS = (() => {
   if (welt) return;                                 // die Weltseite zeigt den Ort selbst (welt/src/app.js)
 
   // Ortszeile unter dem Kopf
-  const T = EN ? { aendern: 'Change location', ort: 'Your location', kiel: 'This page is about Kiel, Germany.', alleZeit: 'All times local for {o}', heute: 'Tonight in {o}', jahr: 'Sky year for {o}', kielAlt: 'Dates and events for Kiel (Kiel time)', los: 'Tonight and the next dates for {o}', fuer: 'This page shows {o}.', gleich: 'This page is the same everywhere.', weg: 'Reset', zeit: 'local time', zurueck: 'Back to {s}' }
-    : { aendern: 'Ort ändern', ort: 'Dein Ort', kiel: 'Diese Seite gilt für Kiel.', alleZeit: 'Alle Zeiten in Ortszeit für {o}', heute: 'Heute Nacht: {o}', jahr: 'Himmelsjahr für {o}', kielAlt: 'Termine und Ereignisse für Kiel (Zeiten in Kiel)', los: 'Heute Nacht und die nächsten Termine für {o}', fuer: 'Diese Seite zeigt {o}.', gleich: 'Diese Seite gilt überall gleich.', weg: 'Zurücksetzen', zeit: 'Ortszeit', zurueck: 'Zurück zu {s}' };
+  const T = EN ? { aendern: 'Change location', ort: 'Your location', kiel: 'This page is about Kiel, Germany.', alleZeit: 'All times local for {o}', heute: 'Tonight in {o}', jahr: 'Sky year for {o}', kielAlt: 'Dates and events for Kiel (Kiel time)', fuerKiel: ' (highlights seen from Kiel)', los: 'Tonight and the next dates for {o}', fuer: 'This page shows {o}.', gleich: 'This page is the same everywhere.', weg: 'Reset', zeit: 'local time', zurueck: 'Back to {s}' }
+    : { aendern: 'Ort ändern', ort: 'Dein Ort', kiel: 'Diese Seite gilt für Kiel.', alleZeit: 'Alle Zeiten in Ortszeit für {o}', heute: 'Heute Nacht: {o}', jahr: 'Himmelsjahr für {o}', kielAlt: 'Termine und Ereignisse für Kiel (Zeiten in Kiel)', fuerKiel: ' (Höhepunkte für Kiel)', los: 'Heute Nacht und die nächsten Termine für {o}', fuer: 'Diese Seite zeigt {o}.', gleich: 'Diese Seite gilt überall gleich.', weg: 'Zurücksetzen', zeit: 'Ortszeit', zurueck: 'Zurück zu {s}' };
   const NAMEN = { es: 'Español', fr: 'Français', pt: 'Português', ru: 'Русский', zh: '简体中文', ja: '日本語', hi: 'हिन्दी', ar: 'العربية' };
   const kopf = document.querySelector('body > header, header');
   if (!kopf || /\/impressum\//.test(pfad)) return;
@@ -511,6 +511,7 @@ const YIS = (() => {
       const u = document.querySelector('header p'); if (jahrS && u) u.textContent = `Year in the Sky ${jahrS[1]} · ${T.alleZeit.replace('{o}', name(o))}`; if (start && u) u.textContent = 'Year in the Sky · ' + T.los.replace('{o}', name(o));
       document.querySelectorAll('.entdecken a[href*="sat/"]').forEach(a => { const w = document.createTreeWalker(a, 4); while (w.nextNode()) w.currentNode.data = w.currentNode.data.replace('Kiel', name(o)); });
     }
+    if (start) { const u = document.getElementById('h-jahre'); if (u && !/Kiel/.test(u.textContent)) u.textContent += T.fuerKiel; }
     s.innerHTML = '<p class="leise">…</p>';
     const lade = u => new Promise((ja, nein) => { const x = document.createElement('script'); x.src = u; x.onload = ja; x.onerror = nein; document.head.append(x); }), w = '/' + WELT[lang] + '?' + params(o);
     Promise.all([fetch(`/welt/texte_${lang}.json`).then(r => r.json()), window.HimmelAnsicht || lade('/himmel/himmelansicht.js'), window.YISJahr || lade('/welt/jahr.js')]).then(([t]) => {

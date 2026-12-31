@@ -129,3 +129,24 @@ table.w-sat,.w-sat tbody{display:block}.w-sat thead{display:none}.w-sat tr{displ
 #w-toast{flex-wrap:wrap}#w-toast button{flex:0 0 auto;white-space:nowrap}
 #w-treffer .mehr{padding:0}#w-treffer .mehr button{width:100%;min-height:44px;border:0;background:none;color:var(--link);text-align:start;font:inherit;cursor:pointer}
 #w-jahrwahl{min-height:44px;font:inherit;padding:0 .6rem}
+
+/* Beobachtungswetter */
+.w-wg{background:var(--flaeche);border:1px solid var(--rand);border-radius:12px;padding:1rem 1.2rem 1.1rem}
+.w-urteil{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem}.w-urteil .satz{margin:0;font-size:1.3rem;font-weight:600}
+.w-ampel{display:inline-flex;align-items:center;gap:.4rem;padding:.2rem .8rem;border-radius:99px;font-weight:700;font-size:.95rem;color:#fff}.w-ampel.gruen{background:#1f7a3f}.w-ampel.gelb{background:#8a5a00}.w-ampel.rot{background:#b3261e}
+.w-werte{display:flex;flex-wrap:wrap;gap:.6rem 2.2rem;margin:1rem 0}.w-werte dt{font-size:.88rem;color:var(--leise)}.w-werte dd{margin:.15rem 0 0;font-size:1.1rem;font-weight:600}
+.noten{display:inline-flex;gap:4px;vertical-align:middle}.noten i{width:12px;height:12px;border-radius:50%;border:1.5px solid var(--link)}.noten i.an{background:var(--link)}
+.w-tau{margin:.2rem 0 .8rem}
+.w-stunden{overflow-x:auto;margin:0 -.2rem}.w-stunden table{border-collapse:separate;border-spacing:3px 0;width:100%;font-variant-numeric:tabular-nums}
+.w-stunden th,.w-stunden td{text-align:center;padding:.3rem 0;min-width:46px;font-weight:400;border:0;background:none}.w-stunden thead th{font-size:.88rem;color:var(--leise)}.w-stunden th:first-child{text-align:start;position:sticky;inset-inline-start:0;z-index:1;background:var(--flaeche);padding-inline-end:.7rem;color:var(--leise);font-size:.9rem;min-width:6.2rem}
+.w-stunden tbody tr+tr td,.w-stunden tbody tr+tr th{border-top:1px solid var(--rand)}.w-stunden b{display:block;font-size:.9rem;margin-top:.2rem}
+.w-himmel{display:block;height:44px;border-radius:6px;background:linear-gradient(#c3cad8,#aab4c6) top/100% var(--b) no-repeat,#13265c}
+.w-himmel.frei{background:linear-gradient(#c3cad8,#aab4c6) top/100% var(--b) no-repeat,radial-gradient(circle at 25% 60%,#fff 0 1.3px,transparent 2px),radial-gradient(circle at 70% 38%,#ffe9b0 0 1.6px,transparent 2.3px),radial-gradient(circle at 55% 82%,#fff 0 1px,transparent 1.7px),#13265c}
+.w-himmel.leer{background:none;border:1px dashed var(--rand)}
+.w-weitere{margin:1.4rem 0 .5rem}.w-wetter{grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.w-wn{background:var(--flaeche);border:1px solid var(--rand);border-radius:12px;padding:.8rem 1rem}.w-wn h3{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.4rem;align-items:center;margin:0 0 .4rem}.w-wn .w-ampel{font-size:.85rem;padding:.1rem .6rem}.w-wn .satz{min-height:0}
+.w-streifen{display:flex;gap:2px}.w-streifen .w-himmel{flex:1;height:30px;border-radius:3px}
+.w-noten{display:grid;grid-template-columns:1fr auto;gap:.25rem .6rem;font-size:.9rem;align-items:center;color:var(--leise)}
+[dir=rtl] .w-streifen{direction:ltr}
+@media(max-width:699px){.w-wetter{grid-template-columns:minmax(0,1fr)}.w-wg{padding:.9rem}.w-stunden th:first-child{min-width:5.4rem}}
+@media(prefers-color-scheme:dark){.w-himmel{background:linear-gradient(#8f99ad,#78839a) top/100% var(--b) no-repeat,#0a1a4a}}

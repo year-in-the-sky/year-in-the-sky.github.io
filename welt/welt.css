@@ -92,7 +92,8 @@ table.w-tab{border-collapse:collapse;width:100%;font-variant-numeric:tabular-num
 @media(max-width:480px){.w-datum p{flex-basis:100%}.w-regler{grid-template-columns:auto 1fr}.w-regler input{grid-column:1/-1;grid-row:2}.w-wetter{gap:1rem}
   .w-tab.stapel thead{display:none}.w-tab.stapel tr{display:block;padding:.6rem 0;border-bottom:1px solid var(--rand)}.w-tab.stapel td,.w-tab.stapel th{display:block;border:0;padding:.1rem 0}}
 /* zweite Zeile mit den Sprachfassungen; Arabisch laeuft von rechts nach links, Zeitleisten bleiben links nach rechts */
-.w-sprachen{font-size:.92em;opacity:.92}
+.w-sprachen{font-size:.92em}
+header{position:relative;z-index:15}
 [dir=rtl] .w-leiste,[dir=rtl] .w-achse,[dir=rtl] .w-wolken,[dir=rtl] .w-von,[dir=rtl] #w-karte-box,[dir=rtl] .w-regler input{direction:ltr}
 [dir=rtl] .w-sat td{padding:.5rem 0 .5rem .8rem}[dir=rtl] .w-sat td:last-child{text-align:left;padding-left:0}
 [dir=rtl] #w-zurueck,[dir=rtl] #w-vor{transform:scaleX(-1)}

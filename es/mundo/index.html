@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="msvalidate.01" content="339094EED65F6CF83B2E66010290F10C">
+<title>Cielo nocturno en todo el mundo: satélites, planetas y tiempo | Year in the Sky</title>
+<link rel="icon" href="../../favicon.svg?v=b16e271a" type="image/svg+xml">
+<link rel="icon" href="../../favicon-32.png?v=b16e271a" sizes="32x32" type="image/png">
+<link rel="icon" href="../../favicon-16.png?v=b16e271a" sizes="16x16" type="image/png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png?v=b16e271a">
+<meta name="description" content="Gira el globo y toca un lugar: ISS y satélites brillantes, planetas, Luna, oscuridad, previsión meteorológica y mapa del cielo de cualquier punto de la Tierra, en su hora local.">
+<link rel="canonical" href="https://year-in-the-sky.github.io/es/mundo/">
+<link rel="alternate" hreflang="de" href="https://year-in-the-sky.github.io/welt/">
+<link rel="alternate" hreflang="en" href="https://year-in-the-sky.github.io/en/world/">
+<link rel="alternate" hreflang="es" href="https://year-in-the-sky.github.io/es/mundo/">
+<link rel="alternate" hreflang="fr" href="https://year-in-the-sky.github.io/fr/monde-entier/">
+<link rel="alternate" hreflang="x-default" href="https://year-in-the-sky.github.io/en/world/">
+<meta property="og:title" content="Cielo nocturno en todo el mundo: satélites, planetas y tiempo">
+<meta property="og:description" content="Gira el globo y toca un lugar: ISS y satélites brillantes, planetas, Luna, oscuridad, previsión meteorológica y mapa del cielo de cualquier punto de la Tierra, en su hora local.">
+<meta property="og:url" content="https://year-in-the-sky.github.io/es/mundo/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Year in the Sky">
+<meta property="og:locale" content="es_ES">
+<meta property="og:image" content="https://year-in-the-sky.github.io/og/himmel_en.png?v=6e5d90be">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../stil.css?v=81003172">
+<script>document.documentElement.classList.add('js')</script>
+<script data-goatcounter="https://year-in-the-sky.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<link rel="stylesheet" href="../../welt/welt.css?v=eedc7064">
+</head>
+<body>
+<a class="sprung" href="#inhalt">Ir al contenido</a>
+<header><div class="innen"><nav class="kopfnav" aria-label="Navegación principal"><a href="../../es/mundo/" aria-current="page">Todo el mundo</a><a href="../../en/himmel/" hreflang="en">Cielo</a><a href="../../en/heute/" hreflang="en">Esta noche</a><a href="../../sat/en/" hreflang="en">Satélites</a><a href="../../en/sonne/" hreflang="en">Sol</a><a href="../../en/sonnensystem/" hreflang="en">Sistema solar</a><a href="../../welt/" lang="de" hreflang="de" data-sprache>Deutsch</a><a href="../../en/world/" lang="en" hreflang="en" data-sprache>English</a><a href="../../fr/monde-entier/" lang="fr" hreflang="fr" data-sprache>Français</a></nav><h1><a class="logo" href="../../en/" aria-label="Página principal"><img src="../../logo.svg?v=b16e271a" alt="" width="40" height="40"></a>El cielo sobre cualquier lugar de la Tierra</h1><p>Gira el globo y toca un lugar. Debajo verás qué ofrece allí el cielo nocturno: planetas, Luna, satélites brillantes, previsión meteorológica y mapa del cielo, todo en la hora local del lugar elegido.</p></div></header><main id="inhalt"><noscript><p class="hinweis">El globo y los cálculos necesitan JavaScript.</p></noscript>
+<div class="w-kopf"><div><div class="w-globusbox"><canvas id="w-globus" tabindex="0" role="application" aria-label="Globo terráqueo. Arrastra para girar, usa dos dedos o los botones más y menos para ampliar, toca para elegir un lugar. Teclado: las flechas giran, Intro elige el centro."></canvas>
+<div class="w-zoom"><button type="button" id="w-plus" aria-label="Ampliar">+</button><button type="button" id="w-minus" aria-label="Reducir">−</button></div></div>
+<p class="leise">Arrastra para girar, toca para elegir. La parte oscura es el lado nocturno de la Tierra; el punto amarillo, la Estación Espacial Internacional.</p><p class="leise" id="w-iss"></p></div>
+<div><div class="w-suchfeld"><label for="w-suche">Buscar una ciudad<input id="w-suche" type="text" role="combobox" aria-expanded="false" aria-controls="w-treffer" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="p. ej. Bogotá, Lima, Sevilla"></label>
+<button type="button" id="w-meiner">Mi ubicación</button><ul id="w-treffer" role="listbox" aria-label="Buscar una ciudad" hidden></ul></div>
+<p id="w-meldung" role="status"></p><div class="w-ort" id="w-ort"></div></div></div>
+<h2 id="nacht">La noche</h2>
+<div class="w-datum"><p id="w-nachtkopf"></p><button type="button" id="w-zurueck" aria-label="Noche anterior">‹</button><input type="date" id="w-datum" aria-label="Fecha" min="2026-01-01" max="2040-12-31"><button type="button" id="w-vor" aria-label="Noche siguiente">›</button><button type="button" id="w-heutek">Hoy</button></div>
+<div id="w-nacht"></div>
+<h2 id="sat">Satélites</h2><p>La ISS, Tiangong, el Hubble y los grandes satélites BlueBird se ven a simple vista como puntos de luz en movimiento. Horas locales.</p><div id="w-sat"></div>
+<h2 id="wetter">Previsión para observar</h2><div id="w-wetter"></div>
+<h2 id="himmel">Mapa del cielo</h2><p>Todo el cielo sobre el lugar, con el norte arriba y el este a la izquierda, como se ve al mirar hacia arriba. El control deslizante ajusta la hora. Los nombres del mapa están en inglés.</p>
+<div class="w-regler"><label for="w-zeit">Hora</label><input type="range" id="w-zeit" step="1"><output id="w-zeittext" for="w-zeit"></output></div>
+<div id="w-karte-box"><svg id="w-karte" role="img" aria-label="Mapa del cielo" lang="en"></svg><p id="w-klaedt">Cargando el mapa…</p></div>
+<p><a id="w-gross" href="../../en/himmel/">Abrir el mapa grande del cielo (en inglés)</a><br><a id="w-heute" href="../../en/heute/">¿Qué merece la pena observar esta noche? Cúmulos, nebulosas, estrellas dobles (en inglés)</a></p>
+<h2>Ciudades en detalle</h2><p>Eclipses, horas de oscuridad, planetas y lluvias de meteoros de todo el año:</p><ul class="w-staedte"><li><a href="../../es/mundo/buenos-aires/">Buenos Aires</a></li><li><a href="../../es/mundo/ciudad-de-mexico/">Ciudad de México</a></li><li><a href="../../es/mundo/madrid/">Madrid</a></li><li><a href="../../es/mundo/santiago-de-chile/">Santiago de Chile</a></li></ul><div class="w-text"><h2>Cómo se calcula</h2><p>Las posiciones del Sol, la Luna y los planetas proceden de la efeméride DE442 del JPL, convertida al lugar elegido. Las salidas y puestas valen para un horizonte despejado; las montañas y los edificios las desplazan.</p><p>Tu navegador calcula los pasos de los satélites con datos orbitales actuales. Se muestran los pasos en los que el satélite recibe luz del Sol, el observador está a oscuras y la trayectoria alcanza al menos 10° de altura.</p><p>Aquí una noche va de mediodía a mediodía. Así funciona también en latitudes altas, en el hemisferio sur y donde el reloj se aparta mucho de la hora solar.</p><p class="leise">Privacidad: el lugar elegido y los cálculos se quedan en tu navegador. Solo la consulta del tiempo se envía a Open-Meteo, cuando pulsas el botón. «Mi ubicación» se redondea y no se guarda. GoatCounter cuenta las visitas sin cookies.</p><p class="leise">Datos: NAIF SPICE DE442, CelesTrak, Open-Meteo (CC BY 4.0), GeoNames (CC BY 4.0), Natural Earth, Hipparcos. Sin garantía.</p></div></main><footer class="fuss">Datos: NAIF SPICE DE442, CelesTrak, Open-Meteo (CC BY 4.0), GeoNames (CC BY 4.0), Natural Earth, Hipparcos. Sin garantía.<br><a href="../../en/" hreflang="en">Inicio (en inglés)</a> · <a href="../../en/impressum/" hreflang="en">Aviso legal y licencias (en inglés)</a> · <a href="https://github.com/year-in-the-sky/ayear">GitHub</a> · <a rel="me" href="https://academiccloud.social/@thomasrinder">Mastodon</a> · <a href="https://bsky.app/profile/year-in-the-sky.github.io">Bluesky</a></footer>
+<script src="../../seite.js?v=6935bf37"></script>
+<link rel="stylesheet" href="../../himmel/himmelansicht.css?v=b470b3eb">
+<script>window.WELT = {sprache: "es", wurzel: "../../", jahre: [2026, 2027, 2028, 2029, 2030, 2031, 2032, 2033, 2034, 2035, 2036, 2037, 2038, 2039, 2040]};</script>
+<script src="../../himmel/himmelansicht.js?v=45b7b46a"></script>
+<script src="../../welt/welt.js?v=fe713c79"></script>
+</body>
+</html>

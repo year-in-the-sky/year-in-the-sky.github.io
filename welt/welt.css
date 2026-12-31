@@ -20,7 +20,7 @@ main button.haupt{background:var(--link);color:var(--grund);border-color:var(--l
 .w-ort h2{margin:0;border:0;padding:0;font-size:1.7rem;line-height:1.2}
 .w-koord{margin:.2rem 0 .5rem;color:var(--leise)}
 .w-uhr{margin:.2rem 0;font-size:1.15rem}
-.w-vermutet{margin:.6rem 0;padding-left:.8rem;border-left:3px solid var(--gold);color:var(--leise)}
+.w-vermutet{margin:.6rem 0;padding-inline-start:.8rem;border-inline-start:3px solid var(--gold);color:var(--leise)}
 .w-zone{display:block;margin-top:.6rem;font-weight:600;font-size:.92rem;max-width:20rem}
 .w-knoepfe{display:flex;flex-wrap:wrap;gap:.5rem;margin:.9rem 0 .3rem}
 .w-kurz{margin:1rem 0 0;border-top:1px solid var(--rand)}
@@ -48,7 +48,7 @@ main button.haupt{background:var(--link);color:var(--grund);border-color:var(--l
 .w-legende i.mo{background:#dfe5f5;height:.6rem}.w-legende i.pl{background:#ffd36e;height:.6rem}.w-legende i.b{width:3px;border:0;background:#fff;box-shadow:0 0 0 1px #0a1029}
 .w-legende i.t{background:#8db4e2}.w-legende i.j{width:3px;border:0;background:#ff5d7e}
 #w-sat[aria-busy=true]{opacity:.45}
-.w-sat th{text-align:left;font-size:.88rem;color:var(--leise);font-weight:600;padding:.3rem .8rem .3rem 0;border-bottom:1px solid var(--rand);vertical-align:bottom}
+.w-sat th{text-align:start;font-size:.88rem;color:var(--leise);font-weight:600;padding:.3rem .8rem .3rem 0;border-bottom:1px solid var(--rand);vertical-align:bottom}
 table.w-sat{border-collapse:collapse;width:100%}
 .w-sat td{padding:.5rem .8rem .5rem 0;border-bottom:1px solid var(--rand);vertical-align:top;font-variant-numeric:tabular-nums}
 .w-sat td:last-child{padding-right:0;text-align:right}
@@ -74,7 +74,7 @@ i.klar{background:#1d4f9c}i.teils{background:#8fa3c4}i.zu{background:#c9ced8}i.l
 .w-staedte a{display:inline-block;padding:.45rem 0}
 .w-text{max-width:72ch}
 table.w-tab{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
-.w-tab th,.w-tab td{padding:.45rem .8rem .45rem 0;border-bottom:1px solid var(--rand);text-align:left;vertical-align:top}
+.w-tab th,.w-tab td{padding:.45rem .8rem .45rem 0;border-bottom:1px solid var(--rand);text-align:start;vertical-align:top}
 .w-tab thead th{border-bottom-width:2px;font-size:.9rem}
 .w-tab small{display:block;color:var(--leise);font-size:.85rem;font-weight:400}
 .w-tab tbody th{font-weight:600}
@@ -91,3 +91,9 @@ table.w-tab{border-collapse:collapse;width:100%;font-variant-numeric:tabular-num
 }
 @media(max-width:480px){.w-datum p{flex-basis:100%}.w-regler{grid-template-columns:auto 1fr}.w-regler input{grid-column:1/-1;grid-row:2}.w-wetter{gap:1rem}
   .w-tab.stapel thead{display:none}.w-tab.stapel tr{display:block;padding:.6rem 0;border-bottom:1px solid var(--rand)}.w-tab.stapel td,.w-tab.stapel th{display:block;border:0;padding:.1rem 0}}
+/* zweite Zeile mit den Sprachfassungen; Arabisch laeuft von rechts nach links, Zeitleisten bleiben links nach rechts */
+.w-sprachen{font-size:.92em;opacity:.92}
+[dir=rtl] .w-leiste,[dir=rtl] .w-achse,[dir=rtl] .w-wolken,[dir=rtl] .w-von,[dir=rtl] #w-karte-box,[dir=rtl] .w-regler input{direction:ltr}
+[dir=rtl] .w-sat td{padding:.5rem 0 .5rem .8rem}[dir=rtl] .w-sat td:last-child{text-align:left;padding-left:0}
+[dir=rtl] #w-zurueck,[dir=rtl] #w-vor{transform:scaleX(-1)}
+[dir=rtl] .sprung{left:auto;right:-999px}[dir=rtl] .sprung:focus{left:auto;right:.5rem}

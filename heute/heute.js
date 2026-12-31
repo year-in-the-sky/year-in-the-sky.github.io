@@ -597,7 +597,7 @@
       const fz = zeitFmt(zust.ort.tz, sp);
       const datTxt = new Intl.DateTimeFormat(sp === "en" ? "en-GB" : "de-DE", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })
         .format(new Date(zust.datum + "T12:00:00Z"));
-      kopf.innerHTML = `<h2>${esc(T.kopf.replace("{d}", datTxt).replace("{o}", zust.ort.name || (zust.ort.lat.toFixed(2) + ", " + zust.ort.lon.toFixed(2))))}</h2>` + kopfText(r, zust, sp, fz) +
+      kopf.innerHTML = `<h2>${esc(T.kopf.replace("{d}", datTxt).replace("{o}", () => zust.ort.name || (zust.ort.lat.toFixed(2) + ", " + zust.ort.lon.toFixed(2))))}</h2>` + kopfText(r, zust, sp, fz) +
         (r.wetterNacht || zust.ort.id !== "kiel" ? "" : `<p class="leise">${esc(T.keinWetter)}</p>`);
       const gew = r.erg.filter(e => zust.art === "alle" || e.z.art === zust.art || (zust.art === "pl" && e.z.art === "mo"));
       const n = zust.alleZeigen ? 40 : 12, gezeigt = gew.slice(0, n), maxWert = gew.length ? gew[0].wert : 1;

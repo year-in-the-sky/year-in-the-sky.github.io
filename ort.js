@@ -57,7 +57,7 @@
     const o = ort(), s = API.sprache().akt, w = '/' + WELT[s in NAMEN ? s : lang], fremd = s in NAMEN ? `<a href="${w}${o ? '?' + esc(params(o)) : ''}" lang="${s}">${T.zurueck.replace('{s}', NAMEN[s])}</a>` : '';
     if (!o) { z.innerHTML = `<div><span><b>${satOrt && satOrt[1] ? (satOrt[1] === 'calgary' ? 'Calgary' : 'Reykjavík') : 'Kiel'}</b></span><a class="haupt" href="${w}">${T.aendern}</a>${fremd}</div>`; return; }
     const hier = teil || folgt || start || jahrS || (satOrt && (o.id === (satOrt[1] || 'kiel'))) || o.id === 'kiel';
-    const info = gleich ? `<span class="leise">${T.gleich}</span>` : hier ? '' : `<span class="leise">${satOrt && satOrt[1] ? '' : T.kiel}</span><a class="haupt" href="${w}?${esc(params(o))}${ereignis ? '#jahr' : '#nacht'}">${esc((ereignis ? T.jahr : T.heute).replace('{o}', name(o)))}</a>`;
+    const info = gleich ? `<span class="leise">${T.gleich}</span>` : hier ? '' : `<span class="leise">${satOrt && satOrt[1] ? '' : T.kiel}</span><a class="haupt" href="${w}?${esc(params(o))}${ereignis ? '#jahr' : '#nacht'}">${esc((ereignis ? T.jahr : T.heute).replace('{o}', () => name(o)))}</a>`;
     z.innerHTML = `<div><span><b>${esc(name(o))}</b> · ${uhr(o.tz)} <span class="leise">${T.zeit}, ${versatz(o.tz)}</span></span>${info}<a class="z" href="${w}?${esc(params(o))}">${T.aendern}</a><button type="button">${T.weg}</button>${fremd}</div>`;
     z.querySelector('button').onclick = () => { API.vergiss(); try { localStorage.removeItem(MERK); } catch (e) { /* gesperrt */ } if (teil || folgt || start || jahrS) location.href = pfad; else male(); };
   }
@@ -70,8 +70,8 @@
     if (!s) {
       s = document.createElement('section'); s.id = 'ort-inhalt'; s.className = 'y-ort'; const d = document.createElement('details'); d.className = 'y-kiel'; d.innerHTML = `<summary>${T.kielAlt}</summary>`;
       if (start) { const neu = document.getElementById('hj-start'), alt = ['held', 'heute', 'lohnt', 'naechste'].map(i => document.getElementById(i)).filter(Boolean); if (!alt.length) return; (neu || alt[0]).before(s); (neu || s).after(d); d.append(...alt); }
-      else { d.append(...h.childNodes); h.append(s, d); const auf = () => { if (location.hash.length > 1 && d.querySelector(location.hash.replace(/[^#\w-]/g, ''))) { d.open = true; document.getElementById(location.hash.slice(1)).scrollIntoView(); } }; auf(); addEventListener('hashchange', auf); }
-      const u = document.querySelector('header p'); if (jahrS && u) u.textContent = `Year in the Sky ${jahrS[1]} · ${T.alleZeit.replace('{o}', name(o))}`; if (start && u) u.textContent = 'Year in the Sky · ' + T.los.replace('{o}', name(o));
+      else { d.append(...h.childNodes); h.append(s, d); const auf = () => { if (location.hash.length > 1 && d.contains(document.getElementById(location.hash.slice(1)))) { d.open = true; document.getElementById(location.hash.slice(1)).scrollIntoView(); } }; auf(); addEventListener('hashchange', auf); }
+      const u = document.querySelector('header p'); if (jahrS && u) u.textContent = `Year in the Sky ${jahrS[1]} · ${T.alleZeit.replace('{o}', () => name(o))}`; if (start && u) u.textContent = 'Year in the Sky · ' + T.los.replace('{o}', () => name(o));
       document.querySelectorAll('.entdecken a[href*="sat/"]').forEach(a => { const w = document.createTreeWalker(a, 4); while (w.nextNode()) w.currentNode.data = w.currentNode.data.replace('Kiel', name(o)); });
     }
     if (start) { const u = document.getElementById('h-jahre'); if (u && !/Kiel/.test(u.textContent)) u.textContent += T.fuerKiel; }
@@ -81,7 +81,7 @@
       const c = { ort: { ...o, h: o.h || 0 }, T: t, L: lang, W: '/', name: name(o), versatz: versatz(o.tz), wetterOk: !!API.sprache().wetter, weiter: w };
       if (start) return window.YISJahr.start(s, c);
       const J = +jahrS[1]; s.innerHTML = `<h2>${esc(t.jahrT.replace('{j}', J).replace('{ort}', name(o)))}</h2><div></div>`; return window.YISJahr.jahr(s.lastChild, { ...c, J });
-    }).catch(() => { s.innerHTML = `<p><a href="${esc(w)}#${start ? 'nacht' : 'jahr'}">${esc((start ? T.heute : T.jahr).replace('{o}', name(o)))}</a></p>`; });
+    }).catch(() => { s.innerHTML = `<p><a href="${esc(w)}#${start ? 'nacht' : 'jahr'}">${esc((start ? T.heute : T.jahr).replace('{o}', () => name(o)))}</a></p>`; });
   }
   umstellen(); addEventListener('pageshow', e => { if (e.persisted) umstellen(); });
   male(); setInterval(() => { if (!document.hidden) male(); }, 30000);

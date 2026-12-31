@@ -460,24 +460,25 @@ const YIS = (() => {
 
   /** Ziel eines internen Links mit Ort; null: Link bleibt */
   function ziel(a) {
-    const o = ort(), u = new URL(a.href, location.href), s = API.sprache().akt;
+    if (!a._yo) a._yo = a.href; else if (a._ym && a.href !== a._ym) a._yo = a.href;     // Ziel ohne von hier ergaenzten Ort
+    const o = ort(), u = new URL(a._yo, location.href), s = API.sprache().akt;
     if (!o || u.origin !== location.origin) return null;
     const p = u.pathname, en = /\/en\//.test(p), w = '/' + (WELT[s && s !== 'de' && s !== 'en' && !a.dataset.sprache ? s : en ? 'en' : 'de']);
     const mit = (basis, anker = '') => basis + '?' + params(o) + anker;
     if (/^\/(en\/)?(himmel|heute)\/$/.test(p)) return u.searchParams.has('ort') || u.searchParams.has('lat') ? null : p + '?' + params(o, u.searchParams) + u.hash;
     if (Object.values(WELT).some(x => p === '/' + x)) return u.searchParams.has('ort') || u.searchParams.has('lat') ? null : mit(p, u.hash);
-    if (!a.closest('nav.kopfnav')) return null;
+    if (!a.closest('nav.kopfnav') && !a.closest('.entdecken')) return null;
     if (/^\/sat\/(en\/)?$/.test(p) && o.id !== 'kiel') return o.id in SAT ? '/sat/' + SAT[o.id] + (en ? 'en/' : '') : mit(w, '#sat');
     if (/^\/\d{4}\/(en\/)?interaktiv\/$/.test(p) && o.id !== 'kiel') return mit(w, '#planeten');
     return null;
   }
-  const setzeLink = e => { const a = e.target.closest && e.target.closest('a[href]'); if (!a || (welt && a.dataset.sprache !== undefined)) return; const z = ziel(a); if (z) a.href = welt && /#(sat|planeten)$/.test(z) ? '#' + z.split('#')[1] : z; };
+  const setzeLink = e => { const a = e.target.closest && e.target.closest('a[href]'); if (!a || (welt && a.dataset.sprache !== undefined)) return; const z = ziel(a); if (z) { a.href = welt && /#(sat|planeten)$/.test(z) ? '#' + z.split('#')[1] : z; a._ym = a.href; } else if (a._ym) { a.href = a._yo; a._ym = null; } };
   ['pointerdown', 'focusin', 'click'].forEach(t => document.addEventListener(t, setzeLink, true));
   if (welt) return;                                 // die Weltseite zeigt den Ort selbst (welt/src/app.js)
 
   // Ortszeile unter dem Kopf
-  const T = EN ? { aendern: 'Change location', ort: 'Your location', kiel: 'This page is about Kiel, Germany.', heute: 'Tonight in {o}', fuer: 'This page shows {o}.', gleich: 'This page is the same everywhere.', weg: 'Reset', zeit: 'local time', zurueck: 'Back to {s}' }
-    : { aendern: 'Ort ändern', ort: 'Dein Ort', kiel: 'Diese Seite gilt für Kiel.', heute: 'Heute Nacht: {o}', fuer: 'Diese Seite zeigt {o}.', gleich: 'Diese Seite gilt überall gleich.', weg: 'Zurücksetzen', zeit: 'Ortszeit', zurueck: 'Zurück zu {s}' };
+  const T = EN ? { aendern: 'Change location', ort: 'Your location', kiel: 'This page is about Kiel, Germany.', alleZeit: 'All times local for {o}', heute: 'Tonight in {o}', jahr: 'Sky year for {o}', kielAlt: 'Dates and events for Kiel (Kiel time)', los: 'Tonight and the next dates for {o}', fuer: 'This page shows {o}.', gleich: 'This page is the same everywhere.', weg: 'Reset', zeit: 'local time', zurueck: 'Back to {s}' }
+    : { aendern: 'Ort ändern', ort: 'Dein Ort', kiel: 'Diese Seite gilt für Kiel.', alleZeit: 'Alle Zeiten in Ortszeit für {o}', heute: 'Heute Nacht: {o}', jahr: 'Himmelsjahr für {o}', kielAlt: 'Termine und Ereignisse für Kiel (Zeiten in Kiel)', los: 'Heute Nacht und die nächsten Termine für {o}', fuer: 'Diese Seite zeigt {o}.', gleich: 'Diese Seite gilt überall gleich.', weg: 'Zurücksetzen', zeit: 'Ortszeit', zurueck: 'Zurück zu {s}' };
   const NAMEN = { es: 'Español', fr: 'Français', pt: 'Português', ru: 'Русский', zh: '简体中文', ja: '日本語', hi: 'हिन्दी', ar: 'العربية' };
   const kopf = document.querySelector('body > header, header');
   if (!kopf || /\/impressum\//.test(pfad)) return;
@@ -487,15 +488,38 @@ const YIS = (() => {
   const z = document.createElement('div'); z.className = 'ortzeile'; z.setAttribute('role', 'region'); z.setAttribute('aria-label', T.ort); kopf.after(z);
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const uhr = tz => new Intl.DateTimeFormat(EN ? 'en-GB' : 'de-DE', { timeZone: tz, hour: '2-digit', minute: '2-digit' }).format(new Date());
-  const satOrt = /^\/sat\/(?:(reykjavik|calgary)\/)?/.exec(pfad), gleich = /^\/(en\/)?(sonne|sonnensystem|news)\//.test(pfad);
+  const satOrt = /^\/sat\/(?:(reykjavik|calgary)\/)?/.exec(pfad), gleich = /^\/(en\/)?news\//.test(pfad), folgt = /^\/(en\/)?(sonne|sonnensystem)\//.test(pfad);
+  const start = /^\/(en\/)?(index\.html)?$/.test(pfad), jahrS = /^\/(\d{4})\/(en\/)?(index\.html)?$/.exec(pfad), ereignis = /^\/(\d{4})\/./.exec(pfad);
   function male() {
     const o = ort(), s = API.sprache().akt, w = '/' + WELT[s in NAMEN ? s : lang], fremd = s in NAMEN ? `<a href="${w}${o ? '?' + esc(params(o)) : ''}" lang="${s}">${T.zurueck.replace('{s}', NAMEN[s])}</a>` : '';
     if (!o) { z.innerHTML = `<div><span><b>${satOrt && satOrt[1] ? (satOrt[1] === 'calgary' ? 'Calgary' : 'Reykjavík') : 'Kiel'}</b></span><a class="haupt" href="${w}">${T.aendern}</a>${fremd}</div>`; return; }
-    const hier = teil || (satOrt && (o.id === (satOrt[1] || 'kiel'))) || o.id === 'kiel';
-    const info = gleich ? `<span class="leise">${T.gleich}</span>` : hier ? '' : `<span class="leise">${satOrt && satOrt[1] ? '' : T.kiel}</span><a class="haupt" href="${w}?${esc(params(o))}#nacht">${esc(T.heute.replace('{o}', name(o)))}</a>`;
+    const hier = teil || folgt || start || jahrS || (satOrt && (o.id === (satOrt[1] || 'kiel'))) || o.id === 'kiel';
+    const info = gleich ? `<span class="leise">${T.gleich}</span>` : hier ? '' : `<span class="leise">${satOrt && satOrt[1] ? '' : T.kiel}</span><a class="haupt" href="${w}?${esc(params(o))}${ereignis ? '#jahr' : '#nacht'}">${esc((ereignis ? T.jahr : T.heute).replace('{o}', name(o)))}</a>`;
     z.innerHTML = `<div><span><b>${esc(name(o))}</b> · ${uhr(o.tz)} <span class="leise">${T.zeit}, ${versatz(o.tz)}</span></span>${info}<a class="z" href="${w}?${esc(params(o))}">${T.aendern}</a><button type="button">${T.weg}</button>${fremd}</div>`;
-    z.querySelector('button').onclick = () => { API.vergiss(); try { localStorage.removeItem(MERK); } catch (e) { /* gesperrt */ } if (teil) location.href = pfad; else male(); };
+    z.querySelector('button').onclick = () => { API.vergiss(); try { localStorage.removeItem(MERK); } catch (e) { /* gesperrt */ } if (teil || folgt || start || jahrS) location.href = pfad; else male(); };
   }
+  // Start- und Jahresseiten: Inhalt fuer den gewaehlten Ort, die Kieler Termine bleiben aufklappbar darunter
+  let gebaut = '';
+  function umstellen() {
+    const o = ort(), h = document.getElementById('inhalt'); if (!(start || jahrS) || !o || o.id === 'kiel' || !h) return;
+    const k = [o.lat, o.lon, o.tz].join(); if (k === gebaut) return; gebaut = k;
+    let s = document.getElementById('ort-inhalt');
+    if (!s) {
+      s = document.createElement('section'); s.id = 'ort-inhalt'; s.className = 'y-ort'; const d = document.createElement('details'); d.className = 'y-kiel'; d.innerHTML = `<summary>${T.kielAlt}</summary>`;
+      if (start) { const neu = document.getElementById('hj-start'), alt = ['held', 'heute', 'lohnt', 'naechste'].map(i => document.getElementById(i)).filter(Boolean); if (!alt.length) return; (neu || alt[0]).before(s); (neu || s).after(d); d.append(...alt); }
+      else { d.append(...h.childNodes); h.append(s, d); const auf = () => { if (location.hash.length > 1 && d.querySelector(location.hash.replace(/[^#\w-]/g, ''))) { d.open = true; document.getElementById(location.hash.slice(1)).scrollIntoView(); } }; auf(); addEventListener('hashchange', auf); }
+      const u = document.querySelector('header p'); if (jahrS && u) u.textContent = `Year in the Sky ${jahrS[1]} · ${T.alleZeit.replace('{o}', name(o))}`; if (start && u) u.textContent = 'Year in the Sky · ' + T.los.replace('{o}', name(o));
+      document.querySelectorAll('.entdecken a[href*="sat/"]').forEach(a => { const w = document.createTreeWalker(a, 4); while (w.nextNode()) w.currentNode.data = w.currentNode.data.replace('Kiel', name(o)); });
+    }
+    s.innerHTML = '<p class="leise">…</p>';
+    const lade = u => new Promise((ja, nein) => { const x = document.createElement('script'); x.src = u; x.onload = ja; x.onerror = nein; document.head.append(x); }), w = '/' + WELT[lang] + '?' + params(o);
+    Promise.all([fetch(`/welt/texte_${lang}.json`).then(r => r.json()), window.HimmelAnsicht || lade('/himmel/himmelansicht.js'), window.YISJahr || lade('/welt/jahr.js')]).then(([t]) => {
+      const c = { ort: { ...o, h: o.h || 0 }, T: t, L: lang, W: '/', name: name(o), versatz: versatz(o.tz), wetterOk: !!API.sprache().wetter, weiter: w };
+      if (start) return window.YISJahr.start(s, c);
+      const J = +jahrS[1]; s.innerHTML = `<h2>${esc(t.jahrT.replace('{j}', J).replace('{ort}', name(o)))}</h2><div></div>`; return window.YISJahr.jahr(s.lastChild, { ...c, J });
+    }).catch(() => { s.innerHTML = `<p><a href="${esc(w)}#${start ? 'nacht' : 'jahr'}">${esc((start ? T.heute : T.jahr).replace('{o}', name(o)))}</a></p>`; });
+  }
+  umstellen(); addEventListener('pageshow', e => { if (e.persisted) umstellen(); });
   male(); setInterval(() => { if (!document.hidden) male(); }, 30000);
   addEventListener('pageshow', e => { if (e.persisted) male(); });
   // Himmelskarte und Beobachtungsplan: dort gewaehlter Ort gilt auch weiter (beide schreiben ihn in die Adresse)

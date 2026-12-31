@@ -158,9 +158,15 @@
         k: (1 - Math.cos(el * D2R)) / 2 });
     }
     // Dunkelheit: astronomisch (Sonne < -18), nautisch (< -12), buergerlich (< -6)
-    const spanne = f => { const a = pkt.filter(f); return a.length ? [a[0].t, a[a.length - 1].t] : null; };
-    const astro = spanne(p => p.sAlt < -18), naut = spanne(p => p.sAlt < -12);
-    const mondAuf = spanne(p => p.mAlt > 0 && p.sAlt < -6), nachtSp = spanne(p => p.sAlt < -6);
+    // w < 0 heisst erfuellt; Beginn und Ende zwischen zwei Rechenpunkten linear bestimmt (sonst bis 10 min daneben)
+    const spanne = w => {
+      const v = pkt.map(w), a = v.findIndex(x => x < 0); if (a < 0) return null;
+      let b = v.length - 1; while (v[b] >= 0) b--;
+      const null_ = (i, j) => pkt[i].t + (pkt[j].t - pkt[i].t) * v[i] / (v[i] - v[j]);
+      return [a ? null_(a - 1, a) : pkt[a].t, b < v.length - 1 ? null_(b, b + 1) : pkt[b].t];
+    };
+    const astro = spanne(p => p.sAlt + 18), naut = spanne(p => p.sAlt + 12);
+    const mondAuf = spanne(p => Math.max(-p.mAlt, p.sAlt + 6)), nachtSp = spanne(p => p.sAlt + 6);
     const kMitte = pkt[Math.floor(pkt.length / 2)].k;
     // Wolken (nur Kiel-Datei): Bedeckung je Stunde
     let wolken = null, wetterNacht = null;
@@ -410,9 +416,9 @@
   }
 
   // ------------------------------------------------------------ Ausgabe
-  function zeitFmt(tz, sp) {
+  function zeitFmt(tz, sp, raster = 600000) {
     const f = new Intl.DateTimeFormat(sp === "en" ? "en-GB" : "de-DE", { timeZone: tz, hour: "2-digit", minute: "2-digit" });
-    return t => f.format(new Date(Math.round(t / 600000) * 600000));
+    return t => f.format(new Date(Math.round(t / raster) * raster));
   }
   function himmelLink(w, sp, nacht, e) {
     const H = HimmelAnsicht, wz = H.wandzeit(Math.round((e.eigZeit || e.best.t) / 600000) * 600000, nacht.ort.tz), z = n => String(n).padStart(2, "0");
@@ -510,6 +516,7 @@
 
   function kopfText(r, nacht, sp, fz) {
     const T = TX[sp], teile = [];
+    fz = zeitFmt(nacht.ort.tz, sp, 60000);              // Dunkelheit und Mond auf die Minute, wie auf der Seite Weltweit
     if (r.astro) teile.push(T.dunkel.replace("{a}", fz(r.astro[0])).replace("{b}", fz(r.astro[1])));
     else if (r.naut) teile.push(T.nautisch.replace("{a}", fz(r.naut[0])).replace("{b}", fz(r.naut[1])));
     let m = T.mond.replace("{p}", Math.round(r.k * 100)) + ", ";

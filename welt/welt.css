@@ -125,3 +125,7 @@ table.w-tab{border-collapse:collapse;width:100%;font-variant-numeric:tabular-num
 @media(max-width:699px){.w-kopf{grid-template-columns:minmax(0,1fr)}.w-links{order:2}.w-rechts{order:1}.w-globusbox{max-width:min(86vw,420px)}
 table.w-sat,.w-sat tbody{display:block}.w-sat thead{display:none}.w-sat tr{display:grid;grid-template-columns:4rem minmax(0,1fr) auto;border-bottom:1px solid var(--rand);padding:.5rem 0}.w-sat td{border:0;padding:.15rem .5rem .15rem 0}.w-sat td:nth-child(2){width:auto}.w-sat td:last-child{grid-column:2/4;text-align:start}
 .w-menue>div{max-width:80vw}.w-menue:not(.w-sprachen)>div{inset-inline-start:0;inset-inline-end:auto}}
+.w-kontext{margin:.2rem 0 .8rem;color:var(--leise)}.w-kontext b{font-weight:600}
+#w-toast{flex-wrap:wrap}#w-toast button{flex:0 0 auto;white-space:nowrap}
+#w-treffer .mehr{padding:0}#w-treffer .mehr button{width:100%;min-height:44px;border:0;background:none;color:var(--link);text-align:start;font:inherit;cursor:pointer}
+#w-jahrwahl{min-height:44px;font:inherit;padding:0 .6rem}

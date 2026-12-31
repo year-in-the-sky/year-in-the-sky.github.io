@@ -77,6 +77,13 @@
   if (q0.has('lat') && q0.has('lon') && isFinite(+q0.get('lat')) && isFinite(+q0.get('lon')))
     Z.ort = {name: `${zahl(+q0.get('lat'), 2)}°, ${zahl(+q0.get('lon'), 2)}°`, lat: +q0.get('lat'), lon: +q0.get('lon')};
 
+  else {                                          // gewaehlter Ort dieses Besuchs (ort.js)
+    const o = window.YISOrt && window.YISOrt.lies();
+    if (o) Z.ort = {name: (document.documentElement.lang === 'en' ? o.name_en : o.name_de) || o.name || `${zahl(o.lat, 2)}°, ${zahl(o.lon, 2)}°`, lat: o.lat, lon: o.lon, tz: o.tz};
+  }
+  // Uhrzeit am gewaehlten Ort neben UTC
+  const lokal = d => Z.ort.tz ? ' (' + new Intl.DateTimeFormat(document.documentElement.lang === 'en' ? 'en-GB' : 'de-DE', {timeZone: Z.ort.tz, day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'}).format(d) + ' ' + Z.ort.name + ', ' + window.YISOrt.versatz(Z.ort.tz, d) + ')' : '';
+
   box.textContent = '';
   const raster = el('div', {class: 'sonne-raster'});
   const fig = el('figure', {class: 'sonne-bild'});
@@ -231,7 +238,7 @@
       const a = el('dt', titel ? {title: titel} : null, dt), b = el('dd', null, dd);
       daten.append(a, b);
     };
-    zeile(T.zeitFuer, utc(jetzt));
+    zeile(T.zeitFuer, utc(jetzt) + lokal(jetzt));
     zeile('P', grad(e.P), T.P);
     zeile('B₀', grad(e.B0), T.B0);
     zeile('L₀', zahl(e.L0, 2) + '°', T.L0);
@@ -242,7 +249,7 @@
     if (o.hoehe > -0.8) zeile(T.az, zahl(o.az, 1) + '°');
     zeile('q', grad(o.q, 1), T.q);
     ortText.textContent = T.ort + ': ' + Z.ort.name;
-    cap.textContent = (Z.bildFehler ? T.keinBild + ' ' : '') + (Z.bildZeit ? T.bildzeit + ' ' + utc(Z.bildZeit) : Z.bild ? T.unbekannt : '') +
+    cap.textContent = (Z.bildFehler ? T.keinBild + ' ' : '') + (Z.bildZeit ? T.bildzeit + ' ' + utc(Z.bildZeit) + lokal(Z.bildZeit) : Z.bild ? T.unbekannt : '') +
       ' · SDO/HMI · ' + T[Z.ansicht] + (Z.umk ? ', ' + T.umk : '') + (Z.spiegel ? ', ' + T.spiegel : '');
     box.dataset.p = e.P.toFixed(3); box.dataset.b0 = e.B0.toFixed(3); box.dataset.l0 = e.L0.toFixed(3);
   }

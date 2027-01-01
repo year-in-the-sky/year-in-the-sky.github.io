@@ -43,13 +43,32 @@ const YIS = (() => {
   const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
   const zahl = (x, n = 0) => x.toFixed(n).replace('.', lang === 'de' ? ',' : '.').replace('-', '−');
 
+  // Nebendatei der Jahresseite (weitere.html, vorschau.html) als Dokument
+  const holeSeite = url => fetch(url).then(r => { if (!r.ok) throw new Error(r.status); return r.text(); })
+    .then(t => new DOMParser().parseFromString(t, 'text/html'));
+
   // ------------------------------------------------ Jahresseite: Filter
   function filter() {
     const form = document.getElementById('filter');
     if (!form) return;
     const box = form.closest('details');                       // am Handy eingeklappt starten
     if (box && matchMedia('(max-width: 600px)').matches) box.open = false;
-    const lis = [...document.querySelectorAll('.ereignisse > li')];
+    let lis = [...document.querySelectorAll('.ereignisse > li')];
+    // Teleskop-Ereignisse und alles schwächer als 6 mag stehen in weitere.html und kommen erst bei Bedarf dazu
+    const mehr = document.getElementById('weitere');
+    const gesamt = mehr ? +mehr.dataset.gesamt : lis.length;
+    let lauf = null;
+    const nachladen = () => lauf = lauf || holeSeite(mehr.dataset.datei).then(doc => {
+      for (const s of doc.querySelectorAll('[data-monat]')) {
+        const ul = document.querySelector('#' + s.dataset.monat + ' > ul');
+        const alle = [...ul.children, ...s.querySelectorAll('.ereignisse > li')].map(li => document.adoptNode(li));
+        alle.sort((a, b) => a.dataset.utc < b.dataset.utc ? -1 : a.dataset.utc > b.dataset.utc ? 1 : 0);
+        ul.append(...alle);
+      }
+      lis = [...document.querySelectorAll('.ereignisse > li')];
+      mehr.remove();
+    }).catch(() => { lauf = null; });                          // kein Netz: Link auf weitere.html bleibt stehen
+    const da = () => !mehr || !mehr.isConnected;
     const mag = form.querySelector('#mag'), magW = form.querySelector('#mag-wert');
     const MAX = +mag.max;
     const anwenden = () => {
@@ -59,6 +78,7 @@ const YIS = (() => {
       const nurOrt = form.querySelector('#nurort').checked;
       const m = +mag.value;
       magW.value = m >= MAX ? L.alle : `${zahl(m)} mag`;
+      if (!da() && (ausr.has('teleskop') || m > 6)) nachladen().then(() => { if (da()) anwenden(); });
       let n = 0;
       for (const li of lis) {
         const d = li.dataset;
@@ -68,7 +88,7 @@ const YIS = (() => {
       }
       document.querySelectorAll('.monat').forEach(s => s.hidden = !s.querySelector(':scope > ul > li:not([hidden])'));
       const s = document.getElementById('filter-zahl');
-      if (s) s.textContent = `${n} ${L.von} ${lis.length}`;
+      if (s) s.textContent = `${n} ${L.von} ${gesamt}`;
     };
     form.addEventListener('input', anwenden);
     form.addEventListener('change', anwenden);
@@ -80,8 +100,9 @@ const YIS = (() => {
       form.querySelectorAll('[name=ausr]').forEach(c => c.checked = true);
       mag.value = MAX; anwenden();
     };
-    const ziel = () => {
+    const ziel = async () => {
       const id = decodeURIComponent(location.hash.slice(1));
+      if (id.startsWith('e-') && !document.getElementById(id) && !da()) await nachladen();
       const el = id && document.getElementById(id);
       if (!el) return;
       if (id.startsWith('e-')) {
@@ -91,6 +112,10 @@ const YIS = (() => {
       } else if (/^m\d\d$/.test(id) && el.hidden) { alles(); el.scrollIntoView(); }
     };
     addEventListener('hashchange', ziel); ziel();
+    if (mehr) mehr.addEventListener('click', ev => {
+      if (ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
+      ev.preventDefault(); alles();
+    });
     // Klick ins Jahresband springt zum Monat
     const band = document.querySelector('.band svg');
     if (band) band.addEventListener('click', ev => {
@@ -136,6 +161,22 @@ const YIS = (() => {
     return leaflet;
   }
   function karten() {
+    const docs = {};
+    for (const box of document.querySelectorAll('.vorschau[data-vorschau]')) {      // Vorschaubild erst beim Aufklappen
+      const det = box.closest('details'), url = box.dataset.vorschau;
+      const hole = async () => {
+        if (!det.open || box.dataset.da) return;
+        box.dataset.da = '1';
+        try {
+          const svg = (await (docs[url] = docs[url] || holeSeite(url))).querySelector('#' + det.id + ' svg');
+          if (!svg || box.querySelector('.karte')) return;     // Karte wurde schon geladen
+          const nach = svg.parentElement.tagName === 'SECTION' ? [...svg.parentElement.children].filter(x => x.tagName !== 'H2') : [svg];
+          box.prepend(...nach.map(x => document.adoptNode(x)));
+          landVorschau(box.querySelector('svg[data-land]'));
+        } catch (e) { delete docs[url]; box.dataset.da = ''; }
+      };
+      det.addEventListener('toggle', hole); hole();
+    }
     document.addEventListener('click', ev => {
       const b = ev.target.closest('[data-karte]');
       if (!b) return;
@@ -351,9 +392,8 @@ const YIS = (() => {
 
 // Kartenvorschau: Land (Natural Earth 1:110 Mio., land110.json) erst beim Aufklappen einzeichnen,
 // gleiche Plattkarte und gleicher Ausschnitt wie die Pfade (data-box = lon0 lon1 lat0 lat1)
-(() => {
+const landVorschau = (() => {
   const svgs = [...document.querySelectorAll('svg[data-land]')];
-  if (!svgs.length) return;
   let land = null;
   const zeichne = async svg => {
     if (svg.dataset.fertig) return;
@@ -424,6 +464,7 @@ const YIS = (() => {
     if (!det || det.open) { zeichne(svg); pruefe(svg); }
     else det.addEventListener('toggle', () => { if (det.open) { zeichne(svg); pruefe(svg); } });
   }
+  return svg => { if (svg) { svgs.push(svg); zeichne(svg); pruefe(svg); } };        // nachgeladene Vorschau (YIS.karten)
 })();
 
 // Navigation "Planeten": auf die interaktive Sichtbarkeit des laufenden Jahres zeigen (gebaut ist das Baujahr)

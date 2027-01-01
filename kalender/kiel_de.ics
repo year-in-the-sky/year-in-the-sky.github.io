@@ -190,8 +190,8 @@ END:VEVENT
 BEGIN:VEVENT
 UID:sofi-20260812-kiel-2026@year-in-the-sky.github.io
 DTSTAMP:20261207T184848Z
-DTSTART:20260812T171257Z
-DTEND:20260812T182757Z
+DTSTART:20260812T171300Z
+DTEND:20260812T183000Z
 SUMMARY:Totale Sonnenfinsternis\, in Kiel partiell
 DESCRIPTION:In Kiel bedeckt der Mond bis zu 88 % des Sonnendurchmessers (85
   % der Sonnenfläche)\, am meisten um 20:06. Die Sonne geht während der F
@@ -1075,11 +1075,11 @@ END:VEVENT
 BEGIN:VEVENT
 UID:sofi-20270802-kiel-2027@year-in-the-sky.github.io
 DTSTAMP:20261207T184851Z
-DTSTART:20270802T081841Z
-DTEND:20270802T100541Z
+DTSTART:20270802T081800Z
+DTEND:20270802T100600Z
 SUMMARY:Totale Sonnenfinsternis\, in Kiel partiell
 DESCRIPTION:In Kiel bedeckt der Mond bis zu 41 % des Sonnendurchmessers (30
-  % der Sonnenfläche)\, am meisten um 11:10. Nur mit zertifiziertem Sonnen
+  % der Sonnenfläche)\, am meisten um 11:11. Nur mit zertifiziertem Sonnen
  filter beobachten.\nRichtung SO\, 45° hoch\nOrt: Kiel
 LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2027/sonnenfinsternis-2-august/
@@ -1649,11 +1649,11 @@ END:VEVENT
 BEGIN:VEVENT
 UID:sofi-20290612-kiel-2029@year-in-the-sky.github.io
 DTSTAMP:20261207T184856Z
-DTSTART:20290612T032004Z
-DTEND:20290612T033504Z
+DTSTART:20290612T031800Z
+DTEND:20290612T033600Z
 SUMMARY:Partielle Sonnenfinsternis
-DESCRIPTION:In Kiel bedeckt der Mond bis zu 14 % des Sonnendurchmessers (6 
- % der Sonnenfläche)\, am meisten um 05:20. Die Sonne geht schon verfinste
+DESCRIPTION:In Kiel bedeckt der Mond bis zu 16 % des Sonnendurchmessers (7 
+ % der Sonnenfläche)\, am meisten um 05:18. Die Sonne geht schon verfinste
  rt auf\; die größte sichtbare Phase ist bei Sonnenaufgang. Nur mit zerti
  fiziertem Sonnenfilter beobachten.\nRichtung NO\, 3° hoch\nOrt: Kiel
 LOCATION:Kiel
@@ -1813,8 +1813,8 @@ END:VEVENT
 BEGIN:VEVENT
 UID:sofi-20300601-kiel-2030@year-in-the-sky.github.io
 DTSTAMP:20261207T184858Z
-DTSTART:20300601T042504Z
-DTEND:20300601T063004Z
+DTSTART:20300601T042500Z
+DTEND:20300601T063000Z
 SUMMARY:Ringförmige Sonnenfinsternis\, in Kiel partiell
 DESCRIPTION:In Kiel bedeckt der Mond bis zu 62 % des Sonnendurchmessers (52
   % der Sonnenfläche)\, am meisten um 07:25. Nur mit zertifiziertem Sonnen
@@ -3120,11 +3120,11 @@ END:VEVENT
 BEGIN:VEVENT
 UID:sofi-20340320-kiel-2034@year-in-the-sky.github.io
 DTSTAMP:20261207T184909Z
-DTSTART:20340320T102036Z
-DTEND:20340320T105136Z
+DTSTART:20340320T102000Z
+DTEND:20340320T105300Z
 SUMMARY:Totale Sonnenfinsternis\, in Kiel partiell
 DESCRIPTION:In Kiel bedeckt der Mond bis zu 2 % des Sonnendurchmessers (0 %
-  der Sonnenfläche)\, am meisten um 11:35. Nur mit zertifiziertem Sonnenfi
+  der Sonnenfläche)\, am meisten um 11:36. Nur mit zertifiziertem Sonnenfi
  lter beobachten.\nRichtung S\, 35° hoch\nOrt: Kiel
 LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2034/sonnenfinsternis-20-maerz/
@@ -3970,11 +3970,11 @@ END:VEVENT
 BEGIN:VEVENT
 UID:sofi-20360821-kiel-2036@year-in-the-sky.github.io
 DTSTAMP:20261207T184915Z
-DTSTART:20360821T171036Z
-DTEND:20360821T180736Z
+DTSTART:20360821T171000Z
+DTEND:20360821T181000Z
 SUMMARY:Partielle Sonnenfinsternis
 DESCRIPTION:In Kiel bedeckt der Mond bis zu 74 % des Sonnendurchmessers (68
-  % der Sonnenfläche)\, am meisten um 20:00. Die Sonne geht während der F
+  % der Sonnenfläche)\, am meisten um 20:01. Die Sonne geht während der F
  insternis unter. Nur mit zertifiziertem Sonnenfilter beobachten.\nRichtung
   W\, 4° hoch\nOrt: Kiel
 LOCATION:Kiel
@@ -4198,11 +4198,11 @@ END:VEVENT
 BEGIN:VEVENT
 UID:sofi-20370116-kiel-2037@year-in-the-sky.github.io
 DTSTAMP:20261207T184918Z
-DTSTART:20370116T080446Z
-DTEND:20370116T104946Z
+DTSTART:20370116T080200Z
+DTEND:20370116T105100Z
 SUMMARY:Partielle Sonnenfinsternis
 DESCRIPTION:In Kiel bedeckt der Mond bis zu 64 % des Sonnendurchmessers (53
-  % der Sonnenfläche)\, am meisten um 10:22. Die Sonne geht schon verfinst
+  % der Sonnenfläche)\, am meisten um 10:23. Die Sonne geht schon verfinst
  ert auf. Nur mit zertifiziertem Sonnenfilter beobachten.\nRichtung SO\, 10
  ° hoch\nOrt: Kiel
 LOCATION:Kiel
@@ -4592,11 +4592,11 @@ END:VEVENT
 BEGIN:VEVENT
 UID:sofi-20380105-kiel-2038@year-in-the-sky.github.io
 DTSTAMP:20261207T184920Z
-DTSTART:20380105T140102Z
-DTEND:20380105T143402Z
+DTSTART:20380105T140100Z
+DTEND:20380105T143700Z
 SUMMARY:Ringförmige Sonnenfinsternis\, in Kiel partiell
-DESCRIPTION:In Kiel bedeckt der Mond bis zu 14 % des Sonnendurchmessers (6 
- % der Sonnenfläche)\, am meisten um 15:34. Die Sonne geht während der Fi
+DESCRIPTION:In Kiel bedeckt der Mond bis zu 15 % des Sonnendurchmessers (7 
+ % der Sonnenfläche)\, am meisten um 15:37. Die Sonne geht während der Fi
  nsternis unter\; die größte sichtbare Phase ist bei Sonnenuntergang. Nur
   mit zertifiziertem Sonnenfilter beobachten.\nRichtung SW\, 3° hoch\nOrt:
   Kiel
@@ -4848,11 +4848,11 @@ END:VEVENT
 BEGIN:VEVENT
 UID:sofi-20380702-kiel-2038@year-in-the-sky.github.io
 DTSTAMP:20261207T184920Z
-DTSTART:20380702T135146Z
-DTEND:20380702T143146Z
+DTSTART:20380702T135100Z
+DTEND:20380702T143200Z
 SUMMARY:Ringförmige Sonnenfinsternis\, in Kiel partiell
 DESCRIPTION:In Kiel bedeckt der Mond bis zu 4 % des Sonnendurchmessers (1 %
-  der Sonnenfläche)\, am meisten um 16:11. Nur mit zertifiziertem Sonnenfi
+  der Sonnenfläche)\, am meisten um 16:12. Nur mit zertifiziertem Sonnenfi
  lter beobachten.\nRichtung SW\, 46° hoch\nOrt: Kiel
 LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2038/sonnenfinsternis-2-juli/
@@ -5821,11 +5821,11 @@ END:VEVENT
 BEGIN:VEVENT
 UID:sofi-20390621-kiel-2039@year-in-the-sky.github.io
 DTSTAMP:20261207T184923Z
-DTSTART:20390621T172545Z
-DTEND:20390621T192245Z
+DTSTART:20390621T172500Z
+DTEND:20390621T192500Z
 SUMMARY:Ringförmige Sonnenfinsternis\, in Kiel partiell
 DESCRIPTION:In Kiel bedeckt der Mond bis zu 83 % des Sonnendurchmessers (77
-  % der Sonnenfläche)\, am meisten um 20:27. Die Sonne geht während der F
+  % der Sonnenfläche)\, am meisten um 20:28. Die Sonne geht während der F
  insternis unter. Nur mit zertifiziertem Sonnenfilter beobachten.\nRichtung
   NW\, 10° hoch\nOrt: Kiel
 LOCATION:Kiel

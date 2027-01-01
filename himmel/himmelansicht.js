@@ -105,6 +105,7 @@
     "America/Montevideo": ["UYT"], "Pacific/Auckland": ["NZST", "NZDT"], "Pacific/Fiji": ["FJT"], "Atlantic/Canary": ["WET", "WEST"] };
   function zonenKuerzel(ms, tz, sprache) {
     let ab = null;
+    if (PAKET[sprache]) return utcText(versatzMin(ms, tz));
     const zk = ZONEN_KUERZEL[tz];
     if (zk) { const v = utcText(versatzMin(ms, tz)), s = sommerzeit(ms, tz) && zk[1] ? zk[1] : zk[0]; return /^(Europe|Atlantic)\//.test(tz) ? s : `${s} (${v})`; }
     const loc = (sprache === "de" ? ["de-DE"] : []).concat(["en-US", "en-GB", "en-AU", "en-NZ", "en-IN", "en-ZA"]);
@@ -324,6 +325,10 @@
   }
 
   // ------------------------------------------------------------ Texte
+  // Weitere Sprachen: HimmelAnsicht.sprachpaket(kennung, {locale, rtl, komma, r16, txt, htxt, dso, namen}); was fehlt, erscheint englisch.
+  // namen: {"B:AND": Sternbild, "S:32349": Stern (Hipparcos), "M:31": Messier, "T:IO": Planetenmond, "R:GEM": Meteorstrom, "K:MARS": Koerper}
+  const PAKET = {};
+  const eigen = (sp, k) => (PAKET[sp] && PAKET[sp].namen[k]) || "";
   const TXT = {
     de: { bildbreite: "Bildbreite", fotoQ: "Foto: DSS2 (STScI/NASA), CDS hips2fits", zenit: "Zenit", N: "N", NO: "NO", O: "O", SO: "SO", S: "S", SW: "SW", W: "W", NW: "NW", mag: "mag", hoehe: "Höhe",
       az: "Azimut", abstand: "Abstand", ae: "AE", unter: "unter dem Horizont", stern: "Stern", ekl: "Ekliptik",
@@ -332,7 +337,9 @@
       zhr: "bis zu {z} Meteore je Stunde (ZHR, ideale Bedingungen)", ausbruch: "möglicher Ausbruch (Vorhersage)",
       radiantL: "Von diesem Punkt scheinen die Sternschnuppen des Stroms auszugehen; sie leuchten überall am Himmel auf.",
       mondVon: { JUPITER: "Mond des Jupiter", SATURN: "Mond des Saturn" }, vorScheibe: "zieht gerade vor der Planetenscheibe vorbei",
-      bedeckt: "steht gerade hinter dem Mond (Bedeckung)" },
+      bedeckt: "steht gerade hinter dem Mond (Bedeckung)", foto: "Foto: ", sTotal: "Totale Sonnenfinsternis", sTeil: "Sonnenfinsternis, {p} bedeckt",
+      sTeilL: "Sonnenfinsternis: {p} der Sonnenscheibe bedeckt", mTotal: "Totale Mondfinsternis: ganz im Kernschatten der Erde",
+      mTeil: "Partielle Mondfinsternis: zu {p} im Kernschatten", mHalb: "Halbschatten-Mondfinsternis: im Halbschatten der Erde, leicht abgedunkelt", km: "km" },
     en: { bildbreite: "image width", fotoQ: "Photo: DSS2 (STScI/NASA), CDS hips2fits", zenit: "Zenith", N: "N", NO: "NE", O: "E", SO: "SE", S: "S", SW: "SW", W: "W", NW: "NW", mag: "mag", hoehe: "Altitude",
       az: "Azimuth", abstand: "Distance", ae: "au", unter: "below the horizon", stern: "Star", ekl: "Ecliptic",
       richtung: "Direction", ueber: "above the horizon", hell: "Brightness", heller: "smaller is brighter",
@@ -340,7 +347,9 @@
       zhr: "up to {z} meteors per hour (ZHR, ideal conditions)", ausbruch: "possible outburst (prediction)",
       radiantL: "The shower's meteors seem to come from this point; they appear all over the sky.",
       mondVon: { JUPITER: "Moon of Jupiter", SATURN: "Moon of Saturn" }, vorScheibe: "now passing in front of the planet's disk",
-      bedeckt: "currently hidden behind the Moon (occultation)" }
+      bedeckt: "currently hidden behind the Moon (occultation)", foto: "Photo: ", sTotal: "Total solar eclipse", sTeil: "Solar eclipse, {p} covered",
+      sTeilL: "Solar eclipse: {p} of the Sun's disk covered", mTotal: "Total lunar eclipse: fully in Earth's umbra",
+      mTeil: "Partial lunar eclipse: {p} in Earth's umbra", mHalb: "Penumbral lunar eclipse: in Earth's penumbra, slightly dimmed", km: "km" }
   };
   const DSO_TXT = {                     // Deep-Sky-Typen wie kataloge.DSO_TYP (export.py: deepsky)
     de: { G: "Galaxie", OC: "offener Sternhaufen", GC: "Kugelsternhaufen", NB: "Nebel", CN: "Sternhaufen mit Nebel",
@@ -362,12 +371,12 @@
     87: ["Virgo A", "Virgo A"], 97: ["Eulennebel", "Owl Nebula"], 101: ["Feuerradgalaxie", "Pinwheel Galaxy"],
     104: ["Sombrerogalaxie", "Sombrero Galaxy"] };
   function messierName(o, sp, mitNummer) {   // deepsky-Eintrag -> "M 31 Andromedagalaxie" bzw. nur Name ("" ohne)
-    const t = MESSIER_NAMEN[o[0]], n = t ? t[sp === "en" ? 1 : 0] : sp === "en" ? o[8] || "" : "";
+    const t = MESSIER_NAMEN[o[0]], n = eigen(sp, "M:" + o[0]) || (t ? t[sp === "de" ? 0 : 1] : sp === "de" ? "" : o[8] || "");
     return mitNummer ? "M " + o[0] + (n ? " " + n : "") : n;
   }
   const HTXT = {                        // Hinweise, Knoepfe und Legende der Ansicht
     de: { laedt: "Bahndaten {j} werden geladen …", fehlt: "Für {j} liegen keine Bahndaten vor: Sonne, Mond und Planeten fehlen (verfügbar 2026–2040).",
-      strg: "Zum Zoomen Strg + Mausrad oder die Knöpfe + und − verwenden", rein: "Vergrößern", raus: "Verkleinern", zurueck: "Ansicht zurücksetzen",
+      strg: "Zum Zoomen Strg + Mausrad oder die Knöpfe + und − verwenden", zu: "Schließen", rein: "Vergrößern", raus: "Verkleinern", zurueck: "Ansicht zurücksetzen",
       legende: "Legende", sterne: "Sterne, Punktgröße nach Helligkeit", planet: "Sonne, Mond (mit Lichtgestalt) und Planeten",
       ekl: "Ekliptik: scheinbare Bahn der Sonne, nahe ihr laufen Mond und Planeten", netzH: "Höhenkreise alle 10° und Richtungslinien (Azimut)",
       netzA: "Netz der Himmelskoordinaten: senkrecht Rektaszension (Stunden), waagrecht Deklination (Grad)",
@@ -389,7 +398,7 @@
       westl: "nach links", oestl: "nach rechts", auswahl: "ausgewählt", fov: "Gesichtsfeld: dieser Ausschnitt passt ins Okular bzw. auf den Kamerasensor; innen der Ring um das ausgewählte Objekt; N = Himmelsnorden",
       massstab: "Maßstab" },
     en: { laedt: "Loading orbit data for {j} …", fehlt: "No orbit data for {j}: Sun, Moon and planets are missing (available 2026–2040).",
-      strg: "To zoom use Ctrl + mouse wheel or the + and − buttons", rein: "Zoom in", raus: "Zoom out", zurueck: "Reset view",
+      strg: "To zoom use Ctrl + mouse wheel or the + and − buttons", zu: "Close", rein: "Zoom in", raus: "Zoom out", zurueck: "Reset view",
       legende: "Legend", sterne: "Stars, dot size by brightness", planet: "Sun, Moon (with phase) and planets",
       ekl: "Ecliptic: apparent path of the Sun; Moon and planets stay close to it", netzH: "Altitude circles every 10° and azimuth lines",
       netzA: "Sky coordinate grid: vertical lines right ascension (hours), horizontal lines declination (degrees)",
@@ -414,9 +423,9 @@
   function richtung16(az, sp) {           // Azimut -> Himmelsrichtung (16 Striche)
     const de = ["N", "NNO", "NO", "ONO", "O", "OSO", "SO", "SSO", "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW"];
     const en = ["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW"];
-    return (sp === "en" ? en : de)[Math.round(((az % 360) + 360) % 360 / 22.5) % 16];
+    return ((PAKET[sp] && PAKET[sp].r16) || (sp === "de" ? de : en))[Math.round(((az % 360) + 360) % 360 / 22.5) % 16];
   }
-  function zahl(v, n, sp) { const s = v.toFixed(n).replace("-", "−"); return sp === "de" ? s.replace(".", ",") : s; }
+  function zahl(v, n, sp) { const s = v.toFixed(n).replace("-", "−"); return sp === "de" || (PAKET[sp] && PAKET[sp].komma) ? s.replace(".", ",") : s; }
   function hms(ra, sp) { const h = ra / 15, m = (h - Math.floor(h)) * 60; return `${Math.floor(h)}h ${zahl(m, 1, sp)}m`; }
   function gms(d, sp) {
     const s = d < 0 ? "−" : "+", a = Math.abs(d), g = Math.floor(a), m = Math.round((a - g) * 60);
@@ -561,6 +570,7 @@
     _texteUI() {                         // Beschriftung der Knoepfe und Legende in der aktuellen Sprache
       const T = HTXT[this.sprache];
       if (this.zk) for (const b of this.zk.children) { b.title = T[b.dataset.k]; b.setAttribute("aria-label", T[b.dataset.k]); }
+      for (const e of [this.tip, this.leg]) if (e && PAKET[this.sprache]) e.dir = PAKET[this.sprache].rtl ? "rtl" : "ltr";
       if (!this.leg) return;
       const ic = (inhalt, w) => `<svg width="${w || 34}" height="18" viewBox="0 0 ${w || 34} 18" aria-hidden="true"><rect width="${w || 34}" height="18" rx="3" fill="#0a1022"/>${inhalt}</svg>`;
       const dso = {
@@ -595,7 +605,7 @@
       if (!this.steckbrief || !this.svg.parentNode) return;
       const b = document.createElement("div"), t = document.createElement("span"), x = document.createElement("button");
       b.className = "himmel-steckbrief"; t.textContent = this.steckbrief;
-      x.type = "button"; x.textContent = "×"; x.setAttribute("aria-label", this.sprache === "en" ? "Close" : "Schließen");
+      x.type = "button"; x.textContent = "×"; x.setAttribute("aria-label", HTXT[this.sprache].zu);
       x.addEventListener("click", () => { b.remove(); this.steckbrief = null; this._melde && this._melde(); });
       b.append(t, x); this.svg.parentNode.appendChild(b);
     }
@@ -700,7 +710,7 @@
       if (o && o.lat === this.ort.lat && o.lon === this.ort.lon) this.ort.name = o.name[sp] || o.name.de;
       this.zeichne(); this._melde();
     }
-    _eigenname(n) { return n ? (this.sprache === "en" && n[2] ? n[2] : n[0]) : ""; }   // namen: [de, bayer, en?]
+    _eigenname(n, hip) { return n ? (hip && eigen(this.sprache, "S:" + hip)) || (this.sprache !== "de" && n[2] ? n[2] : n[0]) : ""; }   // namen: [de, bayer, en?]
     waehleOrt(k) {                       // Ort der Liste ueber id oder Kuerzel; gleiche Wandzeit am neuen Ort
       const o = findeOrt(this.orte, k);
       if (!o) return false;
@@ -785,10 +795,10 @@
     name(w) {                            // Anzeigename eines Auswahlschluessels (K:, M:, S:, Objekt der Jahresdaten)
       const sp = this.sprache;
       if (!w) return "";
-      if (w.startsWith("K:")) { const e = this.d.koerper[w.slice(2)]; return e ? e[sp] || e.de : w.slice(2); }
+      if (w.startsWith("K:")) { const e = this.d.koerper[w.slice(2)]; return e ? eigen(sp, w) || e[sp] || e.en || e.de : w.slice(2); }
       if (w.startsWith("M:")) { const o = (this.d.deepsky || []).find(o => String(o[0]) === w.slice(2)); return o ? messierName(o, sp, true) : w; }
       if (w.startsWith("S:")) {
-        const n = this.d.namen[w.slice(2)], e = this._eigenname(n);
+        const n = this.d.namen[w.slice(2)], e = this._eigenname(n, w.slice(2));
         return n ? (e ? e + (n[1] ? ` (${n[1]})` : "") : n[1] || "HIP " + w.slice(2)) : "HIP " + w.slice(2);
       }
       const o = this.d.objekte && this.d.objekte[w];
@@ -1237,7 +1247,7 @@
         if (dd < bd) { bd = dd; best = t; }
       }
       if (!best) { this.tip.style.display = "none"; return null; }
-      this.tip.innerHTML = `<button type="button" class="h-tip-zu" aria-label="${this.sprache === "en" ? "Close" : "Schließen"}">×</button>` + best.info();
+      this.tip.innerHTML = `<button type="button" class="h-tip-zu" aria-label="${HTXT[this.sprache].zu}">×</button>` + best.info();
       this.tip.style.display = "block";
       const pr = this.svg.parentNode.getBoundingClientRect();
       // im Kasten halten und nicht ueber die Zoomknoepfe rechts legen
@@ -1289,7 +1299,7 @@
       if (this.optionen.namen) { this._bildnamen(); this._sternnamen(); this._deepskyNamen(); }
       if (this.zusatz) this.zusatz(this, this.g.zusatz);   // Overlay des Aufrufers (z. B. Satellitenspuren /sat/)
       if (this._durchJetzt) this._durchMaske();
-      else if (this._hgTeil) this._text(this.W / 2, this.H - 6, (this.sprache === "en" ? "Photo: " : "Foto: ") + (this._hgTeil.includes("Mellinger") ? "Mellinger (Milky Way Panorama), CDS" :
+      else if (this._hgTeil) this._text(this.W / 2, this.H - 6, TXT[this.sprache].foto + (this._hgTeil.includes("Mellinger") ? "Mellinger (Milky Way Panorama), CDS" :
         "DSS STScI/NASA, CDS"), "h-fotoquelle", "middle", false);
       // Legende nur mit dem, was gerade zu sehen ist (Milchstrasse, Radianten)
       const leg = `${!!this._durchJetzt}|${!!this.g.milch.firstChild}|${!!this.g.radiant.firstChild}|${!!this.g.polar.firstChild}`;
@@ -1662,7 +1672,7 @@
         el("path", { d: s, class: "h-radiant" }, this.g.radiant);
         this.boxen.push([x - 9, y - 9, x + 9, y + 9]);
         this.treffer.push({ x: x, y: y, r: 6, info() { return ans._radiantInfo(m, ra, dec, q); } });
-        const nm = m[sp] || m.de, t = this._marke(x, y, 10, nm, "h-radianttext", true);
+        const nm = eigen(sp, "R:" + m.k) || m[sp] || m.en, t = this._marke(x, y, 10, nm, "h-radianttext", true);
         if (t) {   // Name weit weggerueckt (Rand, dichte Gegend): feine Linie vom Radianten zum Namen
           const tx = +t.getAttribute("x"), ty = +t.getAttribute("y") - 3.7, an = t.getAttribute("text-anchor");
           const wt = this._messe(nm, "h-radianttext", 10.5, false)[0];
@@ -1677,8 +1687,8 @@
     _radiantInfo(m, ra, dec, q) {
       const sp = this.sprache, t = TXT[sp];
       const dat = mt => { const mm = +mt.slice(0, 2), tt = +mt.slice(3);
-        return sp === "de" ? `${tt}.${mm}.` : new Date(Date.UTC(2027, mm - 1, tt)).toLocaleDateString("en-GB", { month: "short", day: "numeric", timeZone: "UTC" }); };
-      return `<b>${t.radiant.replace("{n}", m[sp] || m.de)}</b>${this._infoLage(q)}<br>${t.aktiv} ${dat(m.von)}–${dat(m.bis)} · ` +
+        return sp === "de" ? `${tt}.${mm}.` : new Date(Date.UTC(2027, mm - 1, tt)).toLocaleDateString(PAKET[sp] ? PAKET[sp].locale : "en-GB", { month: "short", day: "numeric", timeZone: "UTC" }); };
+      return `<b>${t.radiant.replace("{n}", eigen(sp, "R:" + m.k) || m[sp] || m.en)}</b>${this._infoLage(q)}<br>${t.aktiv} ${dat(m.von)}–${dat(m.bis)} · ` +
         (m.zhr ? t.zhr.replace("{z}", Math.round(m.zhr)) : t.ausbruch) + `<br><small>${t.radiantL}</small>${this._infoKoord(ra, dec)}`;
     }
 
@@ -1759,11 +1769,11 @@
       const sp = this.sprache, t = TXT[sp];
       return `<br>${t.richtung} ${zahl(q.az, 0, sp)}° ${richtung16(q.az, sp)} · ${t.hoehe} ${zahl(q.alt, 0, sp)}° ${q.alt < 0 ? t.unter : t.ueber}`;
     }
-    _infoHell(v) { const sp = this.sprache, t = TXT[sp]; return `${t.hell} ${zahl(v, 1, sp)} mag (${t.heller})`; }
+    _infoHell(v) { const sp = this.sprache, t = TXT[sp]; return `${t.hell} ${zahl(v, 1, sp)} ${t.mag} (${t.heller})`; }
     _infoKoord(ra, dec) { const t = TXT[this.sprache]; return `<br><small>${t.koord}: α ${hms(ra, this.sprache)}  δ ${gms(dec)}</small>`; }
     _sternInfo(ra, dec, v, id, hip, q) {
       const sp = this.sprache, n = hip && this.d.namen[hip], t = TXT[sp];
-      const e = this._eigenname(n);
+      const e = this._eigenname(n, hip);
       let kopf = n ? (e ? `${e}${n[1] ? " · " + n[1] : ""}` : n[1]) : (id || t.stern);
       return `<b>${kopf}</b>${this._infoLage(q)}<br>${this._infoHell(v)}${this._infoKoord(ra, dec)}<br><small>${id}</small>`;
     }
@@ -1866,9 +1876,9 @@
       }
       for (const [n, e, p, q, x, y, rw, rpx, bedeckt] of sicht) {
         // hinter dem Mond: kein Name auf der Mondscheibe (der Infokasten sagt es beim Antippen)
-        if (!(bedeckt || (n !== "MOND" && n !== "SONNE" && this._hinterMond(x, y)))) this._marke(x, y, rpx + 3, e[sp] || e.de, n === "URANUS" || n === "NEPTUN" ? "h-koerpertext h-fern" : "h-koerpertext", true);
+        if (!(bedeckt || (n !== "MOND" && n !== "SONNE" && this._hinterMond(x, y)))) this._marke(x, y, rpx + 3, eigen(sp, "K:" + n) || e[sp] || e.en || e.de, n === "URANUS" || n === "NEPTUN" ? "h-koerpertext h-fern" : "h-koerpertext", true);
         const ans = this;
-        this.treffer.push({ x: x, y: y, r: rpx, n: "K:" + n, info() { return ans._koerperInfo(e[sp] || e.de, p, q, rw, n, bedeckt); } });
+        this.treffer.push({ x: x, y: y, r: rpx, n: "K:" + n, info() { return ans._koerperInfo(eigen(sp, "K:" + n) || e[sp] || e.en || e.de, p, q, rw, n, bedeckt); } });
       }
     }
     _hinterMond(x, y) {                  // Bildpunkt hinter der (gezeichneten) Mondscheibe? Monde, Kometen, Ringe
@@ -1888,28 +1898,28 @@
         halb: 1.02 * (pm + ss + ps), rm: sm };
     }
     _finsternisZeile() {                 // Kopfkasten: laufende, hier sichtbare Finsternis in Worten
-      const de = this.sprache === "de";
+      const t = TXT[this.sprache];
       if (this.sonne && this.d.koerper.MOND) {
         this._tageslicht();
         const a = azalt(this.sonne.ra, this.sonne.dec, this.lst, this.ort.lat)[1];
-        if (this.bedeckung > 0 && a > -1) return this.bedeckung >= 1 ? (de ? "Totale Sonnenfinsternis" : "Total solar eclipse") :
-          (de ? "Sonnenfinsternis, {p} bedeckt" : "Solar eclipse, {p} covered").replace("{p}", Math.max(1, Math.round(this.bedeckung * 100)) + " %");
+        if (this.bedeckung > 0 && a > -1) return this.bedeckung >= 1 ? t.sTotal :
+          t.sTeil.replace("{p}", Math.max(1, Math.round(this.bedeckung * 100)) + " %");
       }
       const f = this._finsternisText(), m = f && this._koerperStelle("MOND");
-      if (m && azalt(m.ra, m.dec, this.lst, this.ort.lat)[1] > -1) return f.split(":")[0];
+      if (m && azalt(m.ra, m.dec, this.lst, this.ort.lat)[1] > -1) return f.split(/[:：]/)[0].trim();
       return "";
     }
     _finsternisText() {                  // Mondfinsternis zur eingestellten Zeit in Worten, sonst ""
       const e = this._erdschatten();
       if (!e || e.abst > e.halb + e.rm) return "";
-      const de = this.sprache === "de";
-      if (e.abst <= e.kern - e.rm) return de ? "Totale Mondfinsternis: ganz im Kernschatten der Erde" : "Total lunar eclipse: fully in Earth's umbra";
+      const t = TXT[this.sprache];
+      if (e.abst <= e.kern - e.rm) return t.mTotal;
       if (e.abst < e.kern + e.rm) {
         const g = (e.kern + e.rm - e.abst) / (2 * e.rm);
-        return (de ? "Partielle Mondfinsternis: zu {p} im Kernschatten" : "Partial lunar eclipse: {p} in Earth's umbra")
+        return t.mTeil
           .replace("{p}", Math.round(g * 100) + " %");
       }
-      return de ? "Halbschatten-Mondfinsternis: im Halbschatten der Erde, leicht abgedunkelt" : "Penumbral lunar eclipse: in Earth's penumbra, slightly dimmed";
+      return t.mHalb;
     }
     // Planetenmonde (monde_<J>.json aus tools/monde): beim Heranzoomen um Jupiter und Saturn, massstabsgerecht;
     // Monde hinter der Scheibe oder im Planetenschatten fehlen, Mondschatten auf der Scheibe als schwarzer Punkt
@@ -1973,7 +1983,7 @@
           if (zust === "hinter" || zust === "finster") return;
           const mq = bild(mx, my);
           if (!mq.p || !this._drin(mq.p, 2) || this._hinterMond(mq.p[0], mq.p[1])) return;
-          const nm = (MONDNAMEN[sp] || MONDNAMEN.de)[name] || name;
+          const nm = eigen(sp, "T:" + name) || (MONDNAMEN[sp] || MONDNAMEN.en)[name] || name;
           el("circle", { cx: mq.p[0], cy: mq.p[1], r: 2, class: "h-trabant" + (zust === "vor" ? " h-vor" : "") }, this.g.koerper);
           // erst alle Mondpunkte belegen, dann beschriften (Kallisto/Ganymed bzw. Europa/Io lagen aneinander)
           this.boxen.push([mq.p[0] - 2.5, mq.p[1] - 2.5, mq.p[0] + 2.5, mq.p[1] + 2.5]);
@@ -2001,12 +2011,12 @@
       if (bedeckt) s += `<br>${t.bedeckt}`;
       if (n === "MOND") { const f = this._finsternisText(); if (f) s += `<br>${f}`; }
       if (n === "SONNE" && this.bedeckung > 0) {          // Sonnenfinsternis: bedeckter Flaechenanteil (aus _tageslicht)
-        const de = sp === "de", b = this.bedeckung;
-        s += "<br>" + (b >= 1 ? (de ? "Totale Sonnenfinsternis" : "Total solar eclipse") :
-          (de ? "Sonnenfinsternis: {p} der Sonnenscheibe bedeckt" : "Solar eclipse: {p} of the Sun's disk covered").replace("{p}", Math.max(1, Math.round(b * 100)) + " %"));
+        const b = this.bedeckung;
+        s += "<br>" + (b >= 1 ? t.sTotal :
+          t.sTeilL.replace("{p}", Math.max(1, Math.round(b * 100)) + " %"));
       }
       if (p.mag !== undefined && p.mag !== null) s += `<br>${this._infoHell(p.mag)}`;
-      s += `<br>${t.abstand} ${p.d > 3e6 ? zahl(p.d / 149597870.7, 3, sp) + ` ${t.ae} <small>(${t.aeL})</small>` : Math.round(p.d).toLocaleString(sp) + " km"}`;
+      s += `<br>${t.abstand} ${p.d > 3e6 ? zahl(p.d / 149597870.7, 3, sp) + ` ${t.ae} <small>(${t.aeL})</small>` : Math.round(p.d).toLocaleString(PAKET[sp] ? PAKET[sp].locale : sp) + ` ${t.km}`}`;
       s += this._infoKoord(p.ra, p.dec);
       if (rw > 0.05) s += ` · Ø ${zahl(2 * rw * 60, 1, sp)}′`;
       return s;
@@ -2070,9 +2080,9 @@
         const [x, y] = q.p;
         el("circle", { cx: x, cy: y, r: akt ? 4 : 3, class: "h-objekt" }, this.g.koerper);
         this.boxen.push([x - 5, y - 5, x + 5, y + 5]);
-        this._marke(x, y, 6, e[sp] || n, "h-objekttext", true);
+        this._marke(x, y, 6, e[sp] || e.en || n, "h-objekttext", true);
         const ans = this;
-        this.treffer.push({ x: x, y: y, r: 4, n: n, info() { return ans._koerperInfo(e[sp] || n, p, q, 0); } });
+        this.treffer.push({ x: x, y: y, r: 4, n: n, info() { return ans._koerperInfo(e[sp] || e.en || n, p, q, 0); } });
       }
     }
     _spur(e) {
@@ -2217,7 +2227,7 @@
         for (const o of orte) {
           const q = this._radec(o[0], o[1]);
           if (!this._sichtbar(q)) continue;
-          if (this._marke(q.p[0], q.p[1], 0, this.sprache === "en" ? en : de, "h-bildtext", false)) break;
+          if (this._marke(q.p[0], q.p[1], 0, eigen(this.sprache, "B:" + abk) || (this.sprache === "de" ? de : en), "h-bildtext", false)) break;
         }
       }
     }
@@ -2227,14 +2237,14 @@
         if (s.v > grenze) break;
         const n = this.d.namen[s.hip];
         if (!n) continue;
-        const e = this._eigenname(n), t = e || (s.v < grenze - 1 && !(klein && this.zoomf < 2) ? (n[1] || "").split(" ")[0] : "");
+        const e = this._eigenname(n, s.hip), t = e || (s.v < grenze - 1 && !(klein && this.zoomf < 2) ? (n[1] || "").split(" ")[0] : "");
         if (t) this._marke(s.x, s.y, s.r + 3, t, e ? "h-sterntext" : "h-bayertext", false);
       }
     }
     _kopf() {          // Ort, Koordinaten, Zeit; bei wenig Platz auf mehrere Zeilen, Ganzhimmel unten links (oben steht N)
       const w = wandzeit(this.zeit, this.ort.tz), sp = this.sprache;
       const uhr = `${String(w.std).padStart(2, "0")}:${String(w.min).padStart(2, "0")}`;
-      const tag = sp === "de" ? `${w.t}.${w.m}.${w.j}` : `${w.j}-${String(w.m).padStart(2, "0")}-${String(w.t).padStart(2, "0")}`;
+      const tag = PAKET[sp] ? new Date(Date.UTC(w.j, w.m - 1, w.t)).toLocaleDateString(PAKET[sp].locale, { dateStyle: "medium", timeZone: "UTC" }) : sp === "de" ? `${w.t}.${w.m}.${w.j}` : `${w.j}-${String(w.m).padStart(2, "0")}-${String(w.t).padStart(2, "0")}`;
       const teile = [this.ort.name || "", `${zahl(this.ort.lat, 2, sp)}° ${zahl(this.ort.lon, 2, sp)}°`,
         `${tag} ${uhr} ${zonenKuerzel(this.zeit, this.ort.tz, sp)}`].filter(Boolean);
       const fin = this._finsternisZeile();
@@ -2815,6 +2825,11 @@
   HimmelAnsicht.VORLAGEN = GERAET_VORLAGEN;
   HimmelAnsicht.GERAET0 = GERAET0;
   HimmelAnsicht.messierName = messierName;
+  HimmelAnsicht.sprachpaket = function (sp, p) {
+    PAKET[sp] = Object.assign({ locale: sp, namen: {} }, p);
+    TXT[sp] = Object.assign({}, TXT.en, p.txt); HTXT[sp] = Object.assign({}, HTXT.en, p.htxt); DSO_TXT[sp] = Object.assign({}, DSO_TXT.en, p.dso);
+    HTXT[sp].dso = DSO_TXT[sp];
+  };
   HimmelAnsicht.winkel = winkel;
   HimmelAnsicht.DSO_TXT = DSO_TXT;
   HimmelAnsicht.orteNorm = orteNorm;

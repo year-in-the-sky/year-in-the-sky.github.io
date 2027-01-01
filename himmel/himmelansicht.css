@@ -182,3 +182,4 @@ svg.himmel:active { cursor: grabbing; }
   background: rgba(12, 16, 28, 0.92); color: #ffe8a8; border: 1px solid #7d6a4a; border-radius: 6px; padding: 6px 8px 6px 10px;
   font: 14px/1.4 system-ui, sans-serif; }
 .himmel-steckbrief button { flex: none; background: none; border: 0; color: #c8d0e4; font: bold 16px/1 system-ui, sans-serif; cursor: pointer; padding: 0 2px; }
+[dir=rtl] .himmel-steuerung .regler { direction: ltr; }

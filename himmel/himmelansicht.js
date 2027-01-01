@@ -157,7 +157,7 @@
   // Suchtext vergleichbar machen: klein, ohne Akzente, ß -> ss, ä -> a (auch "ae" wird gefunden, siehe suchSchluessel)
   function suchNorm(s) {
     return String(s || "").toLowerCase().replace(/ß/g, "ss").normalize("NFD").replace(/[̀-ͯ]/g, "")
-      .replace(/[^a-z0-9]+/g, " ").trim();
+      .replace(/[^a-z0-9\p{Script=Cyrillic}\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\u3099\u309a\u30fc\p{Script=Devanagari}\p{Script=Arabic}]+/gu, " ").trim();
   }
 
   // ------------------------------------------------------------ Astronomie
@@ -328,6 +328,7 @@
   // Weitere Sprachen: HimmelAnsicht.sprachpaket(kennung, {locale, rtl, komma, r16, txt, htxt, dso, namen}); was fehlt, erscheint englisch.
   // namen: {"B:AND": Sternbild, "S:32349": Stern (Hipparcos), "M:31": Messier, "T:IO": Planetenmond, "R:GEM": Meteorstrom, "K:MARS": Koerper}
   const PAKET = {};
+  const ortText = (o, sp) => o.name[sp] || (PAKET[sp] && ((PAKET[sp].orte || {})[o.id] || o.name.en)) || o.name.de;
   const eigen = (sp, k) => (PAKET[sp] && PAKET[sp].namen[k]) || "";
   const TXT = {
     de: { bildbreite: "Bildbreite", fotoQ: "Foto: DSS2 (STScI/NASA), CDS hips2fits", zenit: "Zenit", N: "N", NO: "NO", O: "O", SO: "SO", S: "S", SW: "SW", W: "W", NW: "NW", mag: "mag", hoehe: "Höhe",
@@ -514,7 +515,7 @@
       this.orte = ol.liste;
       const o = (typeof opt.ort === "string" ? findeOrt(this.orte, opt.ort) : null) || ol.standard;
       this.ort = opt.ort && typeof opt.ort === "object" ? opt.ort :
-        { id: o.id, name: o.name[this.sprache] || o.name.de, lat: o.lat, lon: o.lon, h: o.h, tz: o.tz };
+        { id: o.id, name: ortText(o, this.sprache), lat: o.lat, lon: o.lon, h: o.h, tz: o.tz };
       // ohne ?t= "jetzt", wenn das Jahr passt oder nachgeladen werden kann (sonst 1. Maerz 21 Uhr des Datenjahrs)
       this.zeit = opt.zeit || (daten._bahnenUrl || new Date().getUTCFullYear() === daten.jahr ? Date.now() :
         lokalNachUtc(daten.jahr, 3, 1, 21, 0, this.ort.tz));
@@ -707,7 +708,7 @@
     setzeSprache(sp) {
       this.sprache = sp; this._texteUI();
       const o = this.ort.id && findeOrt(this.orte, this.ort.id);
-      if (o && o.lat === this.ort.lat && o.lon === this.ort.lon) this.ort.name = o.name[sp] || o.name.de;
+      if (o && o.lat === this.ort.lat && o.lon === this.ort.lon) this.ort.name = ortText(o, sp);
       this.zeichne(); this._melde();
     }
     _eigenname(n, hip) { return n ? (hip && eigen(this.sprache, "S:" + hip)) || (this.sprache !== "de" && n[2] ? n[2] : n[0]) : ""; }   // namen: [de, bayer, en?]
@@ -715,7 +716,7 @@
       const o = findeOrt(this.orte, k);
       if (!o) return false;
       const w = wandzeit(this.zeit, this.ort.tz);
-      this.ort = { id: o.id, name: o.name[this.sprache] || o.name.de, lat: o.lat, lon: o.lon, h: o.h, tz: o.tz };
+      this.ort = { id: o.id, name: ortText(o, this.sprache), lat: o.lat, lon: o.lon, h: o.h, tz: o.tz };
       this.zeit = lokalNachUtc(w.j, w.m, w.t, w.std, w.min, o.tz);
       this.zeichne(); this._melde();
       return true;
@@ -2343,12 +2344,13 @@
       if (!cc) return "";
       const k = sp() + cc;
       if (!(k in landNamen)) {
-        try { landNamen[k] = new Intl.DisplayNames([sp() === "de" ? "de-DE" : "en-GB"], { type: "region" }).of(cc) || cc; }
+        try { landNamen[k] = new Intl.DisplayNames([PAKET[sp()] ? PAKET[sp()].locale : sp() === "de" ? "de-DE" : "en-GB"], { type: "region" }).of(cc) || cc; }
         catch (e) { landNamen[k] = cc; }
       }
       return landNamen[k];
     };
-    const t = k => T[sp()][k];
+    const t = k => (PAKET[sp()] ? (PAKET[sp()].steuer || {})[k] || T.en[k] : T[sp()][k]);
+    const ortName = o => o.name[sp()] || (PAKET[sp()] && ((PAKET[sp()].orte || {})[o.id] || o.name.en)) || o.name.de;
     box.classList.add("himmel-steuerung");
     const orte = h.orte || [];
     box.innerHTML = `
@@ -2473,7 +2475,7 @@
       const g = h.geraet;
       q("gart").value = g.art; q("gmo").value = g.mo; q("fov").checked = !!h.fov; q("gbi").value = g.bi || "seitenrichtig";
       q("durch").checked = !!h.durch;
-      for (const k of gFelder) q("g" + k).value = g[k] == null ? "" : String(g[k]).replace(".", sp() === "de" ? "," : ".");
+      for (const k of gFelder) q("g" + k).value = g[k] == null ? "" : String(g[k]).replace(".", sp() === "de" || (PAKET[sp()] && PAKET[sp()].komma) ? "," : ".");
       box.querySelectorAll(".g-ok").forEach(e => { e.hidden = g.art !== "okular"; });
       box.querySelectorAll(".g-kam").forEach(e => { e.hidden = g.art !== "kamera"; });
       feldInfo();
@@ -2547,11 +2549,11 @@
       q("lat").value = zahlFeld(h.ort.lat); q("lon").value = zahlFeld(h.ort.lon); q("h").value = Math.round(h.ort.h || 0);
       q("tz").value = h.ort.tz;
       const o = orte.find(o => o.lat === h.ort.lat && o.lon === h.ort.lon && o.tz === h.ort.tz);
-      q("ort").value = o ? o.name[sp()] || o.name.de : h.ort.name || t("eigen");
+      q("ort").value = o ? ortName(o) : h.ort.name || t("eigen");
     };
     // ---- Ortssuche (Combobox): Treffer nach Gruppe (Deutschland, Sternwarten, Kontinente), je Zeile Ort · Land
     const liste = box.querySelector(".h-ortliste");
-    const schluessel = o => o._s || (o._s = [o.name.de, o.name.en, o.id, o.kuerzel].map(suchNorm).join(" | "));
+    const schluessel = o => o._s || (o._s = [o.name.de, o.name.en, ortName(o), o.id, o.kuerzel].map(suchNorm).join(" | "));
     let treffer = [], aktiv = -1;
     const suchen = text => {
       const s = suchNorm(text), ae = s.replace(/ae/g, "a").replace(/oe/g, "o").replace(/ue/g, "u");
@@ -2569,7 +2571,7 @@
         if (p < 9) r.push([p, o]);
       }
       const gi = o => { const i = GRUPPEN.indexOf(o.gruppe || ""); return i < 0 ? GRUPPEN.length : i; };
-      const nm = o => o.name[sp()] || o.name.de;
+      const nm = ortName;
       // ohne Suchtext in Europa, Asien ... nach Land, mit Suchtext nach Treffergüte und Name (wie angezeigt)
       r.sort((a, b) => gi(a[1]) - gi(b[1]) || (s ? a[0] - b[0] : 0) ||
         (s || a[1].gruppe === "de" || a[1].gruppe === "stw" ? 0 : landName(a[1].land).localeCompare(landName(b[1].land), sp())) ||
@@ -2586,7 +2588,7 @@
           html += `<li class="h-gruppe" role="presentation">${esc(t("g_" + (GRUPPEN.includes(g) ? g : "")))}</li>`;
         }
         const land = o.gruppe === "de" ? "" : landName(o.land);
-        html += `<li id="himmel-ort-${i}" role="option" aria-selected="false" data-i="${i}"><span>${esc(o.name[sp()] || o.name.de)}</span>` +
+        html += `<li id="himmel-ort-${i}" role="option" aria-selected="false" data-i="${i}"><span>${esc(ortName(o))}</span>` +
           (land ? ` <span class="h-land">${esc(land)}</span>` : "") + "</li>";
       });
       // keine Treffer: Liste zu, Hinweis unter den Feldern (die Liste verdeckte sonst gerade die Koordinatenfelder)

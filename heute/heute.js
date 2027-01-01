@@ -98,8 +98,14 @@
       legHimmel: "day", legDaem: "twilight", legDunkel: "dark", legMond: "Moon above the horizon", legBalken: "target observable (stronger = better)", legBest: "best time"
     }
   };
+  // Weitere Sprachen (/es/heute/ usw.): window.YISTX = {lang, locale, komma, rtl, t: {englischer Text: Uebersetzung}, orte}; was fehlt, erscheint englisch.
+  const X = global.YISTX || null, tx = s => (X && X.t[s]) || s, LT = (sp, de, en) => sp === "de" ? de : sp === "en" ? en : tx(en);
+  const LOC = sp => sp === "de" ? "de-DE" : sp === "en" ? "en-GB" : X.locale;
+  const komma = sp => sp === "de" || !!(X && sp === X.lang && X.komma);
+  if (X) TX[X.lang] = Object.fromEntries(Object.entries(TX.en).map(([k, v]) => [k, tx(v)]));
   const RICHTUNG = { de: ["Norden", "Nordosten", "Osten", "Südosten", "Süden", "Südwesten", "Westen", "Nordwesten"],
     en: ["north", "northeast", "east", "southeast", "south", "southwest", "west", "northwest"] };
+  if (X) RICHTUNG[X.lang] = RICHTUNG.en.map(tx);
   const richtung = (az, sp) => RICHTUNG[sp][Math.round(az / 45) % 8];
 
   // ------------------------------------------------------------ Daten
@@ -207,13 +213,13 @@
     // Mond
     if (kMitte > 0.03) {
       const r = 1737.4;
-      ziele.push({ key: "K:MOND", art: "mo", name: sp === "en" ? "Moon" : "Mond", typ: TX[sp].typMo,
+      ziele.push({ key: "K:MOND", art: "mo", name: LT(sp, "Mond", "Moon"), typ: TX[sp].typMo,
         reiz: kMitte < 0.85 ? 0.95 : 0.8, pos: p => p.mond, groesse: p => 2 * Math.atan(r / p.mond.d) * R2D * 60,
         mag: -10, istMond: true });
     }
     for (const n of PLANETEN) {
       const e0 = daten.bahnen[jahre[0]].koerper[n];
-      ziele.push({ key: "K:" + n, art: "pl", name: e0[sp] || n, typ: TX[sp].typPl, reiz: PL_REIZ[n], planet: n,
+      ziele.push({ key: "K:" + n, art: "pl", name: e0[sp] || tx(e0.en || n), typ: TX[sp].typPl, reiz: PL_REIZ[n], planet: n,
         pos: p => { const q = kp(n, p.jd); return q ? R.topo(q, ort, p.lst) : null; },
         groesse: (p, q) => 2 * Math.atan(e0.r / q.d) * R2D * 3600 });   // Bogensekunden
     }
@@ -227,7 +233,7 @@
       const i = basis.sterne.findIndex(s => s[4] === hip);
       if (i < 0) continue;
       const s = basis.sterne[i];
-      ziele.push({ key: "S:" + hip, art: "dp", name: sp === "en" ? en : de, typ: TX[sp].typDp, ra: s[0], dec: s[1],
+      ziele.push({ key: "S:" + hip, art: "dp", name: LT(sp, de, en), typ: TX[sp].typDp, ra: s[0], dec: s[1],
         mag: s[2], seps: seps, reiz: 0.5 + (seps[0] > 20 ? 0.1 : 0) + (hip === 95947 || hip === 91919 || hip === 65378 ? 0.15 : 0) });
     }
 
@@ -264,7 +270,7 @@
       // Geraet: Passung, Helligkeit, Trennung
       const notiz = [];
       let gf = 1;
-      const T = TX[sp], zahl = (x, k) => x.toFixed(k).replace(".", sp === "de" ? "," : ".");
+      const T = TX[sp], zahl = (x, k) => x.toFixed(k).replace(".", komma(sp) ? "," : ".");
       const fovMin = Math.min(g.fovB, g.fovH) * 60;
       const fovText = g.fovB >= 2 ? zahl(g.fovB, 0) + "°" : g.fovB >= 0.5 ? zahl(g.fovB, 1) + "°" : zahl(g.fovB * 60, 0) + "′";
       const grText = a => a >= 60 ? zahl(a / 60, 1) + "°" : zahl(a, 0) + "′";
@@ -355,41 +361,41 @@
     [-2, "Ptolemaeus"], [-4, "Archimedes"], [-9, "Plato"], [-11, "Tycho"], [-14, "Clavius"], [-20, "Kopernikus", "Copernicus"],
     [-32, "Sinus Iridum"], [-40, "Gassendi"], [-47, "Aristarchus"], [-55, "Schickard"], [-68, "Grimaldi"]];
   function eigenschaft(z, best, g, sp, daten, punkte, kp, nacht) {
-    const en = sp === "en", zahl = (x, k) => x.toFixed(k).replace(".", en ? "." : ","), H = HimmelAnsicht, R = H.rechne;
+    const t = (de, en, w) => { let s = LT(sp, de, en); for (const k in w || {}) s = s.replace("{" + k + "}", () => w[k]); return s; }, zahl = (x, k) => x.toFixed(k).replace(".", komma(sp) ? "," : "."), H = HimmelAnsicht, R = H.rechne;
     const fz = zeitFmt(nacht.ort.tz, sp), teile = [];
     if (z.art === "ds") {
       const a = z.groesse(), b = z.klein;
-      teile.push(`${z.typ}, ${a >= 60 ? zahl(a / 60, 1) + "°" : Math.round(a) + "′"}${b && b < a * 0.9 ? " × " + (b >= 60 ? zahl(b / 60, 1) + "°" : Math.round(b) + "′") : ""}, ${zahl(z.mag, 1)} mag`);
-      if (BESONDERS[z.m]) teile.push(BESONDERS[z.m][en ? 1 : 0]);
-      else if (z.dso === "GC" && !g.auge && g.D >= 150 && z.mag < 8) teile.push(en ? `resolved into stars at ${g.D} mm` : `in ${g.D} mm in Einzelsterne aufgelöst`);
-      else if (z.dso === "PN") teile.push(en ? "small disk: use high magnification" : "kleines Scheibchen: hohe Vergrößerung hilft");
+      teile.push(`${z.typ}, ${a >= 60 ? zahl(a / 60, 1) + "°" : Math.round(a) + "′"}${b && b < a * 0.9 ? " × " + (b >= 60 ? zahl(b / 60, 1) + "°" : Math.round(b) + "′") : ""}, ${zahl(z.mag, 1)} ${t("mag", "mag")}`);
+      if (BESONDERS[z.m]) teile.push(t(...BESONDERS[z.m]));
+      else if (z.dso === "GC" && !g.auge && g.D >= 150 && z.mag < 8) teile.push(t("in {d} mm in Einzelsterne aufgelöst", "resolved into stars at {d} mm", { d: g.D }));
+      else if (z.dso === "PN") teile.push(t("kleines Scheibchen: hohe Vergrößerung hilft", "small disk: use high magnification"));
       return [teile.join(" · "), z.m === 81 || z.m === 82 ? 1.5 : klemm(a / 60 * 1.8, 0.12, 8)];
     }
     if (z.art === "dp") {
       const sep = z.seps;
-      teile.push((en ? "separation " : "Abstand ") + sep.map(x => zahl(x, x < 10 ? 1 : 0) + "″").join(en ? " and " : " und "));
+      teile.push(t("Abstand {s}", "separation {s}", { s: sep.map(x => zahl(x, x < 10 ? 1 : 0) + "″").reduce((a, b) => t("{a} und {b}", "{a} and {b}", { a: a, b: b })) }));
       const hip = +z.key.slice(2);
-      if (DOPPEL_FARBE[hip]) teile.push(DOPPEL_FARBE[hip][en ? 1 : 0]);
+      if (DOPPEL_FARBE[hip]) teile.push(t(...DOPPEL_FARBE[hip]));
       return [teile.join(" · "), klemm(Math.max(...sep) * 5 / 3600, 0.02, 2)];
     }
     if (z.istMond) {
       const p = best.p, k = p.k, zun = ((p.mg.ra - p.sg.ra + 360) % 360) < 180;
       const el = Math.acos(1 - 2 * k) * R2D, lam = zun ? 90 - el : el - 90;   // Terminator: zunehmend Morgen-, abnehmend Abendgrenze
-      teile.push(`${Math.round(k * 100)} % ${en ? "illuminated" : "beleuchtet"}, ${en ? (zun ? "waxing" : "waning") : (zun ? "zunehmend" : "abnehmend")}`);
+      teile.push(zun ? t("{p} % beleuchtet, zunehmend", "{p} % illuminated, waxing", { p: Math.round(k * 100) }) : t("{p} % beleuchtet, abnehmend", "{p} % illuminated, waning", { p: Math.round(k * 100) }));
       const kr = KRATER.filter(x => Math.abs(x[0] - lam) <= 6).sort((a, b) => Math.abs(a[0] - lam) - Math.abs(b[0] - lam))[0];
-      if (kr && k < 0.97) teile.push((en ? "terminator near " : "Terminator bei ") + (en && kr[2] ? kr[2] : kr[1]) + (en ? " (see it in the eyepiece; the map shows no craters)" : " (im Okular, die Karte zeigt keine Krater)"));
-      else if (k >= 0.97) teile.push(en ? "full Moon: little relief, bright rays of Tycho" : "Vollmond: kaum Relief, helle Strahlen von Tycho");
+      if (kr && k < 0.97) teile.push(t("Terminator bei {k} (im Okular, die Karte zeigt keine Krater)", "terminator near {k} (see it in the eyepiece; the map shows no craters)", { k: sp !== "de" && kr[2] ? kr[2] : kr[1] }));
+      else if (k >= 0.97) teile.push(t("Vollmond: kaum Relief, helle Strahlen von Tycho", "full Moon: little relief, bright rays of Tycho"));
       return [teile.join(" · "), 0.8];
     }
     // Planeten
     const q = best.q, n = z.planet, sz = z.groesse(best.p, best.q);
-    teile.push((en ? "disk " : "Scheibchen ") + zahl(sz, sz < 10 ? 1 : 0) + "″, " + zahl(q.mag ?? 0, 1) + " mag");
+    teile.push(t("Scheibchen {s}″, {m} mag", "disk {s}″, {m} mag", { s: zahl(sz, sz < 10 ? 1 : 0), m: (X && X.rtl ? "\u200e" : "") + zahl(q.mag ?? 0, 1) }));   // Minus bleibt auch von rechts nach links vor der Zahl
     if (n === "MERKUR" || n === "VENUS" || n === "MARS") {
       const pg = kp(n, best.p.jd), sg = best.p.sg, v = (a) => { const c = Math.cos(a.dec * D2R); return [a.d * c * Math.cos(a.ra * D2R), a.d * c * Math.sin(a.ra * D2R), a.d * Math.sin(a.dec * D2R)]; };
       if (pg) {
         const P = v(pg), S = v(sg), rr = Math.hypot(P[0] - S[0], P[1] - S[1], P[2] - S[2]), d = pg.d;
         const ci = (rr * rr + d * d - sg.d * sg.d) / (2 * rr * d), k = (1 + ci) / 2;
-        teile.push(`${Math.round(k * 100)} % ${en ? "illuminated" : "beleuchtet"}`);
+        teile.push(t("{p} % beleuchtet", "{p} % illuminated", { p: Math.round(k * 100) }));
       }
     }
     let feld = klemm(sz * 8 / 3600, 0.02, 0.1), zeit = null;
@@ -397,19 +403,19 @@
       feld = n === "JUPITER" ? 0.06 : 0.04;
       const M = daten.monde && daten.monde[new Date(best.t).getUTCFullYear()];
       const zs = M ? H.mondZustand(M, n, best.t) : null;
-      if (zs && n === "SATURN") teile.push((en ? "ring opening " : "Ringöffnung ") + zahl(Math.abs(zs.b), 1) + "°" +
-        (Math.abs(zs.b) < 4 ? (en ? " (rings nearly edge-on)" : " (Ringe fast von der Kante)") : ""));
+      if (zs && n === "SATURN") teile.push(Math.abs(zs.b) < 4 ? t("Ringöffnung {w}° (Ringe fast von der Kante)", "ring opening {w}° (rings nearly edge-on)", { w: zahl(Math.abs(zs.b), 1) })
+        : t("Ringöffnung {w}°", "ring opening {w}°", { w: zahl(Math.abs(zs.b), 1) }));
       if (M && n === "JUPITER") {                  // Schattendurchgaenge der Monde in den nutzbaren Stunden
         const sch = {};
         for (const p of punkte) {
           const zz = H.mondZustand(M, n, p.t);
           if (!zz) continue;
-          for (const m of zz.monde) if (m.schatten) { const a = sch[m.name] || (sch[m.name] = { n: m[sp], a: p.t, b: p.t }); a.b = p.t; }
+          for (const m of zz.monde) if (m.schatten) { const a = sch[m.name] || (sch[m.name] = { n: m[sp] || tx(m.en || m.name), a: p.t, b: p.t }); a.b = p.t; }
         }
         const l = Object.values(sch);
         if (l.length) zeit = (l[0].a + l[0].b) / 2;
-        if (l.length) teile.push(l.map(x => (en ? `shadow of ${x.n} on the disk ` : `Schatten von ${x.n} auf der Scheibe `) + fz(x.a) + "–" + fz(x.b)).join(", "));
-        else if (zs) { const v = zs.monde.filter(m => m.zust === "").length; teile.push(en ? `${v} moons visible` : `${v} Monde sichtbar`); }
+        if (l.length) teile.push(l.map(x => t("Schatten von {n} auf der Scheibe {z}", "shadow of {n} on the disk {z}", { n: x.n, z: fz(x.a) + "–" + fz(x.b) })).join(", "));
+        else if (zs) { const v = zs.monde.filter(m => m.zust === "").length; teile.push(t("{n} Monde sichtbar", "{n} moons visible", { n: v })); }
       }
     }
     return [teile.join(" · "), feld, zeit];
@@ -417,7 +423,7 @@
 
   // ------------------------------------------------------------ Ausgabe
   function zeitFmt(tz, sp, raster = 600000) {
-    const f = new Intl.DateTimeFormat(sp === "en" ? "en-GB" : "de-DE", { timeZone: tz, hour: "2-digit", minute: "2-digit" });
+    const f = new Intl.DateTimeFormat(LOC(sp), { timeZone: tz, hour: "2-digit", minute: "2-digit" });
     return t => f.format(new Date(Math.round(t / raster) * raster));
   }
   function himmelLink(w, sp, nacht, e) {
@@ -431,7 +437,7 @@
     q.set("feld", String(+e.feld.toPrecision(2)));
     if (e.z.art === "pl" || e.z.istMond) q.set("foto", "0");   // Planeten und Mond zeichnet die Karte selbst
     q.set("hinweis", (e.z.name + ": " + e.eig).slice(0, 300));
-    return w + (sp === "en" ? "en/" : "") + "himmel/?" + q.toString();
+    return w + (sp === "de" ? "" : sp + "/") + "himmel/?" + q.toString();
   }
   function bild(w, e, dss) {
     const z = e.z;
@@ -461,13 +467,13 @@
       const a = r.pkt[i].sAlt, f = a > -0.8 ? "#f2d36b" : a > -6 ? "#8fb3e8" : a > -12 ? "#4c6fb0" : a > -18 ? "#26386a" : "#0b1430";
       s += `<rect x="${x(i).toFixed(1)}" y="4" width="${(Bx / (n - 1) + 0.6).toFixed(1)}" height="12" fill="${f}"/>`;
     }
-    s += `<text x="${L - 6}" y="14" class="zs-l">${sp === "en" ? "Sky" : "Himmel"}</text>`;
+    s += `<text x="${L - 6}" y="14" class="zs-l">${LT(sp, "Himmel", "Sky")}</text>`;
     // Mond
-    s += `<text x="${L - 6}" y="30" class="zs-l">${sp === "en" ? "Moon" : "Mond"}</text>`;
+    s += `<text x="${L - 6}" y="30" class="zs-l">${LT(sp, "Mond", "Moon")}</text>`;
     for (let i = 0; i < n - 1; i++) if (r.pkt[i].mAlt > 0)
       s += `<rect x="${x(i).toFixed(1)}" y="21" width="${(Bx / (n - 1) + 0.6).toFixed(1)}" height="10" fill="#e8e4d4" opacity="${(0.25 + 0.75 * r.k).toFixed(2)}"/>`;
     // Wolken
-    s += `<text x="${L - 6}" y="45" class="zs-l">${sp === "en" ? "Clouds" : "Wolken"}</text>`;
+    s += `<text x="${L - 6}" y="45" class="zs-l">${LT(sp, "Wolken", "Clouds")}</text>`;
     if (r.wolken) {
       for (let i = 0; i < n - 1; i++) { const b = r.wolken[i]; if (b != null) s += `<rect x="${x(i).toFixed(1)}" y="36" width="${(Bx / (n - 1) + 0.6).toFixed(1)}" height="10" fill="#9aa3b5" opacity="${(b / 100).toFixed(2)}"/>`; }
     } else s += `<text x="${L + 4}" y="45" class="zs-k">${esc(T.keineVorh)}</text>`;
@@ -509,9 +515,9 @@
       `<div class="heute-txt"><h3><a href="${esc(himmelLink(w, sp, nacht, e))}">${esc(e.z.name)}</a> <small class="leise">${esc(e.z.typ)}</small>` +
       `<span class="heute-wert" title="${esc(T.wertung)}" aria-label="${esc(T.wertung)} ${sterne}/5">${"★".repeat(sterne)}<span class="leise">${"★".repeat(5 - sterne)}</span></span></h3>` +
       `<p class="heute-eig">${esc(e.eig)}</p>` +
-      `<p><b>${esc(T.beste.replace("{z}", fz(b.t)))}</b>, ${esc(hoch)} · ${esc(T.fenster.replace("{a}–{b}", e.spannen.map(x => fz(x[0]) + "–" + fz(x[1] > x[0] ? x[1] : x[0] + SCHRITT * 60000)).join(", ")))} (${esc(e.stunden < 1.5 ? T.min.replace("{n}", Math.round(e.stunden * 60)) : T.stunden.replace("{n}", (Math.round(e.stunden * 2) / 2).toString().replace(".", sp === "de" ? "," : ".")))})</p>` +
+      `<p><b>${esc(T.beste.replace("{z}", fz(b.t)))}</b>, ${esc(hoch)} · ${esc(T.fenster.replace("{a}–{b}", e.spannen.map(x => fz(x[0]) + "–" + fz(x[1] > x[0] ? x[1] : x[0] + SCHRITT * 60000)).join(", ")))} (${esc(e.stunden < 1.5 ? T.min.replace("{n}", Math.round(e.stunden * 60)) : T.stunden.replace("{n}", (Math.round(e.stunden * 2) / 2).toString().replace(".", komma(sp) ? "," : ".")))})</p>` +
       (e.notiz.length ? `<p class="leise">${esc(e.notiz.join(" · "))}</p>` : "") +
-      `<p class="heute-link"><a href="${esc(himmelLink(w, sp, nacht, e))}">${esc(T.karte)} →</a></p></div></li>`;
+      `<p class="heute-link"><a href="${esc(himmelLink(w, sp, nacht, e))}">${esc(T.karte)} ${X && X.rtl ? "←" : "→"}</a></p></div></li>`;
   }
 
   function kopfText(r, nacht, sp, fz) {
@@ -528,7 +534,7 @@
     if (!r.astro) s += `<p class="heute-hinweis">${esc(r.naut ? T.keinDunkel : T.garNicht)}</p>`;
     if (r.wetterNacht) {
       const n = r.wetterNacht, z = { gruen: "●", gelb: "◐", rot: "○" };
-      s += `<p><span class="ampel ${esc(n.ampel)}"><span class="punkt" aria-hidden="true">${z[n.ampel] || "●"}</span> ${esc(n[sp === "en" ? "satz_en" : "satz_de"] || "")}</span> <small class="leise">(${esc(T.wolken)})</small></p>` +
+      s += `<p><span class="ampel ${esc(n.ampel)}"><span class="punkt" aria-hidden="true">${z[n.ampel] || "●"}</span> ${esc(n[sp === "de" ? "satz_de" : "satz_en"] || "")}</span> <small class="leise">(${esc(T.wolken)})</small></p>` +
         (n.ampel !== "gruen" ? `<p class="leise" style="font-size:.88rem">${esc(T.wolkenHinweis)}</p>` : "");
     }
     return s;
@@ -548,15 +554,17 @@
     const wz = HimmelAnsicht.wandzeit(Date.now() - 7 * 3600000, tz), z = n => String(n).padStart(2, "0");
     return `${wz.j}-${z(wz.m)}-${z(wz.t)}`;
   }
+  const ortName = (o, sp) => o["name_" + sp] || (X && sp === X.lang && ((X.orte && X.orte[o.id]) || o.name_en)) || o.name_de || o.id;
   function ortAus(o, sp) {
-    return { id: o.id, name: o["name_" + sp] || o.name_de || o.id, lat: o.lat, lon: o.lon, h: o.hoehe || 0, tz: o.tz };
+    return { id: o.id, name: ortName(o, sp), lat: o.lat, lon: o.lon, h: o.hoehe || 0, tz: o.tz };
   }
 
   // ------------------------------------------------------------ Seite
   async function seite(box, cfg) {
-    const sp = cfg.sprache === "en" ? "en" : "de", T = TX[sp], w = cfg.wurzel || "../";
+    const sp = TX[cfg.sprache] ? cfg.sprache : "de", T = TX[sp], w = cfg.wurzel || "../";
     HimmelAnsicht.zonenUrl = w + "himmel/zonenpunkte.json";
     box.innerHTML = `<p class="leise">${esc(T.laedt)}</p>`;
+    if (X && X.lang === sp) { const p = await holLeise(w + "welt/himmel_" + sp + ".json?v=" + X.paket); if (p) { HimmelAnsicht.sprachpaket(sp, p); X.orte = p.orte; } }
     const [orte0, welt] = await Promise.all([holLeise(w + "himmel/orte.json"), holLeise(w + "himmel/weltorte.json")]);
     const liste = [].concat(orte0 ? orte0.orte : [], welt ? welt.orte.filter(o => !(orte0 && orte0.orte.some(x => x.id === o.id))) : []);
     const std = (orte0 && orte0.orte.find(o => o.id === orte0.standard)) || liste[0];
@@ -575,10 +583,10 @@
     const opts = (o, v) => o.map(([k, n]) => `<option value="${esc(k)}"${k == v ? " selected" : ""}>${esc(n)}</option>`).join("");
     box.innerHTML = `<form class="heute-form flaeche" onsubmit="return false">` +
       `<label>${esc(T.ort)} <input name="ort" list="heute-orte" autocomplete="off" placeholder="${esc(T.suche)}" value="${esc(ort.name)}"></label>` +
-      `<datalist id="heute-orte">${liste.map(o => `<option value="${esc(o["name_" + sp] || o.name_de)}">`).join("")}</datalist>` +
+      `<datalist id="heute-orte">${liste.map(o => `<option value="${esc(ortName(o, sp))}">`).join("")}</datalist>` +
       `<button type="button" name="hier">${esc(T.hier)}</button>` +
       `<label>${esc(T.datum)} <input type="date" name="datum" value="${esc(zust.datum)}"></label>` +
-      `<label>${esc(T.geraet)} <select name="geraet">${opts(Object.keys(GERAETE).map(k => [k, GERAETE[k][sp]]), zust.geraet)}</select></label>` +
+      `<label>${esc(T.geraet)} <select name="geraet">${opts(Object.keys(GERAETE).map(k => [k, LT(sp, GERAETE[k].de, GERAETE[k].en)]), zust.geraet)}</select></label>` +
       `<label>${esc(T.hmin)} <select name="hmin">${opts([10, 15, 20, 25, 30, 40].map(h => [h, h + "°"]), zust.hmin)}</select></label>` +
       `<label>${esc(T.art)} <select name="art">${opts(["alle", "pl", "ds", "dp"].map(k => [k, T[k]]), zust.art)}</select></label>` +
       `</form><div class="heute-kopf" aria-live="polite"></div><h2>${esc(T.zeitstrahl)}</h2><div class="heute-zsbox"></div>` +
@@ -595,7 +603,7 @@
       const r = rechne(zust, daten);
       if (r.fehlt) { kopf.innerHTML = `<p class="heute-hinweis">${esc(T.keinJahr.replace("{j}", r.fehlt))}</p>`; return; }
       const fz = zeitFmt(zust.ort.tz, sp);
-      const datTxt = new Intl.DateTimeFormat(sp === "en" ? "en-GB" : "de-DE", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })
+      const datTxt = new Intl.DateTimeFormat(LOC(sp), { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })
         .format(new Date(zust.datum + "T12:00:00Z"));
       kopf.innerHTML = `<h2>${esc(T.kopf.replace("{d}", datTxt).replace("{o}", () => zust.ort.name || (zust.ort.lat.toFixed(2) + ", " + zust.ort.lon.toFixed(2))))}</h2>` + kopfText(r, zust, sp, fz) +
         (r.wetterNacht || zust.ort.id !== "kiel" ? "" : `<p class="leise">${esc(T.keinWetter)}</p>`);
@@ -620,8 +628,8 @@
     f.addEventListener("change", ev => {
       const el = ev.target;
       if (el.name === "ort") {
-        const v = el.value.trim().toLowerCase(), o = liste.find(o => (o["name_" + sp] || o.name_de).toLowerCase() === v) ||
-          liste.find(o => (o["name_" + sp] || o.name_de).toLowerCase().startsWith(v));
+        const v = el.value.trim().toLowerCase(), o = liste.find(o => ortName(o, sp).toLowerCase() === v) ||
+          liste.find(o => ortName(o, sp).toLowerCase().startsWith(v));
         if (!o) return;
         zust.ort = ortAus(o, sp); el.value = zust.ort.name;
       } else if (el.name === "datum") { if (/^\d{4}-\d{2}-\d{2}$/.test(el.value)) { zust.datum = el.value; q.set("datum", el.value); } }
@@ -644,7 +652,7 @@
 
   // ------------------------------------------------------------ Kachel fuer die Startseite
   async function kachel(box, cfg) {
-    const sp = cfg.sprache === "en" ? "en" : "de", T = TX[sp], w = cfg.wurzel || "";
+    const sp = TX[cfg.sprache] ? cfg.sprache : "de", T = TX[sp], w = cfg.wurzel || "";
     try {
       const orte0 = await hol(w + "himmel/orte.json"), o = orte0.orte.find(x => x.id === (cfg.ort || orte0.standard));
       if (!o) return;
@@ -654,13 +662,13 @@
       const zust = { ort: ort, datum: datum, geraet: cfg.geraet || "v_dob", hmin: 25, sprache: sp };
       const r = rechne(zust, daten), fz = zeitFmt(ort.tz, sp), top = r.erg.slice(0, 3);
       const wn = r.wetterNacht, wz = { gruen: "●", gelb: "◐", rot: "○" };
-      box.innerHTML = (wn ? `<p style="margin:.2rem 0 .4rem"><span class="ampel ${esc(wn.ampel)}"><span class="punkt" aria-hidden="true">${wz[wn.ampel] || "●"}</span> ${esc(wn[sp === "en" ? "satz_en" : "satz_de"] || "")}</span> <small class="leise">(${esc(T.wolken)})</small>` +
+      box.innerHTML = (wn ? `<p style="margin:.2rem 0 .4rem"><span class="ampel ${esc(wn.ampel)}"><span class="punkt" aria-hidden="true">${wz[wn.ampel] || "●"}</span> ${esc(wn[sp === "de" ? "satz_de" : "satz_en"] || "")}</span> <small class="leise">(${esc(T.wolken)})</small>` +
         (wn.ampel !== "gruen" ? `<br><small class="leise">${esc(T.wolkenHinweis)}</small>` : "") + `</p>` : "") + (top.length ? `<ol class="heute-top">` + top.map(e =>
         `<li><a href="${esc(himmelLink(w, sp, zust, e))}">${bild(w, e, daten.dss)}<span><b>${esc(e.z.name)}</b><br>` +
         `<small>${esc(TX[sp].beste.replace("{z}", fz(e.best.t)))}, ${Math.round(e.best.alt)}° ${esc(richtung(e.best.az, sp))}<br>` +
         `${esc(TX[sp].fenster.replace("{a}–{b}", e.spannen.map(x => fz(x[0]) + "–" + fz(x[1] > x[0] ? x[1] : x[0] + SCHRITT * 60000)).join(", ")))}<br><i>${esc(e.eig)}</i></small></span></a></li>`).join("") + `</ol>` :
         `<p>${esc(T.kachelLeer)}</p>`) +
-        `<p style="font-size:.92rem;margin:.4rem 0 0"><a href="${esc(cfg.ziel || w + (sp === "en" ? "en/" : "") + "heute/")}">${esc(T.kachelMehr)}</a></p>`;
+        `<p style="font-size:.92rem;margin:.4rem 0 0"><a href="${esc(cfg.ziel || w + (sp === "de" ? "" : sp + "/") + "heute/")}">${esc(T.kachelMehr)}</a></p>`;
       box.closest("[hidden]") && box.closest("[hidden]").removeAttribute("hidden");
     } catch (e) { /* Kachel bleibt verborgen */ }
   }

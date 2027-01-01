@@ -6,8 +6,10 @@
   const box = document.getElementById('sonne');
   const E = window.SONNE_EPHEM;
   if (!box || !E || !window.fetch) return;
-  const de = (document.documentElement.lang || 'de') === 'de';
-  const T = de ? {
+  const X = window.YISTX || null;                  // weitere Sprachen: {lang, locale, t: {englischer Text: Uebersetzung}}
+  const de = !X && (document.documentElement.lang || 'de') === 'de', LOC = X ? X.locale : de ? 'de-DE' : 'en-GB';
+  const ueb = o => X ? Object.fromEntries(Object.entries(o).map(([k, v]) => [k, typeof v === 'string' ? X.t[v] || v : v])) : o;
+  const T = ueb(de ? {
     laden: 'Bild und Daten werden geladen …', bildzeit: 'Bild', unbekannt: 'Zeit unbekannt (neuestes SDO-Bild)',
     keinBild: 'Das SDO-Bild lässt sich gerade nicht laden.', keineReg: 'Die NOAA-Regionen lassen sich gerade nicht laden.',
     ansicht: 'Ausrichtung', sdo: 'Sonnennord oben (wie SDO)', himmel: 'Himmelsnord oben (parallaktische Montierung)',
@@ -39,17 +41,18 @@
     flecken: 'Spots', mag: 'Magnetic', flare: 'Flare C/M/X', mh: 'MH', keineGr: 'No sunspot groups reported.',
     archiv: 'Day', vergr: 'Larger at SDO', fehlt: 'no image', ost: 'East', west: 'West',
     hinweisMH: 'Area in millionths of the solar hemisphere. The circles in the image refer to the image time, orientation and pointers to now.'
-  };
+  });
   const SDO = 'https://sdo.gsfc.nasa.gov/assets/img/';
   const REGIONEN = 'https://services.swpc.noaa.gov/json/solar_regions.json';
   const NS = 'http://www.w3.org/2000/svg';
   const ARCHIV = box.dataset.archiv || 'archiv/';   // eigenes Tagesarchiv (Wyse), gemeinsam fuer DE und EN
   const C = 512, SKALA = 2.0164;              // Bildmitte und Bogensekunden je Pixel im 1024er HMI-Bild (0,504"/px · 4)
   const RAD = Math.PI / 180;
-  const zahl = (x, n) => x.toLocaleString(de ? 'de-DE' : 'en-GB', {minimumFractionDigits: n, maximumFractionDigits: n});
+  const zahl = (x, n) => x.toLocaleString(LOC, {minimumFractionDigits: n, maximumFractionDigits: n});
   const grad = (x, n = 2) => (x >= 0 ? '+' : '−') + zahl(Math.abs(x), n) + '°';
   const zwei = n => String(n).padStart(2, '0');
-  const utc = d => `${d.getUTCFullYear()}-${zwei(d.getUTCMonth() + 1)}-${zwei(d.getUTCDate())} ${zwei(d.getUTCHours())}:${zwei(d.getUTCMinutes())} UTC`;
+  const utc = d => X && X.rtl ? `\u2066${utcText(d)}\u2069` : utcText(d);      // im Arabischen als Block von links nach rechts
+  const utcText = d => `${d.getUTCFullYear()}-${zwei(d.getUTCMonth() + 1)}-${zwei(d.getUTCDate())} ${zwei(d.getUTCHours())}:${zwei(d.getUTCMinutes())} UTC`;
   const tagPfad = d => `${d.getUTCFullYear()}/${zwei(d.getUTCMonth() + 1)}/${zwei(d.getUTCDate())}/`;
   const tagName = d => `${d.getUTCFullYear()}${zwei(d.getUTCMonth() + 1)}${zwei(d.getUTCDate())}`;
   function el(name, attr, text) {
@@ -71,7 +74,7 @@
     ansicht: ['sdo', 'himmel', 'zenit'].includes(q0.get('ansicht')) ? q0.get('ansicht') : 'himmel',
     umk: q0.get('umk') === '1', spiegel: q0.get('spiegel') === '1', gitter: q0.get('gitter') !== '0',
     gruppen: q0.get('gruppen') !== '0',
-    ort: {name: 'Kiel', lat: 54.3333, lon: 10.1803},
+    ort: X ? {...X.start} : {name: 'Kiel', lat: 54.3333, lon: 10.1803},
     bild: null, bildZeit: null, regionen: null, regTag: null
   };
   if (q0.has('lat') && q0.has('lon') && isFinite(+q0.get('lat')) && isFinite(+q0.get('lon')))
@@ -79,10 +82,10 @@
 
   else {                                          // gewaehlter Ort dieses Besuchs (ort.js)
     const o = window.YISOrt && window.YISOrt.lies();
-    if (o) Z.ort = {name: (document.documentElement.lang === 'en' ? o.name_en : o.name_de) || o.name || `${zahl(o.lat, 2)}°, ${zahl(o.lon, 2)}°`, lat: o.lat, lon: o.lon, tz: o.tz};
+    if (o) Z.ort = {name: (X ? window.YISOrt.name(o) : de ? o.name_de : o.name_en) || o.name || `${zahl(o.lat, 2)}°, ${zahl(o.lon, 2)}°`, lat: o.lat, lon: o.lon, tz: o.tz};
   }
   // Uhrzeit am gewaehlten Ort neben UTC
-  const lokal = d => Z.ort.tz ? ' (' + new Intl.DateTimeFormat(document.documentElement.lang === 'en' ? 'en-GB' : 'de-DE', {timeZone: Z.ort.tz, day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'}).format(d) + ' ' + Z.ort.name + ', ' + window.YISOrt.versatz(Z.ort.tz, d) + ')' : '';
+  const lokal = d => Z.ort.tz ? ' (' + new Intl.DateTimeFormat(LOC, {timeZone: Z.ort.tz, day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'}).format(d) + ' ' + Z.ort.name + ', ' + window.YISOrt.versatz(Z.ort.tz, d) + ')' : '';
 
   box.textContent = '';
   const raster = el('div', {class: 'sonne-raster'});
@@ -406,14 +409,14 @@
   function film() {
     const ziel = document.getElementById('sonne-film');
     if (!ziel) return;
-    const TF = de ? {spiel: 'Abspielen', pause: 'Anhalten', tage: 'Zeitraum', tempo: 'Tempo', bilder: 'Bilder pro Sekunde',
+    const TF = ueb(de ? {spiel: 'Abspielen', pause: 'Anhalten', tage: 'Zeitraum', tempo: 'Tempo', bilder: 'Bilder pro Sekunde',
                      geladen: 'Bilder geladen', netz: 'Carrington-Netz (dreht mit)', nr: 'NOAA-Gruppen',
                      regler: 'Bildzeit', laden: 'Lade Bilder …', keine: 'Keine SDO-Bilder erreichbar.',
-                     t: n => n === 27 ? '27 Tage (eine Rotation, alle 12 h)' : `${n} Tage (alle 6 h)`}
+                     t27: '27 Tage (eine Rotation, alle 12 h)', tn: '{n} Tage (alle 6 h)'}
                   : {spiel: 'Play', pause: 'Pause', tage: 'Period', tempo: 'Speed', bilder: 'frames per second',
                      geladen: 'images loaded', netz: 'Carrington grid (rotates)', nr: 'NOAA groups',
                      regler: 'Image time', laden: 'Loading images …', keine: 'No SDO images reachable.',
-                     t: n => n === 27 ? '27 days (one rotation, every 12 h)' : `${n} days (every 6 h)`};
+                     t27: '27 days (one rotation, every 12 h)', tn: '{n} days (every 6 h)'});
     const S = {tage: 14, fps: 4, netz: true, nr: true, i: 0, bilder: [], lauf: null, gen: 0, sicht: true,
                will: !matchMedia('(prefers-reduced-motion: reduce)').matches};   // will: Wunsch abzuspielen
     ziel.textContent = '';
@@ -439,7 +442,7 @@
       l.append(s);
       opt.append(l);
     };
-    wahl(TF.tage, [7, 14, 27], S.tage, TF.t, v => { S.tage = v; laden(); });
+    wahl(TF.tage, [7, 14, 27], S.tage, n => n === 27 ? TF.t27 : TF.tn.replace('{n}', n), v => { S.tage = v; laden(); });
     wahl(TF.tempo, [2, 4, 8, 12], S.fps, v => `${v} ${TF.bilder}`, v => { S.fps = v; if (S.lauf) { stop(); start(); } });
     for (const [k, txt] of [['netz', TF.netz], ['nr', TF.nr]]) {
       const i = el('input', {type: 'checkbox'});
@@ -595,6 +598,7 @@
     } else laden();
   }
 
+  addEventListener('yis-ortsname', () => { const o = window.YISOrt.lies(); if (o && Z.ort.lat === o.lat) { Z.ort.name = o.name; zeichne(); } });
   zeichne();
   bildLaden();
   regionenLaden();

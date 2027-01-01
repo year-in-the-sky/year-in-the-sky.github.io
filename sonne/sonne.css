@@ -36,7 +36,7 @@
 .sonne-rz small{color:var(--leise)}
 .sonne-tabhuelle{overflow-x:auto}
 .sonne-tabelle{border-collapse:collapse;margin:.8rem 0 .3rem;font-size:.9rem;font-variant-numeric:tabular-nums}
-.sonne-tabelle th,.sonne-tabelle td{padding:.3rem .7rem;border-bottom:1px solid var(--rand);text-align:left;white-space:nowrap}
+.sonne-tabelle th,.sonne-tabelle td{padding:.3rem .7rem;border-bottom:1px solid var(--rand);text-align:start;white-space:nowrap}
 .sonne-tabelle th{background:var(--tabkopf)}
 .sonne-fehler{color:var(--marke)}
 .sonne-archiv-liste{list-style:none;padding:0;margin:.8rem 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:.6rem}
@@ -64,3 +64,4 @@
 .sonne-film-opt select{font:inherit;padding:.25rem;min-height:40px}
 .sonne-film-stand{margin:.3rem 0 0}
 @media(max-width:560px){.sonne-film-leiste{flex-wrap:wrap}.sonne-film-leiste input[type=range]{flex-basis:100%;order:3}}
+[dir=rtl] .sonne-bild svg,[dir=rtl] .sonne-film-leiste{direction:ltr}[dir=rtl] .sonne-daten dd,[dir=rtl] .sonne-tabelle td{unicode-bidi:plaintext;text-align:right}

@@ -14,7 +14,15 @@
 <link rel="canonical" href="https://year-in-the-sky.github.io/en/himmel/">
 <link rel="alternate" hreflang="de" href="https://year-in-the-sky.github.io/himmel/">
 <link rel="alternate" hreflang="en" href="https://year-in-the-sky.github.io/en/himmel/">
-<link rel="alternate" hreflang="x-default" href="https://year-in-the-sky.github.io/himmel/">
+<link rel="alternate" hreflang="es" href="https://year-in-the-sky.github.io/es/himmel/">
+<link rel="alternate" hreflang="fr" href="https://year-in-the-sky.github.io/fr/himmel/">
+<link rel="alternate" hreflang="pt" href="https://year-in-the-sky.github.io/pt/himmel/">
+<link rel="alternate" hreflang="ru" href="https://year-in-the-sky.github.io/ru/himmel/">
+<link rel="alternate" hreflang="zh" href="https://year-in-the-sky.github.io/zh/himmel/">
+<link rel="alternate" hreflang="ja" href="https://year-in-the-sky.github.io/ja/himmel/">
+<link rel="alternate" hreflang="hi" href="https://year-in-the-sky.github.io/hi/himmel/">
+<link rel="alternate" hreflang="ar" href="https://year-in-the-sky.github.io/ar/himmel/">
+<link rel="alternate" hreflang="x-default" href="https://year-in-the-sky.github.io/en/himmel/">
 <meta property="og:title" content="Sky for place and time | Year in the Sky">
 <meta property="og:description" content="Sky view for any location and time.">
 <meta property="og:url" content="https://year-in-the-sky.github.io/en/himmel/">
@@ -22,6 +30,14 @@
 <meta property="og:site_name" content="Year in the Sky">
 <meta property="og:locale" content="en_GB">
 <meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="hi_IN">
+<meta property="og:locale:alternate" content="ar_AR">
 <meta property="og:image" content="https://year-in-the-sky.github.io/og/himmel_en.png?v=6e5d90be">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -33,13 +49,14 @@
 <link rel="stylesheet" href="../../stil.css?v=81003172">
 <script>document.documentElement.classList.add('js')</script>
 <script data-goatcounter="https://year-in-the-sky.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<link rel="stylesheet" href="../../himmel/himmelansicht.css?v=b470b3eb">
+<style>header{position:relative;z-index:15}.w-menue{position:relative;padding:.35rem 0}.w-menue>summary{cursor:pointer;list-style:none;color:var(--kopflink)}.w-menue>summary::-webkit-details-marker{display:none}.w-menue>summary::after{content:" ▾"}.w-menue>div{position:absolute;z-index:12;top:100%;inset-inline-end:0;min-width:11rem;max-width:80vw;display:grid;background:var(--kopf);border:1px solid rgba(255,255,255,.25);border-radius:8px;padding:.3rem .9rem;box-shadow:0 8px 24px rgba(0,0,0,.4)}.w-menue>div a{min-height:44px;display:flex!important;align-items:center}.w-sprachen{margin-inline-start:auto}@media(max-width:699px){.w-menue:not(.w-sprachen)>div{inset-inline-start:0;inset-inline-end:auto}}[dir=rtl] .sprung{left:auto;right:-999px}[dir=rtl] .sprung:focus{left:auto;right:.5rem}</style>
+<link rel="stylesheet" href="../../himmel/himmelansicht.css?v=561ceed9">
 </head>
 <body>
 <a class="sprung" href="#inhalt">Skip to content</a>
-<header><div class="innen"><nav class="kopfnav" aria-label="Main navigation"><a href="../../en/">Home</a><a href="../../en/#jahre">Years</a><a href="../../en/himmel/" aria-current="page">Sky</a><a href="../../en/world/">Worldwide</a><a href="../../2026/en/interaktiv/" data-planeten="2026 2040">Planets</a><a href="../../sat/en/">Satellites</a><a href="../../en/news/">News</a><a href="../../en/sonne/">Sun</a><a href="../../en/sonnensystem/">Solar system</a><a href="../../himmel/" lang="de" hreflang="de">Deutsch</a></nav><h1><a class="logo" href="../../en/" aria-label="Home page"><img src="../../logo.svg?v=b16e271a" alt="" width="40" height="40"></a>Sky for place and time</h1><p>Search a place (over 300 cities, observatories and dark-sky sites worldwide) or enter latitude and longitude; the time is the local time there, including daylight saving. Drag to pan, Ctrl + scroll, pinch or + / − to zoom, double click resets. The address holds place and time and can be shared.</p><p>Bright satellite passes over the next days: <a href="../../sat/en/">Satellites</a> · <a href="../../en/heute/">What’s worth observing tonight?</a> · <a href="../../en/world/">Pick a place on the globe</a></p></div></header><main id="inhalt"><div id="steuerung"></div><div id="himmel-box"><svg id="himmel" role="img" aria-label="Sky view"></svg></div><p class="leise" id="himmel-hinweis">Data: Hipparcos, Tycho-2, IAU (constellations, star names), d3-celestial (figures, Milky Way); meteor showers IMO; Sun, Moon, planets NAIF SPICE DE442; places and time zones GeoNames; aurora estimate from Kp and OVATION by NOAA SWPC.</p></main><footer class="fuss">Computed with NAIF SPICE (JPL DE442), JPL Horizons, Minor Planet Center, Hipparcos/Tycho-2, IMO. No warranty. Results (PDF, KML, maps, data) under CC BY 4.0, code under the MIT licence.<br><a href="../../en/impressum/">Legal notice and licences</a> · <a href="https://github.com/year-in-the-sky/ayear">Source code</a> · <a rel="me" href="https://academiccloud.social/@thomasrinder">Mastodon</a> · <a href="https://bsky.app/profile/year-in-the-sky.github.io">Bluesky</a> · <a href="https://x.com/yearintheskykie">X</a></footer>
-<script src="../../seite.js?v=6935bf37"></script>
-<script src="../../himmel/himmelansicht.js?v=37d398a1"></script>
+<header><div class="innen"><nav class="kopfnav" aria-label="Main navigation"><a href="../../en/">Home</a><a href="../../en/#jahre">Years</a><a href="../../en/himmel/" aria-current="page">Sky</a><a href="../../en/world/">Worldwide</a><a href="../../2027/en/interaktiv/" data-planeten="2026 2040">Planets</a><a href="../../sat/en/">Satellites</a><a href="../../en/news/">News</a><a href="../../en/sonne/">Sun</a><a href="../../en/sonnensystem/">Solar system</a><details class="w-menue w-sprachen"><summary>English</summary><div role="group" aria-label="Languages"><a href="../../himmel/" lang="de" hreflang="de" data-sprache>Deutsch</a><a href="../../es/himmel/" lang="es" hreflang="es" data-sprache>Español</a><a href="../../fr/himmel/" lang="fr" hreflang="fr" data-sprache>Français</a><a href="../../pt/himmel/" lang="pt" hreflang="pt" data-sprache>Português</a><a href="../../ru/himmel/" lang="ru" hreflang="ru" data-sprache>Русский</a><a href="../../zh/himmel/" lang="zh" hreflang="zh" data-sprache>简体中文</a><a href="../../ja/himmel/" lang="ja" hreflang="ja" data-sprache>日本語</a><a href="../../hi/himmel/" lang="hi" hreflang="hi" data-sprache>हिन्दी</a><a href="../../ar/himmel/" lang="ar" hreflang="ar" data-sprache>العربية</a></div></details></nav><h1><a class="logo" href="../../en/" aria-label="Home page"><img src="../../logo.svg?v=b16e271a" alt="" width="40" height="40"></a>Sky for place and time</h1><p>Search a place (over 300 cities, observatories and dark-sky sites worldwide) or enter latitude and longitude; the time is the local time there, including daylight saving. Drag to pan, Ctrl + scroll, pinch or + / − to zoom, double click resets. The address holds place and time and can be shared.</p><p>Bright satellite passes over the next days: <a href="../../sat/en/">Satellites</a> · <a href="../../en/heute/">What’s worth observing tonight?</a> · <a href="../../en/world/">Pick a place on the globe</a></p></div></header><main id="inhalt"><div id="steuerung"></div><div id="himmel-box"><svg id="himmel" role="img" aria-label="Sky view"></svg></div><p class="leise" id="himmel-hinweis">Data: Hipparcos, Tycho-2, IAU (constellations, star names), d3-celestial (figures, Milky Way); meteor showers IMO; Sun, Moon, planets NAIF SPICE DE442; places and time zones GeoNames; aurora estimate from Kp and OVATION by NOAA SWPC.</p></main><footer class="fuss">Computed with NAIF SPICE (JPL DE442), JPL Horizons, Minor Planet Center, Hipparcos/Tycho-2, IMO. No warranty. Results (PDF, KML, maps, data) under CC BY 4.0, code under the MIT licence.<br><a href="../../en/impressum/">Legal notice and licences</a> · <a href="https://github.com/year-in-the-sky/ayear">Source code</a> · <a rel="me" href="https://academiccloud.social/@thomasrinder">Mastodon</a> · <a href="https://bsky.app/profile/year-in-the-sky.github.io">Bluesky</a> · <a href="https://x.com/yearintheskykie">X</a></footer>
+<script src="../../seite.js?v=d1a78563"></script>
+<script src="../../himmel/himmelansicht.js?v=a5547449"></script>
 <script>
 (async () => {
   const W = '../../', H = HimmelAnsicht;

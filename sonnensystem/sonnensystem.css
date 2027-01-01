@@ -67,7 +67,7 @@
 }
 /* Text unter der Ansicht */
 .ss-tabelle{width:100%;border-collapse:collapse;font-size:.93rem}
-.ss-tabelle th,.ss-tabelle td{text-align:left;padding:.4rem .5rem;border-bottom:1px solid var(--rand);vertical-align:top}
+.ss-tabelle th,.ss-tabelle td{text-align:start;padding:.4rem .5rem;border-bottom:1px solid var(--rand);vertical-align:top}
 .ss-tabelle thead th{background:var(--tabkopf)}
 .ss-tabelle td{font-variant-numeric:tabular-nums}
 .ss-tabelle .art{color:var(--leise);font-size:.85rem;display:block;font-weight:400}
@@ -77,3 +77,4 @@
 .ss-g-gem{color:#ffd9a0;font-style:italic}.ss-info .gem-knoepfe{margin:.5rem 0 0;display:flex;gap:.8rem;align-items:center;flex-wrap:wrap}
 .ss-info .gem-knoepfe button{font:inherit;padding:.25rem .7rem;border-radius:6px;border:1px solid #5d6b8f;background:#1c2540;color:#e8eeff;cursor:pointer}
 .ss-info .gem-knoepfe a{color:#ffd9a0}
+[dir=rtl] .ss-unten,[dir=rtl] .ss-m,[dir=rtl] .ss-g{direction:ltr}

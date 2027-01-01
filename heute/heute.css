@@ -10,7 +10,7 @@
 .heute-kopf h2{margin:.6rem 0 .2rem}
 .heute-kopf p{margin:.3rem 0}
 .heute-hinweis{background:var(--hinweis);border:1px solid var(--hinweisrand);border-radius:6px;padding:.5rem .8rem;list-style:none}
-.heute-zsbox{overflow-x:auto}
+.heute-zsbox{overflow-x:auto;direction:ltr}
 .heute-zs{width:100%;min-width:640px;height:auto;display:block;font-family:inherit}
 .heute-zs .zs-l{font-size:12px;fill:var(--text);text-anchor:end}
 .heute-zs .zs-n{fill:var(--link)}
@@ -29,7 +29,7 @@
 .heute-txt h3{margin:0 0 .2rem;font-size:1.02rem;display:flex;flex-wrap:wrap;gap:.2rem .5rem;align-items:baseline}
 .heute-txt h3 small{font-weight:400;font-size:.85rem}
 .heute-txt p{margin:.15rem 0;font-size:.92rem}
-.heute-wert{margin-left:auto;color:var(--gold);letter-spacing:.05em;font-size:.9rem;white-space:nowrap}
+.heute-wert{margin-inline-start:auto;color:var(--gold);letter-spacing:.05em;font-size:.9rem;white-space:nowrap}
 .heute-wert .leise{opacity:.35;color:inherit}
 .heute-link{font-size:.88rem}
 .heute-top{list-style:none;padding:0;margin:.3rem 0 0;display:grid;gap:.45rem}

@@ -67,6 +67,7 @@ const YIS = (() => {
       }
       lis = [...document.querySelectorAll('.ereignisse > li')];
       mehr.remove();
+      anwenden();
     }).catch(() => { lauf = null; });                          // kein Netz: Link auf weitere.html bleibt stehen
     const da = () => !mehr || !mehr.isConnected;
     const mag = form.querySelector('#mag'), magW = form.querySelector('#mag-wert');
@@ -78,7 +79,7 @@ const YIS = (() => {
       const nurOrt = form.querySelector('#nurort').checked;
       const m = +mag.value;
       magW.value = m >= MAX ? L.alle : `${zahl(m)} mag`;
-      if (!da() && (ausr.has('teleskop') || m > 6)) nachladen().then(() => { if (da()) anwenden(); });
+      if (!da() && (ausr.has('teleskop') || m > 6)) nachladen();
       let n = 0;
       for (const li of lis) {
         const d = li.dataset;

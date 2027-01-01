@@ -236,10 +236,10 @@ END:VEVENT
 BEGIN:VEVENT
 UID:sofi-20270802-kiel-2027@year-in-the-sky.github.io
 DTSTAMP:20261207T184851Z
-DTSTART:20270802T081841Z
-DTEND:20270802T100541Z
+DTSTART:20270802T081800Z
+DTEND:20270802T100600Z
 SUMMARY:Total solar eclipse\, partial from Kiel
-DESCRIPTION:From Kiel the Moon covers up to 41 % of the Sun's diameter (30 % of its area)\, most at 11:10. Observe only with a certified solar filter.\nDirection SE\, 45° high\nLocation: Kiel
+DESCRIPTION:From Kiel the Moon covers up to 41 % of the Sun's diameter (30 % of its area)\, most at 11:11. Observe only with a certified solar filter.\nDirection SE\, 45° high\nLocation: Kiel
 LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2027/en/#e-sofi-20270802
 END:VEVENT

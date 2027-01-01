@@ -66,8 +66,8 @@ END:VEVENT
 BEGIN:VEVENT
 UID:sofi-20300601-kiel-2030@year-in-the-sky.github.io
 DTSTAMP:20261207T184858Z
-DTSTART:20300601T042504Z
-DTEND:20300601T063004Z
+DTSTART:20300601T042500Z
+DTEND:20300601T063000Z
 SUMMARY:Annular solar eclipse\, partial from Kiel
 DESCRIPTION:From Kiel the Moon covers up to 62 % of the Sun's diameter (52 % of its area)\, most at 07:25. Observe only with a certified solar filter.\nDirection E\, 19° high\nLocation: Kiel
 LOCATION:Kiel

@@ -66,10 +66,10 @@ END:VEVENT
 BEGIN:VEVENT
 UID:sofi-20340320-kiel-2034@year-in-the-sky.github.io
 DTSTAMP:20261207T184909Z
-DTSTART:20340320T102036Z
-DTEND:20340320T105136Z
+DTSTART:20340320T102000Z
+DTEND:20340320T105300Z
 SUMMARY:Totale Sonnenfinsternis\, in Kiel partiell
-DESCRIPTION:In Kiel bedeckt der Mond bis zu 2 % des Sonnendurchmessers (0 % der Sonnenfläche)\, am meisten um 11:35. Nur mit zertifiziertem Sonnenfilter beobachten.\nRichtung S\, 35° hoch\nOrt: Kiel
+DESCRIPTION:In Kiel bedeckt der Mond bis zu 2 % des Sonnendurchmessers (0 % der Sonnenfläche)\, am meisten um 11:36. Nur mit zertifiziertem Sonnenfilter beobachten.\nRichtung S\, 35° hoch\nOrt: Kiel
 LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2034/#e-sofi-20340320
 END:VEVENT

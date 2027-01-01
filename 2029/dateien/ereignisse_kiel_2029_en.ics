@@ -86,10 +86,10 @@ END:VEVENT
 BEGIN:VEVENT
 UID:sofi-20290612-kiel-2029@year-in-the-sky.github.io
 DTSTAMP:20261207T184856Z
-DTSTART:20290612T032004Z
-DTEND:20290612T033504Z
+DTSTART:20290612T031800Z
+DTEND:20290612T033600Z
 SUMMARY:Partial solar eclipse
-DESCRIPTION:From Kiel the Moon covers up to 14 % of the Sun's diameter (6 % of its area)\, most at 05:20. The Sun rises already eclipsed\; the greatest visible phase is at sunrise. Observe only with a certified solar filter.\nDirection NE\, 3° high\nLocation: Kiel
+DESCRIPTION:From Kiel the Moon covers up to 16 % of the Sun's diameter (7 % of its area)\, most at 05:18. The Sun rises already eclipsed\; the greatest visible phase is at sunrise. Observe only with a certified solar filter.\nDirection NE\, 3° high\nLocation: Kiel
 LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2029/en/#e-sofi-20290612
 END:VEVENT

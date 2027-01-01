@@ -16,10 +16,10 @@ END:VEVENT
 BEGIN:VEVENT
 UID:sofi-20380105-kiel-2038@year-in-the-sky.github.io
 DTSTAMP:20261207T184920Z
-DTSTART:20380105T140102Z
-DTEND:20380105T143402Z
+DTSTART:20380105T140100Z
+DTEND:20380105T143700Z
 SUMMARY:Annular solar eclipse\, partial from Kiel
-DESCRIPTION:From Kiel the Moon covers up to 14 % of the Sun's diameter (6 % of its area)\, most at 15:34. The Sun sets during the eclipse\; the greatest visible phase is at sunset. Observe only with a certified solar filter.\nDirection SW\, 3° high\nLocation: Kiel
+DESCRIPTION:From Kiel the Moon covers up to 15 % of the Sun's diameter (7 % of its area)\, most at 15:37. The Sun sets during the eclipse\; the greatest visible phase is at sunset. Observe only with a certified solar filter.\nDirection SW\, 3° high\nLocation: Kiel
 LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2038/en/#e-sofi-20380105
 END:VEVENT
@@ -216,10 +216,10 @@ END:VEVENT
 BEGIN:VEVENT
 UID:sofi-20380702-kiel-2038@year-in-the-sky.github.io
 DTSTAMP:20261207T184920Z
-DTSTART:20380702T135146Z
-DTEND:20380702T143146Z
+DTSTART:20380702T135100Z
+DTEND:20380702T143200Z
 SUMMARY:Annular solar eclipse\, partial from Kiel
-DESCRIPTION:From Kiel the Moon covers up to 4 % of the Sun's diameter (1 % of its area)\, most at 16:11. Observe only with a certified solar filter.\nDirection SW\, 46° high\nLocation: Kiel
+DESCRIPTION:From Kiel the Moon covers up to 4 % of the Sun's diameter (1 % of its area)\, most at 16:12. Observe only with a certified solar filter.\nDirection SW\, 46° high\nLocation: Kiel
 LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2038/en/#e-sofi-20380702
 END:VEVENT

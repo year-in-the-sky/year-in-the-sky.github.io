@@ -16,10 +16,10 @@ END:VEVENT
 BEGIN:VEVENT
 UID:sofi-20380105-kiel-2038@year-in-the-sky.github.io
 DTSTAMP:20261207T184920Z
-DTSTART:20380105T140102Z
-DTEND:20380105T143402Z
+DTSTART:20380105T140100Z
+DTEND:20380105T143700Z
 SUMMARY:Ringförmige Sonnenfinsternis\, in Kiel partiell
-DESCRIPTION:In Kiel bedeckt der Mond bis zu 14 % des Sonnendurchmessers (6 % der Sonnenfläche)\, am meisten um 15:34. Die Sonne geht während der Finsternis unter\; die größte sichtbare Phase ist bei Sonnenuntergang. Nur mit zertifiziertem Sonnenfilter beobachten.\nRichtung SW\, 3° hoch\nOrt: Kiel
+DESCRIPTION:In Kiel bedeckt der Mond bis zu 15 % des Sonnendurchmessers (7 % der Sonnenfläche)\, am meisten um 15:37. Die Sonne geht während der Finsternis unter\; die größte sichtbare Phase ist bei Sonnenuntergang. Nur mit zertifiziertem Sonnenfilter beobachten.\nRichtung SW\, 3° hoch\nOrt: Kiel
 LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2038/#e-sofi-20380105
 END:VEVENT
@@ -216,10 +216,10 @@ END:VEVENT
 BEGIN:VEVENT
 UID:sofi-20380702-kiel-2038@year-in-the-sky.github.io
 DTSTAMP:20261207T184920Z
-DTSTART:20380702T135146Z
-DTEND:20380702T143146Z
+DTSTART:20380702T135100Z
+DTEND:20380702T143200Z
 SUMMARY:Ringförmige Sonnenfinsternis\, in Kiel partiell
-DESCRIPTION:In Kiel bedeckt der Mond bis zu 4 % des Sonnendurchmessers (1 % der Sonnenfläche)\, am meisten um 16:11. Nur mit zertifiziertem Sonnenfilter beobachten.\nRichtung SW\, 46° hoch\nOrt: Kiel
+DESCRIPTION:In Kiel bedeckt der Mond bis zu 4 % des Sonnendurchmessers (1 % der Sonnenfläche)\, am meisten um 16:12. Nur mit zertifiziertem Sonnenfilter beobachten.\nRichtung SW\, 46° hoch\nOrt: Kiel
 LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2038/#e-sofi-20380702
 END:VEVENT

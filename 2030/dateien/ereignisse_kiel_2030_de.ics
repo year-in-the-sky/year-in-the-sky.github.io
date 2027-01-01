@@ -66,8 +66,8 @@ END:VEVENT
 BEGIN:VEVENT
 UID:sofi-20300601-kiel-2030@year-in-the-sky.github.io
 DTSTAMP:20261207T184858Z
-DTSTART:20300601T042504Z
-DTEND:20300601T063004Z
+DTSTART:20300601T042500Z
+DTEND:20300601T063000Z
 SUMMARY:Ringförmige Sonnenfinsternis\, in Kiel partiell
 DESCRIPTION:In Kiel bedeckt der Mond bis zu 62 % des Sonnendurchmessers (52 % der Sonnenfläche)\, am meisten um 07:25. Nur mit zertifiziertem Sonnenfilter beobachten.\nRichtung O\, 19° hoch\nOrt: Kiel
 LOCATION:Kiel

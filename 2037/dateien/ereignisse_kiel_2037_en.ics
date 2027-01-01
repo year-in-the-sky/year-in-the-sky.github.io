@@ -36,10 +36,10 @@ END:VEVENT
 BEGIN:VEVENT
 UID:sofi-20370116-kiel-2037@year-in-the-sky.github.io
 DTSTAMP:20261207T184918Z
-DTSTART:20370116T080446Z
-DTEND:20370116T104946Z
+DTSTART:20370116T080200Z
+DTEND:20370116T105100Z
 SUMMARY:Partial solar eclipse
-DESCRIPTION:From Kiel the Moon covers up to 64 % of the Sun's diameter (53 % of its area)\, most at 10:22. The Sun rises already eclipsed. Observe only with a certified solar filter.\nDirection SE\, 10° high\nLocation: Kiel
+DESCRIPTION:From Kiel the Moon covers up to 64 % of the Sun's diameter (53 % of its area)\, most at 10:23. The Sun rises already eclipsed. Observe only with a certified solar filter.\nDirection SE\, 10° high\nLocation: Kiel
 LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2037/en/#e-sofi-20370116
 END:VEVENT

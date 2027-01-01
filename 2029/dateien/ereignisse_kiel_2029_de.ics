@@ -86,10 +86,10 @@ END:VEVENT
 BEGIN:VEVENT
 UID:sofi-20290612-kiel-2029@year-in-the-sky.github.io
 DTSTAMP:20261207T184856Z
-DTSTART:20290612T032004Z
-DTEND:20290612T033504Z
+DTSTART:20290612T031800Z
+DTEND:20290612T033600Z
 SUMMARY:Partielle Sonnenfinsternis
-DESCRIPTION:In Kiel bedeckt der Mond bis zu 14 % des Sonnendurchmessers (6 % der Sonnenfläche)\, am meisten um 05:20. Die Sonne geht schon verfinstert auf\; die größte sichtbare Phase ist bei Sonnenaufgang. Nur mit zertifiziertem Sonnenfilter beobachten.\nRichtung NO\, 3° hoch\nOrt: Kiel
+DESCRIPTION:In Kiel bedeckt der Mond bis zu 16 % des Sonnendurchmessers (7 % der Sonnenfläche)\, am meisten um 05:18. Die Sonne geht schon verfinstert auf\; die größte sichtbare Phase ist bei Sonnenaufgang. Nur mit zertifiziertem Sonnenfilter beobachten.\nRichtung NO\, 3° hoch\nOrt: Kiel
 LOCATION:Kiel
 URL:https://year-in-the-sky.github.io/2029/#e-sofi-20290612
 END:VEVENT

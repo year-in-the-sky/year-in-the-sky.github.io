@@ -32,10 +32,10 @@
     if (Object.values(WELT).some(x => p === '/' + x)) return u.searchParams.has('ort') || u.searchParams.has('lat') ? null : mit(p, u.hash);
     if (!a.closest('nav.kopfnav') && !a.closest('.entdecken')) return null;
     if (/^\/sat\/(en\/)?$/.test(p) && o.id !== 'kiel') return o.id in SAT ? '/sat/' + SAT[o.id] + (en ? 'en/' : '') : mit(w, '#sat');
-    if (/^\/\d{4}\/(en\/)?interaktiv\/$/.test(p) && o.id !== 'kiel') return mit(w, '#planeten');
+    if (/^\/\d{4}\/(en\/)?interaktiv\/$/.test(p) && o.id !== 'kiel') return mit(w, '#planetenjahr');
     return null;
   }
-  const setzeLink = e => { const a = e.target.closest && e.target.closest('a[href]'); if (!a || (welt && a.dataset.sprache !== undefined)) return; const z = ziel(a); if (z) { a.href = welt && /#(sat|planeten)$/.test(z) ? '#' + z.split('#')[1] : z; a._ym = a.href; } else if (a._ym) { a.href = a._yo; a._ym = null; } };
+  const setzeLink = e => { const a = e.target.closest && e.target.closest('a[href]'); if (!a || (welt && a.dataset.sprache !== undefined)) return; const z = ziel(a); if (z) { a.href = welt && /#(sat|planeten|planetenjahr)$/.test(z) ? '#' + z.split('#')[1] : z; a._ym = a.href; } else if (a._ym) { a.href = a._yo; a._ym = null; } };
   ['pointerdown', 'focusin', 'click'].forEach(t => document.addEventListener(t, setzeLink, true));
   if (welt) return;                                 // die Weltseite zeigt den Ort selbst (welt/src/app.js)
 

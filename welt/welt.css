@@ -129,7 +129,7 @@ table.w-sat,.w-sat tbody{display:block}.w-sat thead{display:none}.w-sat tr{displ
 .w-kontext{margin:.2rem 0 .8rem;color:var(--leise)}.w-kontext b{font-weight:600}
 #w-toast{flex-wrap:wrap}#w-toast button{flex:0 0 auto;white-space:nowrap}
 #w-treffer .mehr{padding:0}#w-treffer .mehr button{width:100%;min-height:44px;border:0;background:none;color:var(--link);text-align:start;font:inherit;cursor:pointer}
-#w-jahrwahl{min-height:44px;font:inherit;padding:0 .6rem}
+#w-jahrwahl,#w-pjwahl{min-height:44px;font:inherit;padding:0 .6rem}
 
 /* Beobachtungswetter */
 .w-wg{background:var(--flaeche);border:1px solid var(--rand);border-radius:12px;padding:1rem 1.2rem 1.1rem}

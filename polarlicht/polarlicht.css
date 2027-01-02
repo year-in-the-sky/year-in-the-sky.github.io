@@ -1,0 +1,22 @@
+/* Polarlicht-Vorhersage (Start-, Sonnen- und Weltseite); Farben aus stil.css bzw. welt.css */
+.pl{scroll-margin-top:1rem}
+.pl-liste{list-style:none;margin:.5rem 0;padding:0;max-width:52rem}
+.pl-liste li{display:flex;flex-wrap:wrap;gap:.3rem .8rem;align-items:center;padding:.5rem 0;border-top:1px solid var(--rand,#ccd3e4)}
+.pl-d{min-width:11rem}.pl-d small{color:var(--leise,#5b6580);font-size:.9em}
+.pl-m{padding:.1rem .6rem;border-radius:1rem;border:1px solid transparent}
+.pl-0,.pl-x{font-weight:400;border-color:var(--rand,#ccd3e4)}
+.pl-1{background:#ffe08a;color:#3b2c00}
+.pl-2{background:#1d7a46;color:#fff}
+.pl p{max-width:52rem;margin:.5rem 0}
+.pl .pl-ort{margin:.2rem 0}
+.pl-bild{margin:1rem 0;max-width:640px}
+.pl-bild figcaption{font-size:.9rem;color:var(--leise,#5b6580)}
+.pl-bild svg{display:block;width:100%;height:auto;margin-top:.4rem}
+.pl-bild text{font-size:13px;fill:var(--leise,#5b6580)}
+.pl-netz{stroke:var(--rand,#ccd3e4);stroke-width:1}
+.pl-tag{stroke:var(--leise,#5b6580);stroke-width:1;opacity:.6}
+.pl-b{fill:#6f8fc9}.pl-hoch{fill:#2f9e5f}
+.pl-noetig{stroke:#c9480f;stroke-width:2;stroke-dasharray:7 5}
+@media(prefers-color-scheme:dark){.pl-noetig{stroke:#ffab70}}
+@media(max-width:600px){.pl-d{min-width:100%}.pl-bild text{font-size:20px}}
+.pl.flaeche>h2{margin-top:0}

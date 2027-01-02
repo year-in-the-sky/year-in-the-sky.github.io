@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="msvalidate.01" content="339094EED65F6CF83B2E66010290F10C">
+<title>Ephemerides for your site with SPICE and Python | Year in the Sky</title>
+<link rel="icon" href="../../../favicon.svg?v=b16e271a" type="image/svg+xml">
+<link rel="icon" href="../../../favicon-32.png?v=b16e271a" sizes="32x32" type="image/png">
+<link rel="icon" href="../../../favicon-16.png?v=b16e271a" sizes="16x16" type="image/png">
+<link rel="apple-touch-icon" href="../../../apple-touch-icon.png?v=b16e271a">
+<meta name="description" content="Where are the Sun, Moon and planets in the sky of a place on Earth? A tutorial with complete programs, checked against JPL Horizons.">
+<link rel="canonical" href="https://year-in-the-sky.github.io/en/code/spice-ephemeris/">
+<link rel="alternate" hreflang="en" href="https://year-in-the-sky.github.io/en/code/spice-ephemeris/">
+<link rel="alternate" hreflang="x-default" href="https://year-in-the-sky.github.io/en/code/spice-ephemeris/">
+<meta property="og:title" content="Ephemerides for your site with SPICE and Python | Year in the Sky">
+<meta property="og:description" content="Where are the Sun, Moon and planets in the sky of a place on Earth? A tutorial with complete programs, checked against JPL Horizons.">
+<meta property="og:url" content="https://year-in-the-sky.github.io/en/code/spice-ephemeris/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Year in the Sky">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="https://year-in-the-sky.github.io/og/start_en.png?v=6e5d90be">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Year in the Sky logo (Moon phases over the Kiel Fjord) with the topic of the page">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Ephemerides for your site with SPICE and Python | Year in the Sky">
+<meta name="twitter:description" content="Where are the Sun, Moon and planets in the sky of a place on Earth? A tutorial with complete programs, checked against JPL Horizons.">
+<meta name="twitter:image" content="https://year-in-the-sky.github.io/og/start_en.png?v=6e5d90be">
+<link rel="stylesheet" href="../../../stil.css?v=81003172">
+<script>document.documentElement.classList.add('js')</script>
+<script data-goatcounter="https://year-in-the-sky.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<link rel="stylesheet" href="../../../en/code/code.css?v=83856a35">
+</head>
+<body>
+<a class="sprung" href="#inhalt">Skip to content</a>
+<header><div class="innen"><nav class="kopfnav" aria-label="Main navigation"><a href="../../../en/">Home</a><a href="../../../en/#jahre">Years</a><a href="../../../en/himmel/">Sky</a><a href="../../../en/world/">Worldwide</a><a href="../../../2027/en/interaktiv/" data-planeten="2026 2040">Planets</a><a href="../../../sat/en/">Satellites</a><a href="../../../en/news/">News</a><a href="../../../en/sonne/">Sun</a><a href="../../../en/sonnensystem/">Solar system</a><a href="../../../en/code/" aria-current="page">Code</a><a href="../../../" lang="de" hreflang="de">Deutsch</a></nav><h1><a class="logo" href="../../../en/" aria-label="Home page"><img src="../../../logo.svg?v=b16e271a" alt="" width="40" height="40"></a>Ephemerides for your site with SPICE and Python</h1><p>Where are the Sun, Moon and planets in the sky of a place on Earth? A tutorial with complete programs, checked against JPL Horizons.</p></div></header><main id="inhalt" class="codeseite">
+<p>You need some Python. The astronomy is explained as we go, and the boxes marked “The maths” hold the formulas for those who want them.</p>
+<ul class="inhaltsv"><li><a href="#start">Set up</a></li><li><a href="#kernels">What the kernels do</a></li><li><a href="#sites">Build the site kernels</a></li><li><a href="#first">A first position</a></li><li><a href="#full">The full program</a></li><li><a href="#events">Rise, transit and set</a></li><li><a href="#check">How accurate is it?</a></li><li><a href="#errors">Common mistakes</a></li><li><a href="#source">Source code</a></li></ul>
+
+<h2 id="start">Set up</h2>
+<p>Download <a href="files/spice-ephemeris.zip">spice-ephemeris.zip</a>, unpack it, and run these commands in the folder. You need Python 3.10 or later.</p>
+<div class="code" data-copy><pre tabindex="0"><code>pip install -r requirements.txt
+python get_kernels.py
+python make_sites.py</code></pre></div>
+<p>The second command downloads about 70 MB from NASA. The third prepares 327 places worldwide.</p>
+
+<h2 id="kernels">What the kernels do</h2>
+<p>SPICE itself contains only the mathematics. All data come from files called kernels.</p>
+<div class="ctab" tabindex="0"><table><thead><tr><th scope="col">Kernel</th><th scope="col">Contents</th><th scope="col" class="z">Size</th></tr></thead><tbody><tr><td><code>naif0012.tls</code></td><td>leap seconds, to convert UTC to the uniform time scale TDB</td><td class="z">5 kB</td></tr><tr><td><code>de442s.bsp</code></td><td>JPL's orbits of the Sun, Moon and planets, 1850 to 2150</td><td class="z">33 MB</td></tr><tr><td><code>earth_latest_high_prec.bpc</code></td><td>how the Earth is turned in space: measured, plus about three months of prediction</td><td class="z">5 MB</td></tr><tr><td><code>earth_1962_…_combined.bpc</code></td><td>the same up to the year 2126, but less accurate for the future</td><td class="z">31 MB</td></tr><tr><td><code>pck00011.tpc</code></td><td>sizes of the Sun, Moon and planets</td><td class="z">0.1 MB</td></tr><tr><td><code>sites.tf</code>, <code>sites.bsp</code></td><td>your places on Earth; we build these ourselves</td><td class="z">0.3 MB</td></tr></tbody></table></div>
+<p>The first five come from <a href="https://naif.jpl.nasa.gov/pub/naif/generic_kernels/">NAIF</a>, the NASA group behind SPICE. For places on Earth the limits are those of the Earth orientation, 1962 to 2126. Renew it every few weeks with <code>python get_kernels.py --update</code>.</p>
+
+<h2 id="sites">Build the site kernels</h2>
+<p>To SPICE, a place on Earth is a body like any other. It needs a name, a number, a position and its own coordinate frame. Two files provide this.</p>
+<p>All places are in the table <code>sites.csv</code>. Add a line for your own and run <code>python make_sites.py</code> again:</p>
+<div class="code"><p class="name"><code>sites.csv</code></p><pre tabindex="0"><code>name,title,country,lat,lon,height_m,tz
+TOKYO,Tokyo,JP,35.6895,139.6917,44,Asia/Tokyo
+MY_GARDEN,My garden,NZ,-41.2000,174.9000,30,Pacific/Auckland</code></pre></div>
+<p>North and east are positive. Up to 899 places fit into one set of kernels. Names that SPICE already uses are refused: PHOENIX, for example, is a Mars lander, so the city is called PHOENIX_AZ here.</p>
+<h3>The frame kernel, sites.tf</h3>
+<p>This text file names the place and defines its frame: +X points north, +Y west and +Z to the zenith.</p>
+<div class="code"><p class="name">one place from <code>sites.tf</code></p><pre tabindex="0"><code>NAIF_BODY_NAME += &#x27;TOKYO&#x27;
+NAIF_BODY_CODE += 399392
+FRAME_TOKYO_TOPO = 1399392
+FRAME_1399392_NAME = &#x27;TOKYO_TOPO&#x27;
+FRAME_1399392_CLASS = 4
+FRAME_1399392_CLASS_ID = 1399392
+FRAME_1399392_CENTER = 399392
+OBJECT_399392_FRAME = &#x27;TOKYO_TOPO&#x27;
+TKFRAME_1399392_RELATIVE = &#x27;ITRF93&#x27;
+TKFRAME_1399392_SPEC = &#x27;ANGLES&#x27;
+TKFRAME_1399392_UNITS = &#x27;DEGREES&#x27;
+TKFRAME_1399392_AXES = ( 3, 2, 3 )
+TKFRAME_1399392_ANGLES = ( -139.69170000, -54.31050000, 180.0 )</code></pre></div>
+<p>The three angles are minus the longitude, minus (90° − latitude), and 180°. They turn the horizon of the place into the Earth-fixed frame ITRF93. The number 399 stands for the Earth; 399101 and up are our places.</p>
+<h3>The position kernel, sites.bsp</h3>
+<p>This binary file says where the place is. It stores the same position twice, for the start and the end of the period, because the place does not move relative to the Earth. SPICE turns it with the Earth when needed.</p>
+<div class="code" data-copy><p class="name">from <code>make_sites.py</code></p><pre tabindex="0"><code><span class="k">def</span> <span class="d">position_kernel</span>(sites, path):
+    <span class="s">&quot;&quot;&quot;One segment per site: the same position twice, at the start and the end, at rest in ITRF93.&quot;&quot;&quot;</span>
+    t0, t1 = sp.str2et(START), sp.str2et(STOP)
+    path.unlink(missing_ok=<span class="k">True</span>)
+    handle = sp.spkopn(str(path), <span class="s">&quot;sites on Earth&quot;</span>, <span class="n">0</span>)
+    <span class="k">for</span> s <span class="k">in</span> sites:
+        states = np.zeros((<span class="n">2</span>, <span class="n">6</span>))
+        states[:, :<span class="n">3</span>] = sp.georec(np.radians(s[<span class="s">&quot;lon&quot;</span>]), np.radians(s[<span class="s">&quot;lat&quot;</span>]), s[<span class="s">&quot;height_m&quot;</span>] / <span class="n">1000</span>, WGS84_A, WGS84_F)
+        sp.spkw08(handle, s[<span class="s">&quot;id&quot;</span>], <span class="n">399</span>, <span class="s">&quot;ITRF93&quot;</span>, t0, t1, s[<span class="s">&quot;name&quot;</span>], <span class="n">1</span>, <span class="n">2</span>, states, t0, t1 - t0)
+    sp.spkcls(handle)
+</code></pre></div>
+<details class="mathe"><summary>The maths: from latitude and longitude to a position</summary><p>Latitude φ is measured from the normal of the WGS84 ellipsoid, not from the centre of the Earth. With the equatorial radius a = 6378.137 km, flattening f = 1/298.257223563 and e² = f(2 − f), <code>georec</code> computes</p><p class="formel">N = a / √(1 − e² sin² φ)<br>x = (N + h) cos φ cos λ<br>y = (N + h) cos φ sin λ<br>z = (N (1 − e²) + h) sin φ</p><p>where λ is the longitude and h the height above the ellipsoid. WGS84 and ITRF93 differ by centimetres, which does not matter here.</p></details>
+<h3>The same with NAIF's own tool</h3>
+<p>NAIF offers a ready-made program for this, <a href="https://naif.jpl.nasa.gov/naif/utilities.html">pinpoint</a>. It reads a small definitions file:</p>
+<div class="code" data-copy><p class="name"><code>my_sites.defs</code></p><pre tabindex="0"><code>\begindata
+
+   SITES           = ( &#x27;TOKYO&#x27; )
+
+   TOKYO_CENTER    = 399
+   TOKYO_FRAME     = &#x27;ITRF93&#x27;
+   TOKYO_IDCODE    = 399901
+   TOKYO_LATLON    = ( 35.6895, 139.6917, 0.044 )
+   TOKYO_UP        = &#x27;Z&#x27;
+   TOKYO_NORTH     = &#x27;X&#x27;
+   TOKYO_BOUNDS    = ( @1850-JAN-1, @2150-JAN-1 )
+
+\begintext</code></pre></div>
+<p>It takes the shape of the Earth from a text kernel. To get WGS84, give it this one:</p>
+<div class="code" data-copy><p class="name"><code>wgs84.tpc</code></p><pre tabindex="0"><code>KPL/PCK
+
+\begindata
+
+BODY399_RADII = ( 6378.137, 6378.137, 6356.752314245 )
+
+\begintext</code></pre></div>
+<div class="code" data-copy><pre tabindex="0"><code>pinpoint -def my_sites.defs -pck wgs84.tpc -spk my_sites.bsp -fk my_sites.tf</code></pre></div>
+<p>We compared both ways for two places: the positions agree to less than a millionth of a millimetre. Always load the two files of a pair together. On Windows, pinpoint insists on text files with Windows line endings (CR LF).</p>
+
+<h2 id="first">A first position</h2>
+<p>Where is the Moon as seen from Tokyo on 15 January 2027 at 12:00 UTC?</p>
+<div class="code" data-copy><p class="name"><a href="files/first_example.py" download>Download first_example.py</a></p><pre tabindex="0"><code><span class="s">&quot;&quot;&quot;The Moon over Tokyo: the shortest useful SPICE ephemeris. Run get_kernels.py and make_sites.py first.&quot;&quot;&quot;</span>
+<span class="k">import</span> numpy <span class="k">as</span> np
+<span class="k">import</span> spiceypy <span class="k">as</span> sp
+
+<span class="k">for</span> name <span class="k">in</span> (<span class="s">&quot;naif0012.tls&quot;</span>, <span class="s">&quot;de442s.bsp&quot;</span>, <span class="s">&quot;earth_latest_high_prec.bpc&quot;</span>, <span class="s">&quot;sites.tf&quot;</span>, <span class="s">&quot;sites.bsp&quot;</span>):
+    sp.furnsh(<span class="s">&quot;kernels/&quot;</span> + name)
+
+et = sp.str2et(<span class="s">&quot;2027-01-15 12:00 UTC&quot;</span>)
+p, light_time = sp.spkpos(<span class="s">&quot;MOON&quot;</span>, et, <span class="s">&quot;TOKYO_TOPO&quot;</span>, <span class="s">&quot;CN+S&quot;</span>, <span class="s">&quot;TOKYO&quot;</span>)
+distance, azimuth, altitude = sp.recazl(p, <span class="k">False</span>, <span class="k">True</span>)
+
+print(<span class="s">f&quot;azimuth {np.degrees(azimuth):.4f}, altitude {np.degrees(altitude):.4f}, distance {distance:.0f} km&quot;</span>)
+</code></pre></div>
+<div class="code"><p class="name">Output</p><pre tabindex="0"><code>azimuth 260.4876, altitude 33.0292, distance 380677 km</code></pre></div>
+<p>Most of the work is in one line, <code>spkpos</code>: the Moon, at the time <code>et</code>, in the frame of Tokyo, seen from Tokyo. <code>"CN+S"</code> asks for two corrections:</p>
+<ul><li><b>Light time (CN):</b> we see a body where it was when its light set out. For the Sun that is about 8 minutes ago.</li>
+<li><b>Stellar aberration (+S):</b> the observer moves through space with the Earth, which shifts every direction by up to about 20″.</li></ul>
+<p><code>recazl</code> turns the vector into azimuth, counted from north through east, and altitude above the horizon.</p>
+<details class="mathe"><summary>The maths: light time, aberration and the Earth’s rotation</summary><p>SPICE solves the light-time equation for τ by iteration:</p><p class="formel">c τ = | r<sub>body</sub>(t − τ) − r<sub>site</sub>(t) |</p><p>Both positions are relative to the barycentre of the solar system. The direction is then tilted towards the observer’s velocity v. At an angle θ between the two, the shift is close to (v/c) sin θ. Because the site is a body of its own, v includes the rotation of the Earth, which contributes up to 0.3″.</p><p>The Earth-fixed frame follows from four rotations:</p><p class="formel">x<sub>ITRF93</sub> = W · R · N · P · x<sub>J2000</sub></p><p>P is precession, N nutation, R the daily rotation and W polar motion. The Earth orientation kernel contains their product.</p></details>
+
+<h2 id="full">The full program</h2>
+<p><code>ephemeris.py</code> does this for the Sun, Moon and planets. Times are UTC, or the local time of the place with <code>--local</code>.</p>
+<div class="code" data-copy><pre tabindex="0"><code>python ephemeris.py TOKYO &quot;2027-01-15 21:00&quot; --local</code></pre></div>
+<div class="code"><p class="name">Output</p><pre tabindex="0"><code>Tokyo, 2027-01-15 12:00:00 UTC = 2027-01-15 21:00:00 Asia/Tokyo
+
+             RA (ICRF)  Dec (ICRF)      Distance   Azimuth  Altitude  Refraction   Seen at
+Sun         19 46 36.1   -21 10 42   0.983677 au  279.6823  -50.1314      0.0000  -50.1314
+Moon        01 05 33.7   +11 42 35    380,677 km  260.4876   33.0292      0.0259   33.0551
+Mercury     20 24 52.7   -21 24 44   1.343913 au  272.9320  -42.5193      0.0000  -42.5193
+Venus       16 28 12.9   -18 31 29   0.763417 au   21.6110  -71.8221      0.0000  -71.8221
+Mars        10 51 31.6   +11 21 30   0.807531 au   81.5157    7.4474      0.1170    7.5644
+Jupiter     09 50 00.6   +14 09 19   4.466734 au   87.7954   21.4441      0.0424   21.4866
+Saturn      00 35 39.8   +01 14 08   9.626432 au  256.0382   20.8178      0.0438   20.8616
+Uranus      03 57 51.1   +20 20 00  18.816391 au  223.7362   70.0972      0.0061   70.1033
+Neptune     00 07 53.4   -00 38 11  30.248730 au  258.9217   14.1724      0.0648   14.2372
+Pluto       20 31 26.2   -23 17 40  36.650609 au  269.7163  -42.0866      0.0000  -42.0866</code></pre></div>
+<ul><li><b>RA, Dec:</b> the astrometric position in the ICRF, for star charts and catalogues. It includes light time but not aberration.</li>
+<li><b>Azimuth, Altitude:</b> the apparent direction in degrees, as if there were no air.</li>
+<li><b>Refraction:</b> how much the air lifts the body. SPICE knows no atmosphere, so the program adds this with Saemundsson's formula for 1010 hPa and 10 °C. Change that with <code>--pressure</code> and <code>--temperature</code>. Close to the horizon the real value can differ noticeably.</li>
+<li><b>Seen at:</b> altitude plus refraction.</li></ul>
+<p>The core is short:</p>
+<div class="code" data-copy><p class="name">from <code>ephemeris.py</code></p><pre tabindex="0"><code><span class="k">def</span> <span class="d">position</span>(body, et, site):
+    <span class="s">&quot;&quot;&quot;RA, Dec (astrometric, ICRF), azimuth, altitude (apparent, airless) in degrees, distance in km.&quot;&quot;&quot;</span>
+    <span class="c"># CN: where the body was when the light left it. +S: stellar aberration, including the Earth&#x27;s rotation.</span>
+    p, _ = sp.spkpos(body, et, <span class="s">&quot;J2000&quot;</span>, <span class="s">&quot;CN&quot;</span>, site)
+    _, ra, dec = sp.recrad(p)
+    p, _ = sp.spkpos(body, et, <span class="s">f&quot;{site}_TOPO&quot;</span>, <span class="s">&quot;CN+S&quot;</span>, site)
+    dist, az, alt = sp.recazl(p, <span class="k">False</span>, <span class="k">True</span>)       <span class="c"># azimuth from north through east, altitude upwards</span>
+    <span class="k">return</span> np.degrees(ra), np.degrees(dec), np.degrees(az), np.degrees(alt), dist
+</code></pre></div>
+<p>To find the name of a place, search the list:</p>
+<div class="code" data-copy><pre tabindex="0"><code>python ephemeris.py --find santiago</code></pre></div>
+<div class="code"><p class="name">Output</p><pre tabindex="0"><code>ANTOFAGASTA            -23.6509  -70.3975    276 m  Antofagasta
+CERRO_PACHON           -30.2446  -70.7494   2663 m  Cerro Pachón (Rubin Observatory)
+CERRO_TOLOLO           -30.1691  -70.8063   2207 m  Cerro Tololo
+CHAJNANTOR             -23.0229  -67.7552   5058 m  Chajnantor (ALMA, Atacama)
+LA_SERENA              -29.9059  -71.2501     30 m  La Serena
+LA_SILLA               -29.2611  -70.7314   2400 m  La Silla (ESO)
+PARANAL                -24.6272  -70.4042   2635 m  Paranal (ESO, Atacama)
+SANTIAGO_DE_CHILE      -33.4569  -70.6483    556 m  Santiago de Chile
+SAN_PEDRO_DE_ATACAMA   -22.9087  -68.1997   2408 m  San Pedro de Atacama</code></pre></div>
+
+<h2 id="events">Rise, transit and set</h2>
+<div class="code" data-copy><pre tabindex="0"><code>python ephemeris.py TOKYO 2027-01-15 --events --bodies Sun Moon Mars Jupiter</code></pre></div>
+<div class="code"><p class="name">Output</p><pre tabindex="0"><code>Tokyo, 2027-01-15, times in Asia/Tokyo
+
+Sun       rise     06:50:32   azimuth 115.8
+Sun       transit  11:50:25   altitude 33.1
+Sun       set      16:50:33   azimuth 244.3
+Moon      rise     10:24:37   azimuth 77.9
+Moon      transit  17:04:46   altitude 65.3
+Moon      set      23:54:58   azimuth 286.0
+Mars      transit  02:58:25   altitude 65.5
+Mars      set      09:32:49   azimuth 284.2
+Mars      rise     20:19:50   azimuth 75.7
+Jupiter   transit  01:57:18   altitude 68.3
+Jupiter   set      08:40:18   azimuth 287.8
+Jupiter   rise     19:09:56   azimuth 72.2</code></pre></div>
+<p>Here the site kernels pay off. Since the place is a real SPICE body with its own frame, SPICE's event finder can do the searching. A body crosses the meridian when it is exactly north or south, so its Y coordinate is zero:</p>
+<div class="code" data-copy><p class="name">from <code>ephemeris.py</code></p><pre tabindex="0"><code><span class="k">def</span> <span class="d">meridian_crossings</span>(body, site, t0, t1):
+    <span class="s">&quot;&quot;&quot;Times at which the body is exactly north or south: y = 0 in the site&#x27;s frame (+Y is west).&quot;&quot;&quot;</span>
+    <span class="k">return</span> find_times(<span class="k">lambda</span> *a: sp.gfposc(body, <span class="s">f&quot;{site}_TOPO&quot;</span>, <span class="s">&quot;CN+S&quot;</span>, site, <span class="s">&quot;RECTANGULAR&quot;</span>, <span class="s">&quot;Y&quot;</span>, <span class="s">&quot;=&quot;</span>, <span class="n">0.0</span>, <span class="n">0.0</span>, *a), t0, t1)
+
+
+<span class="k">def</span> <span class="d">horizon_crossings</span>(body, site, t0, t1):
+    <span class="s">&quot;&quot;&quot;Times at which the upper edge is on the horizon.&quot;&quot;&quot;</span>
+    errors = []
+
+    <span class="k">def</span> <span class="d">limb</span>(et):
+        <span class="k">try</span>:
+            <span class="k">return</span> upper_limb(body, et, site)
+        <span class="k">except</span> sp.exceptions.SpiceyError <span class="k">as</span> e:      <span class="c"># an error inside a callback would get lost: keep it</span>
+            errors.append(e)
+            <span class="k">return</span> <span class="n">0.0</span>
+
+    <span class="c"># SPICE calls these two functions from C: the quantity itself, and whether it is decreasing</span>
+    value = SpiceUDFUNS(limb)
+    decreasing = SpiceUDFUNB(<span class="k">lambda</span> f, et: limb(et + <span class="n">1</span>) &lt; limb(et - <span class="n">1</span>))
+    found = find_times(<span class="k">lambda</span> *a: sp.gfuds(value, decreasing, <span class="s">&quot;=&quot;</span>, <span class="n">0.0</span>, <span class="n">0.0</span>, *a), t0, t1)
+    <span class="k">if</span> errors:
+        <span class="k">raise</span> errors[<span class="n">0</span>]
+    <span class="k">return</span> found
+</code></pre></div>
+<p>Rise and set follow the usual convention: the upper edge of the Sun or Moon touches a flat horizon at sea level, with 34′ of refraction. The size of the Moon changes during the day, so that search uses a small function of its own.</p>
+<p>The transit is the moment the body crosses the meridian. Within 600 m of a pole the program leaves it out. From a mountain you look down to a lower horizon. On an island peak like Mauna Kea, 4,200 m above the sea, the Sun therefore rises about ten minutes earlier than computed here.</p>
+
+<h2 id="check">How accurate is it?</h2>
+<p>We compared the program with <a href="https://ssd.jpl.nasa.gov/horizons/">JPL Horizons</a>: eight places from Tromsø to Antarctica, four dates from 2020 to 2026, and the Sun, Moon, Venus, Mars, Jupiter and Saturn. That makes 192 positions. These are the largest differences, given as angles in the sky:</p>
+<div class="ctab" tabindex="0"><table><thead><tr><th scope="col">Quantity</th><th scope="col">Largest difference</th></tr></thead><tbody><tr><td>direction among the stars (from RA and Dec)</td><td>0.004″</td></tr><tr><td>distance</td><td>0.16 km</td></tr><tr><td>direction above the ground (from azimuth and altitude)</td><td>1.65″ (Antarctica), 0.4″ to 0.7″ at middle latitudes</td></tr><tr><td>the same, with the same definition of north</td><td>0.06″</td></tr></tbody></table></div>
+<p>For comparison: the full Moon is about 1,800″ wide. Where the 1.65″ come from is worth a closer look. The Earth's axis wanders by several metres across the ground, which is called polar motion. In ITRF93, north and the horizon refer to a fixed pole. The numbers show that Horizons refers them to the true axis of the moment. If we convert one to the other, the difference almost disappears.</p>
+<p>For rise, transit and set we compared one day at the same eight places. Horizons gives these to the full minute. All 135 events above the horizon appear in both lists and agree within that minute.</p>
+<p>You can repeat the check yourself: <code>python check_horizons.py</code> and <code>python check_horizons.py --events</code>.</p>
+<h3>What is not included</h3>
+<ul><li>The Sun bends light by up to 1.75″ right at its edge. SPICE does not compute this.</li>
+<li>A real plumb line deviates from the ellipsoid by a few arcseconds, more in the mountains.</li>
+<li>From Mars outwards, <code>de442s.bsp</code> contains the common centre of mass of each planet and its moons. It lies within about 0.1″ of the planet itself.</li></ul>
+
+<h2 id="errors">Common mistakes</h2>
+<ul><li><b>Wrong order of the Earth kernels.</b> If two kernels cover the same time, the one loaded last wins. Load the long-term file first and <code>earth_latest_high_prec.bpc</code> after it. In our test the long-term file of August 2026 was off by 1.8″ in December 2026 and 3.6″ in March 2027.</li>
+<li><b>Dates far in the future.</b> The rotation of the Earth cannot be predicted exactly. Beyond about three months, azimuth and altitude become uncertain by several arcseconds, in the long run more. Right ascension and declination are hardly affected.</li>
+<li><b>“FRAMEDATANOTFOUND” for ITRF93.</b> The date is outside the Earth orientation kernel, or the kernel is not loaded.</li>
+<li><b>IAU_EARTH instead of ITRF93.</b> SPICE also has a simple built-in model of the Earth's rotation. It is much too coarse for this purpose.</li>
+<li><b>Height in metres.</b> SPICE expects kilometres. <code>make_sites.py</code> converts for you.</li>
+<li><b>Height above sea level.</b> Strictly, it should be the height above the ellipsoid. The two differ by up to about 100 m, which shifts the Moon by less than 0.1″ and everything else far less.</li>
+<li><b>+Y points west.</b> If you compute the azimuth yourself, use <code>atan2(-y, x)</code>.</li>
+<li><b>Long names.</b> SPICE keywords may have only 32 characters. That is why <code>sites.tf</code> uses the frame number in the long ones.</li></ul>
+
+<h2 id="source">Source code</h2>
+<p><a href="files/spice-ephemeris.zip">Everything as a ZIP file</a> · <a href="https://github.com/year-in-the-sky/ayear/tree/main/code/spice-ephemeris">on GitHub</a> · <a href="files/sites.csv" download>sites.csv</a></p>
+<details class="quelle"><summary><code>get_kernels.py</code>, 56 lines</summary><div class="code" data-copy><p class="name"><a href="files/get_kernels.py" download>Download get_kernels.py</a></p><pre tabindex="0"><code><span class="c">#!/usr/bin/env python3</span>
+<span class="s">&quot;&quot;&quot;Download the SPICE kernels needed for ephemerides at a site on Earth (about 70 MB).
+
+    python get_kernels.py            download what is missing
+    python get_kernels.py --update   also refresh the Earth orientation data
+
+All files come unchanged from NAIF, https://naif.jpl.nasa.gov/pub/naif/generic_kernels/
+&quot;&quot;&quot;</span>
+<span class="k">import</span> argparse
+<span class="k">import</span> re
+<span class="k">import</span> urllib.request
+<span class="k">from</span> pathlib <span class="k">import</span> Path
+
+NAIF = <span class="s">&quot;https://naif.jpl.nasa.gov/pub/naif/generic_kernels/&quot;</span>
+KERNELS = Path(__file__).resolve().parent / <span class="s">&quot;kernels&quot;</span>
+
+FIXED = [
+    <span class="s">&quot;lsk/naif0012.tls&quot;</span>,              <span class="c"># leap seconds: UTC &lt;-&gt; TDB</span>
+    <span class="s">&quot;pck/pck00011.tpc&quot;</span>,              <span class="c"># radii of the Sun, Moon and planets</span>
+    <span class="s">&quot;spk/planets/de442s.bsp&quot;</span>,        <span class="c"># Sun, Moon, planets, 1850-2150</span>
+]
+LATEST = <span class="s">&quot;pck/earth_latest_high_prec.bpc&quot;</span>    <span class="c"># measured Earth orientation plus about 3 months of prediction</span>
+
+
+<span class="k">def</span> <span class="d">combined_name</span>():
+    <span class="s">&quot;&quot;&quot;The long-term Earth orientation file carries its dates in its name, so look the name up.&quot;&quot;&quot;</span>
+    <span class="k">with</span> urllib.request.urlopen(NAIF + <span class="s">&quot;pck/&quot;</span>, timeout=<span class="n">60</span>) <span class="k">as</span> r:
+        names = re.findall(<span class="s">r&#x27;href=&quot;(earth_1962_\d+_\d+_combined\.bpc)&quot;&#x27;</span>, r.read().decode())
+    <span class="k">return</span> <span class="s">&quot;pck/&quot;</span> + sorted(names)[-<span class="n">1</span>]
+
+
+<span class="k">def</span> <span class="d">fetch</span>(path, force=<span class="k">False</span>):
+    target = KERNELS / Path(path).name
+    <span class="k">if</span> target.exists() <span class="k">and</span> <span class="k">not</span> force:
+        print(<span class="s">f&quot;  have     {target.name}&quot;</span>)
+        <span class="k">return</span>
+    part = target.with_suffix(<span class="s">&quot;.part&quot;</span>)       <span class="c"># never leave a half-finished kernel behind</span>
+    urllib.request.urlretrieve(NAIF + path, part)
+    part.replace(target)
+    print(<span class="s">f&quot;  fetched  {target.name}  {target.stat().st_size / 1e6:.1f} MB&quot;</span>)
+
+
+<span class="k">def</span> <span class="d">main</span>():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument(<span class="s">&quot;--update&quot;</span>, action=<span class="s">&quot;store_true&quot;</span>, help=<span class="s">&quot;refresh the Earth orientation data&quot;</span>)
+    args = ap.parse_args()
+    KERNELS.mkdir(exist_ok=<span class="k">True</span>)
+    <span class="k">for</span> path <span class="k">in</span> FIXED:
+        fetch(path)
+    <span class="k">if</span> args.update <span class="k">or</span> <span class="k">not</span> list(KERNELS.glob(<span class="s">&quot;earth_1962_*_combined.bpc&quot;</span>)):
+        fetch(combined_name())
+    fetch(LATEST, force=args.update)
+
+
+<span class="k">if</span> __name__ == <span class="s">&quot;__main__&quot;</span>:
+    main()
+</code></pre></div></details><details class="quelle"><summary><code>make_sites.py</code>, 99 lines</summary><div class="code" data-copy><p class="name"><a href="files/make_sites.py" download>Download make_sites.py</a></p><pre tabindex="0"><code><span class="c">#!/usr/bin/env python3</span>
+<span class="s">&quot;&quot;&quot;Turn a table of places into SPICE kernels: sites.tf (names and frames) and sites.bsp (positions).
+
+    python make_sites.py                  build from sites.csv
+    python make_sites.py my_sites.csv     build from your own table
+
+Columns: name, title, country, lat, lon, height_m, tz
+    name      SPICE name: A-Z, 0-9 and _, at most 21 characters, e.g. CAPE_TOWN
+    lat, lon  geodetic latitude and longitude on WGS84 in degrees, north and east positive
+    height_m  height in metres
+    tz        IANA time zone, e.g. Africa/Johannesburg
+
+Every place becomes a SPICE body (399101, 399102, ...) with its own frame &lt;name&gt;_TOPO:
++X points north, +Y west, +Z to the zenith.
+&quot;&quot;&quot;</span>
+<span class="k">import</span> csv
+<span class="k">import</span> re
+<span class="k">import</span> sys
+<span class="k">from</span> pathlib <span class="k">import</span> Path
+
+<span class="k">import</span> numpy <span class="k">as</span> np
+<span class="k">import</span> spiceypy <span class="k">as</span> sp
+
+HERE = Path(__file__).resolve().parent
+KERNELS = HERE / <span class="s">&quot;kernels&quot;</span>
+WGS84_A, WGS84_F = <span class="n">6378.137</span>, <span class="n">1</span> / <span class="n">298.257223563</span>      <span class="c"># equatorial radius in km, flattening</span>
+FIRST_ID, LAST_ID = <span class="n">399101</span>, <span class="n">399999</span>                  <span class="c"># 399001-399099 are NASA&#x27;s Deep Space Network stations</span>
+START, STOP = <span class="s">&quot;1850-01-01 TDB&quot;</span>, <span class="s">&quot;2150-01-01 TDB&quot;</span>
+
+
+<span class="k">def</span> <span class="d">read_sites</span>(path):
+    <span class="k">with</span> open(path, encoding=<span class="s">&quot;utf-8&quot;</span>, newline=<span class="s">&quot;&quot;</span>) <span class="k">as</span> f:
+        rows = list(csv.DictReader(f))
+    <span class="k">if</span> len(rows) &gt; LAST_ID - FIRST_ID + <span class="n">1</span>:
+        sys.exit(<span class="s">f&quot;{path}: {len(rows)} places, but only {LAST_ID - FIRST_ID + 1} IDs; split the table&quot;</span>)
+    seen = set()
+    <span class="k">for</span> i, r <span class="k">in</span> enumerate(rows):
+        <span class="k">if</span> <span class="k">not</span> re.fullmatch(<span class="s">r&quot;[A-Z][A-Z0-9_]{0,20}&quot;</span>, r[<span class="s">&quot;name&quot;</span>]) <span class="k">or</span> r[<span class="s">&quot;name&quot;</span>] <span class="k">in</span> seen:
+            sys.exit(<span class="s">f&quot;{path}: name {r[&#x27;name&#x27;]!r} is invalid or used twice&quot;</span>)
+        <span class="k">try</span>:
+            sys.exit(<span class="s">f&quot;{path}: {r[&#x27;name&#x27;]} is already a SPICE body ({sp.bodn2c(r[&#x27;name&#x27;])}), e.g. a planet or spacecraft&quot;</span>)
+        <span class="k">except</span> sp.exceptions.NotFoundError:
+            <span class="k">pass</span>
+        seen.add(r[<span class="s">&quot;name&quot;</span>])
+        r[<span class="s">&quot;id&quot;</span>] = FIRST_ID + i
+        r[<span class="s">&quot;lat&quot;</span>], r[<span class="s">&quot;lon&quot;</span>], r[<span class="s">&quot;height_m&quot;</span>] = float(r[<span class="s">&quot;lat&quot;</span>]), float(r[<span class="s">&quot;lon&quot;</span>]), float(r[<span class="s">&quot;height_m&quot;</span>])
+        <span class="k">if</span> <span class="k">not</span> (-<span class="n">90</span> &lt;= r[<span class="s">&quot;lat&quot;</span>] &lt;= <span class="n">90</span> <span class="k">and</span> -<span class="n">180</span> &lt;= r[<span class="s">&quot;lon&quot;</span>] &lt;= <span class="n">360</span>):
+            sys.exit(<span class="s">f&quot;{path}: {r[&#x27;name&#x27;]} has impossible coordinates&quot;</span>)
+    <span class="k">return</span> rows
+
+
+<span class="k">def</span> <span class="d">frame_kernel</span>(sites):
+    <span class="s">&quot;&quot;&quot;Text of the frame kernel. The long keywords use the frame ID, because SPICE allows only 32 characters.&quot;&quot;&quot;</span>
+    out = [<span class="s">&quot;KPL/FK&quot;</span>, <span class="s">&quot;&quot;</span>, <span class="s">&quot;   Sites on Earth, written by make_sites.py. Frames: +X north, +Y west, +Z zenith.&quot;</span>, <span class="s">&quot;&quot;</span>,
+           <span class="s">&quot;\\begindata&quot;</span>, <span class="s">&quot;&quot;</span>]
+    <span class="k">for</span> s <span class="k">in</span> sites:
+        body, frame = s[<span class="s">&quot;id&quot;</span>], <span class="n">1000000</span> + s[<span class="s">&quot;id&quot;</span>]
+        out += [<span class="s">f&quot;NAIF_BODY_NAME += &#x27;{s[&#x27;name&#x27;]}&#x27;&quot;</span>,
+                <span class="s">f&quot;NAIF_BODY_CODE += {body}&quot;</span>,
+                <span class="s">f&quot;FRAME_{s[&#x27;name&#x27;]}_TOPO = {frame}&quot;</span>,
+                <span class="s">f&quot;FRAME_{frame}_NAME = &#x27;{s[&#x27;name&#x27;]}_TOPO&#x27;&quot;</span>,
+                <span class="s">f&quot;FRAME_{frame}_CLASS = 4&quot;</span>,                      <span class="c"># class 4: fixed offset from another frame</span>
+                <span class="s">f&quot;FRAME_{frame}_CLASS_ID = {frame}&quot;</span>,
+                <span class="s">f&quot;FRAME_{frame}_CENTER = {body}&quot;</span>,
+                <span class="s">f&quot;OBJECT_{body}_FRAME = &#x27;{s[&#x27;name&#x27;]}_TOPO&#x27;&quot;</span>,
+                <span class="s">f&quot;TKFRAME_{frame}_RELATIVE = &#x27;ITRF93&#x27;&quot;</span>,
+                <span class="s">f&quot;TKFRAME_{frame}_SPEC = &#x27;ANGLES&#x27;&quot;</span>,
+                <span class="s">f&quot;TKFRAME_{frame}_UNITS = &#x27;DEGREES&#x27;&quot;</span>,
+                <span class="s">f&quot;TKFRAME_{frame}_AXES = ( 3, 2, 3 )&quot;</span>,
+                <span class="s">f&quot;TKFRAME_{frame}_ANGLES = ( {-s[&#x27;lon&#x27;]:.8f}, {-(90 - s[&#x27;lat&#x27;]):.8f}, 180.0 )&quot;</span>, <span class="s">&quot;&quot;</span>]
+    <span class="k">return</span> <span class="s">&quot;\n&quot;</span>.join(out + [<span class="s">&quot;\\begintext&quot;</span>, <span class="s">&quot;&quot;</span>])
+
+
+<span class="k">def</span> <span class="d">position_kernel</span>(sites, path):
+    <span class="s">&quot;&quot;&quot;One segment per site: the same position twice, at the start and the end, at rest in ITRF93.&quot;&quot;&quot;</span>
+    t0, t1 = sp.str2et(START), sp.str2et(STOP)
+    path.unlink(missing_ok=<span class="k">True</span>)
+    handle = sp.spkopn(str(path), <span class="s">&quot;sites on Earth&quot;</span>, <span class="n">0</span>)
+    <span class="k">for</span> s <span class="k">in</span> sites:
+        states = np.zeros((<span class="n">2</span>, <span class="n">6</span>))
+        states[:, :<span class="n">3</span>] = sp.georec(np.radians(s[<span class="s">&quot;lon&quot;</span>]), np.radians(s[<span class="s">&quot;lat&quot;</span>]), s[<span class="s">&quot;height_m&quot;</span>] / <span class="n">1000</span>, WGS84_A, WGS84_F)
+        sp.spkw08(handle, s[<span class="s">&quot;id&quot;</span>], <span class="n">399</span>, <span class="s">&quot;ITRF93&quot;</span>, t0, t1, s[<span class="s">&quot;name&quot;</span>], <span class="n">1</span>, <span class="n">2</span>, states, t0, t1 - t0)
+    sp.spkcls(handle)
+
+
+<span class="k">def</span> <span class="d">main</span>():
+    table = Path(sys.argv[<span class="n">1</span>]) <span class="k">if</span> len(sys.argv) &gt; <span class="n">1</span> <span class="k">else</span> HERE / <span class="s">&quot;sites.csv&quot;</span>
+    sites = read_sites(table)
+    sp.furnsh(str(KERNELS / <span class="s">&quot;naif0012.tls&quot;</span>))
+    (KERNELS / <span class="s">&quot;sites.tf&quot;</span>).write_text(frame_kernel(sites), encoding=<span class="s">&quot;ascii&quot;</span>, newline=<span class="s">&quot;\n&quot;</span>)
+    position_kernel(sites, KERNELS / <span class="s">&quot;sites.bsp&quot;</span>)
+    <span class="c"># ephemeris.py takes titles and time zones from this copy, so they always match the kernels</span>
+    <span class="k">if</span> table.resolve() != (KERNELS / <span class="s">&quot;sites.csv&quot;</span>).resolve():
+        (KERNELS / <span class="s">&quot;sites.csv&quot;</span>).write_bytes(table.read_bytes())
+    print(<span class="s">f&quot;{len(sites)} sites -&gt; {KERNELS / &#x27;sites.tf&#x27;}, {KERNELS / &#x27;sites.bsp&#x27;}&quot;</span>)
+
+
+<span class="k">if</span> __name__ == <span class="s">&quot;__main__&quot;</span>:
+    main()
+</code></pre></div></details><details class="quelle"><summary><code>ephemeris.py</code>, 242 lines</summary><div class="code" data-copy><p class="name"><a href="files/ephemeris.py" download>Download ephemeris.py</a></p><pre tabindex="0"><code><span class="c">#!/usr/bin/env python3</span>
+<span class="s">&quot;&quot;&quot;Sun, Moon, planets and minor planets as seen from a site on Earth, computed with NAIF SPICE.
+
+    python ephemeris.py TOKYO &quot;2027-03-01 20:00&quot;             positions, time in UTC
+    python ephemeris.py TOKYO &quot;2027-03-01 20:00&quot; --local     the same, time in the site&#x27;s own time zone
+    python ephemeris.py TOKYO 2027-03-01 --events            rise, transit and set on that local date
+    python ephemeris.py --find santiago                      search the list of sites
+    python ephemeris.py TOKYO &quot;2027-03-01 20:00&quot; --spk kernels/20000001.bsp     add a minor planet
+
+Run get_kernels.py and make_sites.py first.
+&quot;&quot;&quot;</span>
+<span class="k">import</span> argparse
+<span class="k">import</span> csv
+<span class="k">import</span> datetime <span class="k">as</span> dt
+<span class="k">import</span> sys
+<span class="k">from</span> pathlib <span class="k">import</span> Path
+<span class="k">from</span> zoneinfo <span class="k">import</span> ZoneInfo
+
+<span class="k">import</span> numpy <span class="k">as</span> np
+<span class="k">import</span> spiceypy <span class="k">as</span> sp
+<span class="k">from</span> spiceypy.utils.callbacks <span class="k">import</span> SpiceUDFUNB, SpiceUDFUNS
+
+KERNELS = Path(__file__).resolve().parent / <span class="s">&quot;kernels&quot;</span>
+UTC = dt.timezone.utc
+<span class="c"># From Mars outwards de442s holds the centre of mass of the planet with its moons (&quot;barycenter&quot;).</span>
+<span class="c"># Seen from Earth it lies within about 0.1&quot; of the planet&#x27;s own centre.</span>
+BODIES = {<span class="s">&quot;Sun&quot;</span>: <span class="s">&quot;SUN&quot;</span>, <span class="s">&quot;Moon&quot;</span>: <span class="s">&quot;MOON&quot;</span>, <span class="s">&quot;Mercury&quot;</span>: <span class="s">&quot;MERCURY&quot;</span>, <span class="s">&quot;Venus&quot;</span>: <span class="s">&quot;VENUS&quot;</span>, <span class="s">&quot;Mars&quot;</span>: <span class="s">&quot;MARS BARYCENTER&quot;</span>,
+          <span class="s">&quot;Jupiter&quot;</span>: <span class="s">&quot;JUPITER BARYCENTER&quot;</span>, <span class="s">&quot;Saturn&quot;</span>: <span class="s">&quot;SATURN BARYCENTER&quot;</span>, <span class="s">&quot;Uranus&quot;</span>: <span class="s">&quot;URANUS BARYCENTER&quot;</span>,
+          <span class="s">&quot;Neptune&quot;</span>: <span class="s">&quot;NEPTUNE BARYCENTER&quot;</span>, <span class="s">&quot;Pluto&quot;</span>: <span class="s">&quot;PLUTO BARYCENTER&quot;</span>}
+AU = <span class="n">149597870.7</span>
+HORIZON_REFRACTION = <span class="n">34</span> / <span class="n">60</span>            <span class="c"># degrees, the usual convention for rise and set</span>
+
+
+<span class="k">def</span> <span class="d">load_kernels</span>():
+    <span class="s">&quot;&quot;&quot;Load everything. If two kernels cover the same time, SPICE uses the one loaded LAST:
+    the long-term Earth orientation first, then the accurate one.&quot;&quot;&quot;</span>
+    combined = sorted(KERNELS.glob(<span class="s">&quot;earth_1962_*_combined.bpc&quot;</span>))
+    files = [KERNELS / <span class="s">&quot;naif0012.tls&quot;</span>, KERNELS / <span class="s">&quot;pck00011.tpc&quot;</span>, KERNELS / <span class="s">&quot;de442s.bsp&quot;</span>, *combined[-<span class="n">1</span>:],
+             KERNELS / <span class="s">&quot;earth_latest_high_prec.bpc&quot;</span>, KERNELS / <span class="s">&quot;sites.tf&quot;</span>, KERNELS / <span class="s">&quot;sites.bsp&quot;</span>]
+    missing = [f.name <span class="k">for</span> f <span class="k">in</span> files <span class="k">if</span> <span class="k">not</span> f.exists()]
+    <span class="k">if</span> missing <span class="k">or</span> <span class="k">not</span> combined:
+        sys.exit(<span class="s">f&quot;Missing kernels {missing}: run get_kernels.py and make_sites.py first&quot;</span>)
+    <span class="k">for</span> f <span class="k">in</span> files:
+        sp.furnsh(str(f))
+
+
+<span class="k">def</span> <span class="d">load_minor_planet</span>(path):
+    <span class="s">&quot;&quot;&quot;Load a SPK file from get_asteroid_spk.py and return {name: SPICE ID}.&quot;&quot;&quot;</span>
+    sp.furnsh(str(path))
+    <span class="k">return</span> {Path(path).stem: str(i) <span class="k">for</span> i <span class="k">in</span> sp.spkobj(str(path))}
+
+
+<span class="k">def</span> <span class="d">sites</span>():
+    <span class="k">with</span> open(KERNELS / <span class="s">&quot;sites.csv&quot;</span>, encoding=<span class="s">&quot;utf-8&quot;</span>, newline=<span class="s">&quot;&quot;</span>) <span class="k">as</span> f:
+        <span class="k">return</span> {r[<span class="s">&quot;name&quot;</span>]: r <span class="k">for</span> r <span class="k">in</span> csv.DictReader(f)}
+
+
+<span class="k">def</span> <span class="d">to_et</span>(t):
+    <span class="s">&quot;&quot;&quot;Aware datetime -&gt; ephemeris time (TDB seconds past J2000).&quot;&quot;&quot;</span>
+    <span class="k">return</span> sp.str2et(t.astimezone(UTC).strftime(<span class="s">&quot;%Y-%m-%d %H:%M:%S.%f&quot;</span>) + <span class="s">&quot; UTC&quot;</span>)
+
+
+<span class="k">def</span> <span class="d">from_et</span>(et):
+    <span class="k">return</span> dt.datetime.fromisoformat(sp.et2utc(et, <span class="s">&quot;ISOC&quot;</span>, <span class="n">3</span>)).replace(tzinfo=UTC)
+
+
+<span class="k">def</span> <span class="d">refraction</span>(alt, pressure=<span class="n">1010.0</span>, temperature=<span class="n">10.0</span>):
+    <span class="s">&quot;&quot;&quot;Refraction in degrees for the airless altitude alt (Saemundsson 1986). SPICE itself knows no atmosphere.&quot;&quot;&quot;</span>
+    <span class="k">if</span> alt &lt; -<span class="n">1</span>:
+        <span class="k">return</span> <span class="n">0.0</span>
+    r = <span class="n">1.02</span> / np.tan(np.radians(alt + <span class="n">10.3</span> / (alt + <span class="n">5.11</span>))) / <span class="n">60</span>
+    <span class="k">return</span> max(<span class="n">0.0</span>, r * pressure / <span class="n">1010</span> * <span class="n">283</span> / (<span class="n">273</span> + temperature))
+
+
+<span class="k">def</span> <span class="d">position</span>(body, et, site):
+    <span class="s">&quot;&quot;&quot;RA, Dec (astrometric, ICRF), azimuth, altitude (apparent, airless) in degrees, distance in km.&quot;&quot;&quot;</span>
+    <span class="c"># CN: where the body was when the light left it. +S: stellar aberration, including the Earth&#x27;s rotation.</span>
+    p, _ = sp.spkpos(body, et, <span class="s">&quot;J2000&quot;</span>, <span class="s">&quot;CN&quot;</span>, site)
+    _, ra, dec = sp.recrad(p)
+    p, _ = sp.spkpos(body, et, <span class="s">f&quot;{site}_TOPO&quot;</span>, <span class="s">&quot;CN+S&quot;</span>, site)
+    dist, az, alt = sp.recazl(p, <span class="k">False</span>, <span class="k">True</span>)       <span class="c"># azimuth from north through east, altitude upwards</span>
+    <span class="k">return</span> np.degrees(ra), np.degrees(dec), np.degrees(az), np.degrees(alt), dist
+
+
+<span class="k">def</span> <span class="d">semidiameter</span>(body, et, site):
+    <span class="s">&quot;&quot;&quot;Angular radius in degrees for the Sun and Moon; everything else counts as a point.&quot;&quot;&quot;</span>
+    <span class="k">if</span> body <span class="k">not</span> <span class="k">in</span> (<span class="s">&quot;SUN&quot;</span>, <span class="s">&quot;MOON&quot;</span>):
+        <span class="k">return</span> <span class="n">0.0</span>
+    radius = sp.bodvrd(body, <span class="s">&quot;RADII&quot;</span>, <span class="n">3</span>)[<span class="n">1</span>][<span class="n">0</span>]
+    <span class="k">return</span> np.degrees(np.arcsin(radius / position(body, et, site)[<span class="n">4</span>]))
+
+
+<span class="k">def</span> <span class="d">find_times</span>(run, t0, t1, step=<span class="n">600.0</span>):
+    <span class="s">&quot;&quot;&quot;Run one of SPICE&#x27;s geometry finder searches between t0 and t1 and return the times found.
+    step must be shorter than the time the body spends on either side of the limit.&quot;&quot;&quot;</span>
+    window, result = sp.cell_double(<span class="n">2</span>), sp.cell_double(<span class="n">1000</span>)
+    sp.wninsd(t0, t1, window)
+    run(step, <span class="n">500</span>, window, result)
+    <span class="k">return</span> [sp.wnfetd(result, i)[<span class="n">0</span>] <span class="k">for</span> i <span class="k">in</span> range(sp.wncard(result))]
+
+
+<span class="k">def</span> <span class="d">upper_limb</span>(body, et, site):
+    <span class="s">&quot;&quot;&quot;Altitude of the body&#x27;s upper edge in degrees, lifted by 34&#x27; of refraction. Zero means: rising or setting.&quot;&quot;&quot;</span>
+    <span class="k">return</span> position(body, et, site)[<span class="n">3</span>] + semidiameter(body, et, site) + HORIZON_REFRACTION
+
+
+<span class="k">def</span> <span class="d">horizon_crossings</span>(body, site, t0, t1):
+    <span class="s">&quot;&quot;&quot;Times at which the upper edge is on the horizon.&quot;&quot;&quot;</span>
+    errors = []
+
+    <span class="k">def</span> <span class="d">limb</span>(et):
+        <span class="k">try</span>:
+            <span class="k">return</span> upper_limb(body, et, site)
+        <span class="k">except</span> sp.exceptions.SpiceyError <span class="k">as</span> e:      <span class="c"># an error inside a callback would get lost: keep it</span>
+            errors.append(e)
+            <span class="k">return</span> <span class="n">0.0</span>
+
+    <span class="c"># SPICE calls these two functions from C: the quantity itself, and whether it is decreasing</span>
+    value = SpiceUDFUNS(limb)
+    decreasing = SpiceUDFUNB(<span class="k">lambda</span> f, et: limb(et + <span class="n">1</span>) &lt; limb(et - <span class="n">1</span>))
+    found = find_times(<span class="k">lambda</span> *a: sp.gfuds(value, decreasing, <span class="s">&quot;=&quot;</span>, <span class="n">0.0</span>, <span class="n">0.0</span>, *a), t0, t1)
+    <span class="k">if</span> errors:
+        <span class="k">raise</span> errors[<span class="n">0</span>]
+    <span class="k">return</span> found
+
+
+<span class="k">def</span> <span class="d">meridian_crossings</span>(body, site, t0, t1):
+    <span class="s">&quot;&quot;&quot;Times at which the body is exactly north or south: y = 0 in the site&#x27;s frame (+Y is west).&quot;&quot;&quot;</span>
+    <span class="k">return</span> find_times(<span class="k">lambda</span> *a: sp.gfposc(body, <span class="s">f&quot;{site}_TOPO&quot;</span>, <span class="s">&quot;CN+S&quot;</span>, site, <span class="s">&quot;RECTANGULAR&quot;</span>, <span class="s">&quot;Y&quot;</span>, <span class="s">&quot;=&quot;</span>, <span class="n">0.0</span>, <span class="n">0.0</span>, *a), t0, t1)
+
+
+<span class="k">def</span> <span class="d">events</span>(body, site, t0, t1):
+    <span class="s">&quot;&quot;&quot;Rise, upper transit and set between t0 and t1: [(et, kind, azimuth, altitude)].&quot;&quot;&quot;</span>
+    found = []
+    <span class="k">for</span> et <span class="k">in</span> horizon_crossings(body, site, t0, t1):
+        rising = position(body, et + <span class="n">1</span>, site)[<span class="n">3</span>] &gt; position(body, et - <span class="n">1</span>, site)[<span class="n">3</span>]
+        found.append((et, <span class="s">&quot;rise&quot;</span> <span class="k">if</span> rising <span class="k">else</span> <span class="s">&quot;set&quot;</span>))
+    lat = np.radians(float(sites()[site][<span class="s">&quot;lat&quot;</span>]))
+    <span class="k">if</span> np.cos(lat) &gt; <span class="n">1e-4</span>:                                     <span class="c"># within 600 m of a pole: no usable meridian</span>
+        <span class="k">for</span> et <span class="k">in</span> meridian_crossings(body, site, t0, t1):
+            x, _, z = sp.spkpos(body, et, <span class="s">f&quot;{site}_TOPO&quot;</span>, <span class="s">&quot;CN+S&quot;</span>, site)[<span class="n">0</span>]
+            <span class="k">if</span> z * np.cos(lat) - x * np.sin(lat) &gt; <span class="n">0</span>:          <span class="c"># upper, not lower transit</span>
+                found.append((et, <span class="s">&quot;transit&quot;</span>))
+    <span class="k">return</span> [(et, kind, *position(body, et, site)[<span class="n">2</span>:<span class="n">4</span>]) <span class="k">for</span> et, kind <span class="k">in</span> sorted(found)]
+
+
+<span class="k">def</span> <span class="d">read_time</span>(text, zone):
+    <span class="s">&quot;&quot;&quot;&#x27;2027-03-01 20:00&#x27; in the given zone, or with its own offset: &#x27;2027-03-01 20:00+09:00&#x27;.&quot;&quot;&quot;</span>
+    t = dt.datetime.fromisoformat(text)
+    <span class="k">if</span> t.tzinfo:
+        <span class="k">return</span> t
+    t = t.replace(tzinfo=zone)
+    <span class="k">if</span> t.astimezone(UTC).astimezone(zone).replace(tzinfo=<span class="k">None</span>) != t.replace(tzinfo=<span class="k">None</span>):
+        sys.exit(<span class="s">f&quot;{text} does not exist in {zone}: the clocks are put forward&quot;</span>)
+    <span class="k">if</span> t.utcoffset() != t.replace(fold=<span class="n">1</span>).utcoffset():
+        print(<span class="s">f&quot;Note: {text} occurs twice in {zone}. This is the first; for the second, add its UTC offset, e.g. +01:00&quot;</span>)
+    <span class="k">return</span> t
+
+
+<span class="k">def</span> <span class="d">hms</span>(ra):
+    s = round(ra / <span class="n">15</span> * <span class="n">36000</span>) % <span class="n">864000</span>
+    <span class="k">return</span> <span class="s">f&quot;{s // 36000:02d} {s // 600 % 60:02d} {s % 600 / 10:04.1f}&quot;</span>
+
+
+<span class="k">def</span> <span class="d">dms</span>(dec):
+    s = round(abs(dec) * <span class="n">3600</span>)
+    <span class="k">return</span> <span class="s">f&quot;{&#x27;-&#x27; if dec &lt; 0 else &#x27;+&#x27;}{s // 3600:02d} {s // 60 % 60:02d} {s % 60:02d}&quot;</span>
+
+
+<span class="k">def</span> <span class="d">print_positions</span>(site, t, bodies, pressure, temperature):
+    et = to_et(t)
+    print(<span class="s">f&quot;{&#x27;&#x27;:10s}{&#x27;RA (ICRF)&#x27;:&gt;12s}{&#x27;Dec (ICRF)&#x27;:&gt;12s}{&#x27;Distance&#x27;:&gt;14s}{&#x27;Azimuth&#x27;:&gt;10s}&quot;</span>
+          <span class="s">f&quot;{&#x27;Altitude&#x27;:&gt;10s}{&#x27;Refraction&#x27;:&gt;12s}{&#x27;Seen at&#x27;:&gt;10s}&quot;</span>)
+    <span class="k">for</span> name, body <span class="k">in</span> bodies.items():
+        ra, dec, az, alt, dist = position(body, et, site)
+        r = refraction(alt, pressure, temperature)
+        d = <span class="s">f&quot;{dist:,.0f} km&quot;</span> <span class="k">if</span> dist &lt; <span class="n">1e7</span> <span class="k">else</span> <span class="s">f&quot;{dist / AU:.6f} au&quot;</span>
+        print(<span class="s">f&quot;{name:10s}{hms(ra):&gt;12s}{dms(dec):&gt;12s}{d:&gt;14s}{az:10.4f}{alt:10.4f}{r:12.4f}{alt + r:10.4f}&quot;</span>)
+
+
+<span class="k">def</span> <span class="d">print_events</span>(site, day, zone, bodies):
+    t0 = dt.datetime.combine(day, dt.time(), zone)
+    t1 = dt.datetime.combine(day + dt.timedelta(days=<span class="n">1</span>), dt.time(), zone)
+    <span class="k">for</span> name, body <span class="k">in</span> bodies.items():
+        found = events(body, site, to_et(t0), to_et(t1))
+        <span class="k">if</span> <span class="k">not</span> any(kind <span class="k">in</span> (<span class="s">&quot;rise&quot;</span>, <span class="s">&quot;set&quot;</span>) <span class="k">for</span> _, kind, *_ <span class="k">in</span> found):
+            up = upper_limb(body, to_et(t0), site) &gt; <span class="n">0</span>
+            print(<span class="s">f&quot;{name:10s}{&#x27;above&#x27; if up else &#x27;below&#x27;} the horizon all day&quot;</span>)
+        <span class="k">for</span> et, kind, az, alt <span class="k">in</span> found:
+            where = <span class="s">f&quot;altitude {alt:.1f}&quot;</span> <span class="k">if</span> kind == <span class="s">&quot;transit&quot;</span> <span class="k">else</span> <span class="s">f&quot;azimuth {az:.1f}&quot;</span>
+            print(<span class="s">f&quot;{name:10s}{kind:8s} {from_et(et).astimezone(zone):%H:%M:%S}   {where}&quot;</span>)
+
+
+<span class="k">def</span> <span class="d">main</span>():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument(<span class="s">&quot;site&quot;</span>, nargs=<span class="s">&quot;?&quot;</span>, help=<span class="s">&quot;name from sites.csv, e.g. CAPE_TOWN&quot;</span>)
+    ap.add_argument(<span class="s">&quot;time&quot;</span>, nargs=<span class="s">&quot;?&quot;</span>, help=<span class="s">&#x27;&quot;YYYY-MM-DD hh:mm[:ss]&quot;, or a date with --events&#x27;</span>)
+    ap.add_argument(<span class="s">&quot;--local&quot;</span>, action=<span class="s">&quot;store_true&quot;</span>, help=<span class="s">&quot;time is given in the site&#x27;s time zone&quot;</span>)
+    ap.add_argument(<span class="s">&quot;--events&quot;</span>, action=<span class="s">&quot;store_true&quot;</span>, help=<span class="s">&quot;rise, transit and set on a local date&quot;</span>)
+    ap.add_argument(<span class="s">&quot;--bodies&quot;</span>, nargs=<span class="s">&quot;+&quot;</span>, metavar=<span class="s">&quot;NAME&quot;</span>, help=<span class="s">&quot;e.g. Moon Mars&quot;</span>)
+    ap.add_argument(<span class="s">&quot;--spk&quot;</span>, nargs=<span class="s">&quot;+&quot;</span>, default=[], metavar=<span class="s">&quot;FILE&quot;</span>, help=<span class="s">&quot;minor planets from get_asteroid_spk.py&quot;</span>)
+    ap.add_argument(<span class="s">&quot;--pressure&quot;</span>, type=float, default=<span class="n">1010.0</span>, help=<span class="s">&quot;hPa, for the refraction&quot;</span>)
+    ap.add_argument(<span class="s">&quot;--temperature&quot;</span>, type=float, default=<span class="n">10.0</span>, help=<span class="s">&quot;degrees Celsius, for the refraction&quot;</span>)
+    ap.add_argument(<span class="s">&quot;--find&quot;</span>, metavar=<span class="s">&quot;TEXT&quot;</span>, help=<span class="s">&quot;search names, titles, countries and time zones&quot;</span>)
+    args = ap.parse_args()
+    load_kernels()
+    table = sites()
+    <span class="k">if</span> args.find:
+        <span class="k">for</span> s <span class="k">in</span> table.values():
+            <span class="k">if</span> args.find.lower() <span class="k">in</span> <span class="s">&quot; &quot;</span>.join(s.values()).lower():
+                print(<span class="s">f&quot;{s[&#x27;name&#x27;]:22s}{float(s[&#x27;lat&#x27;]):9.4f}{float(s[&#x27;lon&#x27;]):10.4f}{float(s[&#x27;height_m&#x27;]):7.0f} m  {s[&#x27;title&#x27;]}&quot;</span>)
+        <span class="k">return</span>
+    <span class="k">if</span> <span class="k">not</span> args.site <span class="k">or</span> <span class="k">not</span> args.time:
+        ap.error(<span class="s">&quot;site and time are required&quot;</span>)
+    site = args.site.upper()
+    <span class="k">if</span> site <span class="k">not</span> <span class="k">in</span> table:
+        sys.exit(<span class="s">f&quot;Unknown site {site}; try: python ephemeris.py --find {args.site}&quot;</span>)
+    bodies = {b.capitalize(): BODIES[b.capitalize()] <span class="k">for</span> b <span class="k">in</span> args.bodies} <span class="k">if</span> args.bodies <span class="k">else</span> dict(BODIES)
+    <span class="k">for</span> path <span class="k">in</span> args.spk:
+        bodies.update(load_minor_planet(path))
+    zone = ZoneInfo(table[site][<span class="s">&quot;tz&quot;</span>])
+    <span class="k">try</span>:
+        run(args, table, site, zone, bodies)
+    <span class="k">except</span> sp.exceptions.SpiceyError <span class="k">as</span> e:
+        sys.exit(<span class="s">f&quot;SPICE has no data for this time. Places on Earth work from 1962 to 2126, minor planets for the &quot;</span>
+                 <span class="s">f&quot;period you downloaded.\n{e.short or &#x27;&#x27;} {e.long or &#x27;&#x27;}&quot;</span>)
+
+
+<span class="k">def</span> <span class="d">run</span>(args, table, site, zone, bodies):
+    <span class="k">if</span> args.events:
+        day = dt.datetime.fromisoformat(args.time).date()
+        print(<span class="s">f&quot;{table[site][&#x27;title&#x27;]}, {day}, times in {zone.key}\n&quot;</span>)
+        print_events(site, day, zone, bodies)
+    <span class="k">else</span>:
+        t = read_time(args.time, zone <span class="k">if</span> args.local <span class="k">else</span> UTC)
+        print(<span class="s">f&quot;{table[site][&#x27;title&#x27;]}, {t.astimezone(UTC):%Y-%m-%d %H:%M:%S} UTC = &quot;</span>
+              <span class="s">f&quot;{t.astimezone(zone):%Y-%m-%d %H:%M:%S} {zone.key}\n&quot;</span>)
+        print_positions(site, t, bodies, args.pressure, args.temperature)
+
+
+<span class="k">if</span> __name__ == <span class="s">&quot;__main__&quot;</span>:
+    main()
+</code></pre></div></details><details class="quelle"><summary><code>check_horizons.py</code>, 163 lines</summary><div class="code" data-copy><p class="name"><a href="files/check_horizons.py" download>Download check_horizons.py</a></p><pre tabindex="0"><code><span class="c">#!/usr/bin/env python3</span>
+<span class="s">&quot;&quot;&quot;Compare ephemeris.py with JPL Horizons. Needs the internet and takes about a minute.
+
+    python check_horizons.py                       positions at eight sites
+    python check_horizons.py --events              rise, transit and set instead
+    python check_horizons.py --sites TOKYO QUITO --spk kernels/20000001.bsp --times &quot;2027-01-15 12:00&quot;
+
+The numbers are angles between the two directions in the sky. They are compared three ways:
+    RA/Dec      astrometric direction from the site: orbits, light time, site position
+    Az/Alt      as printed by ephemeris.py
+    Az/Alt *    the same, but with north and the horizon referred to the Earth&#x27;s rotation axis of the
+                moment, as the numbers show Horizons does. ITRF93 uses a fixed pole. The difference is polar
+                motion, up to about 0.5&quot; and more in azimuth near the poles.
+
+For dates beyond the prediction in earth_latest_high_prec.bpc (about three months ahead) Az/Alt differs by
+several arcseconds, because nobody knows the Earth&#x27;s exact rotation angle that far ahead.
+&quot;&quot;&quot;</span>
+<span class="k">import</span> argparse
+<span class="k">import</span> time
+<span class="k">import</span> urllib.error
+<span class="k">import</span> urllib.parse
+<span class="k">import</span> urllib.request
+
+<span class="k">import</span> numpy <span class="k">as</span> np
+<span class="k">import</span> spiceypy <span class="k">as</span> sp
+
+<span class="k">import</span> ephemeris <span class="k">as</span> eph
+
+API = <span class="s">&quot;https://ssd.jpl.nasa.gov/api/horizons.api&quot;</span>
+SITES = [<span class="s">&quot;TROMSO&quot;</span>, <span class="s">&quot;KIEL&quot;</span>, <span class="s">&quot;TOKYO&quot;</span>, <span class="s">&quot;MAUNA_KEA&quot;</span>, <span class="s">&quot;QUITO&quot;</span>, <span class="s">&quot;CAPE_TOWN&quot;</span>, <span class="s">&quot;USHUAIA&quot;</span>, <span class="s">&quot;MCMURDO&quot;</span>]
+TIMES = [<span class="s">&quot;2020-02-29 06:00&quot;</span>, <span class="s">&quot;2024-04-08 18:00&quot;</span>, <span class="s">&quot;2026-06-21 03:00&quot;</span>, <span class="s">&quot;2026-12-15 22:00&quot;</span>]
+HORIZONS_ID = {<span class="s">&quot;Sun&quot;</span>: <span class="s">&quot;10&quot;</span>, <span class="s">&quot;Moon&quot;</span>: <span class="s">&quot;301&quot;</span>, <span class="s">&quot;Venus&quot;</span>: <span class="s">&quot;299&quot;</span>, <span class="s">&quot;Mars&quot;</span>: <span class="s">&quot;4&quot;</span>, <span class="s">&quot;Jupiter&quot;</span>: <span class="s">&quot;5&quot;</span>, <span class="s">&quot;Saturn&quot;</span>: <span class="s">&quot;6&quot;</span>,
+               <span class="s">&quot;Mercury&quot;</span>: <span class="s">&quot;199&quot;</span>, <span class="s">&quot;Uranus&quot;</span>: <span class="s">&quot;7&quot;</span>, <span class="s">&quot;Neptune&quot;</span>: <span class="s">&quot;8&quot;</span>, <span class="s">&quot;Pluto&quot;</span>: <span class="s">&quot;9&quot;</span>}
+ARCSEC = <span class="n">3600</span> * <span class="n">180</span> / np.pi
+
+
+<span class="k">def</span> <span class="d">ask</span>(command, site, **extra):
+    query = {<span class="s">&quot;format&quot;</span>: <span class="s">&quot;text&quot;</span>, <span class="s">&quot;EPHEM_TYPE&quot;</span>: <span class="s">&quot;&#x27;OBSERVER&#x27;&quot;</span>, <span class="s">&quot;OBJ_DATA&quot;</span>: <span class="s">&quot;&#x27;NO&#x27;&quot;</span>, <span class="s">&quot;COMMAND&quot;</span>: <span class="s">f&quot;&#x27;{command}&#x27;&quot;</span>,
+             <span class="s">&quot;CENTER&quot;</span>: <span class="s">&quot;&#x27;coord@399&#x27;&quot;</span>, <span class="s">&quot;COORD_TYPE&quot;</span>: <span class="s">&quot;&#x27;GEODETIC&#x27;&quot;</span>, <span class="s">&quot;ANG_FORMAT&quot;</span>: <span class="s">&quot;&#x27;DEG&#x27;&quot;</span>, <span class="s">&quot;APPARENT&quot;</span>: <span class="s">&quot;&#x27;AIRLESS&#x27;&quot;</span>,
+             <span class="s">&quot;SITE_COORD&quot;</span>: <span class="s">f&quot;&#x27;{site[&#x27;lon&#x27;]},{site[&#x27;lat&#x27;]},{float(site[&#x27;height_m&#x27;]) / 1000}&#x27;&quot;</span>,
+             <span class="s">&quot;TIME_TYPE&quot;</span>: <span class="s">&quot;&#x27;UT&#x27;&quot;</span>, <span class="s">&quot;EXTRA_PREC&quot;</span>: <span class="s">&quot;&#x27;YES&#x27;&quot;</span>, <span class="s">&quot;CSV_FORMAT&quot;</span>: <span class="s">&quot;&#x27;YES&#x27;&quot;</span>, **extra}
+    url = API + <span class="s">&quot;?&quot;</span> + urllib.parse.urlencode(query)
+    <span class="k">for</span> attempt <span class="k">in</span> range(<span class="n">4</span>):
+        <span class="k">try</span>:
+            <span class="k">with</span> urllib.request.urlopen(url, timeout=<span class="n">60</span>) <span class="k">as</span> r:
+                text = r.read().decode()
+            <span class="k">break</span>
+        <span class="k">except</span> urllib.error.HTTPError:          <span class="c"># Horizons answers one request at a time; try again</span>
+            time.sleep(<span class="n">3</span>)
+    <span class="k">else</span>:
+        <span class="k">raise</span> SystemExit(<span class="s">&quot;Horizons is not answering&quot;</span>)
+    <span class="k">if</span> <span class="s">&quot;$$SOE&quot;</span> <span class="k">not</span> <span class="k">in</span> text:
+        <span class="k">raise</span> SystemExit(text[-<span class="n">1500</span>:])
+    <span class="k">return</span> [[x.strip() <span class="k">for</span> x <span class="k">in</span> line.split(<span class="s">&quot;,&quot;</span>)] <span class="k">for</span> line <span class="k">in</span>
+            text.split(<span class="s">&quot;$$SOE&quot;</span>)[<span class="n">1</span>].split(<span class="s">&quot;$$EOE&quot;</span>)[<span class="n">0</span>].strip().splitlines()]
+
+
+<span class="k">def</span> <span class="d">unit</span>(lon, lat):
+    lon, lat = np.radians([lon, lat])
+    <span class="k">return</span> np.array([np.cos(lat) * np.cos(lon), np.cos(lat) * np.sin(lon), np.sin(lat)])
+
+
+<span class="k">def</span> <span class="d">apart</span>(a, b):
+    <span class="k">return</span> <span class="n">2</span> * np.arcsin(np.linalg.norm(a - b) / <span class="n">2</span>) * ARCSEC
+
+
+<span class="k">def</span> <span class="d">refer_to_true_pole</span>(az, alt, et, site):
+    <span class="s">&quot;&quot;&quot;Turn a direction from the ITRF93 horizon to one based on the Earth&#x27;s momentary rotation axis.&quot;&quot;&quot;</span>
+    _, omega = sp.xf2rav(sp.sxform(<span class="s">&quot;J2000&quot;</span>, <span class="s">&quot;ITRF93&quot;</span>, et))             <span class="c"># angular velocity, J2000 axes</span>
+    px, py, _ = sp.mxv(sp.pxform(<span class="s">&quot;J2000&quot;</span>, <span class="s">&quot;ITRF93&quot;</span>, et), sp.vhat(omega))      <span class="c"># axis in ITRF93: px = xp, py = -yp</span>
+    lat, lon = np.radians(float(site[<span class="s">&quot;lat&quot;</span>])), np.radians(float(site[<span class="s">&quot;lon&quot;</span>]))
+    dlat = px * np.cos(lon) + py * np.sin(lon)                         <span class="c"># shift of the site&#x27;s latitude</span>
+    rot = (py * np.cos(lon) - px * np.sin(lon)) / np.cos(lat)          <span class="c"># turn of the north direction</span>
+    n, e, u = unit(az, alt)
+    v = np.array([n + rot * e + dlat * u, e - rot * n, u - dlat * n])
+    <span class="k">return</span> v / np.linalg.norm(v)
+
+
+<span class="k">def</span> <span class="d">check_positions</span>(names, bodies, ids, times):
+    worst = {}
+    print(<span class="s">f&quot;{&#x27;largest difference, arcsec&#x27;:28s}{&#x27;RA/Dec&#x27;:&gt;9s}{&#x27;Az/Alt&#x27;:&gt;9s}{&#x27;Az/Alt *&#x27;:&gt;10s}{&#x27;distance&#x27;:&gt;12s}&quot;</span>)
+    <span class="k">for</span> name <span class="k">in</span> names:
+        site, rows = eph.sites()[name], []
+        <span class="k">for</span> body, spice_name <span class="k">in</span> bodies.items():
+            answer = ask(ids[body], site, QUANTITIES=<span class="s">&quot;&#x27;1,4,20&#x27;&quot;</span>, RANGE_UNITS=<span class="s">&quot;&#x27;KM&#x27;&quot;</span>, TLIST=<span class="s">&quot; &quot;</span>.join(<span class="s">f&quot;&#x27;{t}&#x27;&quot;</span> <span class="k">for</span> t <span class="k">in</span> times))
+            <span class="k">for</span> t, line <span class="k">in</span> zip(times, answer):
+                h = [float(x) <span class="k">for</span> x <span class="k">in</span> line[<span class="n">3</span>:<span class="n">8</span>]]
+                et = sp.str2et(t + <span class="s">&quot; UTC&quot;</span>)
+                ra, dec, az, alt, dist = eph.position(spice_name, et, name)
+                seen = unit(h[<span class="n">2</span>], h[<span class="n">3</span>])
+                row = (apart(unit(ra, dec), unit(h[<span class="n">0</span>], h[<span class="n">1</span>])), apart(unit(az, alt), seen),
+                       apart(refer_to_true_pole(az, alt, et, site), seen), abs(dist - h[<span class="n">4</span>]))
+                rows.append(row)
+                worst.setdefault(body, []).append(row)
+        r = np.max(rows, axis=<span class="n">0</span>)
+        print(<span class="s">f&quot;{name:28s}{r[0]:9.4f}{r[1]:9.3f}{r[2]:10.3f}{r[3]:9.3f} km&quot;</span>)
+    print()
+    <span class="k">for</span> body, rows <span class="k">in</span> worst.items():
+        r = np.max(rows, axis=<span class="n">0</span>)
+        print(<span class="s">f&quot;{body:28s}{r[0]:9.4f}{r[1]:9.3f}{r[2]:10.3f}{r[3]:9.3f} km&quot;</span>)
+
+
+<span class="k">def</span> <span class="d">is_lower_transit</span>(body, et, site):
+    x, _, z = sp.spkpos(body, et, <span class="s">f&quot;{site}_TOPO&quot;</span>, <span class="s">&quot;CN+S&quot;</span>, site)[<span class="n">0</span>]
+    lat = np.radians(float(eph.sites()[site][<span class="s">&quot;lat&quot;</span>]))
+    <span class="k">return</span> z * np.cos(lat) - x * np.sin(lat) &lt; <span class="n">0</span>
+
+
+<span class="k">def</span> <span class="d">check_events</span>(names, bodies, ids, day):
+    <span class="s">&quot;&quot;&quot;Horizons names the first full minute after an event, so the differences should lie between -60 and 0 s.
+    GEO means: flat horizon with refraction, as in ephemeris.py, not lowered for sites on mountains.
+    Horizons marks the transit &quot;t&quot; and the greatest altitude &quot;e&quot;, or only &quot;e&quot; if both fall into one minute.
+    For the Moon they can be minutes apart. It also lists lower transits above the horizon.&quot;&quot;&quot;</span>
+    t0 = sp.str2et(day + <span class="s">&quot; 00:00 UTC&quot;</span>)
+    kinds, diffs, only_ours, only_theirs = {<span class="s">&quot;r&quot;</span>: <span class="s">&quot;rise&quot;</span>, <span class="s">&quot;t&quot;</span>: <span class="s">&quot;transit&quot;</span>, <span class="s">&quot;e&quot;</span>: <span class="s">&quot;transit&quot;</span>, <span class="s">&quot;s&quot;</span>: <span class="s">&quot;set&quot;</span>}, [], <span class="n">0</span>, <span class="n">0</span>
+    <span class="k">for</span> name <span class="k">in</span> names:
+        <span class="k">for</span> body, spice_name <span class="k">in</span> bodies.items():
+            answer = ask(ids[body], eph.sites()[name], QUANTITIES=<span class="s">&quot;&#x27;4&#x27;&quot;</span>, START_TIME=<span class="s">f&quot;&#x27;{day}&#x27;&quot;</span>,
+                         STOP_TIME=<span class="s">f&quot;&#x27;{day} 23:59&#x27;&quot;</span>, STEP_SIZE=<span class="s">&quot;&#x27;1m&#x27;&quot;</span>, R_T_S_ONLY=<span class="s">&quot;&#x27;GEO&#x27;&quot;</span>)
+            theirs = [(kinds[x[<span class="n">2</span>]], sp.str2et(x[<span class="n">0</span>] + <span class="s">&quot; UTC&quot;</span>), x[<span class="n">2</span>]) <span class="k">for</span> x <span class="k">in</span> answer <span class="k">if</span> len(x) &gt; <span class="n">2</span> <span class="k">and</span> x[<span class="n">2</span>] <span class="k">in</span> kinds]
+            line = []
+            <span class="k">for</span> et, kind, _, alt <span class="k">in</span> eph.events(spice_name, name, t0, t0 + <span class="n">86340</span>):
+                match = min((h <span class="k">for</span> h <span class="k">in</span> theirs <span class="k">if</span> h[<span class="n">0</span>] == kind),
+                            key=<span class="k">lambda</span> h: abs(et - h[<span class="n">1</span>]) + (<span class="n">600</span> <span class="k">if</span> h[<span class="n">2</span>] == <span class="s">&quot;e&quot;</span> <span class="k">else</span> <span class="n">0</span>), default=<span class="k">None</span>)
+                text = <span class="s">f&quot;{kind} {eph.from_et(et):%H:%M:%S}&quot;</span>
+                <span class="k">if</span> match <span class="k">and</span> abs(et - match[<span class="n">1</span>]) &lt; <span class="n">300</span>:
+                    theirs.remove(match)
+                    diffs.append(et - match[<span class="n">1</span>])
+                    line.append(<span class="s">f&quot;{text} ({et - match[1]:+.0f} s)&quot;</span>)
+                <span class="k">elif</span> alt &lt; -<span class="n">1</span>:
+                    line.append(<span class="s">f&quot;{text} (below the horizon, not listed by Horizons)&quot;</span>)
+                <span class="k">else</span>:
+                    only_ours += <span class="n">1</span>
+                    line.append(<span class="s">f&quot;{text} (NOT IN HORIZONS)&quot;</span>)
+            <span class="k">for</span> kind, et, mark <span class="k">in</span> theirs:
+                <span class="k">if</span> mark == <span class="s">&quot;e&quot;</span> <span class="k">or</span> mark == <span class="s">&quot;t&quot;</span> <span class="k">and</span> is_lower_transit(spice_name, et, name):
+                    <span class="k">continue</span>
+                only_theirs += <span class="n">1</span>
+                line.append(<span class="s">f&quot;{kind} {eph.from_et(et):%H:%M} (ONLY IN HORIZONS)&quot;</span>)
+            print(<span class="s">f&quot;{name:12s}{body:9s}&quot;</span> + <span class="s">&quot;, &quot;</span>.join(line <span class="k">or</span> [<span class="s">&quot;no events&quot;</span>]))
+    span = <span class="s">f&quot;differences from {min(diffs):.0f} to {max(diffs):+.0f} s, &quot;</span> <span class="k">if</span> diffs <span class="k">else</span> <span class="s">&quot;&quot;</span>
+    print(<span class="s">f&quot;\n{len(diffs)} events in both, {span}{only_ours} only here, {only_theirs} only in Horizons&quot;</span>)
+
+
+<span class="k">def</span> <span class="d">main</span>():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument(<span class="s">&quot;--sites&quot;</span>, nargs=<span class="s">&quot;+&quot;</span>, default=SITES)
+    ap.add_argument(<span class="s">&quot;--bodies&quot;</span>, nargs=<span class="s">&quot;+&quot;</span>, default=[<span class="s">&quot;Sun&quot;</span>, <span class="s">&quot;Moon&quot;</span>, <span class="s">&quot;Venus&quot;</span>, <span class="s">&quot;Mars&quot;</span>, <span class="s">&quot;Jupiter&quot;</span>, <span class="s">&quot;Saturn&quot;</span>])
+    ap.add_argument(<span class="s">&quot;--times&quot;</span>, nargs=<span class="s">&quot;+&quot;</span>, default=TIMES)
+    ap.add_argument(<span class="s">&quot;--spk&quot;</span>, nargs=<span class="s">&quot;+&quot;</span>, default=[])
+    ap.add_argument(<span class="s">&quot;--events&quot;</span>, metavar=<span class="s">&quot;DATE&quot;</span>, nargs=<span class="s">&quot;?&quot;</span>, const=<span class="s">&quot;2027-01-15&quot;</span>)
+    args = ap.parse_args()
+    eph.load_kernels()
+    bodies, ids = {b: eph.BODIES[b] <span class="k">for</span> b <span class="k">in</span> args.bodies}, dict(HORIZONS_ID)
+    <span class="k">for</span> path <span class="k">in</span> args.spk:
+        <span class="k">for</span> name, spice_id <span class="k">in</span> eph.load_minor_planet(path).items():
+            bodies[name], ids[name] = spice_id, <span class="s">f&quot;DES={spice_id};&quot;</span>
+    (check_events(args.sites, bodies, ids, args.events) <span class="k">if</span> args.events
+     <span class="k">else</span> check_positions(args.sites, bodies, ids, args.times))
+
+
+<span class="k">if</span> __name__ == <span class="s">&quot;__main__&quot;</span>:
+    main()
+</code></pre></div></details>
+<p>Next: <a href="../spice-asteroids/">minor planets with orbits from JPL</a>.</p>
+<p class="leise">Kernels and SPICE: NASA/JPL, NAIF. Python interface: <a href="https://github.com/AndrewAnnex/SpiceyPy">SpiceyPy</a>. Places: mostly <a href="https://www.geonames.org/">GeoNames</a>, CC BY 4.0.</p></main><footer class="fuss">Computed with NAIF SPICE (JPL DE442), JPL Horizons, Minor Planet Center, Hipparcos/Tycho-2, IMO. No warranty. Results (PDF, KML, maps, data) under CC BY 4.0, code under the MIT licence.<br><a href="../../../en/impressum/">Legal notice and licences</a> · <a href="https://github.com/year-in-the-sky/ayear">Source code</a> · <a rel="me" href="https://academiccloud.social/@thomasrinder">Mastodon</a> · <a href="https://bsky.app/profile/year-in-the-sky.github.io">Bluesky</a> · <a href="https://x.com/yearintheskykie">X</a></footer>
+<script src="../../../seite.js?v=c73f1417"></script>
+<script src="../../../en/code/code.js?v=83856a35" defer></script>
+</body>
+</html>

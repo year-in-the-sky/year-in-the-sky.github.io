@@ -1,0 +1,328 @@
+name,title,country,lat,lon,height_m,tz
+AACHEN,Aachen,DE,50.7766,6.0834,266,Europe/Berlin
+ABISKO,Abisko (aurora),SE,68.3495,18.8312,380,Europe/Stockholm
+ABUJA,Abuja,NG,9.0579,7.4951,476,Africa/Lagos
+ABU_DHABI,Abu Dhabi,AE,24.4512,54.397,6,Asia/Dubai
+ACCRA,Accra,GH,5.556,-0.1969,33,Africa/Accra
+ADDIS_ABABA,Addis Ababa,ET,9.025,38.7469,2405,Africa/Addis_Ababa
+AKUREYRI,Akureyri,IS,65.6835,-18.0878,0,Atlantic/Reykjavik
+ALGIERS,Algiers,DZ,36.7323,3.0875,113,Africa/Algiers
+AMMAN,Amman,JO,31.9552,35.945,757,Asia/Amman
+AMSTERDAM,Amsterdam,NL,52.374,4.8897,13,Europe/Amsterdam
+ANCHORAGE,Anchorage,US,61.2181,-149.9003,31,America/Anchorage
+ANDORRA_LA_VELLA,Andorra la Vella,AD,42.5078,1.5211,1037,Europe/Andorra
+ANKARA,Ankara,TR,39.9199,32.8543,850,Europe/Istanbul
+ANTANANARIVO,Antananarivo,MG,-18.9137,47.5361,1274,Indian/Antananarivo
+ANTOFAGASTA,Antofagasta,CL,-23.6509,-70.3975,276,America/Santiago
+ASHGABAT,Ashgabat,TM,37.95,58.3833,219,Asia/Ashgabat
+ASMARA,Asmara,ER,15.3381,38.9318,2334,Africa/Asmara
+ASTANA,Astana,KZ,51.1801,71.446,358,Asia/Almaty
+ASUNCION,Asunción,PY,-25.2865,-57.647,113,America/Asuncion
+ATHENS,Athens,GR,37.9838,23.7278,70,Europe/Athens
+AUCKLAND,Auckland,NZ,-36.8485,174.7635,43,Pacific/Auckland
+AUGSBURG,Augsburg,DE,48.3715,10.8985,489,Europe/Berlin
+BAGHDAD,Baghdad,IQ,33.3406,44.4009,41,Asia/Baghdad
+BAKU,Baku,AZ,40.3777,49.892,-23,Asia/Baku
+BAMAKO,Bamako,ML,12.6091,-7.9752,374,Africa/Bamako
+BANGKOK,Bangkok,TH,13.754,100.5014,12,Asia/Bangkok
+BANGUI,Bangui,CF,4.3612,18.555,351,Africa/Bangui
+BARCELONA,Barcelona,ES,41.3888,2.159,15,Europe/Madrid
+BEIJING,Beijing,CN,39.9075,116.3972,49,Asia/Shanghai
+BEIRUT,Beirut,LB,33.8933,35.5016,40,Asia/Beirut
+BELGRADE,Belgrade,RS,44.804,20.4651,120,Europe/Belgrade
+BERLIN,Berlin,DE,52.5244,13.4105,74,Europe/Berlin
+BERN,Bern,CH,46.9481,7.4474,549,Europe/Zurich
+BIELEFELD,Bielefeld,DE,52.0333,8.5333,111,Europe/Berlin
+BISHKEK,Bishkek,KG,42.87,74.59,767,Asia/Bishkek
+BOCHUM,Bochum,DE,51.4817,7.2165,102,Europe/Berlin
+BOGOTA,Bogotá,CO,4.6097,-74.0817,2582,America/Bogota
+BONN,Bonn,DE,50.7344,7.0955,64,Europe/Berlin
+BRASILIA,Brasília,BR,-15.7797,-47.9297,1136,America/Sao_Paulo
+BRATISLAVA,Bratislava,SK,48.1482,17.1067,157,Europe/Bratislava
+BRAUNSCHWEIG,Braunschweig,DE,52.2659,10.5267,72,Europe/Berlin
+BRAZZAVILLE,Brazzaville,CG,-4.2661,15.2832,284,Africa/Brazzaville
+BREMEN,Bremen,DE,53.0758,8.8072,17,Europe/Berlin
+BREMERHAVEN,Bremerhaven,DE,53.5536,8.5755,2,Europe/Berlin
+BRISBANE,Brisbane,AU,-27.4679,153.0281,27,Australia/Brisbane
+BRUSSELS,Brussels,BE,50.8505,4.3488,28,Europe/Brussels
+BUCHAREST,Bucharest,RO,44.4323,26.1063,83,Europe/Bucharest
+BUDAPEST,Budapest,HU,47.4984,19.0404,104,Europe/Budapest
+BUENOS_AIRES,Buenos Aires,AR,-34.6131,-58.3772,31,America/Argentina/Buenos_Aires
+CAIRO,Cairo,EG,30.0626,31.2497,23,Africa/Cairo
+CALAR_ALTO,Calar Alto (Almería),ES,37.2236,-2.5461,2168,Europe/Madrid
+CANBERRA_CITY,Canberra,AU,-35.2835,149.1281,571,Australia/Sydney
+CAPE_TOWN,Cape Town,ZA,-33.9258,18.4232,25,Africa/Johannesburg
+CARACAS,Caracas,VE,10.488,-66.8792,887,America/Caracas
+CERRO_PACHON,Cerro Pachón (Rubin Observatory),CL,-30.2446,-70.7494,2663,America/Santiago
+CERRO_TOLOLO,Cerro Tololo,CL,-30.1691,-70.8063,2207,America/Santiago
+CHAJNANTOR,"Chajnantor (ALMA, Atacama)",CL,-23.0229,-67.7552,5058,America/Santiago
+CHEMNITZ,Chemnitz,DE,50.8357,12.9292,306,Europe/Berlin
+CHICAGO,Chicago,US,41.85,-87.65,179,America/Chicago
+CHISINAU,Chișinău,MD,47.009,28.8594,24,Europe/Chisinau
+CHRISTCHURCH,Christchurch,NZ,-43.5333,172.6333,14,Pacific/Auckland
+COLOGNE,Cologne,DE,50.9333,6.95,58,Europe/Berlin
+COLOMBO,Colombo,LK,6.9355,79.8487,7,Asia/Colombo
+CONAKRY,Conakry,GN,9.538,-13.6773,13,Africa/Conakry
+COPENHAGEN,Copenhagen,DK,55.6759,12.5655,14,Europe/Copenhagen
+COTTBUS,Cottbus,DE,51.7577,14.3289,80,Europe/Berlin
+CUXHAVEN,Cuxhaven,DE,53.8683,8.699,3,Europe/Berlin
+DAKAR,Dakar,SN,14.6937,-17.4441,12,Africa/Dakar
+DAMASCUS,Damascus,SY,33.5102,36.2913,701,Asia/Damascus
+DARMSTADT,Darmstadt,DE,49.8717,8.6503,148,Europe/Berlin
+DENVER,Denver,US,39.7392,-104.9847,1609,America/Denver
+DHAKA,Dhaka,BD,23.7104,90.4074,23,Asia/Dhaka
+DODOMA,Dodoma,TZ,-6.1722,35.7395,1125,Africa/Dar_es_Salaam
+DORTMUND,Dortmund,DE,51.5149,7.466,96,Europe/Berlin
+DOUGLAS,Douglas,IM,54.15,-4.4833,31,Europe/Isle_of_Man
+DRESDEN,Dresden,DE,51.0509,13.7383,116,Europe/Berlin
+DUBAI,Dubai,AE,25.0772,55.3093,24,Asia/Dubai
+DUBLIN,Dublin,IE,53.3331,-6.2489,17,Europe/Dublin
+DUISBURG,Duisburg,DE,51.4325,6.7652,38,Europe/Berlin
+DUSHANBE,Dushanbe,TJ,38.5358,68.779,767,Asia/Dushanbe
+DUSSELDORF,Düsseldorf,DE,51.2232,6.7793,42,Europe/Berlin
+EDINBURGH,Edinburgh,GB,55.9521,-3.1965,66,Europe/London
+EIFEL_NATIONAL_PARK,Eifel National Park dark-sky park,DE,50.58,6.43,500,Europe/Berlin
+EMDEN,Emden,DE,53.3659,7.2085,2,Europe/Berlin
+ERFURT,Erfurt,DE,50.9773,11.0354,194,Europe/Berlin
+ESSEN,Essen,DE,51.4566,7.0123,83,Europe/Berlin
+FLENSBURG,Flensburg,DE,54.788,9.4372,33,Europe/Berlin
+FRANKFURT,Frankfurt,DE,50.1155,8.6842,113,Europe/Berlin
+FREETOWN,Freetown,SL,8.4871,-13.2356,38,Africa/Freetown
+FREIBURG,Freiburg,DE,47.9959,7.8522,278,Europe/Berlin
+GALLOWAY_FOREST,Galloway Forest (dark-sky park),GB,55.11,-4.49,200,Europe/London
+GELSENKIRCHEN,Gelsenkirchen,DE,51.5051,7.0965,48,Europe/Berlin
+GIBRALTAR,Gibraltar,GI,36.1447,-5.3526,11,Europe/Gibraltar
+GITEGA,Gitega,BI,-3.4271,29.9246,1684,Africa/Bujumbura
+GORLITZ,Görlitz,DE,51.1552,14.9885,210,Europe/Berlin
+GOTTINGEN,Göttingen,DE,51.5344,9.9323,153,Europe/Berlin
+GRAZ,Graz,AT,47.0673,15.442,362,Europe/Vienna
+GREENWICH,"Greenwich, Royal Observatory",GB,51.4779,-0.0015,46,Europe/London
+GREIFSWALD,Greifswald,DE,54.0891,13.4024,2,Europe/Berlin
+GUATEMALA_CITY,Guatemala City,GT,14.6407,-90.5133,1508,America/Guatemala
+HAGEN,Hagen,DE,51.3608,7.4717,111,Europe/Berlin
+HALEAKALA,Haleakalā (Maui),US,20.7083,-156.2567,3055,Pacific/Honolulu
+HALLE,Halle,DE,51.4816,11.9795,114,Europe/Berlin
+HAMBURG,Hamburg,DE,53.5507,9.993,9,Europe/Berlin
+HAMM,Hamm,DE,51.6803,7.8209,66,Europe/Berlin
+HANOI,Hanoi,VN,21.0245,105.8412,10,Asia/Bangkok
+HANOVER,Hanover,DE,52.3705,9.7332,57,Europe/Berlin
+HARARE,Harare,ZW,-17.8277,31.0534,1494,Africa/Harare
+HAVANA,Havana,CU,23.133,-82.383,41,America/Havana
+HEIDE,Heide,DE,54.1956,9.0974,14,Europe/Berlin
+HELSINKI,Helsinki,FI,60.1695,24.9354,26,Europe/Helsinki
+HERNE,Herne,DE,51.5388,7.2257,67,Europe/Berlin
+HONG_KONG,Hong Kong,HK,22.2783,114.1747,60,Asia/Hong_Kong
+HONOLULU,Honolulu,US,21.3069,-157.8583,5,Pacific/Honolulu
+HOUSTON,Houston,US,29.7633,-95.3633,12,America/Chicago
+HUSUM,Husum,DE,54.4858,9.0524,12,Europe/Berlin
+INNSBRUCK,Innsbruck,AT,47.2627,11.3945,570,Europe/Vienna
+ISLAMABAD,Islamabad,PK,33.7215,73.0433,579,Asia/Karachi
+ISTANBUL,Istanbul,TR,41.0138,28.9497,39,Europe/Istanbul
+ITZEHOE,Itzehoe,DE,53.921,9.5153,7,Europe/Berlin
+JAKARTA,Jakarta,ID,-6.2146,106.8451,16,Asia/Jakarta
+JASPER,Jasper (dark-sky preserve),CA,52.8737,-118.0814,1060,America/Edmonton
+JENA,Jena,DE,50.9288,11.5899,149,Europe/Berlin
+JOHANNESBURG,Johannesburg,ZA,-26.2023,28.0436,1767,Africa/Johannesburg
+JUBA,Juba,SS,4.8517,31.5825,518,Africa/Juba
+KABUL,Kabul,AF,34.5281,69.1723,1798,Asia/Kabul
+KAMPALA,Kampala,UG,0.3163,32.5822,1223,Africa/Kampala
+KARLSRUHE,Karlsruhe,DE,49.0094,8.4044,118,Europe/Berlin
+KASSEL,Kassel,DE,51.3167,9.5,164,Europe/Berlin
+KATHMANDU,Kathmandu,NP,27.7017,85.3206,1317,Asia/Kathmandu
+KHARTOUM,Khartoum,SD,15.5518,32.5324,381,Africa/Khartoum
+KIEL,Kiel,DE,54.3333,10.1803,20,Europe/Berlin
+KIGALI,Kigali,RW,-1.95,30.0588,1542,Africa/Kigali
+KINSHASA,Kinshasa,CD,-4.3276,15.3136,281,Africa/Kinshasa
+KIRUNA,Kiruna,SE,67.8557,20.2251,579,Europe/Stockholm
+KITT_PEAK,Kitt Peak (Arizona),US,31.9633,-111.6,2096,America/Phoenix
+KONSTANZ,Konstanz,DE,47.6603,9.1758,402,Europe/Berlin
+KREFELD,Krefeld,DE,51.3364,6.5538,43,Europe/Berlin
+KUALA_LUMPUR,Kuala Lumpur,MY,3.1412,101.6865,56,Asia/Kuala_Lumpur
+KUWAIT_CITY,Kuwait City,KW,29.367,47.9743,11,Asia/Kuwait
+KYIV,Kyiv,UA,50.4547,30.5238,187,Europe/Kyiv
+LAS_PALMAS,Las Palmas (Gran Canaria),ES,28.1018,-15.4157,122,Atlantic/Canary
+LA_PALMA_ROQUE,"La Palma, Roque de los Muchachos",ES,28.7594,-17.8919,2396,Atlantic/Canary
+LA_PAZ,La Paz,BO,-16.5,-68.15,3782,America/La_Paz
+LA_SERENA,La Serena,CL,-29.9059,-71.2501,30,America/Santiago
+LA_SILLA,La Silla (ESO),CL,-29.2611,-70.7314,2400,America/Santiago
+LEIPZIG,Leipzig,DE,51.3396,12.3713,116,Europe/Berlin
+LEVERKUSEN,Leverkusen,DE,51.0303,6.9843,52,Europe/Berlin
+LILONGWE,Lilongwe,MW,-13.9669,33.7873,1056,Africa/Blantyre
+LIMA,Lima,PE,-12.0432,-77.0282,152,America/Lima
+LISBON,Lisbon,PT,38.7251,-9.1498,68,Europe/Lisbon
+LJUBLJANA,Ljubljana,SI,46.0511,14.5051,295,Europe/Ljubljana
+LOME,Lomé,TG,6.1287,1.2215,13,Africa/Lome
+LONDON,London,GB,51.5085,-0.1257,25,Europe/London
+LONGYEARBYEN,Longyearbyen,SJ,78.2233,15.6469,1,Arctic/Longyearbyen
+LOS_ANGELES,Los Angeles,US,34.0522,-118.2437,89,America/Los_Angeles
+LUANDA,Luanda,AO,-8.8368,13.2343,73,Africa/Luanda
+LUBECK,Lübeck,DE,53.8689,10.6873,16,Europe/Berlin
+LUDWIGSHAFEN,Ludwigshafen,DE,49.4812,8.4464,97,Europe/Berlin
+LUNEBURG,Lüneburg,DE,53.2512,10.4155,12,Europe/Berlin
+LUSAKA,Lusaka,ZM,-15.4067,28.2871,1277,Africa/Lusaka
+LUXEMBOURG,Luxembourg,LU,49.6098,6.1327,259,Europe/Luxembourg
+MADRID_CITY,Madrid,ES,40.4165,-3.7026,665,Europe/Madrid
+MAGDEBURG,Magdeburg,DE,52.1313,11.6319,47,Europe/Berlin
+MAINZ,Mainz,DE,49.9819,8.2801,125,Europe/Berlin
+MANAGUA,Managua,NI,12.1328,-86.2504,108,America/Managua
+MANILA,Manila,PH,14.6042,120.9822,13,Asia/Manila
+MANNHEIM,Mannheim,DE,49.4891,8.4669,100,Europe/Berlin
+MAPUTO,Maputo,MZ,-25.9655,32.5832,70,Africa/Maputo
+MARIEHAMN,Mariehamn,AX,60.0973,19.9348,11,Europe/Mariehamn
+MARSEILLE,Marseille,FR,43.297,5.3811,28,Europe/Paris
+MAUNA_KEA,Mauna Kea (Hawaii),US,19.8207,-155.4681,4205,Pacific/Honolulu
+MCDONALD_OBSERVATORY,McDonald Observatory (Texas),US,30.6797,-104.0247,2070,America/Chicago
+MCMURDO,McMurdo Station,AQ,-77.846,166.676,10,Antarctica/McMurdo
+MELBOURNE,Melbourne,AU,-37.814,144.9633,25,Australia/Melbourne
+MEXICO_CITY,Mexico City,MX,19.4285,-99.1277,2240,America/Mexico_City
+MIAMI,Miami,US,25.7743,-80.1937,2,America/New_York
+MILAN,Milan,IT,45.4643,9.1895,122,Europe/Rome
+MINSK,Minsk,BY,53.9002,27.5665,222,Europe/Minsk
+MOGADISHU,Mogadishu,SO,2.0371,45.3438,12,Africa/Mogadishu
+MONACO,Monaco,MC,43.7372,7.4215,0,Europe/Monaco
+MONCHENGLADBACH,Mönchengladbach,DE,51.1854,6.4417,57,Europe/Berlin
+MONROVIA,Monrovia,LR,6.3005,-10.7969,32,Africa/Monrovia
+MONTEVIDEO,Montevideo,UY,-34.9033,-56.1882,34,America/Montevideo
+MONTREAL,Montreal,CA,45.5088,-73.5878,216,America/Toronto
+MOSCOW,Moscow,RU,55.752,37.6178,155,Europe/Moscow
+MULHEIM,Mülheim,DE,51.4322,6.8797,40,Europe/Berlin
+MUMBAI,Mumbai,IN,19.0728,72.8826,8,Asia/Kolkata
+MUNICH,Munich,DE,48.1374,11.5755,524,Europe/Berlin
+MUNSTER,Münster,DE,51.9624,7.6257,64,Europe/Berlin
+MUSCAT,Muscat,OM,23.5841,58.4078,14,Asia/Muscat
+NAIROBI,Nairobi,KE,-1.2833,36.8167,1684,Africa/Nairobi
+NAMIBIA_GAMSBERG,"Namibia, Gamsberg (H.E.S.S.)",NA,-23.2717,16.5033,1800,Africa/Windhoek
+NAMIBIA_NAMIBRAND,"Namibia, NamibRand",NA,-24.95,16.05,1000,Africa/Windhoek
+NAYPYIDAW,Naypyidaw,MM,19.745,96.1297,122,Asia/Yangon
+NDJAMENA,N’Djamena,TD,12.1067,15.0444,299,Africa/Ndjamena
+NEUBRANDENBURG,Neubrandenburg,DE,53.5573,13.261,15,Europe/Berlin
+NEUMUNSTER,Neumünster,DE,54.074,9.9846,24,Europe/Berlin
+NEUSS,Neuss,DE,51.1981,6.685,44,Europe/Berlin
+NEW_DELHI,New Delhi,IN,28.6214,77.2148,211,Asia/Kolkata
+NEW_YORK,New York,US,40.7143,-74.006,10,America/New_York
+NIAMEY,Niamey,NE,13.5137,2.1098,206,Africa/Niamey
+NICOSIA,Nicosia,CY,35.1728,33.354,155,Asia/Nicosia
+NOUAKCHOTT,Nouakchott,MR,18.0858,-15.9785,10,Africa/Nouakchott
+NOVOSIBIRSK,Novosibirsk,RU,55.0226,82.9317,113,Asia/Novosibirsk
+NUREMBERG,Nuremberg,DE,49.4542,11.0775,300,Europe/Berlin
+NUUK,Nuuk,GL,64.1835,-51.7216,5,America/Nuuk
+OBERHAUSEN,Oberhausen,DE,51.4781,6.8625,44,Europe/Berlin
+OLDENBURG,Oldenburg,DE,53.1404,8.2148,10,Europe/Berlin
+OSAKA,Osaka,JP,34.6938,135.5011,4,Asia/Tokyo
+OSLO,Oslo,NO,59.9127,10.7461,26,Europe/Oslo
+OSNABRUCK,Osnabrück,DE,52.2741,8.0506,65,Europe/Berlin
+OTTAWA,Ottawa,CA,45.4112,-75.6981,71,America/Toronto
+OUAGADOUGOU,Ouagadougou,BF,12.3657,-1.5339,299,Africa/Ouagadougou
+PALOMAR,Palomar (California),US,33.3564,-116.865,1712,America/Los_Angeles
+PANAMA_CITY,Panama City,PA,8.9936,-79.5197,17,America/Panama
+PARANAL,"Paranal (ESO, Atacama)",CL,-24.6272,-70.4042,2635,America/Santiago
+PARIS,Paris,FR,48.8534,2.3488,42,Europe/Paris
+PASSAU,Passau,DE,48.5665,13.4312,366,Europe/Berlin
+PELLWORM,Pellworm dark-sky island,DE,54.53,8.65,1,Europe/Berlin
+PERTH,Perth,AU,-31.9522,115.8614,34,Australia/Perth
+PHNOM_PENH,Phnom Penh,KH,11.5625,104.916,20,Asia/Phnom_Penh
+PHOENIX_AZ,Phoenix,US,33.4484,-112.074,331,America/Phoenix
+PIC_DU_MIDI,Pic du Midi,FR,42.9364,0.1425,2877,Europe/Paris
+PODGORICA,Podgorica,ME,42.4412,19.2631,49,Europe/Podgorica
+PORTO,Porto,PT,41.1485,-8.611,91,Europe/Lisbon
+PORTO_NOVO,Porto-Novo,BJ,6.4965,2.6036,20,Africa/Porto-Novo
+PORT_AU_PRINCE,Port-au-Prince,HT,18.5435,-72.3388,27,America/Port-au-Prince
+PORT_MORESBY,Port Moresby,PG,-9.4772,147.1509,25,Pacific/Port_Moresby
+POTSDAM,Potsdam,DE,52.3989,13.0657,34,Europe/Berlin
+PRAGUE,Prague,CZ,50.088,14.4208,202,Europe/Prague
+PRETORIA,Pretoria,ZA,-25.7449,28.1878,1332,Africa/Johannesburg
+PRISTINA,Pristina,XK,42.6727,21.1669,597,Europe/Belgrade
+PYONGYANG,Pyongyang,KP,39.0339,125.7543,43,Asia/Pyongyang
+QUITO,Quito,EC,-0.2298,-78.525,2854,America/Guayaquil
+RABAT,Rabat,MA,34.0132,-6.8326,46,Africa/Casablanca
+REGENSBURG,Regensburg,DE,49.0151,12.1016,341,Europe/Berlin
+RENDSBURG,Rendsburg,DE,54.3018,9.6717,9,Europe/Berlin
+REYKJAVIK,Reykjavík,IS,64.1355,-21.8954,37,Atlantic/Reykjavik
+RHON_DARK_SKY_RESERVE,Rhön dark-sky reserve (Wasserkuppe),DE,50.4983,9.9375,950,Europe/Berlin
+RIGA,Riga,LV,56.946,24.1059,6,Europe/Riga
+RIO_DE_JANEIRO,Rio de Janeiro,BR,-22.9064,-43.1822,12,America/Sao_Paulo
+RIYADH,Riyadh,SA,24.6877,46.7219,612,Asia/Riyadh
+ROME,Rome,IT,41.8919,12.5113,20,Europe/Rome
+ROSTOCK,Rostock,DE,54.0887,12.1405,18,Europe/Berlin
+ROVANIEMI,Rovaniemi,FI,66.499,25.6887,90,Europe/Helsinki
+SAARBRUCKEN,Saarbrücken,DE,49.2326,7.0098,195,Europe/Berlin
+SAINT_HELIER,Saint Helier,JE,49.188,-2.1049,11,Europe/Jersey
+SAINT_PETERSBURG,Saint Petersburg,RU,59.9386,30.3141,11,Europe/Moscow
+SAINT_PETER_PORT,Saint Peter Port,GG,49.4598,-2.5353,10,Europe/Guernsey
+SANAA,Sanaa,YE,15.3545,44.2065,2253,Asia/Aden
+SANTA_CRUZ_TENERIFE,Santa Cruz de Tenerife,ES,28.4682,-16.2546,10,Atlantic/Canary
+SANTIAGO_DE_CHILE,Santiago de Chile,CL,-33.4569,-70.6483,556,America/Santiago
+SANTO_DOMINGO,Santo Domingo,DO,18.4719,-69.8923,24,America/Santo_Domingo
+SAN_FRANCISCO,San Francisco,US,37.7749,-122.4194,16,America/Los_Angeles
+SAN_JOSE,San José,CR,9.9339,-84.0849,1133,America/Costa_Rica
+SAN_JUAN,San Juan,PR,18.4663,-66.1057,7,America/Puerto_Rico
+SAN_MARINO,San Marino,SM,43.9367,12.4464,683,Europe/San_Marino
+SAN_PEDRO_DE_ATACAMA,San Pedro de Atacama,CL,-22.9087,-68.1997,2408,America/Santiago
+SAN_SALVADOR,San Salvador,SV,13.6893,-89.1872,653,America/El_Salvador
+SAO_PAULO,São Paulo,BR,-23.5475,-46.6361,769,America/Sao_Paulo
+SARAJEVO,Sarajevo,BA,43.8486,18.3564,509,Europe/Sarajevo
+SCHLESWIG,Schleswig,DE,54.5202,9.5683,22,Europe/Berlin
+SCHWERIN,Schwerin,DE,53.6294,11.4132,48,Europe/Berlin
+SEATTLE,Seattle,US,47.6062,-122.3321,56,America/Los_Angeles
+SEOUL,Seoul,KR,37.566,126.9784,38,Asia/Seoul
+SHANGHAI,Shanghai,CN,31.2222,121.4581,12,Asia/Shanghai
+SIDING_SPRING,Siding Spring (Australia),AU,-31.2733,149.0617,1165,Australia/Sydney
+SINGAPORE,Singapore,SG,1.2897,103.8501,23,Asia/Singapore
+SKOPJE,Skopje,MK,41.9965,21.4314,247,Europe/Skopje
+SOFIA,Sofia,BG,42.6975,23.3241,562,Europe/Sofia
+SOLINGEN,Solingen,DE,51.1734,7.0845,229,Europe/Berlin
+SONNEBERG_OBSERVATORY,Sonneberg Observatory,DE,50.3786,11.1897,640,Europe/Berlin
+SOUTH_POLE,Amundsen-Scott South Pole Station,AQ,-90,0,2835,Antarctica/McMurdo
+SPIEKEROOG,Spiekeroog dark-sky island,DE,53.7722,7.6986,5,Europe/Berlin
+STOCKHOLM,Stockholm,SE,59.3294,18.0687,17,Europe/Stockholm
+STRALSUND,Stralsund,DE,54.3091,13.0818,4,Europe/Berlin
+STUTTGART,Stuttgart,DE,48.7823,9.177,252,Europe/Berlin
+SUCRE,Sucre,BO,-19.0333,-65.2627,2798,America/La_Paz
+SUTHERLAND,"Sutherland (SALT, South Africa)",ZA,-32.376,20.8107,1798,Africa/Johannesburg
+SYDNEY,Sydney,AU,-33.8678,151.2073,58,Australia/Sydney
+TAIPEI,Taipei,TW,25.0531,121.5264,5,Asia/Taipei
+TALLINN,Tallinn,EE,59.437,24.7535,12,Europe/Tallinn
+TASHKENT,Tashkent,UZ,41.2647,69.2163,424,Asia/Tashkent
+TAUTENBURG,Karl Schwarzschild Observatory Tautenburg,DE,50.9806,11.7111,341,Europe/Berlin
+TBILISI,Tbilisi,GE,41.6914,44.8341,433,Asia/Tbilisi
+TEGUCIGALPA,Tegucigalpa,HN,14.0818,-87.2068,944,America/Tegucigalpa
+TEHRAN,Tehran,IR,35.6944,51.4215,1178,Asia/Tehran
+TEKAPO_MOUNT_JOHN,"Tekapo, Mount John (Aoraki Mackenzie)",NZ,-43.9853,170.465,1029,Pacific/Auckland
+TENERIFE_TEIDE,"Tenerife, Teide Observatory",ES,28.3003,-16.5097,2390,Atlantic/Canary
+TIRANA,Tirana,AL,41.3274,19.8187,113,Europe/Tirane
+TOKYO,Tokyo,JP,35.6895,139.6917,44,Asia/Tokyo
+TORONTO,Toronto,CA,43.6533,-79.3839,92,America/Toronto
+TORSHAVN,Tórshavn,FO,62.0097,-6.7716,1,Atlantic/Faroe
+TRIER,Trier,DE,49.7557,6.6394,141,Europe/Berlin
+TRIPOLI,Tripoli,LY,32.8874,13.1873,15,Africa/Tripoli
+TROMSO,Tromsø,NO,69.6489,18.9551,0,Europe/Oslo
+TUNIS,Tunis,TN,36.819,10.1658,23,Africa/Tunis
+ULAANBAATAR,Ulaanbaatar,MN,47.9077,106.8832,1284,Asia/Ulaanbaatar
+ULM,Ulm,DE,48.3984,9.9916,480,Europe/Berlin
+USHUAIA,Ushuaia,AR,-54.8108,-68.3159,6,America/Argentina/Ushuaia
+VADUZ,Vaduz,LI,47.1415,9.5215,465,Europe/Vaduz
+VALLETTA,Valletta,MT,35.8997,14.5148,44,Europe/Malta
+VANCOUVER,Vancouver,CA,49.2497,-123.1193,70,America/Vancouver
+VATICAN_CITY,Vatican City,VA,41.9027,12.4541,55,Europe/Vatican
+VIENNA,Vienna,AT,48.2085,16.3721,171,Europe/Vienna
+VIENTIANE,Vientiane,LA,17.9667,102.6,174,Asia/Vientiane
+VILNIUS,Vilnius,LT,54.6892,25.2798,98,Europe/Vilnius
+VLADIVOSTOK,Vladivostok,RU,43.1056,131.8735,40,Asia/Vladivostok
+WARSAW,Warsaw,PL,52.2298,21.0118,113,Europe/Warsaw
+WASHINGTON_D_C,"Washington, D.C.",US,38.8951,-77.0364,7,America/New_York
+WELLINGTON,Wellington,NZ,-41.2866,174.7756,31,Pacific/Auckland
+WENDELSTEIN,Wendelstein Observatory,DE,47.7036,12.0122,1838,Europe/Berlin
+WESTHAVELLAND,Westhavelland dark-sky reserve (Gülpe),DE,52.7339,12.2286,30,Europe/Berlin
+WIESBADEN,Wiesbaden,DE,50.086,8.2444,147,Europe/Berlin
+WILHELMSHAVEN,Wilhelmshaven,DE,53.5476,8.1039,2,Europe/Berlin
+WINDHOEK,Windhoek,NA,-22.5594,17.0832,1700,Africa/Windhoek
+WINKLMOOSALM,Winklmoosalm dark-sky park,DE,47.6667,12.5333,1160,Europe/Berlin
+WISMAR,Wismar,DE,53.8922,11.4556,1,Europe/Berlin
+WUPPERTAL,Wuppertal,DE,51.2563,7.1482,150,Europe/Berlin
+WURZBURG,Würzburg,DE,49.7939,9.9512,204,Europe/Berlin
+YAMOUSSOUKRO,Yamoussoukro,CI,6.8205,-5.2767,214,Africa/Abidjan
+YAOUNDE,Yaoundé,CM,3.8667,11.5167,726,Africa/Douala
+YEREVAN,Yerevan,AM,40.1776,44.5126,1002,Asia/Yerevan
+ZAGREB,Zagreb,HR,45.8144,15.978,135,Europe/Zagreb
+ZSELIC,Zselic (starry sky park),HU,46.24,17.77,300,Europe/Budapest
+ZURICH,Zurich,CH,47.3667,8.55,429,Europe/Zurich

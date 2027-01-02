@@ -47,7 +47,7 @@
     : { aendern: 'Ort ändern', ort: 'Dein Ort', kiel: 'Diese Seite gilt für Kiel.', alleZeit: 'Alle Zeiten in Ortszeit für {o}', heute: 'Heute Nacht: {o}', jahr: 'Himmelsjahr für {o}', kielAlt: 'Termine und Ereignisse für Kiel (Zeiten in Kiel)', fuerKiel: ' (Höhepunkte für Kiel)', los: 'Heute Nacht und die nächsten Termine für {o}', fuer: 'Diese Seite zeigt {o}.', gleich: 'Diese Seite gilt überall gleich.', weg: 'Zurücksetzen', zeit: 'Ortszeit', zurueck: 'Zurück zu {s}' };
   const NAMEN = { es: 'Español', fr: 'Français', pt: 'Português', ru: 'Русский', zh: '简体中文', ja: '日本語', hi: 'हिन्दी', ar: 'العربية' };
   const kopf = document.querySelector('body > header, header');
-  if (!kopf || /\/impressum\//.test(pfad)) return;
+  if (!kopf || /\/impressum\/|^\/en\/code\//.test(pfad)) return;
   const st = document.createElement('style');
   st.textContent = '.ortzeile{background:var(--flaeche,#fff);color:var(--text,#1a2340);border-bottom:1px solid var(--rand,#ccd3e4);padding:.3rem 1.2rem;font-size:.95rem}.ortzeile>div{max-width:1100px;margin:0 auto;display:flex;flex-wrap:wrap;gap:.1rem .9rem;align-items:center;min-height:44px}.ortzeile a,.ortzeile button{display:inline-flex;align-items:center;min-height:44px;color:var(--link,#1a47a0);font:inherit;background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}.ortzeile a.haupt{font-weight:600}.ortzeile .leise{color:var(--leise,#5b6580)}.ortzeile .z{margin-left:auto}@media(max-width:600px){.ortzeile .z{margin-left:0}}';
   document.head.append(st);

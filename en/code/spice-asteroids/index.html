@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="msvalidate.01" content="339094EED65F6CF83B2E66010290F10C">
+<title>Minor planets with orbits from JPL | Year in the Sky</title>
+<link rel="icon" href="../../../favicon.svg?v=b16e271a" type="image/svg+xml">
+<link rel="icon" href="../../../favicon-32.png?v=b16e271a" sizes="32x32" type="image/png">
+<link rel="icon" href="../../../favicon-16.png?v=b16e271a" sizes="16x16" type="image/png">
+<link rel="apple-touch-icon" href="../../../apple-touch-icon.png?v=b16e271a">
+<meta name="description" content="Fetch the orbit of an asteroid from JPL Horizons as a SPICE kernel and compute its place in your sky.">
+<link rel="canonical" href="https://year-in-the-sky.github.io/en/code/spice-asteroids/">
+<link rel="alternate" hreflang="en" href="https://year-in-the-sky.github.io/en/code/spice-asteroids/">
+<link rel="alternate" hreflang="x-default" href="https://year-in-the-sky.github.io/en/code/spice-asteroids/">
+<meta property="og:title" content="Minor planets with orbits from JPL | Year in the Sky">
+<meta property="og:description" content="Fetch the orbit of an asteroid from JPL Horizons as a SPICE kernel and compute its place in your sky.">
+<meta property="og:url" content="https://year-in-the-sky.github.io/en/code/spice-asteroids/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Year in the Sky">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="https://year-in-the-sky.github.io/og/start_en.png?v=6e5d90be">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Year in the Sky logo (Moon phases over the Kiel Fjord) with the topic of the page">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Minor planets with orbits from JPL | Year in the Sky">
+<meta name="twitter:description" content="Fetch the orbit of an asteroid from JPL Horizons as a SPICE kernel and compute its place in your sky.">
+<meta name="twitter:image" content="https://year-in-the-sky.github.io/og/start_en.png?v=6e5d90be">
+<link rel="stylesheet" href="../../../stil.css?v=81003172">
+<script>document.documentElement.classList.add('js')</script>
+<script data-goatcounter="https://year-in-the-sky.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<link rel="stylesheet" href="../../../en/code/code.css?v=83856a35">
+</head>
+<body>
+<a class="sprung" href="#inhalt">Skip to content</a>
+<header><div class="innen"><nav class="kopfnav" aria-label="Main navigation"><a href="../../../en/">Home</a><a href="../../../en/#jahre">Years</a><a href="../../../en/himmel/">Sky</a><a href="../../../en/world/">Worldwide</a><a href="../../../2027/en/interaktiv/" data-planeten="2026 2040">Planets</a><a href="../../../sat/en/">Satellites</a><a href="../../../en/news/">News</a><a href="../../../en/sonne/">Sun</a><a href="../../../en/sonnensystem/">Solar system</a><a href="../../../en/code/" aria-current="page">Code</a><a href="../../../" lang="de" hreflang="de">Deutsch</a></nav><h1><a class="logo" href="../../../en/" aria-label="Home page"><img src="../../../logo.svg?v=b16e271a" alt="" width="40" height="40"></a>Minor planets with orbits from JPL</h1><p>Fetch the orbit of an asteroid from JPL Horizons as a SPICE kernel and compute its place in your sky.</p></div></header><main id="inhalt" class="codeseite">
+<p>This page builds on <a href="../spice-ephemeris/">Ephemerides for your site</a>. Set up that program first.</p>
+<h2>Fetch the orbit</h2>
+<p>The planets fit into one file, but there are more than a million minor planets. JPL Horizons therefore computes a kernel on request, for the object and the period you need:</p>
+<div class="code" data-copy><pre tabindex="0"><code>python get_asteroid_spk.py 1 433 99942 --start 2026-01-01 --stop 2030-01-01</code></pre></div>
+<div class="code"><p class="name">Output</p><pre tabindex="0"><code>1: kernels/20000001.bsp  140 kB, 2026-01-01 to 2030-01-01
+433: kernels/20000433.bsp  143 kB, 2026-01-01 to 2030-01-01
+99942: kernels/20099942.bsp  177 kB, 2026-01-01 to 2030-01-01</code></pre></div>
+<p>These are Ceres, Eros and Apophis. Instead of a number you can give a provisional designation in quotes, such as <code>"2024 YR4"</code>. Without dates you get the past month and the next 13 months. A new download replaces the earlier file for the same object.</p>
+<p>The file name is the number SPICE uses for the object: 20000000 plus the number of the minor planet. Older texts give 2000001 for Ceres. Horizons now uses the longer form.</p>
+
+<h2>Use it</h2>
+<div class="code" data-copy><pre tabindex="0"><code>python ephemeris.py CAPE_TOWN &quot;2027-03-01 20:00&quot; --bodies Moon --spk kernels/20000001.bsp kernels/20000433.bsp</code></pre></div>
+<div class="code"><p class="name">Output</p><pre tabindex="0"><code>Cape Town, 2027-03-01 20:00:00 UTC = 2027-03-01 22:00:00 Africa/Johannesburg
+
+             RA (ICRF)  Dec (ICRF)      Distance   Azimuth  Altitude  Refraction   Seen at
+Moon        17 54 10.0   -26 49 15    406,513 km  152.0216  -23.3701      0.0000  -23.3701
+20000001    06 46 21.6   +32 00 49   1.947201 au  345.5457   22.4342      0.0404   22.4746
+20000433    22 03 51.6   -09 23 55   2.712571 au  222.5731  -36.3699      0.0000  -36.3699</code></pre></div>
+<p>Rise, transit and set work too:</p>
+<div class="code" data-copy><pre tabindex="0"><code>python ephemeris.py CAPE_TOWN 2027-03-01 --events --bodies Moon --spk kernels/20000001.bsp</code></pre></div>
+<div class="code"><p class="name">Output</p><pre tabindex="0"><code>Cape Town, 2027-03-01, times in Africa/Johannesburg
+
+Moon      transit  07:33:01   altitude 83.6
+Moon      set      15:10:57   azimuth 236.0
+20000001  set      01:24:14   azimuth 309.2
+20000001  rise     16:33:32   azimuth 50.8
+20000001  transit  20:57:01   altitude 24.1</code></pre></div>
+<p>In your own program it takes two more lines. The order of loading does not matter here:</p>
+<div class="code" data-copy><pre tabindex="0"><code>sp.furnsh(<span class="s">&quot;kernels/20000001.bsp&quot;</span>)
+p, light_time = sp.spkpos(<span class="s">&quot;20000001&quot;</span>, et, <span class="s">&quot;CAPE_TOWN_TOPO&quot;</span>, <span class="s">&quot;CN+S&quot;</span>, <span class="s">&quot;CAPE_TOWN&quot;</span>)
+</code></pre></div>
+
+<h2>How the download works</h2>
+<p>Horizons has an open interface that needs no account. The answer is JSON, with the kernel inside as Base64 text:</p>
+<div class="code" data-copy><p class="name">from <code>get_asteroid_spk.py</code></p><pre tabindex="0"><code><span class="k">def</span> <span class="d">fetch_spk</span>(designation, start, stop):
+    command = <span class="s">f&quot;{designation};&quot;</span> <span class="k">if</span> designation.isdigit() <span class="k">else</span> <span class="s">f&quot;DES={designation};&quot;</span>      <span class="c"># &quot;;&quot; means: small body</span>
+    query = {<span class="s">&quot;format&quot;</span>: <span class="s">&quot;json&quot;</span>, <span class="s">&quot;EPHEM_TYPE&quot;</span>: <span class="s">&quot;SPK&quot;</span>, <span class="s">&quot;OBJ_DATA&quot;</span>: <span class="s">&quot;NO&quot;</span>, <span class="s">&quot;COMMAND&quot;</span>: <span class="s">f&quot;&#x27;{command}&#x27;&quot;</span>,
+             <span class="s">&quot;START_TIME&quot;</span>: <span class="s">f&quot;&#x27;{start}&#x27;&quot;</span>, <span class="s">&quot;STOP_TIME&quot;</span>: <span class="s">f&quot;&#x27;{stop}&#x27;&quot;</span>}
+    <span class="k">with</span> urllib.request.urlopen(API + <span class="s">&quot;?&quot;</span> + urllib.parse.urlencode(query), timeout=<span class="n">120</span>) <span class="k">as</span> r:
+        answer = json.load(r)
+    <span class="k">if</span> <span class="s">&quot;spk&quot;</span> <span class="k">not</span> <span class="k">in</span> answer:
+        <span class="k">raise</span> SystemExit(<span class="s">f&quot;{designation}: Horizons sent no SPK file:\n{answer.get(&#x27;result&#x27;, answer.get(&#x27;error&#x27;, answer))}&quot;</span>)
+    path = KERNELS / <span class="s">f&quot;{answer[&#x27;spk_file_id&#x27;]}.bsp&quot;</span>
+    part = path.with_suffix(<span class="s">&quot;.part&quot;</span>)
+    part.write_bytes(base64.b64decode(answer[<span class="s">&quot;spk&quot;</span>]))
+    part.replace(path)
+    <span class="k">return</span> path
+</code></pre></div>
+<p>The semicolon after the number matters: without it, Horizons takes <code>1</code> for Mercury's system and not for Ceres. Please send one request at a time, as JPL asks.</p>
+
+<h2>How accurate is it?</h2>
+<p>We compared Ceres, Eros and Apophis with Horizons for three places and two dates in 2026. The directions from right ascension and declination agree within 0.0001″, those from azimuth and altitude within 0.8″. The reason for the latter is <a href="../spice-ephemeris/#check">explained here</a>. To repeat it:</p>
+<div class="code" data-copy><pre tabindex="0"><code>python check_horizons.py --sites KIEL TOKYO CAPE_TOWN --bodies Moon --spk kernels/20000001.bsp kernels/20000433.bsp kernels/20099942.bsp --times &quot;2026-06-21 03:00&quot; &quot;2026-12-15 22:00&quot;</code></pre></div>
+<p>This only shows that the program computes correctly. How well the orbit itself is known is a different question:</p>
+<ul><li><b>Numbered minor planets</b> have been observed for years, and their orbits are usually well known. Horizons can list the uncertainty for any date (quantities 36 to 39).</li>
+<li><b>Newly discovered objects</b> can be off by degrees after a few weeks. Fetch the kernel again shortly before you observe.</li>
+<li><b>Close to the Earth</b>, everything is magnified. Apophis passes on 13 April 2029. For that evening at 21:00 UTC our results and those of Horizons differ by up to 0.5″, because nobody can yet predict exactly how far the Earth will have turned.</li></ul>
+
+<h2>Source code</h2>
+<details class="quelle"><summary><code>get_asteroid_spk.py</code>, 56 lines</summary><div class="code" data-copy><p class="name"><a href="../spice-ephemeris/files/get_asteroid_spk.py" download>Download get_asteroid_spk.py</a></p><pre tabindex="0"><code><span class="c">#!/usr/bin/env python3</span>
+<span class="s">&quot;&quot;&quot;Fetch the orbit of a minor planet from JPL Horizons as a SPICE kernel (SPK).
+
+    python get_asteroid_spk.py 1 433                        (1) Ceres and (433) Eros, last month to 13 months ahead
+    python get_asteroid_spk.py 99942 --start 2029-04-01 --stop 2029-04-30
+    python get_asteroid_spk.py &quot;2024 YR4&quot;                   provisional designation
+
+Each file is saved as kernels/&lt;SPICE ID&gt;.bsp; numbered minor planets have the ID 20000000 + number.
+A new download replaces the earlier file for the same object.
+Use it with:  python ephemeris.py TOKYO &quot;2027-03-01 20:00&quot; --spk kernels/20000001.bsp
+&quot;&quot;&quot;</span>
+<span class="k">import</span> argparse
+<span class="k">import</span> base64
+<span class="k">import</span> datetime <span class="k">as</span> dt
+<span class="k">import</span> json
+<span class="k">import</span> time
+<span class="k">import</span> urllib.parse
+<span class="k">import</span> urllib.request
+<span class="k">from</span> pathlib <span class="k">import</span> Path
+
+API = <span class="s">&quot;https://ssd.jpl.nasa.gov/api/horizons.api&quot;</span>
+KERNELS = Path(__file__).resolve().parent / <span class="s">&quot;kernels&quot;</span>
+
+
+<span class="k">def</span> <span class="d">fetch_spk</span>(designation, start, stop):
+    command = <span class="s">f&quot;{designation};&quot;</span> <span class="k">if</span> designation.isdigit() <span class="k">else</span> <span class="s">f&quot;DES={designation};&quot;</span>      <span class="c"># &quot;;&quot; means: small body</span>
+    query = {<span class="s">&quot;format&quot;</span>: <span class="s">&quot;json&quot;</span>, <span class="s">&quot;EPHEM_TYPE&quot;</span>: <span class="s">&quot;SPK&quot;</span>, <span class="s">&quot;OBJ_DATA&quot;</span>: <span class="s">&quot;NO&quot;</span>, <span class="s">&quot;COMMAND&quot;</span>: <span class="s">f&quot;&#x27;{command}&#x27;&quot;</span>,
+             <span class="s">&quot;START_TIME&quot;</span>: <span class="s">f&quot;&#x27;{start}&#x27;&quot;</span>, <span class="s">&quot;STOP_TIME&quot;</span>: <span class="s">f&quot;&#x27;{stop}&#x27;&quot;</span>}
+    <span class="k">with</span> urllib.request.urlopen(API + <span class="s">&quot;?&quot;</span> + urllib.parse.urlencode(query), timeout=<span class="n">120</span>) <span class="k">as</span> r:
+        answer = json.load(r)
+    <span class="k">if</span> <span class="s">&quot;spk&quot;</span> <span class="k">not</span> <span class="k">in</span> answer:
+        <span class="k">raise</span> SystemExit(<span class="s">f&quot;{designation}: Horizons sent no SPK file:\n{answer.get(&#x27;result&#x27;, answer.get(&#x27;error&#x27;, answer))}&quot;</span>)
+    path = KERNELS / <span class="s">f&quot;{answer[&#x27;spk_file_id&#x27;]}.bsp&quot;</span>
+    part = path.with_suffix(<span class="s">&quot;.part&quot;</span>)
+    part.write_bytes(base64.b64decode(answer[<span class="s">&quot;spk&quot;</span>]))
+    part.replace(path)
+    <span class="k">return</span> path
+
+
+<span class="k">def</span> <span class="d">main</span>():
+    today = dt.date.today()
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument(<span class="s">&quot;designation&quot;</span>, nargs=<span class="s">&quot;+&quot;</span>, help=<span class="s">&quot;number or provisional designation&quot;</span>)
+    ap.add_argument(<span class="s">&quot;--start&quot;</span>, default=str(today - dt.timedelta(days=<span class="n">30</span>)))
+    ap.add_argument(<span class="s">&quot;--stop&quot;</span>, default=str(today + dt.timedelta(days=<span class="n">400</span>)))
+    args = ap.parse_args()
+    KERNELS.mkdir(exist_ok=<span class="k">True</span>)
+    <span class="k">for</span> i, d <span class="k">in</span> enumerate(args.designation):
+        <span class="k">if</span> i:
+            time.sleep(<span class="n">1</span>)               <span class="c"># Horizons asks for one request at a time</span>
+        path = fetch_spk(d, args.start, args.stop)
+        print(<span class="s">f&quot;{d}: {path}  {path.stat().st_size / 1000:.0f} kB, {args.start} to {args.stop}&quot;</span>)
+
+
+<span class="k">if</span> __name__ == <span class="s">&quot;__main__&quot;</span>:
+    main()
+</code></pre></div></details>
+<p><a href="../spice-ephemeris/files/spice-ephemeris.zip">Everything as a ZIP file</a> · <a href="https://github.com/year-in-the-sky/ayear/tree/main/code/spice-ephemeris">on GitHub</a></p>
+<p class="leise">Orbits: <a href="https://ssd.jpl.nasa.gov/horizons/">NASA/JPL Horizons</a>.</p></main><footer class="fuss">Computed with NAIF SPICE (JPL DE442), JPL Horizons, Minor Planet Center, Hipparcos/Tycho-2, IMO. No warranty. Results (PDF, KML, maps, data) under CC BY 4.0, code under the MIT licence.<br><a href="../../../en/impressum/">Legal notice and licences</a> · <a href="https://github.com/year-in-the-sky/ayear">Source code</a> · <a rel="me" href="https://academiccloud.social/@thomasrinder">Mastodon</a> · <a href="https://bsky.app/profile/year-in-the-sky.github.io">Bluesky</a> · <a href="https://x.com/yearintheskykie">X</a></footer>
+<script src="../../../seite.js?v=c73f1417"></script>
+<script src="../../../en/code/code.js?v=83856a35" defer></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+/* Code archive: source listings, tables, notes */
+.code{position:relative;margin:.8rem 0}
+.code pre{background:#0f172b;color:#e3e7f0;border:1px solid var(--rand);border-radius:6px;padding:.8rem 1rem;margin:0;overflow-x:auto;font:.86rem/1.5 ui-monospace,Consolas,Menlo,monospace;tab-size:4;text-align:left}
+.code .name{font-size:.88rem;color:var(--leise);margin:0 0 .25rem;display:flex;flex-wrap:wrap;gap:.2rem 1rem;align-items:baseline}
+.code button{display:block;margin:.3rem 0 0 auto;min-height:36px;padding:0 .8rem;border:1px solid var(--rand);border-radius:4px;background:var(--flaeche);color:var(--link);font:inherit;font-size:.85rem;cursor:pointer}
+.k{color:#9fc1ff}.s{color:#b5dc9a}.c{color:#a2adc4;font-style:italic}.n{color:#f2c38b}.d{color:#ffd479}
+code{font-family:ui-monospace,Consolas,Menlo,monospace;font-size:.92em;white-space:nowrap}.code code{font-size:1em;white-space:pre}
+.cliste{display:grid;gap:.8rem;padding:0;list-style:none}
+.cliste h2,.cliste h3{margin:0 0 .3rem;border:0;padding:0}
+.ctab{overflow-x:auto}.ctab table{border-collapse:collapse;font-size:.95rem}
+.ctab th,.ctab td{padding:.35rem 1rem .35rem 0;text-align:left;border-bottom:1px solid var(--rand);vertical-align:top}
+.ctab th{color:var(--leise);font-weight:600}.ctab td:nth-child(2){min-width:11rem}.ctab .z{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.mathe{background:var(--flaeche);border:1px solid var(--rand);border-radius:6px;padding:.2rem 1rem;margin:.8rem 0}
+.mathe summary{cursor:pointer;padding:.65rem 0;font-weight:600}
+.formel{font-family:Cambria,Georgia,serif;font-size:1.05rem;margin:.5rem 0 .5rem 1rem;overflow-x:auto}
+.inhaltsv{columns:2;max-width:46rem}@media(max-width:600px){.inhaltsv{columns:1}}
+.inhaltsv li{break-inside:avoid}.inhaltsv a{display:inline-block;padding:.35rem 0}
+.quelle>summary{cursor:pointer;padding:.65rem 0}.quelle .code{margin-top:.2rem}
+main.codeseite>p,main.codeseite>ul,main.codeseite>ol{max-width:46rem}

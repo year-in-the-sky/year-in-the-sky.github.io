@@ -1,0 +1,13 @@
+.ast-heute{background:var(--flaeche);border:1px solid var(--rand);border-radius:8px;padding:.7rem .9rem;font-size:1.08rem}
+.ast-karte{display:flex;flex-wrap:wrap;gap:1rem 2rem;align-items:center;background:#0a1124;color:#e8edf8;border-radius:12px;padding:1.2rem 1.4rem;margin:1rem 0}
+.ast-info{flex:1 1 230px}.ast-schema{flex:1 1 300px;max-width:470px;margin:0 auto}
+.ast-karte p{margin:0}.ast-o{color:#a9b6d3}.ast-n{font-size:2rem;font-weight:700;line-height:1.15}.ast-w{color:#ffcb7d;font-weight:600}
+.ast-karte dl{margin:1rem 0 0}.ast-karte dl div{padding:.35rem 0;border-top:1px solid #26345a}.ast-karte dt{color:#a9b6d3;font-size:.86rem}.ast-karte dd{margin:0;font-weight:600;font-size:1.1rem}
+.ast-karte small{display:block;font-weight:400;font-size:.9rem;color:#c8d2e8}.ast-schema svg{display:block;width:100%;height:auto}.ast-schema p{text-align:center;color:#a9b6d3;font-size:.84rem}
+.ast-schema .l{fill:#c8d2e8;font-size:21px}.ast-schema .k{fill:#fff;font-size:25px;font-weight:700}
+.ast-t{width:100%;border-collapse:collapse;font-size:.95rem}.ast-t th,.ast-t td{text-align:left;vertical-align:top;padding:.5rem .6rem .5rem 0;border-top:1px solid var(--rand)}.ast-t thead th{border:0;color:var(--leise);font-weight:600;font-size:.86rem}.ast-t small{display:block;color:var(--leise)}
+@media(max-width:720px){.ast-t thead{display:none}.ast-t tr{display:grid;grid-template-columns:1fr 1fr;gap:.1rem 1rem;border-top:1px solid var(--rand);padding:.6rem 0}.ast-t th,.ast-t td{border:0;padding:0}.ast-t td[data-l]::before{content:attr(data-l);display:block;color:var(--leise);font-size:.8rem;margin-top:.3rem}}
+body.ast-bild{margin:0;padding:0;max-width:none;background:#0a1124;overflow:hidden}
+.ast-bild .ast-karte{height:100vh;box-sizing:border-box;margin:0;border-radius:0;flex-wrap:nowrap;padding:1rem 2.4rem}.ast-bild .ast-info{flex:0 0 340px}.ast-bild .ast-schema{flex:1 1 auto;max-width:600px}
+.ast-bild .ast-n{font-size:2.7rem}.ast-bild .ast-w{font-size:1.12rem}.ast-bild .ast-karte dd{font-size:1.35rem}.ast-bild .ast-karte dt{font-size:1rem}
+.ast-marke{position:absolute;right:1.2rem;bottom:.5rem;margin:0;color:#a9b6d3;font-size:.9rem}

@@ -17,3 +17,10 @@ code{font-family:ui-monospace,Consolas,Menlo,monospace;font-size:.92em;white-spa
 .inhaltsv li{break-inside:avoid}.inhaltsv a{display:inline-block;padding:.35rem 0}
 .quelle>summary{cursor:pointer;padding:.65rem 0}.quelle .code{margin-top:.2rem}
 main.codeseite>p,main.codeseite>ul,main.codeseite>ol{max-width:46rem}
+.codeseite figure{margin:1rem 0;max-width:50rem}.codeseite figcaption{margin-top:.35rem}
+.karte{display:block;width:100%;height:auto;border:1px solid var(--rand);border-radius:6px}
+.karte .meer{fill:#dfe8f3}.karte .land{fill:#f4f1e8;stroke:#8795a8;stroke-width:.8}.karte .netz{stroke:#8795a8;stroke-width:.5;opacity:.5;fill:none}
+.karte text{font:15px system-ui,sans-serif;fill:#3d4a60}.karte .marke{font-size:19px;font-weight:600;fill:#14203a;paint-order:stroke;stroke:#fff;stroke-width:4px}
+.karte .p7{fill:#d9660a;fill-opacity:.7}.karte .p30{fill:#1848b8}.karte .ziel{fill:none;stroke:#14203a;stroke-width:2.5}
+.punkt{display:inline-block;width:.7rem;height:.7rem;border-radius:50%;margin:0 .15rem 0 0;vertical-align:-.05rem}.punkt.p7{background:#d9660a}.punkt.p30{background:#1848b8;margin-left:.9rem;outline:1px solid #fff8}
+@media(max-width:600px){.karte text{font-size:25px}.karte .marke{font-size:30px}.karte .p7 circle,.karte .p30 circle{r:5px}}

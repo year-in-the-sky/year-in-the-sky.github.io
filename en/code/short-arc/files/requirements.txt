@@ -1,0 +1,2 @@
+numpy
+spiceypy>=6.0

@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="msvalidate.01" content="339094EED65F6CF83B2E66010290F10C">
+<title>Will it hit? Orbits from a handful of observations | Year in the Sky</title>
+<link rel="icon" href="../../../favicon.svg?v=b16e271a" type="image/svg+xml">
+<link rel="icon" href="../../../favicon-32.png?v=b16e271a" sizes="32x32" type="image/png">
+<link rel="icon" href="../../../favicon-16.png?v=b16e271a" sizes="16x16" type="image/png">
+<link rel="apple-touch-icon" href="../../../apple-touch-icon.png?v=b16e271a">
+<meta name="description" content="A new asteroid, four images, ten minutes. A Python program finds the orbits that fit and computes where they meet the Earth.">
+<link rel="canonical" href="https://year-in-the-sky.github.io/en/code/short-arc/">
+<link rel="alternate" hreflang="en" href="https://year-in-the-sky.github.io/en/code/short-arc/">
+<link rel="alternate" hreflang="x-default" href="https://year-in-the-sky.github.io/en/code/short-arc/">
+<meta property="og:title" content="Will it hit? Orbits from a handful of observations | Year in the Sky">
+<meta property="og:description" content="A new asteroid, four images, ten minutes. A Python program finds the orbits that fit and computes where they meet the Earth.">
+<meta property="og:url" content="https://year-in-the-sky.github.io/en/code/short-arc/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Year in the Sky">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="https://year-in-the-sky.github.io/og/start_en.png?v=6e5d90be">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Year in the Sky logo (Moon phases over the Kiel Fjord) with the topic of the page">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Will it hit? Orbits from a handful of observations | Year in the Sky">
+<meta name="twitter:description" content="A new asteroid, four images, ten minutes. A Python program finds the orbits that fit and computes where they meet the Earth.">
+<meta name="twitter:image" content="https://year-in-the-sky.github.io/og/start_en.png?v=6e5d90be">
+<link rel="stylesheet" href="../../../stil.css?v=81003172">
+<script>document.documentElement.classList.add('js')</script>
+<script data-goatcounter="https://year-in-the-sky.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<link rel="stylesheet" href="../../../en/code/code.css?v=b12ee51e">
+</head>
+<body>
+<a class="sprung" href="#inhalt">Skip to content</a>
+<header><div class="innen"><nav class="kopfnav" aria-label="Main navigation"><a href="../../../en/">Home</a><a href="../../../en/#jahre">Years</a><a href="../../../en/himmel/">Sky</a><a href="../../../en/world/">Worldwide</a><a href="../../../2027/en/interaktiv/" data-planeten="2026 2040">Planets</a><a href="../../../sat/en/">Satellites</a><a href="../../../en/news/">News</a><a href="../../../en/sonne/">Sun</a><a href="../../../en/sonnensystem/">Solar system</a><a href="../../../en/code/" aria-current="page">Code</a><a href="../../../" lang="de" hreflang="de">Deutsch</a></nav><h1><a class="logo" href="../../../en/" aria-label="Home page"><img src="../../../logo.svg?v=b16e271a" alt="" width="40" height="40"></a>Will it hit? Orbits from a handful of observations</h1><p>A new asteroid, four images, ten minutes. A Python program finds the orbits that fit and computes where they meet the Earth.</p></div></header><main id="inhalt" class="codeseite">
+<p>Now and then an asteroid is discovered only hours before it hits the Earth. Then a few images have to answer the question where and when. This page shows how that works, with a program of about 410 lines. We test it on <b>2024 BX1</b>, which burned up near Berlin in January 2024, and then apply it to <b>C4755C1</b>, which probably entered the atmosphere over the Pacific on 1 January 2027. That second case is not officially confirmed.</p>
+<ul class="inhaltsv"><li><a href="#start">Set up</a></li><li><a href="#problem">The problem: no distance</a></li><li><a href="#idea">The idea: try them all</a></li><li><a href="#program">How the program does it</a></li><li><a href="#test">The test: 2024 BX1</a></li><li><a href="#c4755c1">C4755C1</a></li><li><a href="#check">How accurate is it?</a></li><li><a href="#source">Source code</a></li></ul>
+
+<h2 id="start">Set up</h2>
+<p>Download <a href="files/short-arc.zip">short-arc.zip</a>, unpack it, and run these commands in the folder. You need Python 3.10 or later.</p>
+<div class="code" data-copy><pre tabindex="0"><code>pip install -r requirements.txt
+python get_kernels.py
+python short_arc.py &quot;2024 BX1&quot; --first 7</code></pre></div>
+<p>The second command downloads about 70 MB from NASA. If you have already set up <a href="../spice-ephemeris/">the ephemeris program</a>, you can copy its folder <code>kernels</code> instead. A run takes between ten seconds and about a minute.</p>
+
+<h2 id="problem">The problem: no distance</h2>
+<p>An orbit consists of six numbers, for example position and velocity at one moment. An image only shows a direction: right ascension and declination. It does not show how far away the object is.</p>
+<p>Several images within a few minutes give the direction and how fast it changes. That makes four well-known numbers. Two are missing: the <b>distance</b> and the <b>radial speed</b>, meaning how fast the object comes closer. A small stone nearby and a large rock far away can look the same.</p>
+
+<h2 id="idea">The idea: try them all</h2>
+<p>So we try them out. The program lays a grid over distances from 8,000 to 8 million km and radial speeds from −35 to +15 km/s. For each grid point it adjusts the other four numbers until the orbit fits the observations as well as possible. Then it keeps the orbits that fit well enough and follows each of them to the Earth.</p>
+<p>The method is called <i>systematic ranging</i>. It goes back to Steven Chesley, and <a href="https://arxiv.org/abs/1504.00025">Farnocchia, Chesley and Micheli (2015)</a> describe it in detail.</p>
+<details class="mathe"><summary>The maths: when does an orbit fit?</summary><p>For each observation we compare the computed direction with the measured one and divide by the typical error σ. The sum of the squares is</p><p class="formel">χ² = Σ [ (Δα cos δ / σ)² + (Δδ / σ)² ]</p><p>We keep every orbit with χ² less than 9.2 above the smallest value. For normally distributed errors and two free numbers, this limit covers roughly 99 percent. With so few observations it is only a rule of thumb.</p><p>For σ we use the values of <a href="https://arxiv.org/abs/1703.03479">Vereš and others (2017)</a>: 0.8″ for station 703 and 0.5″ for station G96, otherwise 1″. If a station delivers N &gt; 4 observations, σ grows by √(N/4), because its observations share the same small errors.</p></details>
+
+<h2 id="program">How the program does it</h2>
+<h3>1. The observer</h3>
+<p>For an object close by it matters where the telescope stands. The Minor Planet Center (MPC) lists three numbers for each observatory: the longitude and the distances from the Earth's axis and from the plane of the equator. SPICE turns them with the Earth.</p>
+<div class="code" data-copy><p class="name">from <code>short_arc.py</code></p><pre tabindex="0"><code><span class="k">def</span> <span class="d">observer</span>(code, et):
+    <span class="s">&quot;&quot;&quot;Position and velocity of the observatory, seen from the centre of the Earth, in J2000.&quot;&quot;&quot;</span>
+    lon, rho_cos, rho_sin = get_station(code)
+    fixed = EARTH_A * np.array([rho_cos * np.cos(np.radians(lon)), rho_cos * np.sin(np.radians(lon)), rho_sin])
+    <span class="k">return</span> sp.sxform(<span class="s">&quot;ITRF93&quot;</span>, <span class="s">&quot;J2000&quot;</span>, et) @ np.concatenate([fixed, np.zeros(<span class="n">3</span>)])
+</code></pre></div>
+<h3>2. Gravity</h3>
+<p>On the last day the Earth dominates, but the Sun and the Moon pull too. Close to the Earth even its flattening counts. The Sun and Moon also attract the Earth itself, so their pull on the Earth is subtracted.</p>
+<div class="code" data-copy><p class="name">from <code>short_arc.py</code></p><pre tabindex="0"><code><span class="k">def</span> <span class="d">acceleration</span>(r, et):
+    <span class="s">&quot;&quot;&quot;Gravity of the Earth (with its flattening), the Sun and the Moon. r has one column per orbit.
+    The Earth&#x27;s axis is taken as the z axis of J2000; the small tilt between them does not matter here.&quot;&quot;&quot;</span>
+    d = np.maximum(np.linalg.norm(r, axis=<span class="n">0</span>), <span class="n">6000</span>)             <span class="c"># below ground the result does not matter</span>
+    z2 = (r[<span class="n">2</span>] / d) ** <span class="n">2</span>
+    a = -GM_EARTH * r / d**<span class="n">3</span>
+    a -= <span class="n">1.5</span> * J2 * GM_EARTH * EARTH_A**<span class="n">2</span> / d**<span class="n">5</span> * r * np.array([<span class="n">1</span> - <span class="n">5</span> * z2, <span class="n">1</span> - <span class="n">5</span> * z2, <span class="n">3</span> - <span class="n">5</span> * z2])
+    <span class="k">for</span> gm, body <span class="k">in</span> sun_and_moon(et):
+        to_body = body[:, <span class="k">None</span>] - r
+        a += gm * (to_body / np.linalg.norm(to_body, axis=<span class="n">0</span>) ** <span class="n">3</span> - body[:, <span class="k">None</span>] / np.linalg.norm(body) ** <span class="n">3</span>)
+    <span class="k">return</span> a
+</code></pre></div>
+<p>The array <code>r</code> holds one column per orbit. NumPy thus moves thousands of orbits at the same time.</p>
+<h3>3. Comparing with the images</h3>
+<p>We see the object where it was when its light set out. At 300,000 km that is one second earlier. In that time the object has moved by about 15 km, and the Earth by 30 km on its way around the Sun. Both count, because the measured directions refer to the stars.</p>
+<div class="code" data-copy><p class="name">from <code>short_arc.py</code></p><pre tabindex="0"><code><span class="k">def</span> <span class="d">direction</span>(y, et, site):
+    <span class="s">&quot;&quot;&quot;Right ascension and declination as in star catalogues (astrometric), seen from the observatory.
+
+    The light left the object a little earlier. Meanwhile the object moved, and so did the Earth on its way
+    around the Sun. Without that second part all directions would be wrong by up to 20 arcseconds.&quot;&quot;&quot;</span>
+    earth_speed = sp.spkgeo(<span class="n">399</span>, et, <span class="s">&quot;J2000&quot;</span>, <span class="n">0</span>)[<span class="n">0</span>][<span class="n">3</span>:]
+    d = y[:<span class="n">3</span>] - site[:, <span class="k">None</span>]
+    <span class="k">for</span> _ <span class="k">in</span> range(<span class="n">3</span>):
+        d = y[:<span class="n">3</span>] - (y[<span class="n">3</span>:] + earth_speed[:, <span class="k">None</span>]) * np.linalg.norm(d, axis=<span class="n">0</span>) / LIGHT - site[:, <span class="k">None</span>]
+    <span class="k">return</span> np.arctan2(d[<span class="n">1</span>], d[<span class="n">0</span>]), np.arctan2(d[<span class="n">2</span>], np.hypot(d[<span class="n">0</span>], d[<span class="n">1</span>]))
+
+
+<span class="k">def</span> <span class="d">residuals</span>(y, et, obs):
+    <span class="s">&quot;&quot;&quot;Computed minus observed direction, divided by the error: two rows per observation.&quot;&quot;&quot;</span>
+    rows = []
+    <span class="k">for</span> o <span class="k">in</span> obs:
+        y = move(y, et, o[<span class="s">&quot;et&quot;</span>])
+        et = o[<span class="s">&quot;et&quot;</span>]
+        ra, dec = direction(y, et, o[<span class="s">&quot;site&quot;</span>])
+        d_ra = (ra - o[<span class="s">&quot;ra&quot;</span>] + np.pi) % (<span class="n">2</span> * np.pi) - np.pi
+        rows += [d_ra * np.cos(o[<span class="s">&quot;dec&quot;</span>]) / o[<span class="s">&quot;sigma&quot;</span>], (dec - o[<span class="s">&quot;dec&quot;</span>]) / o[<span class="s">&quot;sigma&quot;</span>]]
+    <span class="k">return</span> np.array(rows)
+</code></pre></div>
+<h3>4. The scan</h3>
+<p>The orbits that fit often form a narrow valley in the grid. The program therefore looks at a coarse grid first, zooms in on the valley, and then computes a fine grid.</p>
+<div class="code" data-copy><p class="name">from <code>short_arc.py</code></p><pre tabindex="0"><code><span class="k">def</span> <span class="d">scan</span>(obs, et, site):
+    <span class="s">&quot;&quot;&quot;Try many distances and radial speeds; fit the other four numbers; keep what agrees with the observations.&quot;&quot;&quot;</span>
+    t = np.array([o[<span class="s">&quot;et&quot;</span>] - et <span class="k">for</span> o <span class="k">in</span> obs])
+    near = t - t[<span class="n">0</span>] &lt; <span class="n">1800</span>                                      <span class="c"># the first half hour gives the first guess</span>
+    ra = np.unwrap([o[<span class="s">&quot;ra&quot;</span>] <span class="k">for</span> o <span class="k">in</span> obs])
+    dec = np.array([o[<span class="s">&quot;dec&quot;</span>] <span class="k">for</span> o <span class="k">in</span> obs])
+    (ra_rate, ra0), (dec_rate, dec0) = [np.polyfit(t[near], v[near], <span class="n">1</span>) <span class="k">for</span> v <span class="k">in</span> (ra, dec)]
+
+    <span class="k">def</span> <span class="d">look</span>(box, grid):
+        dist, speed = [v.ravel() <span class="k">for</span> v <span class="k">in</span> np.meshgrid(np.exp(np.linspace(*box[<span class="n">0</span>], grid)), np.linspace(*box[<span class="n">1</span>], grid))]
+        one = np.ones_like(dist)
+        p = np.array([ra0 * one, dec0 * one, ra_rate * one, dec_rate * one, dist, speed])
+        p, r = fit_direction(p, et, site, obs)
+        chi2 = np.nan_to_num((r**<span class="n">2</span>).sum(<span class="n">0</span>), nan=<span class="n">1e99</span>, posinf=<span class="n">1e99</span>)
+        <span class="k">return</span> p, chi2, chi2 &lt; chi2.min() + <span class="n">9.2</span>                 <span class="c"># roughly 99 percent for two numbers</span>
+
+    <span class="k">def</span> <span class="d">around</span>(p, wanted, grid):
+        <span class="s">&quot;&quot;&quot;The part of the map that holds the wanted points, and one grid step more.&quot;&quot;&quot;</span>
+        new = []
+        <span class="k">for</span> (low, high), v <span class="k">in</span> zip(box, (np.log(p[<span class="n">4</span>]), p[<span class="n">5</span>])):
+            margin = (high - low) / (grid - <span class="n">1</span>)
+            new.append((v[wanted].min() - margin, v[wanted].max() + margin))
+        <span class="k">return</span> new
+
+    box = [np.log([<span class="n">8e3</span>, <span class="n">8e6</span>]), (-<span class="n">35.0</span>, <span class="n">15.0</span>)]                   <span class="c"># distance in km (logarithm), radial speed in km/s</span>
+    <span class="k">for</span> _ <span class="k">in</span> range(<span class="n">15</span>):
+        p, chi2, good = look(box, <span class="n">25</span>)
+        <span class="k">if</span> good.sum() &gt; <span class="n">25</span>:
+            <span class="k">break</span>
+        box = around(p, chi2 &lt;= np.sort(chi2)[<span class="n">12</span>], <span class="n">25</span>)          <span class="c"># only a narrow valley fits: look closer</span>
+    <span class="k">return</span> look(around(p, good, <span class="n">25</span>), <span class="n">60</span>)
+</code></pre></div>
+<h3>5. The entry</h3>
+<p>Each remaining orbit is followed until it falls below the chosen height, 100 km if you do not set another. Then the program notes time and place. Air drag is not included, so below about 50 km the real object is slower and arrives a little later.</p>
+
+<h2 id="test">The test: 2024 BX1</h2>
+<p>Krisztián Sárneczky discovered this object in Hungary on 20 January 2024, less than three hours before it hit. Cameras recorded the fireball, and meteorites were found near Ribbeck, west of Berlin. So we know the right answer. What would the first seven observations have told us?</p>
+<div class="code" data-copy><pre tabindex="0"><code>python short_arc.py &quot;2024 BX1&quot; --first 7 --height 93.3</code></pre></div>
+<div class="code"><p class="name">Output</p><pre tabindex="0"><code>2024 BX1: 7 observations in 25.9 minutes, first 2024-01-20 21:48:27 UTC
+737 of 3600 grid points fit, distance 50,084 to 658,179 km. 577 of them hit the Earth.
+  first  2024-01-20 23:21:00 UTC  latitude   48.1  longitude    17.0
+  middle 2024-01-21 01:15:13 UTC  latitude   50.8  longitude     7.4
+  last   2024-01-21 04:29:26 UTC  latitude   39.2  longitude    81.3
+
+Best orbit
+  distance at the start 105,109 km, radial speed -10.25 km/s, mean deviation 0.16 arcsec
+  at 93 km height: 2024-01-21 00:29:42 UTC, latitude 51.90, longitude 12.40, 14.8 km/s, 76 degrees steep</code></pre></div>
+<p>Most of the orbits that fit hit the Earth, but the place is open: the band reaches from Slovakia across northern Europe to Central Asia. That the best orbit already ends near Berlin is partly luck. Fifty minutes later there were 30 observations:</p>
+<div class="code" data-copy><pre tabindex="0"><code>python short_arc.py &quot;2024 BX1&quot; --first 30 --height 93.3</code></pre></div>
+<div class="code"><p class="name">Output</p><pre tabindex="0"><code>2024 BX1: 30 observations in 76.1 minutes, first 2024-01-20 21:48:27 UTC
+233 of 3600 grid points fit, distance 111,382 to 113,263 km. 233 of them hit the Earth.
+  first  2024-01-21 00:31:00 UTC  latitude   52.6  longitude    12.5
+  middle 2024-01-21 00:32:38 UTC  latitude   52.6  longitude    12.4
+  last   2024-01-21 00:34:18 UTC  latitude   52.6  longitude    12.2
+
+Best orbit
+  distance at the start 112,312 km, radial speed -10.83 km/s, mean deviation 0.40 arcsec
+  at 93 km height: 2024-01-21 00:32:39 UTC, latitude 52.59, longitude 12.38, 15.2 km/s, 76 degrees steep</code></pre></div>
+<figure><svg class="karte" viewBox="0 0 800 721" role="img" aria-label="Map of Europe: with seven observations the computed entry points form a long band across Europe and Russia, with thirty they lie close together west of Berlin"><rect class="meer" width="800" height="721"/><path class="land" d="M276 677L273 693L274 699L272 709L262 701L256 699L240 689L242 679L255 681L268 679L276 677Z"/><path class="land" d="M202 616L209 630L208 657L202 657L198 663L193 657L193 632L191 620L196 622L202 616Z"/><path class="land" d="M207 596L202 612L198 608L194 594L196 588L205 580L207 596Z"/><path class="land" d="M14 394L-7 406L-24 404L-14 382L-20 362L-4 346L5 338L15 336L27 348L21 362L24 376L14 394Z"/><path class="land" d="M244 328L236 344L224 332L222 324L240 318L244 328Z"/><path class="land" d="M59 268L46 288L58 286L71 286L68 302L58 320L69 322L81 348L89 350L96 374L100 382L114 386L113 398L107 404L111 414L101 424L85 424L65 430L59 426L52 436L41 434L33 440L26 436L44 416L54 412L35 408L32 400L45 394L38 384L40 370L58 372L60 360L52 348L38 344L34 338L39 330L35 324L28 334L28 314L22 304L26 284L35 268L45 268L59 268Z"/><path class="land" d="M771 26L764 28L726 24L722 16L701 10L700 0L712 -4L711 -16L734 -32L724 -34L752 -52L748 -62L775 -72L814 -86L853 -88L873 -96L896 -98L905 -90L896 -84L854 -74L819 -66L782 -46L765 -26L746 -8L748 10L771 26Z"/><path class="land" d="M1353 -100L1355 -90L1367 -94L1401 -94L1427 -84L1436 -76L1434 -66L1421 -60L1391 -50L1381 -44L1395 -40L1413 -36L1424 -40L1429 -26L1435 -32L1454 -36L1492 -32L1494 -22L1544 -20L1545 -34L1569 -32L1588 -32L1607 -20L1613 -8L1606 0L1620 16L1639 24L1651 4L1669 12L1689 6L1712 14L1720 8L1740 10L1731 -8L1747 -16L1853 -4L1864 8L1894 24L1941 20L1965 22L1974 30L1973 46L1987 52L2004 48L2025 46L2046 50L2068 48L2089 66L2104 60L2094 46L2100 38L2136 44L2161 42L2195 52L2212 60L2212 140L2196 150L2181 148L2192 158L2199 174L2205 180L2206 188L2202 194L2181 190L2148 204L2138 206L2120 220L2102 234L2098 242L2081 228L2051 244L2045 236L2034 246L2018 242L2014 256L2000 276L2001 284L2014 288L2013 316L2001 318L1996 334L2001 342L1981 354L1976 376L1959 380L1955 402L1939 420L1934 406L1929 376L1922 332L1928 304L1939 292L1939 284L1958 278L1979 254L1999 234L2020 218L2029 188L2015 190L2008 208L1978 230L1968 204L1938 212L1908 244L1918 258L1892 262L1874 264L1874 250L1856 246L1841 256L1806 254L1767 260L1729 298L1684 346L1702 348L1708 360L1720 364L1727 354L1740 356L1756 378L1758 396L1748 416L1747 440L1742 472L1725 500L1720 514L1705 538L1688 560L1681 572L1665 584L1658 584L1651 574L1634 588L1633 596L1628 594L1624 602L1620 608L1620 622L1614 626L1612 630L1607 636L1600 640L1594 644L1594 655L1598 659L1604 669L1614 693L1618 705L1618 729L1613 739L1602 743L1593 751L1582 753L1581 743L1584 727L1578 707L1587 703L1579 687L1573 683L1572 685L1568 687L1567 683L1565 683L1561 679L1565 671L1567 667L1566 665L1569 652L1568 648L1561 646L1556 642L1540 648L1531 657L1519 663L1525 652L1522 644L1532 632L1525 622L1515 628L1501 642L1494 655L1482 657L1476 667L1484 679L1493 683L1493 693L1502 697L1515 683L1526 691L1534 691L1535 703L1519 707L1513 719L1502 729L1496 743L1508 753L1513 773L1520 791L1528 807L1528 823L1521 827L1524 839L1531 845L1528 861L1526 877L1519 879L1511 899L1501 927L1491 951L1474 969L1458 985L1445 987L1438 997L1433 991L1426 999L1409 1009L1398 1013L1393 1035L1387 1035L1384 1021L1387 1013L1371 1007L1366 1009L1349 1027L1340 1045L1338 1059L1346 1081L1358 1107L1368 1119L1375 1135L1380 1173L1379 1207L1369 1221L1355 1233L1346 1251L1332 1269L1327 1257L1331 1243L1321 1231L1312 1229L1307 1217L1301 1197L1291 1189L1280 1189L1282 1173L1272 1173L1271 1195L1265 1225L1261 1241L1261 1257L1269 1257L1274 1275L1276 1293L1282 1303L1289 1307L1295 1317L1299 1319L1306 1331L1311 1343L1311 1357L1309 1367L1311 1373L1312 1385L1316 1391L1320 1409L1320 1415L1312 1417L1301 1401L1287 1385L1286 1375L1279 1363L1278 1345L1273 1335L1274 1321L1272 1311L1267 1305L1265 1295L1259 1283L1253 1273L1251 1285L1249 1273L1251 1261L1254 1243L1253 1227L1256 1213L1252 1201L1253 1179L1248 1169L1245 1145L1242 1119L1238 1103L1229 1113L1216 1127L1209 1125L1202 1121L1206 1095L1204 1077L1194 1053L1196 1047L1189 1043L1181 1027L1178 1017L1176 1007L1174 997L1169 985L1159 985L1160 993L1156 1005L1151 1001L1146 1001L1141 999L1140 1007L1132 1007L1118 1011L1118 1027L1112 1037L1095 1051L1081 1075L1073 1087L1061 1101L1061 1109L1055 1115L1045 1121L1039 1123L1035 1139L1038 1165L1039 1181L1034 1199L1034 1233L1027 1235L1022 1251L1026 1257L1015 1263L1011 1275L1006 1281L995 1263L989 1235L985 1215L981 1205L975 1187L972 1161L969 1149L959 1121L954 1083L951 1057L951 1033L948 1013L932 1025L924 1023L908 999L913 991L909 985L896 967L887 963L884 947L875 933L853 937L834 937L818 939L795 933L782 929L769 927L765 901L759 899L749 901L738 911L724 905L712 889L700 883L693 865L684 839L678 841L669 835L666 843L659 841L661 851L660 855L664 869L668 887L674 891L676 899L685 907L685 915L684 923L685 929L688 935L691 941L692 945L691 931L694 921L698 919L701 925L701 937L699 949L701 957L704 955L704 961L713 957L722 957L729 959L738 945L746 933L754 919L758 913L758 923L756 927L758 943L762 957L769 963L778 967L785 969L791 981L794 987L798 991L793 1007L792 1013L787 1019L782 1033L776 1031L774 1037L773 1047L774 1059L773 1063L767 1063L760 1069L759 1079L756 1083L749 1083L745 1089L745 1097L739 1101L732 1101L725 1107L719 1107L711 1113L708 1123L708 1129L696 1137L678 1147L667 1161L661 1163L658 1161L652 1169L644 1173L634 1175L631 1175L628 1181L625 1181L624 1187L618 1187L614 1189L606 1189L602 1177L604 1165L601 1159L599 1145L595 1137L598 1135L596 1127L598 1123L598 1115L595 1105L592 1099L592 1091L586 1085L579 1067L575 1051L567 1037L562 1035L554 1015L553 1001L554 989L547 967L541 959L535 955L532 943L532 939L528 929L525 925L520 909L513 893L507 879L501 879L504 869L504 861L506 853L505 851L501 859L499 875L496 885L493 889L489 881L484 873L475 843L479 867L486 887L495 919L500 929L504 941L514 963L512 965L512 979L526 997L528 1001L532 1021L529 1025L531 1045L535 1069L540 1073L546 1081L553 1105L556 1123L562 1133L579 1151L585 1163L592 1175L595 1181L601 1187L604 1193L604 1201L596 1207L601 1211L606 1215L608 1223L613 1233L619 1233L631 1227L642 1225L653 1219L659 1217L664 1213L669 1213L674 1213L679 1209L686 1207L691 1201L695 1201L695 1207L694 1217L694 1229L692 1235L689 1257L684 1279L676 1305L666 1335L655 1357L642 1383L631 1401L613 1419L601 1435L588 1459L586 1469L584 1475L575 1483L572 1491L568 1493L566 1507L562 1515L560 1527L555 1535L549 1559L551 1571L558 1577L559 1583L555 1595L556 1601L555 1611L559 1623L564 1643L568 1647L571 1657L569 1677L572 1693L572 1725L574 1735L571 1749L566 1763L559 1775L547 1783L534 1793L521 1815L516 1817L508 1833L504 1837L502 1851L508 1867L511 1877L511 1883L513 1883L512 1903L511 1911L513 1915L512 1923L506 1931L496 1937L482 1949L478 1955L479 1964L481 1966L480 1976L478 1992L476 2008L473 2018L465 2028L462 2030L458 2040L454 2050L448 2064L434 2086L426 2098L418 2106L405 2114L399 2116L398 2120L391 2118L385 2122L372 2118L365 2120L360 2120L347 2128L338 2130L331 2138L325 2138L320 2132L316 2130L311 2122L308 2120L309 2108L305 2094L308 2090L308 2076L301 2056L295 2040L286 2014L278 1998L273 1984L271 1964L267 1949L264 1919L264 1895L262 1883L258 1875L252 1859L245 1835L242 1821L233 1803L232 1787L231 1775L233 1757L236 1739L238 1729L241 1711L244 1703L251 1691L254 1681L255 1667L255 1655L252 1649L248 1637L246 1625L249 1613L246 1593L244 1579L238 1567L239 1563L238 1557L234 1541L225 1521L213 1501L205 1483L198 1463L198 1457L200 1451L204 1435L206 1421L204 1417L207 1395L209 1379L205 1367L199 1363L196 1353L194 1351L194 1345L182 1353L178 1351L173 1357L164 1355L158 1343L153 1329L145 1315L136 1315L126 1315L116 1319L107 1323L88 1335L81 1341L71 1347L60 1341L55 1341L47 1337L40 1337L26 1341L18 1347L6 1355L4 1353L0 1353L-12 1345L-22 1329L-33 1319L-40 1305L-44 1303L-52 1295L-58 1285L-60 1277L-61 1263L-67 1251L-72 1243L-74 1241L-78 1237L-79 1227L-80 1223L-84 1221L-91 1211L-95 1211L-98 1205L-101 1197L-102 1193L-104 1177L-102 1169L-107 1153L-113 1147L-108 1143L-102 1129L-100 1119L-100 1107L-98 1097L-95 1079L-98 1059L-99 1049L-98 1039L-100 1029L-107 1021L-106 1013L-106 1003L-101 997L-98 987L-98 981L-94 967L-87 953L-84 951L-80 939L-80 929L-75 915L-68 909L-60 889L-54 881L-44 879L-34 865L-28 859L-19 843L-21 817L-16 801L-15 789L-8 777L4 767L13 759L21 739L25 725L33 725L40 735L52 733L64 737L68 737L80 727L93 723L100 715L112 709L132 705L151 703L156 707L168 699L180 699L185 703L193 703L206 693L214 697L214 707L224 699L225 703L219 713L219 723L222 727L221 745L213 755L215 765L222 765L225 775L229 779L244 785L248 783L258 787L273 795L279 813L289 817L306 825L319 835L325 831L331 821L327 805L331 797L340 787L347 785L364 789L367 797L372 797L375 801L387 803L391 809L406 809L418 815L429 821L434 823L444 817L448 811L459 809L467 813L471 823L473 815L482 821L492 821L498 817L501 811L500 809L504 799L506 785L507 779L512 763L518 749L516 733L519 725L515 715L520 707L513 709L502 705L494 717L476 719L467 709L454 707L452 715L444 719L432 707L419 707L412 687L404 677L409 661L402 650L415 632L433 630L438 616L460 618L474 606L488 600L508 600L528 614L545 622L559 618L569 620L584 610L585 600L582 588L575 580L568 578L565 572L549 554L535 546L526 536L534 532L544 516L538 508L554 500L554 494L544 498L534 500L527 506L515 508L506 514L506 526L512 532L524 530L521 538L508 542L493 552L486 548L488 540L476 534L478 530L489 522L486 518L467 514L467 506L455 508L452 520L442 534L442 540L436 544L433 542L431 566L424 574L420 588L424 600L425 608L435 614L433 618L419 620L414 626L405 636L400 628L401 624L393 622L387 622L373 626L381 638L375 640L368 640L362 630L360 634L362 646L369 657L365 661L371 671L376 677L376 687L366 683L369 693L362 695L367 713L359 713L349 705L345 689L342 675L338 665L332 655L332 648L329 646L322 634L321 626L322 612L324 606L322 602L320 600L316 594L312 590L300 582L293 576L282 570L273 556L275 554L269 546L269 538L262 536L259 544L255 538L255 530L258 528L248 526L239 532L240 542L239 548L242 558L253 568L259 584L272 600L281 600L285 606L281 610L292 616L300 622L311 632L312 636L309 644L302 634L293 632L287 644L296 652L295 663L289 665L284 681L279 683L279 677L281 665L284 661L279 650L275 640L271 636L267 628L260 624L254 616L246 614L236 606L226 592L218 582L214 562L208 560L199 552L193 556L187 564L181 566L171 578L148 572L131 578L129 590L129 602L119 616L104 620L102 626L95 638L91 655L95 667L88 675L86 689L78 693L69 707L54 707L42 707L35 715L31 723L25 721L21 713L18 703L6 699L1 705L-5 701L-11 703L-8 687L-9 675L-15 673L-18 667L-16 652L-12 644L-12 636L-9 624L-9 616L-12 610L-12 602L-12 588L-16 580L0 566L14 568L31 568L44 572L53 570L72 572L78 560L80 520L68 498L59 488L41 480L40 466L55 462L75 468L72 444L82 454L109 438L113 422L124 418L133 414L139 408L149 378L166 370L175 370L178 366L187 366L189 370L198 360L195 352L194 340L189 330L189 310L192 304L194 298L205 296L209 292L219 286L218 296L215 302L216 308L222 310L220 318L216 316L208 330L211 340L211 348L224 352L222 360L235 356L241 350L254 358L260 364L268 358L287 350L301 342L313 346L314 352L326 352L328 342L345 336L342 320L342 304L348 292L359 284L368 300L378 300L380 284L381 272L378 274L369 268L368 256L384 250L399 248L411 252L424 250L436 240L425 230L404 232L382 238L364 244L356 232L345 226L347 206L342 188L347 176L358 164L385 142L393 138L392 130L375 120L355 126L344 140L346 152L327 168L304 186L295 214L304 228L315 238L305 260L292 266L287 300L281 318L267 316L260 332L246 332L242 314L233 292L224 262L216 250L193 274L176 278L161 268L156 246L153 200L164 188L195 170L218 150L240 122L268 84L287 68L320 44L346 34L365 36L382 20L405 20L426 16L462 30L447 36L460 48L472 42L492 54L524 58L568 82L578 90L578 104L565 114L546 120L493 104L485 108L504 122L505 152L520 158L529 164L531 154L524 144L532 138L560 150L569 144L562 130L589 110L600 112L611 118L618 104L608 92L614 80L606 68L639 74L645 86L631 88L631 100L639 106L658 102L660 90L685 80L726 62L735 64L724 76L738 78L746 72L768 70L786 62L799 74L813 62L800 50L807 42L841 50L858 56L900 78L908 68L896 58L895 52L881 50L886 42L879 26L879 20L900 2L908 -16L916 -20L948 -16L951 -4L939 12L947 18L951 32L948 60L961 72L955 86L933 114L946 116L951 110L964 104L967 94L978 84L971 74L975 60L962 58L960 48L969 28L954 12L975 -2L973 -16L979 -18L985 -6L980 14L993 16L987 2L1007 -6L1032 -6L1053 4L1042 -12L1041 -32L1062 -38L1091 -36L1115 -38L1106 -50L1120 -62L1133 -62L1156 -72L1187 -76L1191 -80L1222 -82L1232 -78L1258 -88L1280 -88L1282 -98L1294 -106L1322 -114L1342 -108L1326 -102L1353 -100Z"/><path class="netz" d="M94 0V721"/><text x="98" y="714">0°</text><path class="netz" d="M212 0V721"/><text x="216" y="714">10°E</text><path class="netz" d="M329 0V721"/><text x="333" y="714">20°E</text><path class="netz" d="M447 0V721"/><text x="451" y="714">30°E</text><path class="netz" d="M565 0V721"/><text x="569" y="714">40°E</text><path class="netz" d="M682 0V721"/><text x="686" y="714">50°E</text><path class="netz" d="M0 640H800"/><text x="5" y="635">40°N</text><path class="netz" d="M0 440H800"/><text x="5" y="435">50°N</text><path class="netz" d="M0 240H800"/><text x="5" y="235">60°N</text><path class="netz" d="M0 40H800"/><text x="5" y="35">70°N</text><g class="p7"><circle cx="294.7" cy="479.0" r="3.2"/><circle cx="294.6" cy="476.0" r="3.2"/><circle cx="289.9" cy="477.0" r="3.2"/><circle cx="289.5" cy="480.2" r="3.2"/><circle cx="289.9" cy="473.8" r="3.2"/><circle cx="289.8" cy="470.4" r="3.2"/><circle cx="289.4" cy="466.8" r="3.2"/><circle cx="284.7" cy="474.6" r="3.2"/><circle cx="284.2" cy="478.2" r="3.2"/><circle cx="284.9" cy="471.0" r="3.2"/><circle cx="284.8" cy="467.2" r="3.2"/><circle cx="284.6" cy="463.4" r="3.2"/><circle cx="284.0" cy="459.0" r="3.2"/><circle cx="283.4" cy="454.5" r="3.2"/><circle cx="279.2" cy="472.0" r="3.2"/><circle cx="278.5" cy="475.8" r="3.2"/><circle cx="279.5" cy="468.0" r="3.2"/><circle cx="279.5" cy="463.8" r="3.2"/><circle cx="279.4" cy="459.2" r="3.2"/><circle cx="278.9" cy="454.5" r="3.2"/><circle cx="278.4" cy="449.3" r="3.2"/><circle cx="277.5" cy="443.9" r="3.2"/><circle cx="276.5" cy="437.9" r="3.2"/><circle cx="273.2" cy="468.8" r="3.2"/><circle cx="272.2" cy="473.2" r="3.2"/><circle cx="273.8" cy="464.4" r="3.2"/><circle cx="271.1" cy="477.4" r="3.2"/><circle cx="274.0" cy="459.8" r="3.2"/><circle cx="275.3" cy="431.5" r="3.2"/><circle cx="273.9" cy="454.7" r="3.2"/><circle cx="273.5" cy="449.3" r="3.2"/><circle cx="273.1" cy="443.5" r="3.2"/><circle cx="272.2" cy="437.3" r="3.2"/><circle cx="271.3" cy="430.7" r="3.2"/><circle cx="266.8" cy="465.4" r="3.2"/><circle cx="265.6" cy="470.2" r="3.2"/><circle cx="267.5" cy="460.4" r="3.2"/><circle cx="264.1" cy="474.8" r="3.2"/><circle cx="268.0" cy="454.9" r="3.2"/><circle cx="270.2" cy="423.5" r="3.2"/><circle cx="268.1" cy="449.3" r="3.2"/><circle cx="267.9" cy="443.5" r="3.2"/><circle cx="268.9" cy="415.5" r="3.2"/><circle cx="267.4" cy="436.9" r="3.2"/><circle cx="266.8" cy="430.1" r="3.2"/><circle cx="267.4" cy="406.9" r="3.2"/><circle cx="265.9" cy="422.5" r="3.2"/><circle cx="260.1" cy="461.2" r="3.2"/><circle cx="261.1" cy="455.5" r="3.2"/><circle cx="258.6" cy="466.6" r="3.2"/><circle cx="265.9" cy="397.5" r="3.2"/><circle cx="261.6" cy="449.7" r="3.2"/><circle cx="256.7" cy="471.6" r="3.2"/><circle cx="264.9" cy="414.3" r="3.2"/><circle cx="262.0" cy="443.5" r="3.2"/><circle cx="261.9" cy="436.7" r="3.2"/><circle cx="264.2" cy="387.1" r="3.2"/><circle cx="263.8" cy="405.5" r="3.2"/><circle cx="261.6" cy="429.5" r="3.2"/><circle cx="261.2" cy="421.7" r="3.2"/><circle cx="262.4" cy="395.7" r="3.2"/><circle cx="262.5" cy="375.7" r="3.2"/><circle cx="260.4" cy="413.3" r="3.2"/><circle cx="252.9" cy="456.5" r="3.2"/><circle cx="254.1" cy="450.3" r="3.2"/><circle cx="260.9" cy="385.1" r="3.2"/><circle cx="251.2" cy="462.4" r="3.2"/><circle cx="255.1" cy="443.7" r="3.2"/><circle cx="248.8" cy="468.2" r="3.2"/><circle cx="260.8" cy="363.3" r="3.2"/><circle cx="259.5" cy="404.1" r="3.2"/><circle cx="255.5" cy="436.7" r="3.2"/><circle cx="255.6" cy="429.1" r="3.2"/><circle cx="259.5" cy="373.5" r="3.2"/><circle cx="258.5" cy="394.1" r="3.2"/><circle cx="255.6" cy="421.1" r="3.2"/><circle cx="259.1" cy="349.5" r="3.2"/><circle cx="255.3" cy="412.3" r="3.2"/><circle cx="257.4" cy="383.1" r="3.2"/><circle cx="258.0" cy="360.7" r="3.2"/><circle cx="257.6" cy="321.2" r="3.2"/><circle cx="254.8" cy="402.9" r="3.2"/><circle cx="257.4" cy="334.3" r="3.2"/><circle cx="256.2" cy="371.1" r="3.2"/><circle cx="245.3" cy="451.1" r="3.2"/><circle cx="246.9" cy="444.3" r="3.2"/><circle cx="243.2" cy="457.8" r="3.2"/><circle cx="248.1" cy="436.9" r="3.2"/><circle cx="256.6" cy="346.5" r="3.2"/><circle cx="254.1" cy="392.5" r="3.2"/><circle cx="240.5" cy="464.2" r="3.2"/><circle cx="248.8" cy="429.1" r="3.2"/><circle cx="256.1" cy="303.0" r="3.2"/><circle cx="249.3" cy="420.7" r="3.2"/><circle cx="255.1" cy="358.1" r="3.2"/><circle cx="256.0" cy="317.6" r="3.2"/><circle cx="253.4" cy="381.3" r="3.2"/><circle cx="249.5" cy="411.5" r="3.2"/><circle cx="255.3" cy="331.1" r="3.2"/><circle cx="249.4" cy="401.7" r="3.2"/><circle cx="252.6" cy="368.9" r="3.2"/><circle cx="253.9" cy="343.5" r="3.2"/><circle cx="255.1" cy="283.2" r="3.2"/><circle cx="254.8" cy="299.0" r="3.2"/><circle cx="249.2" cy="391.1" r="3.2"/><circle cx="254.2" cy="313.8" r="3.2"/><circle cx="251.8" cy="355.5" r="3.2"/><circle cx="237.4" cy="445.1" r="3.2"/><circle cx="239.4" cy="437.3" r="3.2"/><circle cx="234.8" cy="452.5" r="3.2"/><circle cx="252.9" cy="327.7" r="3.2"/><circle cx="240.9" cy="429.1" r="3.2"/><circle cx="248.8" cy="379.5" r="3.2"/><circle cx="231.6" cy="459.6" r="3.2"/><circle cx="242.0" cy="420.3" r="3.2"/><circle cx="254.5" cy="261.0" r="3.2"/><circle cx="254.7" cy="241.8" r="3.2"/><circle cx="254.1" cy="278.6" r="3.2"/><circle cx="242.8" cy="410.9" r="3.2"/><circle cx="253.4" cy="295.0" r="3.2"/><circle cx="251.1" cy="340.7" r="3.2"/><circle cx="248.5" cy="366.7" r="3.2"/><circle cx="243.3" cy="400.7" r="3.2"/><circle cx="252.2" cy="310.2" r="3.2"/><circle cx="243.6" cy="389.7" r="3.2"/><circle cx="248.1" cy="352.9" r="3.2"/><circle cx="250.5" cy="324.4" r="3.2"/><circle cx="254.8" cy="236.6" r="3.2"/><circle cx="254.1" cy="256.2" r="3.2"/><circle cx="255.6" cy="215.2" r="3.2"/><circle cx="253.3" cy="274.2" r="3.2"/><circle cx="256.6" cy="191.9" r="3.2"/><circle cx="243.8" cy="377.7" r="3.2"/><circle cx="252.0" cy="291.0" r="3.2"/><circle cx="258.1" cy="166.1" r="3.2"/><circle cx="247.8" cy="337.7" r="3.2"/><circle cx="229.1" cy="438.3" r="3.2"/><circle cx="231.5" cy="429.7" r="3.2"/><circle cx="250.2" cy="306.4" r="3.2"/><circle cx="226.1" cy="446.5" r="3.2"/><circle cx="233.5" cy="420.5" r="3.2"/><circle cx="243.9" cy="364.7" r="3.2"/><circle cx="222.4" cy="454.3" r="3.2"/><circle cx="235.1" cy="410.7" r="3.2"/><circle cx="255.2" cy="231.4" r="3.2"/><circle cx="256.5" cy="209.6" r="3.2"/><circle cx="253.9" cy="251.4" r="3.2"/><circle cx="258.1" cy="185.7" r="3.2"/><circle cx="236.2" cy="400.1" r="3.2"/><circle cx="252.4" cy="269.8" r="3.2"/><circle cx="247.8" cy="321.0" r="3.2"/><circle cx="244.0" cy="350.5" r="3.2"/><circle cx="260.4" cy="159.7" r="3.2"/><circle cx="237.2" cy="388.7" r="3.2"/><circle cx="250.6" cy="286.8" r="3.2"/><circle cx="263.8" cy="131.3" r="3.2"/><circle cx="238.0" cy="376.3" r="3.2"/><circle cx="244.2" cy="334.9" r="3.2"/><circle cx="248.1" cy="302.8" r="3.2"/><circle cx="257.6" cy="204.0" r="3.2"/><circle cx="255.6" cy="226.0" r="3.2"/><circle cx="268.7" cy="99.9" r="3.2"/><circle cx="260.0" cy="179.7" r="3.2"/><circle cx="253.6" cy="246.4" r="3.2"/><circle cx="263.2" cy="153.3" r="3.2"/><circle cx="238.7" cy="362.9" r="3.2"/><circle cx="251.5" cy="265.2" r="3.2"/><circle cx="267.4" cy="124.3" r="3.2"/><circle cx="244.8" cy="317.8" r="3.2"/><circle cx="248.9" cy="282.8" r="3.2"/><circle cx="223.5" cy="420.9" r="3.2"/><circle cx="220.6" cy="430.5" r="3.2"/><circle cx="239.4" cy="348.3" r="3.2"/><circle cx="226.0" cy="410.7" r="3.2"/><circle cx="216.9" cy="439.5" r="3.2"/><circle cx="273.8" cy="92.5" r="3.2"/><circle cx="228.1" cy="399.7" r="3.2"/><circle cx="259.1" cy="198.2" r="3.2"/><circle cx="212.5" cy="448.3" r="3.2"/><circle cx="262.2" cy="173.5" r="3.2"/><circle cx="256.2" cy="220.6" r="3.2"/><circle cx="266.4" cy="146.7" r="3.2"/><circle cx="229.9" cy="387.9" r="3.2"/><circle cx="253.6" cy="241.4" r="3.2"/><circle cx="245.8" cy="299.2" r="3.2"/><circle cx="283.2" cy="57.6" r="3.2"/><circle cx="240.4" cy="332.3" r="3.2"/><circle cx="271.8" cy="117.3" r="3.2"/><circle cx="250.7" cy="260.8" r="3.2"/><circle cx="231.4" cy="375.1" r="3.2"/><circle cx="279.5" cy="85.1" r="3.2"/><circle cx="232.8" cy="361.3" r="3.2"/><circle cx="241.5" cy="314.8" r="3.2"/><circle cx="247.4" cy="278.8" r="3.2"/><circle cx="264.9" cy="167.3" r="3.2"/><circle cx="260.8" cy="192.3" r="3.2"/><circle cx="290.8" cy="49.6" r="3.2"/><circle cx="270.0" cy="140.1" r="3.2"/><circle cx="257.2" cy="215.4" r="3.2"/><circle cx="276.8" cy="110.3" r="3.2"/><circle cx="234.2" cy="346.1" r="3.2"/><circle cx="253.6" cy="236.6" r="3.2"/><circle cx="286.1" cy="77.7" r="3.2"/><circle cx="243.2" cy="295.6" r="3.2"/><circle cx="249.9" cy="256.2" r="3.2"/><circle cx="215.4" cy="411.1" r="3.2"/><circle cx="211.8" cy="421.7" r="3.2"/><circle cx="235.9" cy="329.7" r="3.2"/><circle cx="218.6" cy="399.5" r="3.2"/><circle cx="299.5" cy="41.8" r="3.2"/><circle cx="207.4" cy="431.9" r="3.2"/><circle cx="268.0" cy="160.9" r="3.2"/><circle cx="221.3" cy="387.3" r="3.2"/><circle cx="274.4" cy="133.3" r="3.2"/><circle cx="262.8" cy="186.3" r="3.2"/><circle cx="202.4" cy="441.5" r="3.2"/><circle cx="282.6" cy="103.1" r="3.2"/><circle cx="258.2" cy="210.0" r="3.2"/><circle cx="245.6" cy="274.8" r="3.2"/><circle cx="223.8" cy="374.1" r="3.2"/><circle cx="319.5" cy="2.6" r="3.2"/><circle cx="237.9" cy="311.8" r="3.2"/><circle cx="293.8" cy="70.1" r="3.2"/><circle cx="253.8" cy="231.6" r="3.2"/><circle cx="226.0" cy="359.7" r="3.2"/><circle cx="309.5" cy="34.0" r="3.2"/><circle cx="228.4" cy="344.3" r="3.2"/><circle cx="240.4" cy="292.4" r="3.2"/><circle cx="249.1" cy="252.0" r="3.2"/><circle cx="279.3" cy="126.7" r="3.2"/><circle cx="271.6" cy="154.7" r="3.2"/><circle cx="289.2" cy="96.1" r="3.2"/><circle cx="265.3" cy="180.7" r="3.2"/><circle cx="302.4" cy="62.6" r="3.2"/><circle cx="230.8" cy="327.5" r="3.2"/><circle cx="259.6" cy="204.6" r="3.2"/><circle cx="320.9" cy="26.2" r="3.2"/><circle cx="243.8" cy="271.0" r="3.2"/><circle cx="254.1" cy="226.8" r="3.2"/><circle cx="233.8" cy="309.2" r="3.2"/><circle cx="207.4" cy="399.9" r="3.2"/><circle cx="202.9" cy="411.9" r="3.2"/><circle cx="211.3" cy="387.1" r="3.2"/><circle cx="197.8" cy="423.1" r="3.2"/><circle cx="285.1" cy="120.1" r="3.2"/><circle cx="296.7" cy="89.1" r="3.2"/><circle cx="275.9" cy="148.5" r="3.2"/><circle cx="214.8" cy="373.5" r="3.2"/><circle cx="312.2" cy="55.2" r="3.2"/><circle cx="191.8" cy="433.7" r="3.2"/><circle cx="268.2" cy="174.9" r="3.2"/><circle cx="248.2" cy="247.8" r="3.2"/><circle cx="218.2" cy="358.7" r="3.2"/><circle cx="237.2" cy="289.2" r="3.2"/><circle cx="333.9" cy="18.6" r="3.2"/><circle cx="261.3" cy="199.4" r="3.2"/><circle cx="221.6" cy="342.7" r="3.2"/><circle cx="225.1" cy="325.4" r="3.2"/><circle cx="241.6" cy="267.4" r="3.2"/><circle cx="254.5" cy="222.2" r="3.2"/><circle cx="305.3" cy="82.1" r="3.2"/><circle cx="291.5" cy="113.5" r="3.2"/><circle cx="323.3" cy="48.0" r="3.2"/><circle cx="280.7" cy="142.5" r="3.2"/><circle cx="348.5" cy="11.2" r="3.2"/><circle cx="271.5" cy="169.3" r="3.2"/><circle cx="229.1" cy="306.6" r="3.2"/><circle cx="247.4" cy="243.6" r="3.2"/><circle cx="263.3" cy="194.3" r="3.2"/><circle cx="233.6" cy="286.2" r="3.2"/><circle cx="199.5" cy="387.5" r="3.2"/><circle cx="194.1" cy="400.9" r="3.2"/><circle cx="204.5" cy="373.3" r="3.2"/><circle cx="314.9" cy="75.3" r="3.2"/><circle cx="336.0" cy="41.0" r="3.2"/><circle cx="188.0" cy="413.3" r="3.2"/><circle cx="299.1" cy="107.1" r="3.2"/><circle cx="209.2" cy="358.1" r="3.2"/><circle cx="365.1" cy="4.0" r="3.2"/><circle cx="286.2" cy="136.5" r="3.2"/><circle cx="255.1" cy="217.8" r="3.2"/><circle cx="180.9" cy="425.1" r="3.2"/><circle cx="213.8" cy="341.5" r="3.2"/><circle cx="239.3" cy="264.0" r="3.2"/><circle cx="275.4" cy="163.9" r="3.2"/><circle cx="218.5" cy="323.8" r="3.2"/><circle cx="246.4" cy="239.8" r="3.2"/><circle cx="223.6" cy="304.6" r="3.2"/><circle cx="265.5" cy="189.5" r="3.2"/><circle cx="350.4" cy="34.2" r="3.2"/><circle cx="326.0" cy="68.9" r="3.2"/><circle cx="307.5" cy="101.1" r="3.2"/><circle cx="292.6" cy="130.9" r="3.2"/><circle cx="229.5" cy="283.6" r="3.2"/><circle cx="255.6" cy="213.6" r="3.2"/><circle cx="279.8" cy="158.9" r="3.2"/><circle cx="236.5" cy="261.0" r="3.2"/><circle cx="192.2" cy="373.7" r="3.2"/><circle cx="185.5" cy="388.5" r="3.2"/><circle cx="366.5" cy="28.0" r="3.2"/><circle cx="198.5" cy="357.9" r="3.2"/><circle cx="338.5" cy="62.8" r="3.2"/><circle cx="178.2" cy="402.3" r="3.2"/><circle cx="204.5" cy="340.9" r="3.2"/><circle cx="317.1" cy="95.3" r="3.2"/><circle cx="268.0" cy="184.9" r="3.2"/><circle cx="170.1" cy="415.5" r="3.2"/><circle cx="210.7" cy="322.6" r="3.2"/><circle cx="245.2" cy="236.4" r="3.2"/><circle cx="299.8" cy="125.7" r="3.2"/><circle cx="217.3" cy="302.8" r="3.2"/><circle cx="256.4" cy="209.8" r="3.2"/><circle cx="284.7" cy="154.1" r="3.2"/><circle cx="224.7" cy="281.6" r="3.2"/><circle cx="384.5" cy="22.4" r="3.2"/><circle cx="352.5" cy="57.2" r="3.2"/><circle cx="327.8" cy="90.1" r="3.2"/><circle cx="233.3" cy="258.4" r="3.2"/><circle cx="270.8" cy="180.9" r="3.2"/><circle cx="307.6" cy="120.9" r="3.2"/><circle cx="243.8" cy="233.4" r="3.2"/><circle cx="185.8" cy="358.5" r="3.2"/><circle cx="177.5" cy="374.9" r="3.2"/><circle cx="193.5" cy="340.9" r="3.2"/><circle cx="404.6" cy="17.8" r="3.2"/><circle cx="201.5" cy="322.0" r="3.2"/><circle cx="168.8" cy="390.1" r="3.2"/><circle cx="368.1" cy="52.4" r="3.2"/><circle cx="290.2" cy="149.9" r="3.2"/><circle cx="209.9" cy="301.8" r="3.2"/><circle cx="256.9" cy="206.6" r="3.2"/><circle cx="159.2" cy="404.7" r="3.2"/><circle cx="339.8" cy="85.5" r="3.2"/><circle cx="218.9" cy="280.0" r="3.2"/><circle cx="274.0" cy="177.5" r="3.2"/><circle cx="316.6" cy="116.7" r="3.2"/><circle cx="229.5" cy="256.4" r="3.2"/><circle cx="426.8" cy="14.0" r="3.2"/><circle cx="385.3" cy="48.4" r="3.2"/><circle cx="242.0" cy="231.2" r="3.2"/><circle cx="296.2" cy="146.3" r="3.2"/><circle cx="352.9" cy="81.7" r="3.2"/><circle cx="257.5" cy="203.8" r="3.2"/><circle cx="180.6" cy="341.5" r="3.2"/><circle cx="190.6" cy="322.0" r="3.2"/><circle cx="170.5" cy="359.7" r="3.2"/><circle cx="200.9" cy="301.4" r="3.2"/><circle cx="451.2" cy="11.4" r="3.2"/><circle cx="160.0" cy="376.7" r="3.2"/><circle cx="326.4" cy="113.3" r="3.2"/><circle cx="212.1" cy="279.0" r="3.2"/><circle cx="277.2" cy="174.7" r="3.2"/><circle cx="148.6" cy="392.7" r="3.2"/><circle cx="404.2" cy="45.6" r="3.2"/><circle cx="224.8" cy="255.2" r="3.2"/><circle cx="302.8" cy="143.5" r="3.2"/><circle cx="367.5" cy="78.9" r="3.2"/><circle cx="239.8" cy="229.4" r="3.2"/><circle cx="477.4" cy="10.6" r="3.2"/><circle cx="257.8" cy="202.0" r="3.2"/><circle cx="336.9" cy="110.9" r="3.2"/><circle cx="424.8" cy="44.2" r="3.2"/><circle cx="280.5" cy="172.7" r="3.2"/><circle cx="177.4" cy="323.0" r="3.2"/><circle cx="190.2" cy="301.8" r="3.2"/><circle cx="164.8" cy="343.1" r="3.2"/><circle cx="203.9" cy="279.0" r="3.2"/><circle cx="383.2" cy="77.5" r="3.2"/><circle cx="152.1" cy="361.9" r="3.2"/><circle cx="309.8" cy="141.9" r="3.2"/><circle cx="219.1" cy="254.8" r="3.2"/><circle cx="505.4" cy="11.6" r="3.2"/><circle cx="236.6" cy="228.8" r="3.2"/><circle cx="446.7" cy="44.4" r="3.2"/><circle cx="348.2" cy="109.9" r="3.2"/><circle cx="257.6" cy="201.2" r="3.2"/><circle cx="283.6" cy="171.9" r="3.2"/><circle cx="399.8" cy="77.7" r="3.2"/><circle cx="534.6" cy="15.0" r="3.2"/><circle cx="316.8" cy="141.5" r="3.2"/><circle cx="177.2" cy="303.2" r="3.2"/><circle cx="193.6" cy="280.0" r="3.2"/><circle cx="161.4" cy="325.0" r="3.2"/><circle cx="211.8" cy="255.4" r="3.2"/><circle cx="469.8" cy="46.8" r="3.2"/><circle cx="145.9" cy="345.7" r="3.2"/><circle cx="360.0" cy="110.3" r="3.2"/><circle cx="232.4" cy="229.2" r="3.2"/><circle cx="256.7" cy="201.6" r="3.2"/><circle cx="564.6" cy="21.2" r="3.2"/><circle cx="417.2" cy="79.7" r="3.2"/><circle cx="286.5" cy="172.5" r="3.2"/><circle cx="323.9" cy="142.7" r="3.2"/><circle cx="493.4" cy="51.8" r="3.2"/><circle cx="689.2" cy="6.4" r="3.2"/><circle cx="372.0" cy="112.7" r="3.2"/><circle cx="181.1" cy="282.4" r="3.2"/><circle cx="202.5" cy="257.4" r="3.2"/><circle cx="161.1" cy="306.0" r="3.2"/><circle cx="226.6" cy="231.0" r="3.2"/><circle cx="594.2" cy="30.6" r="3.2"/><circle cx="141.9" cy="328.5" r="3.2"/><circle cx="434.7" cy="84.1" r="3.2"/><circle cx="254.6" cy="203.4" r="3.2"/><circle cx="288.5" cy="174.7" r="3.2"/><circle cx="516.9" cy="59.6" r="3.2"/><circle cx="722.6" cy="22.4" r="3.2"/><circle cx="330.5" cy="145.9" r="3.2"/><circle cx="383.6" cy="117.5" r="3.2"/><circle cx="622.9" cy="43.6" r="3.2"/><circle cx="452.0" cy="91.5" r="3.2"/><circle cx="190.6" cy="260.8" r="3.2"/><circle cx="218.6" cy="234.4" r="3.2"/><circle cx="165.2" cy="286.2" r="3.2"/><circle cx="250.8" cy="207.2" r="3.2"/><circle cx="753.1" cy="43.0" r="3.2"/><circle cx="539.6" cy="70.9" r="3.2"/><circle cx="289.2" cy="179.1" r="3.2"/><circle cx="336.0" cy="151.3" r="3.2"/><circle cx="649.4" cy="60.8" r="3.2"/><circle cx="394.5" cy="124.9" r="3.2"/><circle cx="468.1" cy="101.9" r="3.2"/><circle cx="779.5" cy="68.5" r="3.2"/><circle cx="560.5" cy="86.1" r="3.2"/><circle cx="207.8" cy="240.0" r="3.2"/><circle cx="244.7" cy="213.0" r="3.2"/><circle cx="287.9" cy="185.7" r="3.2"/><circle cx="672.6" cy="82.5" r="3.2"/><circle cx="339.9" cy="159.5" r="3.2"/><circle cx="403.5" cy="135.5" r="3.2"/><circle cx="482.2" cy="116.1" r="3.2"/><circle cx="578.2" cy="105.5" r="3.2"/><circle cx="691.4" cy="109.5" r="3.2"/><circle cx="235.3" cy="221.4" r="3.2"/><circle cx="283.8" cy="195.3" r="3.2"/><circle cx="341.1" cy="170.9" r="3.2"/><circle cx="409.9" cy="149.7" r="3.2"/><circle cx="493.1" cy="134.5" r="3.2"/><circle cx="591.9" cy="129.9" r="3.2"/><circle cx="704.9" cy="142.1" r="3.2"/><circle cx="412.2" cy="168.1" r="3.2"/><circle cx="499.3" cy="157.9" r="3.2"/><circle cx="600.1" cy="159.9" r="3.2"/><circle cx="712.2" cy="180.9" r="3.2"/><circle cx="601.9" cy="195.9" r="3.2"/><circle cx="712.5" cy="227.0" r="3.2"/></g><g class="p30"><circle cx="241.6" cy="388.5" r="3.2"/><circle cx="241.6" cy="388.5" r="3.2"/><circle cx="241.5" cy="388.5" r="3.2"/><circle cx="241.5" cy="388.5" r="3.2"/><circle cx="241.5" cy="388.5" r="3.2"/><circle cx="241.5" cy="388.5" r="3.2"/><circle cx="241.4" cy="388.5" r="3.2"/><circle cx="241.4" cy="388.5" r="3.2"/><circle cx="241.4" cy="388.5" r="3.2"/><circle cx="241.3" cy="388.5" r="3.2"/><circle cx="241.4" cy="388.5" r="3.2"/><circle cx="241.3" cy="388.5" r="3.2"/><circle cx="241.3" cy="388.5" r="3.2"/><circle cx="241.4" cy="388.5" r="3.2"/><circle cx="241.3" cy="388.5" r="3.2"/><circle cx="241.3" cy="388.5" r="3.2"/><circle cx="241.2" cy="388.5" r="3.2"/><circle cx="241.3" cy="388.5" r="3.2"/><circle cx="241.3" cy="388.5" r="3.2"/><circle cx="241.2" cy="388.5" r="3.2"/><circle cx="241.1" cy="388.5" r="3.2"/><circle cx="241.3" cy="388.5" r="3.2"/><circle cx="241.2" cy="388.5" r="3.2"/><circle cx="241.1" cy="388.5" r="3.2"/><circle cx="241.1" cy="388.5" r="3.2"/><circle cx="241.2" cy="388.5" r="3.2"/><circle cx="241.2" cy="388.5" r="3.2"/><circle cx="241.1" cy="388.5" r="3.2"/><circle cx="240.9" cy="388.5" r="3.2"/><circle cx="241.2" cy="388.5" r="3.2"/><circle cx="241.1" cy="388.5" r="3.2"/><circle cx="240.9" cy="388.5" r="3.2"/><circle cx="240.9" cy="388.5" r="3.2"/><circle cx="241.1" cy="388.5" r="3.2"/><circle cx="240.9" cy="388.5" r="3.2"/><circle cx="240.9" cy="388.5" r="3.2"/><circle cx="240.8" cy="388.5" r="3.2"/><circle cx="240.9" cy="388.5" r="3.2"/><circle cx="240.9" cy="388.5" r="3.2"/><circle cx="240.8" cy="388.5" r="3.2"/><circle cx="240.8" cy="388.5" r="3.2"/><circle cx="240.7" cy="388.5" r="3.2"/><circle cx="240.9" cy="388.5" r="3.2"/><circle cx="240.8" cy="388.5" r="3.2"/><circle cx="240.8" cy="388.5" r="3.2"/><circle cx="240.7" cy="388.5" r="3.2"/><circle cx="240.6" cy="388.5" r="3.2"/><circle cx="240.8" cy="388.5" r="3.2"/><circle cx="240.8" cy="388.5" r="3.2"/><circle cx="240.7" cy="388.5" r="3.2"/><circle cx="240.7" cy="388.5" r="3.2"/><circle cx="240.6" cy="388.5" r="3.2"/><circle cx="240.8" cy="388.5" r="3.2"/><circle cx="240.7" cy="388.5" r="3.2"/><circle cx="240.7" cy="388.5" r="3.2"/><circle cx="240.6" cy="388.5" r="3.2"/><circle cx="240.5" cy="388.5" r="3.2"/><circle cx="240.7" cy="388.5" r="3.2"/><circle cx="240.7" cy="388.5" r="3.2"/><circle cx="240.6" cy="388.5" r="3.2"/><circle cx="240.5" cy="388.5" r="3.2"/><circle cx="240.5" cy="388.5" r="3.2"/><circle cx="240.7" cy="388.5" r="3.2"/><circle cx="240.6" cy="388.5" r="3.2"/><circle cx="240.5" cy="388.5" r="3.2"/><circle cx="240.5" cy="388.5" r="3.2"/><circle cx="240.4" cy="388.5" r="3.2"/><circle cx="240.6" cy="388.5" r="3.2"/><circle cx="240.6" cy="388.5" r="3.2"/><circle cx="240.5" cy="388.5" r="3.2"/><circle cx="240.4" cy="388.5" r="3.2"/><circle cx="240.4" cy="388.5" r="3.2"/><circle cx="240.6" cy="388.5" r="3.2"/><circle cx="240.5" cy="388.5" r="3.2"/><circle cx="240.4" cy="388.5" r="3.2"/><circle cx="240.4" cy="388.5" r="3.2"/><circle cx="240.2" cy="388.5" r="3.2"/><circle cx="240.5" cy="388.5" r="3.2"/><circle cx="240.4" cy="388.5" r="3.2"/><circle cx="240.4" cy="388.5" r="3.2"/><circle cx="240.2" cy="388.5" r="3.2"/><circle cx="240.1" cy="388.5" r="3.2"/><circle cx="240.4" cy="388.5" r="3.2"/><circle cx="240.4" cy="388.5" r="3.2"/><circle cx="240.2" cy="388.5" r="3.2"/><circle cx="240.1" cy="388.5" r="3.2"/><circle cx="240.1" cy="388.5" r="3.2"/><circle cx="240.4" cy="388.5" r="3.2"/><circle cx="240.2" cy="388.5" r="3.2"/><circle cx="240.1" cy="388.5" r="3.2"/><circle cx="240.1" cy="388.5" r="3.2"/><circle cx="240.0" cy="388.5" r="3.2"/><circle cx="240.2" cy="388.5" r="3.2"/><circle cx="240.2" cy="388.5" r="3.2"/><circle cx="240.1" cy="388.5" r="3.2"/><circle cx="240.0" cy="388.5" r="3.2"/><circle cx="240.0" cy="388.5" r="3.2"/><circle cx="240.2" cy="388.5" r="3.2"/><circle cx="240.1" cy="388.5" r="3.2"/><circle cx="240.0" cy="388.5" r="3.2"/><circle cx="240.0" cy="388.5" r="3.2"/><circle cx="239.9" cy="388.5" r="3.2"/><circle cx="240.1" cy="388.5" r="3.2"/><circle cx="240.0" cy="388.5" r="3.2"/><circle cx="240.0" cy="388.5" r="3.2"/><circle cx="239.9" cy="388.5" r="3.2"/><circle cx="239.8" cy="388.5" r="3.2"/><circle cx="240.0" cy="388.5" r="3.2"/><circle cx="240.0" cy="388.5" r="3.2"/><circle cx="239.9" cy="388.5" r="3.2"/><circle cx="239.9" cy="388.5" r="3.2"/><circle cx="239.8" cy="388.5" r="3.2"/><circle cx="240.0" cy="388.5" r="3.2"/><circle cx="239.9" cy="388.5" r="3.2"/><circle cx="239.9" cy="388.5" r="3.2"/><circle cx="239.8" cy="388.5" r="3.2"/><circle cx="239.6" cy="388.5" r="3.2"/><circle cx="239.9" cy="388.5" r="3.2"/><circle cx="239.9" cy="388.5" r="3.2"/><circle cx="239.8" cy="388.5" r="3.2"/><circle cx="239.6" cy="388.5" r="3.2"/><circle cx="239.6" cy="388.5" r="3.2"/><circle cx="239.9" cy="388.5" r="3.2"/><circle cx="239.8" cy="388.5" r="3.2"/><circle cx="239.8" cy="388.5" r="3.2"/><circle cx="239.6" cy="388.5" r="3.2"/><circle cx="239.5" cy="388.5" r="3.2"/><circle cx="239.8" cy="388.5" r="3.2"/><circle cx="239.8" cy="388.5" r="3.2"/><circle cx="239.6" cy="388.5" r="3.2"/><circle cx="239.5" cy="388.5" r="3.2"/><circle cx="239.5" cy="388.5" r="3.2"/><circle cx="239.8" cy="388.5" r="3.2"/><circle cx="239.6" cy="388.5" r="3.2"/><circle cx="239.5" cy="388.5" r="3.2"/><circle cx="239.5" cy="388.5" r="3.2"/><circle cx="239.4" cy="388.5" r="3.2"/><circle cx="239.6" cy="388.5" r="3.2"/><circle cx="239.5" cy="388.5" r="3.2"/><circle cx="239.5" cy="388.5" r="3.2"/><circle cx="239.4" cy="388.5" r="3.2"/><circle cx="239.4" cy="388.5" r="3.2"/><circle cx="239.5" cy="388.5" r="3.2"/><circle cx="239.5" cy="388.5" r="3.2"/><circle cx="239.4" cy="388.5" r="3.2"/><circle cx="239.4" cy="388.5" r="3.2"/><circle cx="239.3" cy="388.5" r="3.2"/><circle cx="239.5" cy="388.5" r="3.2"/><circle cx="239.4" cy="388.5" r="3.2"/><circle cx="239.4" cy="388.5" r="3.2"/><circle cx="239.3" cy="388.5" r="3.2"/><circle cx="239.2" cy="388.5" r="3.2"/><circle cx="239.4" cy="388.5" r="3.2"/><circle cx="239.4" cy="388.5" r="3.2"/><circle cx="239.3" cy="388.5" r="3.2"/><circle cx="239.2" cy="388.5" r="3.2"/><circle cx="239.2" cy="388.5" r="3.2"/><circle cx="239.4" cy="388.5" r="3.2"/><circle cx="239.3" cy="388.5" r="3.2"/><circle cx="239.2" cy="388.5" r="3.2"/><circle cx="239.2" cy="388.5" r="3.2"/><circle cx="239.1" cy="388.5" r="3.2"/><circle cx="239.3" cy="388.5" r="3.2"/><circle cx="239.2" cy="388.5" r="3.2"/><circle cx="239.2" cy="388.5" r="3.2"/><circle cx="239.1" cy="388.5" r="3.2"/><circle cx="238.9" cy="388.5" r="3.2"/><circle cx="239.3" cy="388.5" r="3.2"/><circle cx="239.2" cy="388.5" r="3.2"/><circle cx="239.1" cy="388.5" r="3.2"/><circle cx="239.1" cy="388.5" r="3.2"/><circle cx="238.9" cy="388.5" r="3.2"/><circle cx="239.2" cy="388.5" r="3.2"/><circle cx="239.1" cy="388.5" r="3.2"/><circle cx="239.1" cy="388.5" r="3.2"/><circle cx="238.9" cy="388.5" r="3.2"/><circle cx="238.8" cy="388.5" r="3.2"/><circle cx="239.1" cy="388.5" r="3.2"/><circle cx="239.1" cy="388.5" r="3.2"/><circle cx="238.9" cy="388.5" r="3.2"/><circle cx="238.8" cy="388.5" r="3.2"/><circle cx="238.8" cy="388.5" r="3.2"/><circle cx="239.1" cy="388.5" r="3.2"/><circle cx="238.9" cy="388.5" r="3.2"/><circle cx="238.8" cy="388.5" r="3.2"/><circle cx="238.8" cy="388.5" r="3.2"/><circle cx="238.7" cy="388.5" r="3.2"/><circle cx="238.9" cy="388.5" r="3.2"/><circle cx="238.8" cy="388.5" r="3.2"/><circle cx="238.8" cy="388.5" r="3.2"/><circle cx="238.7" cy="388.5" r="3.2"/><circle cx="238.7" cy="388.5" r="3.2"/><circle cx="238.8" cy="388.5" r="3.2"/><circle cx="238.8" cy="388.5" r="3.2"/><circle cx="238.7" cy="388.5" r="3.2"/><circle cx="238.7" cy="388.5" r="3.2"/><circle cx="238.6" cy="388.5" r="3.2"/><circle cx="238.8" cy="388.5" r="3.2"/><circle cx="238.7" cy="388.5" r="3.2"/><circle cx="238.7" cy="388.5" r="3.2"/><circle cx="238.6" cy="388.5" r="3.2"/><circle cx="238.5" cy="388.5" r="3.2"/><circle cx="238.7" cy="388.5" r="3.2"/><circle cx="238.7" cy="388.5" r="3.2"/><circle cx="238.6" cy="388.5" r="3.2"/><circle cx="238.5" cy="388.5" r="3.2"/><circle cx="238.5" cy="388.5" r="3.2"/><circle cx="238.6" cy="388.5" r="3.2"/><circle cx="238.5" cy="388.5" r="3.2"/><circle cx="238.5" cy="388.5" r="3.2"/><circle cx="238.4" cy="388.5" r="3.2"/><circle cx="238.6" cy="388.5" r="3.2"/><circle cx="238.5" cy="388.5" r="3.2"/><circle cx="238.4" cy="388.5" r="3.2"/><circle cx="238.4" cy="388.5" r="3.2"/><circle cx="238.5" cy="388.5" r="3.2"/><circle cx="238.4" cy="388.5" r="3.2"/><circle cx="238.4" cy="388.5" r="3.2"/><circle cx="238.4" cy="388.5" r="3.2"/><circle cx="238.4" cy="388.5" r="3.2"/><circle cx="238.2" cy="388.5" r="3.2"/><circle cx="238.4" cy="388.5" r="3.2"/><circle cx="238.2" cy="388.5" r="3.2"/><circle cx="238.1" cy="388.5" r="3.2"/><circle cx="238.2" cy="388.5" r="3.2"/><circle cx="238.1" cy="388.5" r="3.2"/><circle cx="238.1" cy="388.5" r="3.2"/><circle cx="238.1" cy="388.5" r="3.2"/><circle cx="238.1" cy="388.5" r="3.2"/><circle cx="238.0" cy="388.5" r="3.2"/><circle cx="238.0" cy="388.5" r="3.2"/><circle cx="237.9" cy="388.5" r="3.2"/><circle cx="238.0" cy="388.5" r="3.2"/></g><circle class="ziel" cx="239.8" cy="388.5" r="9"/><text class="marke" x="258" y="430" text-anchor="start">fireball</text></svg><figcaption class="leise"><span class="punkt p7"></span> 7 observations in 26 minutes <span class="punkt p30"></span> 30 observations in 76 minutes. Each point is an orbit that fits; the stripes come from the grid. The band continues to the east beyond the map.</figcaption></figure>
+<p>Cameras saw the fireball begin at a height of 93.3 km (<a href="https://arxiv.org/abs/2403.00634">Spurný and others 2024</a>):</p>
+<div class="ctab" tabindex="0"><table><thead><tr><th scope="col"></th><th scope="col">Computed from 30 observations</th><th scope="col">Measured</th></tr></thead><tbody><tr><td>Time (UTC)</td><td>00:32:39</td><td>00:32:38.5</td></tr><tr><td>Latitude</td><td>52.59° N</td><td>52.590° N</td></tr><tr><td>Longitude</td><td>12.38° E</td><td>12.380° E</td></tr><tr><td>Speed</td><td>15.2 km/s</td><td>15.20 km/s</td></tr><tr><td>Slope</td><td>76°</td><td>75.6°</td></tr></tbody></table></div>
+<p>Such a close match is partly luck. According to the program, the time was still uncertain by more than a minute and the place by about 10 km.</p>
+
+<h2 id="c4755c1">C4755C1</h2>
+<p><b>As of 2 January 2027 this impact is not officially confirmed. The object could still be struck off the list.</b> The whole story is in <a href="../../news/asteroid-c4755c1/">our news item</a>. The Catalina Sky Survey took four images within ten minutes:</p>
+<div class="code"><p class="name"><span>from the Minor Planet Center:</span> <code>observations/C4755C1.txt</code></p><pre tabindex="0"><code>     C4755C1*1C2027 01 01.29783804 23 04.700-03 45 22.50               VNEOCP703
+     C4755C1 1C2027 01 01.30018004 22 42.035-03 44 11.83         17.74GVNEOCP703
+     C4755C1 1C2027 01 01.30251504 22 18.060-03 43 00.80               VNEOCP703
+     C4755C1 1C2027 01 01.30485404 21 52.810-03 41 46.10               VNEOCP703</code></pre></div>
+<p>Each line holds the date with the fraction of the day, right ascension, declination, sometimes the brightness, and at the end the station, here 703. The file is included because temporary names disappear from the MPC's list after a while.</p>
+<p>One hour and 48 minutes after the first image, the weather satellite GOES-18 registered a flash north of Hawaii. With <code>--flash</code> the program also looks for an orbit that passes near this point, with an allowance of about 10 km:</p>
+<div class="code" data-copy><pre tabindex="0"><code>python short_arc.py C4755C1 --height 30 --flash &quot;2027-01-01 08:56:46,31.20,-159.29,30&quot;</code></pre></div>
+<div class="code"><p class="name">Output</p><pre tabindex="0"><code>C4755C1: 4 observations in 10.1 minutes, first 2027-01-01 07:08:53 UTC
+84 of 3600 grid points fit, distance 40,017 to 142,726 km. 84 of them hit the Earth.
+  first  2027-01-01 08:40:08 UTC  latitude   22.3  longitude  -144.9
+  middle 2027-01-01 09:00:28 UTC  latitude   37.1  longitude  -173.7
+  last   2027-01-01 09:18:28 UTC  latitude   46.9  longitude   140.1
+
+Best orbit
+  distance at the start 46,703 km, radial speed -6.26 km/s, mean deviation 0.40 arcsec
+  at 30 km height: 2027-01-01 08:47:35 UTC, latitude 23.93, longitude -148.30, 12.2 km/s, 67 degrees steep
+
+Best orbit that also passes near the flash
+  distance at the start 74,256 km, radial speed -10.33 km/s, mean deviation 0.81 arcsec
+  at 30 km height: 2027-01-01 08:56:46 UTC, latitude 31.15, longitude -159.32, 15.0 km/s, 60 degrees steep</code></pre></div>
+<figure><svg class="karte" viewBox="0 0 800 447" role="img" aria-label="Map of the North Pacific: the computed entry points form a band from Hawaii to Japan; the flash lies beside Hawaii within this band"><rect class="meer" width="800" height="447"/><path class="land" d="M627 375L626 377L624 375L622 369L624 366L624 363L628 365L630 366L633 371L630 374L627 375Z"/><path class="land" d="M622 360L620 360L618 358L621 357L623 358L622 360Z"/><path class="land" d="M609 352L605 352L604 350L606 348L609 352Z"/><path class="land" d="M595 345L594 346L591 344L593 343L595 345Z"/><path class="land" d="M39 222L40 225L35 232L32 229L28 231L25 237L20 234L20 229L24 222L29 224L33 219L39 222Z"/><path class="land" d="M93 192L89 200L91 205L87 212L76 216L61 217L49 229L43 225L43 217L28 219L19 224L8 224L17 233L11 249L6 254L2 250L3 241L-2 238L-5 231L3 228L8 221L16 216L22 209L39 206L48 208L56 190L62 195L75 185L79 181L85 169L83 156L87 150L96 148L100 163L100 171L93 181L93 192Z"/><path class="land" d="M117 120L123 122L129 118L131 129L119 132L111 142L98 135L93 146L84 146L83 136L87 129L96 128L99 114L101 106L110 117L117 120Z"/><path class="land" d="M115 54L124 71L111 68L106 82L114 93L114 101L107 94L102 102L100 93L101 83L100 72L102 65L103 51L98 42L99 27L106 22L103 18L107 16L109 23L112 34L111 43L115 54Z"/><path class="land" d="M1175 -137L1174 -127L1186 -135L1196 -128L1193 -121L1201 -114L1210 -121L1216 -130L1217 -141L1229 -140L1241 -139L1252 -134L1253 -129L1246 -123L1252 -118L1251 -113L1235 -106L1224 -105L1214 -108L1212 -103L1204 -93L1202 -89L1192 -82L1180 -81L1173 -77L1172 -71L1163 -69L1152 -61L1144 -50L1140 -42L1139 -29L1152 -28L1155 -18L1160 -11L1171 -13L1187 -9L1196 -5L1202 0L1212 3L1221 7L1235 8L1244 9L1243 17L1245 27L1251 39L1264 49L1271 46L1275 35L1271 19L1265 13L1278 9L1288 2L1293 -5L1292 -12L1286 -21L1276 -28L1286 -40L1282 -49L1279 -64L1285 -67L1299 -64L1308 -63L1315 -65L1323 -62L1333 -56L1336 -52L1351 -52L1351 -43L1353 -30L1361 -28L1368 -22L1379 -28L1388 -40L1393 -44L1400 -35L1411 -22L1420 -10L1416 -3L1427 2L1435 8L1448 11L1454 14L1458 22L1464 24L1467 27L1468 40L1462 43L1456 47L1442 50L1432 59L1417 60L1399 58L1386 58L1378 59L1371 66L1360 70L1347 84L1338 93L1345 91L1358 78L1376 70L1389 69L1396 74L1389 80L1391 91L1394 100L1405 105L1419 103L1427 91L1428 99L1433 103L1423 109L1404 115L1396 119L1386 127L1380 126L1379 117L1395 109L1381 109L1372 111L1373 114L1364 119L1355 122L1347 125L1341 132L1341 139L1343 144L1347 144L1346 141L1348 143L1347 146L1342 147L1338 147L1331 149L1328 149L1323 150L1316 153L1329 151L1331 153L1320 156L1314 156L1311 157L1314 158L1312 166L1306 174L1305 171L1304 171L1301 168L1303 173L1304 175L1304 179L1302 183L1298 191L1299 184L1295 180L1294 171L1293 176L1294 182L1288 181L1294 184L1294 193L1297 194L1298 197L1299 207L1293 215L1285 218L1279 224L1275 224L1271 229L1270 232L1261 239L1256 244L1252 250L1251 257L1252 264L1255 272L1259 279L1259 284L1262 296L1262 303L1262 307L1260 313L1257 314L1253 313L1252 309L1249 306L1245 298L1240 289L1239 285L1240 278L1239 273L1232 265L1229 263L1220 268L1219 267L1214 262L1209 260L1200 261L1192 260L1186 261L1182 262L1184 265L1184 269L1186 271L1184 272L1181 271L1177 273L1171 273L1165 267L1158 268L1152 266L1147 267L1139 269L1132 277L1123 281L1119 286L1117 291L1117 298L1117 303L1119 306L1116 315L1114 322L1113 336L1112 341L1114 346L1117 351L1118 360L1124 367L1126 373L1129 378L1139 380L1142 385L1149 382L1155 381L1162 379L1167 377L1172 373L1175 367L1175 359L1176 356L1182 352L1192 350L1198 350L1203 350L1206 352L1206 358L1201 363L1199 370L1201 371L1199 376L1197 383L1195 381L1193 381L1195 383L1193 390L1193 395L1192 401L1191 403L1190 404L1188 407L1191 409L1192 407L1194 409L1197 407L1199 407L1201 408L1205 408L1209 408L1212 407L1215 406L1218 407L1219 407L1221 406L1225 407L1229 410L1231 412L1235 413L1237 416L1236 417L1235 420L1236 424L1235 427L1234 431L1233 436L1234 438L1234 443L1232 448L1232 451L1230 453L1231 456L1232 458L1235 463L1238 467L1242 471L1245 475L1248 477L1251 479L1256 478L1259 476L1264 474L1267 471L1272 471L1276 473L1279 475L1283 478L1285 480L1290 481L1296 474L1299 473L1299 469L1301 461L1306 456L1311 456L1312 454L1319 455L1325 450L1329 447L1332 443L1336 443L1338 446L1336 449L1336 452L1331 453L1334 457L1334 463L1330 468L1333 476L1336 476L1339 468L1336 465L1336 457L1346 453L1345 449L1348 445L1351 452L1357 453L1363 458L1363 461L1370 462L1379 461L1384 465L1390 466L1395 463L1405 460L1416 460L1409 463L1411 468L1418 468L1425 473L1426 481L1430 481L1433 484L1439 488L1444 495L1444 500L1448 500L1453 505L1456 508L1466 510L1467 508L1474 508L1482 510L1485 512L1491 514L1501 522L1501 526L1505 526L1507 531L1512 550L1516 552L1517 559L1510 567L1512 570L1528 571L1528 581L1534 575L1544 578L1559 585L1563 590L1561 596L1571 593L1587 598L1600 598L1613 606L1624 618L1629 621L1637 621L1640 625L1643 637L1645 643L1641 660L1637 666L1625 681L1619 693L1613 701L1611 702L1608 709L1609 728L1607 744L1606 751L1603 755L1602 768L1593 781L1592 791L1585 796L1583 802L1574 802L1561 807L1555 811L1545 814L1536 822L1528 832L1528 839L1528 845L1527 855L1525 860L1519 865L1510 884L1502 892L1496 896L1493 906L1487 912L1484 918L1475 924L1468 922L1464 923L1456 918L1450 919L1445 913L1444 918L1455 927L1453 935L1459 939L1459 944L1451 957L1438 962L1421 964L1412 963L1414 969L1412 977L1414 982L1409 985L1400 987L1392 983L1389 986L1389 996L1395 1000L1400 995L1402 1002L1395 1005L1388 1011L1387 1021L1384 1026L1377 1026L1370 1032L1368 1039L1376 1046L1384 1048L1381 1057L1371 1064L1366 1076L1358 1080L1355 1084L1357 1095L1363 1100L1359 1100L1352 1100L1348 1102L1341 1106L1339 1115L1336 1116L1325 1112L1316 1105L1306 1100L1303 1093L1305 1087L1301 1081L1300 1064L1304 1053L1313 1045L1300 1042L1308 1034L1310 1017L1320 1021L1325 1000L1319 996L1316 1010L1311 1008L1314 993L1316 974L1320 968L1318 958L1317 947L1320 946L1325 929L1331 913L1336 898L1333 883L1336 875L1335 862L1340 849L1341 830L1344 809L1347 786L1346 770L1344 755L1336 750L1335 746L1319 735L1304 724L1297 717L1293 709L1294 706L1288 693L1279 674L1272 654L1268 649L1265 642L1259 635L1253 631L1256 627L1251 617L1254 609L1261 603L1265 596L1263 591L1260 596L1255 591L1256 589L1256 580L1258 578L1260 572L1263 565L1262 561L1267 559L1272 555L1272 552L1275 551L1274 545L1277 542L1281 541L1284 535L1288 530L1284 527L1286 521L1284 512L1286 510L1284 501L1281 496L1278 493L1277 487L1278 485L1277 484L1275 480L1271 477L1267 478L1265 481L1261 485L1260 485L1259 487L1263 493L1261 494L1260 495L1256 496L1254 490L1253 492L1251 491L1249 487L1245 486L1243 485L1240 485L1239 487L1234 484L1232 480L1233 479L1233 476L1230 474L1227 472L1224 471L1224 468L1221 466L1222 469L1220 471L1219 469L1215 468L1214 466L1214 463L1215 459L1213 458L1215 456L1212 453L1208 449L1207 446L1203 442L1198 438L1199 436L1201 438L1202 437L1200 434L1197 433L1197 436L1192 435L1189 434L1185 432L1181 432L1178 430L1174 428L1169 428L1165 426L1160 422L1150 410L1146 407L1139 404L1134 405L1128 408L1123 409L1117 407L1112 405L1104 400L1097 399L1088 394L1080 390L1079 387L1074 386L1065 383L1062 379L1053 373L1048 367L1047 362L1049 361L1048 358L1050 355L1050 351L1048 346L1047 342L1044 337L1037 327L1028 320L1024 313L1016 309L1016 307L1016 301L1012 298L1007 293L1005 285L1000 285L995 279L992 274L991 271L987 264L984 256L984 252L978 248L975 249L970 246L969 250L970 255L971 262L974 266L980 273L982 276L984 280L987 286L989 289L992 293L997 298L1000 308L1002 312L1005 317L1005 322L1009 322L1012 327L1016 331L1011 337L1008 331L1003 325L996 320L992 318L993 310L991 305L987 302L981 297L980 299L979 296L973 294L968 287L972 287L975 283L975 278L969 271L964 268L961 262L957 256L954 248L951 239L949 234L944 228L940 227L939 223L934 222L931 220L923 219L921 217L920 211L912 201L905 187L901 182L895 173L893 165L889 159L891 151L891 142L888 134L892 125L893 107L892 92L889 84L887 79L888 77L900 81L904 90L907 87L905 79L903 71L901 71L885 61L879 57L864 53L859 44L860 38L850 33L848 24L838 17L838 12L833 8L825 5L824 -4L813 -12L808 -21L800 -22L787 -22L776 -25L759 -36L751 -38L736 -42L724 -41L708 -46L698 -50L689 -48L691 -41L685 -40L676 -38L669 -35L659 -33L658 -38L662 -48L671 -51L669 -54L658 -48L652 -42L640 -35L646 -29L638 -21L629 -17L621 -14L618 -10L605 -5L603 0L593 4L587 4L579 6L571 10L563 13L549 16L548 14L557 10L565 7L574 1L584 0L589 -4L600 -10L602 -12L609 -16L610 -23L615 -29L605 -26L602 -28L597 -24L592 -29L589 -26L586 -31L578 -27L573 -27L572 -34L573 -37L568 -41L557 -39L550 -44L545 -46L544 -52L538 -56L541 -62L548 -67L551 -72L557 -73L563 -72L570 -76L577 -76L583 -79L581 -83L577 -85L583 -89L578 -89L568 -87L566 -84L560 -87L547 -85L536 -88L532 -92L521 -99L533 -103L552 -108L558 -108L557 -103L575 -103L568 -109L558 -113L552 -118L544 -122L532 -126L537 -131L552 -131L563 -136L565 -141L573 -145L582 -146L598 -151L605 -150L618 -156L631 -153L637 -149L641 -151L655 -150L654 -148L668 -146L676 -147L694 -144L710 -143L717 -142L728 -144L740 -141L749 -139L765 -137L779 -132L787 -131L795 -135L805 -138L818 -137L830 -141L844 -144L850 -140L856 -142L858 -147L864 -146L877 -137L889 -144L890 -136L900 -138L904 -141L914 -140L927 -136L947 -132L958 -130L967 -131L978 -126L966 -121L981 -119L1004 -120L1011 -122L1020 -116L1029 -121L1021 -125L1026 -129L1036 -129L1043 -130L1050 -128L1059 -122L1068 -123L1082 -118L1096 -120L1108 -120L1107 -126L1114 -128L1128 -124L1128 -115L1133 -123L1139 -123L1144 -133L1134 -139L1124 -143L1125 -154L1135 -162L1146 -160L1155 -155L1166 -144L1159 -139L1175 -137Z"/><path class="land" d="M-194 -213L-192 -208L-184 -210L-159 -210L-141 -205L-134 -201L-136 -196L-145 -193L-167 -188L-173 -185L-163 -183L-151 -181L-143 -183L-139 -176L-135 -179L-121 -181L-94 -179L-93 -174L-57 -173L-56 -180L-39 -179L-25 -179L-12 -173L-8 -167L-13 -163L-3 -154L11 -150L19 -160L33 -156L47 -159L63 -155L69 -158L83 -157L77 -167L88 -171L164 -165L172 -158L194 -150L227 -152L244 -151L251 -147L250 -139L260 -136L272 -138L287 -139L302 -137L318 -138L333 -129L344 -132L337 -139L341 -143L367 -140L385 -141L409 -136L421 -132L421 -91L410 -86L399 -87L407 -82L412 -74L416 -71L417 -67L414 -64L399 -66L376 -59L368 -58L355 -51L343 -44L339 -40L328 -47L306 -39L301 -43L294 -38L282 -40L280 -33L269 -22L270 -18L280 -16L279 -2L270 -1L267 7L270 11L256 17L253 28L240 30L237 42L226 51L222 44L219 28L214 6L218 -8L226 -14L226 -18L239 -21L254 -34L269 -44L284 -52L291 -67L280 -66L275 -57L253 -46L247 -59L225 -55L204 -39L211 -31L192 -29L179 -28L179 -36L167 -38L156 -33L131 -34L103 -30L76 -11L43 13L56 14L61 20L69 22L74 17L83 18L95 29L96 39L89 49L88 61L85 77L72 91L69 99L58 111L46 122L41 128L29 134L24 134L19 129L8 136L7 140L3 139L0 143L-3 146L-3 153L-7 155L-8 157L-12 160L-17 163L-21 165L-21 170L-19 172L-14 177L-7 189L-4 195L-4 207L-8 212L-15 214L-22 218L-29 219L-30 214L-29 206L-33 196L-26 194L-32 186L-36 184L-37 185L-40 186L-40 184L-42 184L-45 182L-42 178L-40 176L-41 175L-39 169L-40 167L-45 166L-48 164L-60 167L-67 171L-75 174L-71 169L-72 165L-66 158L-71 153L-77 156L-88 164L-93 170L-101 171L-105 176L-100 182L-93 184L-93 189L-87 191L-77 184L-70 188L-64 188L-63 194L-75 196L-79 202L-87 207L-91 214L-83 219L-79 230L-74 239L-68 247L-68 255L-73 257L-72 263L-67 266L-68 274L-70 282L-75 283L-81 294L-88 308L-95 320L-107 329L-119 337L-128 338L-133 343L-136 340L-141 344L-153 349L-162 351L-165 363L-169 363L-172 356L-169 351L-181 348L-184 349L-196 359L-203 368L-205 375L-199 386L-190 399L-183 405L-178 413L-174 433L-175 450L-182 457L-192 463L-199 472L-209 481L-212 475L-210 468L-216 462L-223 461L-227 455L-231 445L-238 441L-246 441L-244 433L-252 433L-253 444L-257 459L-259 467L-259 475L-253 475L-250 485L-248 494L-244 499L-239 501L-235 506L-232 507L-227 513L-224 519L-224 526L-225 531L-224 534L-223 540L-220 543L-217 553L-217 556L-223 557L-231 549L-241 540L-242 535L-247 529L-248 520L-251 515L-250 508L-252 503L-255 500L-257 495L-261 489L-265 484L-267 490L-268 484L-267 477L-264 468L-265 460L-263 453L-266 447L-265 436L-269 431L-271 418L-273 405L-276 397L-282 402L-291 409L-296 408L-301 406L-299 393L-301 384L-307 372L-306 369L-311 367L-317 359L-319 353L-320 348L-322 343L-325 337L-333 337L-332 341L-334 347L-339 345L-342 345L-345 344L-346 348L-352 348L-362 350L-362 359L-366 364L-378 371L-388 383L-394 389L-403 396L-403 400L-407 403L-414 406L-419 407L-421 415L-419 429L-419 437L-422 446L-422 463L-427 464L-430 472L-428 475L-435 478L-439 485L-442 488L-450 478L-454 464L-457 454L-460 449L-464 440L-467 427L-468 421L-476 406L-479 387L-482 374L-482 362L-483 351L-495 358L-501 357L-512 344L-509 340L-511 337L-520 328L-527 326L-530 318L-536 311L-552 313L-565 313L-577 314L-593 311L-602 309L-611 308L-615 295L-619 294L-626 295L-634 300L-644 297L-653 288L-661 285L-666 276L-673 263L-677 264L-683 261L-685 265L-691 264L-689 269L-690 271L-687 278L-684 287L-680 289L-678 294L-672 298L-672 302L-673 306L-672 309L-669 312L-668 315L-667 317L-668 310L-665 305L-663 304L-660 307L-660 313L-662 319L-660 323L-659 322L-659 325L-652 323L-645 323L-640 324L-634 317L-628 311L-622 304L-620 301L-620 306L-621 308L-620 316L-616 323L-611 326L-605 328L-600 329L-596 335L-594 338L-591 340L-595 348L-595 351L-599 355L-602 362L-606 361L-608 364L-609 369L-608 375L-609 377L-613 377L-618 380L-619 385L-621 387L-626 387L-629 390L-629 394L-633 396L-638 396L-643 399L-648 399L-653 402L-655 407L-655 410L-664 414L-677 420L-685 427L-689 428L-691 427L-696 431L-701 433L-708 434L-711 434L-712 437L-715 437L-716 440L-720 440L-723 441L-728 441L-731 435L-730 429L-732 426L-733 418L-736 414L-734 413L-735 409L-734 407L-734 403L-736 398L-739 395L-739 391L-743 388L-748 379L-750 371L-756 364L-760 363L-765 352L-766 345L-765 339L-771 328L-775 324L-779 322L-781 316L-781 314L-784 309L-787 307L-790 299L-795 291L-799 283L-803 283L-802 278L-802 274L-800 270L-801 269L-803 273L-805 281L-807 286L-809 288L-812 284L-816 280L-822 265L-819 277L-814 287L-808 304L-804 309L-802 315L-794 326L-796 327L-796 334L-786 343L-784 345L-781 356L-783 358L-782 368L-779 380L-776 382L-771 386L-766 398L-764 407L-760 412L-748 422L-744 428L-739 434L-736 437L-732 440L-730 443L-730 447L-735 450L-732 452L-728 454L-727 458L-723 463L-719 463L-711 460L-702 459L-695 456L-691 455L-687 453L-683 453L-680 453L-676 451L-671 450L-668 447L-664 447L-664 450L-665 455L-665 461L-667 464L-669 475L-673 487L-678 500L-685 515L-693 526L-702 539L-711 549L-723 558L-732 566L-741 578L-743 583L-744 586L-750 590L-753 594L-755 595L-757 602L-760 606L-761 613L-765 617L-769 629L-768 635L-763 638L-762 641L-765 647L-764 650L-765 655L-762 661L-759 671L-755 673L-754 679L-755 689L-753 697L-753 713L-751 718L-754 725L-757 732L-762 738L-771 743L-780 748L-789 759L-792 760L-798 768L-802 770L-803 777L-798 785L-797 790L-797 793L-795 793L-796 803L-797 808L-795 810L-796 814L-800 818L-807 821L-817 827L-820 830L-819 834L-818 835L-819 840L-820 848L-821 856L-824 861L-829 866L-831 867L-835 873L-837 878L-841 885L-851 896L-857 902L-863 906L-872 910L-877 911L-877 913L-883 912L-887 914L-896 912L-901 913L-904 913L-914 917L-920 918L-925 922L-930 922L-933 919L-936 918L-940 914L-941 913L-941 907L-944 900L-941 898L-941 891L-947 881L-951 873L-957 859L-963 851L-967 844L-968 834L-971 827L-973 812L-973 799L-974 793L-978 789L-982 781L-987 769L-989 762L-995 753L-996 745L-997 738L-995 729L-993 720L-992 715L-989 706L-988 702L-983 696L-980 691L-979 684L-979 678L-982 674L-984 668L-986 662L-984 656L-986 646L-988 639L-992 633L-991 631L-992 628L-995 620L-1001 609L-1010 599L-1016 590L-1021 580L-1021 577L-1019 574L-1016 566L-1015 559L-1016 557L-1014 545L-1012 537L-1016 531L-1020 529L-1021 524L-1023 523L-1023 520L-1032 524L-1035 523L-1038 526L-1045 525L-1049 519L-1053 512L-1059 505L-1064 505L-1072 505L-1079 507L-1085 509L-1099 515L-1104 518L-1112 521L-1119 518L-1123 518L-1128 516L-1133 516L-1144 518L-1149 521L-1158 525L-1160 524L-1162 524L-1171 520L-1178 512L-1186 507L-1191 500L-1193 499L-1199 495L-1203 490L-1205 486L-1206 478L-1210 472L-1213 468L-1215 467L-1218 465L-1219 460L-1219 458L-1222 457L-1227 452L-1230 452L-1232 449L-1235 445L-1235 443L-1236 435L-1235 431L-1239 423L-1243 420L-1240 417L-1235 410L-1234 405L-1234 399L-1232 394L-1230 385L-1232 375L-1233 370L-1232 365L-1234 360L-1239 356L-1238 351L-1238 346L-1235 343L-1232 338L-1232 335L-1229 328L-1224 321L-1222 320L-1219 314L-1219 309L-1216 302L-1211 299L-1205 288L-1201 284L-1193 283L-1187 276L-1182 273L-1176 265L-1177 252L-1174 244L-1173 238L-1168 232L-1160 227L-1153 222L-1147 212L-1144 205L-1139 205L-1133 210L-1125 209L-1117 211L-1113 211L-1105 206L-1096 204L-1091 200L-1082 197L-1068 195L-1054 194L-1050 196L-1042 192L-1033 192L-1030 194L-1024 194L-1015 189L-1009 191L-1009 196L-1002 192L-1001 194L-1005 199L-1005 204L-1003 206L-1004 215L-1010 220L-1008 225L-1003 225L-1001 231L-998 233L-988 236L-984 235L-978 237L-967 241L-963 250L-955 252L-943 256L-934 261L-930 259L-925 254L-928 246L-925 242L-919 237L-914 236L-902 238L-899 242L-896 242L-893 244L-885 245L-883 248L-872 248L-863 251L-855 254L-851 255L-845 252L-841 249L-834 248L-828 250L-825 255L-824 251L-817 254L-810 254L-806 252L-803 249L-804 248L-802 243L-800 236L-799 233L-796 224L-792 217L-792 209L-791 205L-793 200L-790 196L-795 197L-803 195L-808 201L-821 202L-828 197L-837 196L-839 200L-845 202L-853 196L-862 196L-867 186L-873 181L-869 173L-874 168L-865 158L-852 157L-849 150L-833 151L-823 145L-813 142L-798 142L-784 149L-772 153L-762 151L-755 152L-744 147L-744 142L-745 136L-750 132L-755 131L-758 128L-769 119L-779 115L-786 110L-780 108L-773 100L-777 95L-765 91L-765 88L-773 90L-780 91L-785 94L-793 95L-800 99L-800 105L-796 108L-787 107L-789 111L-798 113L-809 118L-814 116L-813 112L-821 109L-820 107L-812 103L-814 101L-828 99L-828 94L-836 95L-839 102L-845 109L-845 112L-850 114L-852 113L-854 125L-859 129L-861 136L-859 142L-858 146L-851 149L-852 151L-862 152L-866 155L-872 160L-876 156L-875 154L-881 153L-885 153L-895 155L-889 162L-893 163L-899 163L-903 157L-904 159L-903 166L-898 171L-901 173L-897 178L-893 181L-893 186L-900 184L-898 189L-903 190L-899 199L-905 199L-912 195L-915 187L-917 180L-920 175L-925 170L-925 167L-926 166L-931 159L-932 155L-931 148L-931 145L-931 143L-933 142L-936 139L-939 137L-947 133L-952 130L-960 127L-967 120L-965 119L-969 115L-969 111L-974 110L-977 114L-979 111L-979 107L-978 106L-984 105L-991 108L-990 113L-991 116L-989 121L-981 126L-977 134L-968 142L-961 142L-958 145L-961 147L-953 150L-947 153L-940 158L-939 160L-941 165L-946 159L-952 158L-957 165L-950 169L-951 174L-955 175L-959 183L-963 184L-963 181L-961 175L-959 173L-963 168L-965 163L-968 160L-971 156L-976 154L-980 150L-986 149L-993 145L-1000 138L-1006 133L-1009 123L-1013 122L-1020 118L-1024 120L-1028 124L-1032 125L-1040 131L-1056 128L-1069 131L-1069 137L-1069 143L-1077 150L-1088 152L-1089 155L-1094 162L-1097 170L-1094 176L-1099 180L-1101 187L-1107 189L-1112 196L-1123 196L-1132 196L-1137 200L-1140 204L-1144 203L-1147 199L-1149 194L-1158 192L-1161 195L-1165 193L-1170 194L-1168 186L-1169 180L-1173 179L-1175 176L-1174 169L-1171 165L-1171 160L-1169 154L-1169 150L-1171 147L-1171 143L-1171 136L-1174 132L-1162 125L-1152 126L-1140 126L-1131 128L-1124 127L-1111 128L-1107 122L-1105 102L-1113 90L-1120 85L-1133 81L-1133 74L-1123 72L-1108 75L-1111 63L-1103 68L-1084 60L-1081 52L-1074 50L-1067 48L-1063 45L-1055 29L-1043 25L-1037 25L-1035 23L-1028 23L-1027 25L-1021 20L-1022 16L-1023 10L-1027 5L-1027 -5L-1025 -8L-1023 -11L-1016 -12L-1012 -14L-1005 -17L-1006 -12L-1008 -9L-1007 -6L-1003 -5L-1005 -1L-1007 -2L-1013 5L-1011 10L-1011 14L-1002 16L-1003 20L-994 18L-989 15L-980 19L-976 22L-970 19L-957 15L-947 11L-938 13L-937 16L-929 16L-927 11L-915 8L-917 0L-917 -8L-913 -14L-905 -18L-899 -10L-892 -10L-890 -18L-889 -24L-892 -23L-898 -26L-899 -33L-888 -36L-877 -37L-868 -35L-859 -36L-850 -41L-858 -46L-873 -45L-888 -42L-902 -39L-907 -45L-915 -48L-914 -58L-917 -67L-914 -73L-906 -79L-887 -90L-881 -92L-882 -96L-893 -102L-908 -99L-916 -91L-915 -85L-928 -77L-945 -68L-951 -54L-945 -47L-936 -42L-944 -30L-953 -27L-957 -10L-961 -1L-971 -2L-976 6L-986 6L-989 -3L-995 -14L-1002 -29L-1007 -36L-1024 -23L-1036 -21L-1047 -26L-1050 -38L-1053 -61L-1045 -67L-1022 -76L-1006 -86L-990 -101L-970 -120L-957 -128L-933 -140L-915 -145L-901 -144L-888 -152L-872 -152L-857 -154L-831 -147L-842 -144L-833 -138L-824 -141L-810 -135L-787 -133L-755 -121L-749 -117L-749 -110L-758 -105L-771 -102L-809 -110L-815 -108L-802 -101L-801 -85L-790 -82L-783 -79L-782 -84L-787 -89L-781 -92L-761 -86L-755 -89L-760 -96L-740 -107L-733 -106L-725 -103L-720 -110L-727 -116L-723 -122L-728 -128L-705 -125L-701 -119L-711 -118L-711 -112L-705 -109L-691 -111L-690 -117L-672 -122L-643 -131L-636 -130L-644 -124L-634 -123L-628 -126L-612 -127L-600 -131L-590 -125L-580 -131L-589 -137L-584 -141L-560 -137L-548 -134L-518 -123L-512 -128L-520 -133L-521 -136L-531 -137L-528 -141L-533 -149L-533 -152L-518 -162L-512 -171L-506 -173L-483 -171L-482 -165L-490 -156L-484 -153L-482 -146L-483 -132L-474 -126L-478 -119L-494 -105L-485 -104L-482 -107L-472 -110L-470 -115L-462 -120L-467 -125L-464 -132L-473 -133L-475 -138L-468 -148L-479 -156L-464 -164L-466 -171L-461 -172L-457 -166L-461 -155L-451 -154L-456 -162L-441 -166L-424 -166L-408 -160L-416 -169L-417 -179L-402 -182L-381 -181L-364 -182L-371 -188L-360 -194L-351 -194L-334 -199L-312 -201L-310 -203L-287 -204L-280 -202L-262 -207L-246 -207L-244 -212L-236 -216L-216 -220L-201 -217L-213 -214L-194 -213Z"/><path class="netz" d="M0 0V447"/><text x="4" y="440">130°E</text><path class="netz" d="M84 0V447"/><text x="88" y="440">140°E</text><path class="netz" d="M168 0V447"/><text x="172" y="440">150°E</text><path class="netz" d="M253 0V447"/><text x="257" y="440">160°E</text><path class="netz" d="M337 0V447"/><text x="341" y="440">170°E</text><path class="netz" d="M421 0V447"/><text x="425" y="440">180°</text><path class="netz" d="M505 0V447"/><text x="509" y="440">170°W</text><path class="netz" d="M589 0V447"/><text x="593" y="440">160°W</text><path class="netz" d="M674 0V447"/><text x="678" y="440">150°W</text><path class="netz" d="M0 366H800"/><text x="5" y="361">20°N</text><path class="netz" d="M0 264H800"/><text x="5" y="259">30°N</text><path class="netz" d="M0 163H800"/><text x="5" y="158">40°N</text><path class="netz" d="M0 61H800"/><text x="5" y="56">50°N</text><g class="p7"><circle cx="717.1" cy="342.2" r="3.2"/><circle cx="712.9" cy="331.0" r="3.2"/><circle cx="706.4" cy="320.4" r="3.2"/><circle cx="697.3" cy="309.8" r="3.2"/><circle cx="703.7" cy="341.2" r="3.2"/><circle cx="698.8" cy="329.7" r="3.2"/><circle cx="685.6" cy="299.3" r="3.2"/><circle cx="691.4" cy="318.6" r="3.2"/><circle cx="692.6" cy="352.3" r="3.2"/><circle cx="670.7" cy="288.8" r="3.2"/><circle cx="681.1" cy="307.7" r="3.2"/><circle cx="689.4" cy="340.0" r="3.2"/><circle cx="683.7" cy="328.2" r="3.2"/><circle cx="668.0" cy="296.8" r="3.2"/><circle cx="652.5" cy="278.1" r="3.2"/><circle cx="675.2" cy="316.7" r="3.2"/><circle cx="628.3" cy="259.9" r="3.2"/><circle cx="678.2" cy="351.3" r="3.2"/><circle cx="651.5" cy="285.7" r="3.2"/><circle cx="663.7" cy="305.2" r="3.2"/><circle cx="674.4" cy="338.7" r="3.2"/><circle cx="630.6" cy="267.0" r="3.2"/><circle cx="667.6" cy="326.4" r="3.2"/><circle cx="649.2" cy="294.0" r="3.2"/><circle cx="631.5" cy="274.6" r="3.2"/><circle cx="658.0" cy="314.5" r="3.2"/><circle cx="600.3" cy="248.4" r="3.2"/><circle cx="604.5" cy="255.5" r="3.2"/><circle cx="631.0" cy="282.4" r="3.2"/><circle cx="645.2" cy="302.6" r="3.2"/><circle cx="607.5" cy="262.9" r="3.2"/><circle cx="559.0" cy="228.7" r="3.2"/><circle cx="650.5" cy="324.3" r="3.2"/><circle cx="567.2" cy="236.0" r="3.2"/><circle cx="629.0" cy="290.7" r="3.2"/><circle cx="609.0" cy="270.6" r="3.2"/><circle cx="639.7" cy="311.9" r="3.2"/><circle cx="573.8" cy="243.2" r="3.2"/><circle cx="579.0" cy="250.6" r="3.2"/><circle cx="609.0" cy="278.7" r="3.2"/><circle cx="625.3" cy="299.6" r="3.2"/><circle cx="490.3" cy="199.9" r="3.2"/><circle cx="474.0" cy="192.2" r="3.2"/><circle cx="455.7" cy="184.3" r="3.2"/><circle cx="504.7" cy="207.4" r="3.2"/><circle cx="517.3" cy="214.9" r="3.2"/><circle cx="582.7" cy="258.3" r="3.2"/><circle cx="528.3" cy="222.5" r="3.2"/><circle cx="537.6" cy="229.9" r="3.2"/><circle cx="607.3" cy="287.3" r="3.2"/><circle cx="584.8" cy="266.2" r="3.2"/><circle cx="545.3" cy="237.5" r="3.2"/><circle cx="551.4" cy="245.2" r="3.2"/><circle cx="585.3" cy="274.6" r="3.2"/><circle cx="451.7" cy="191.5" r="3.2"/><circle cx="433.2" cy="183.2" r="3.2"/><circle cx="468.0" cy="199.6" r="3.2"/><circle cx="412.5" cy="174.7" r="3.2"/><circle cx="389.1" cy="165.9" r="3.2"/><circle cx="482.4" cy="207.5" r="3.2"/><circle cx="555.9" cy="253.2" r="3.2"/><circle cx="362.8" cy="156.6" r="3.2"/><circle cx="494.8" cy="215.4" r="3.2"/><circle cx="333.1" cy="146.9" r="3.2"/><circle cx="505.4" cy="223.4" r="3.2"/><circle cx="299.3" cy="136.5" r="3.2"/><circle cx="514.4" cy="231.3" r="3.2"/><circle cx="409.1" cy="182.2" r="3.2"/><circle cx="388.0" cy="173.4" r="3.2"/><circle cx="427.7" cy="190.9" r="3.2"/><circle cx="364.1" cy="164.1" r="3.2"/><circle cx="444.0" cy="199.4" r="3.2"/><circle cx="337.1" cy="154.5" r="3.2"/><circle cx="458.3" cy="207.7" r="3.2"/><circle cx="306.4" cy="144.4" r="3.2"/><circle cx="271.3" cy="133.7" r="3.2"/><circle cx="230.7" cy="122.3" r="3.2"/><circle cx="337.3" cy="162.4" r="3.2"/><circle cx="309.4" cy="152.5" r="3.2"/><circle cx="277.6" cy="141.9" r="3.2"/><circle cx="241.0" cy="130.8" r="3.2"/><circle cx="198.2" cy="119.0" r="3.2"/><circle cx="147.4" cy="106.4" r="3.2"/><circle cx="84.7" cy="92.6" r="3.2"/></g><circle class="ziel" cx="595.5" cy="251.9" r="9"/><text class="marke" x="611" y="240" text-anchor="start">flash</text><circle class="ziel" cx="688.0" cy="325.8" r="9"/><text class="marke" x="676" y="372" text-anchor="end">best orbit</text></svg><figcaption class="leise">Each orange point is an orbit that fits the four observations. Rings: the best orbit without the flash, and the flash itself.</figcaption></figure>
+<p>What can we learn from this?</p>
+<ul><li><b>All orbits in our grid that fit hit the Earth.</b> This speaks strongly for an impact. It assumes that the four observations are real, belong to one object and are about as accurate as we think.</li>
+<li><b>The place remains open.</b> The band is thousands of kilometres long.</li>
+<li><b>The flash is compatible, but not proof.</b> The orbit near the flash fits less well: the mean deviation rises from 0.40″ to 0.81″. That raises χ² by 6.2, which is still below our limit of 9.2.</li></ul>
+<p>The flash position is slightly corrected. The satellite looks at the spot at an angle and its data assume a lower height. We followed its line of sight up to 30 km, an assumed height for the flash.</p>
+<p>The share of grid points that hit is not a probability. For that, you would also have to take into account how common each kind of orbit is.</p>
+
+<h2 id="check">How accurate is it?</h2>
+<p><b>Motion and directions:</b> for four asteroids that really hit the Earth, we start with a position from JPL Horizons and compute ahead until shortly before the impact. We also compare the direction in which station 703 would have seen them.</p>
+<div class="code" data-copy><pre tabindex="0"><code>python check_known.py</code></pre></div>
+<div class="code"><p class="name">Output</p><pre tabindex="0"><code>2008 TC3: after 19.7 hours,   2,545 km above ground: 0.00 km and 0.00 m/s from Horizons
+           direction at the start,   485,139 km away: 0.003 arcsec from Horizons
+2014 AA: after 19.0 hours,  31,435 km above ground: 0.01 km and 0.00 m/s from Horizons
+           direction at the start,   404,264 km away: 0.003 arcsec from Horizons
+2024 BX1: after  2.5 hours,   3,297 km above ground: 0.00 km and 0.00 m/s from Horizons
+           direction at the start,   111,255 km away: 0.004 arcsec from Horizons
+2024 RW1: after 10.6 hours,   6,188 km above ground: 0.00 km and 0.00 m/s from Horizons
+           direction at the start,   685,479 km away: 0.002 arcsec from Horizons</code></pre></div>
+<p><b>Another impact:</b> for 2024 RW1, which fell near the Philippines, the first 40 observations give 16:39:42 UTC at 18.0° N, 122.9° E and a height of 25 km. NASA's <a href="https://cneos.jpl.nasa.gov/fireballs/">fireball list</a> has 16:39:32 UTC at the same place and height.</p>
+<p><b>C4755C1:</b> an earlier program of ours, written separately with other libraries, gave the same entry within one second.</p>
+<h3>Limits</h3>
+<ul><li>The program is meant for short arcs. With observations over more than about five hours it becomes very slow.</li>
+<li>With only three observations almost anything is possible. Try <code>--first 3</code>.</li>
+<li>Orbits that only graze the atmosphere for a few seconds can be missed.</li>
+<li>Observations from spacecraft and travelling observers are left out.</li>
+<li>It is a tutorial and not a warning service. That is the job of <a href="https://cneos.jpl.nasa.gov/scout/">Scout</a> at JPL and Meerkat at ESA.</li></ul>
+
+<h2 id="source">Source code</h2>
+<p><a href="files/short-arc.zip">Everything as a ZIP file</a> · <a href="https://github.com/year-in-the-sky/ayear/tree/main/code/short-arc">on GitHub</a></p>
+<details class="quelle"><summary><code>short_arc.py</code>, 413 lines</summary><div class="code" data-copy><p class="name"><a href="files/short_arc.py" download>Download short_arc.py</a></p><pre tabindex="0"><code><span class="s">&quot;&quot;&quot;Find the orbits that fit a handful of observations of a new asteroid, and see where they hit the Earth.
+
+python short_arc.py &quot;2024 BX1&quot; --first 3          observations from the Minor Planet Center
+python short_arc.py &quot;2024 BX1&quot; --first 30
+python short_arc.py C4755C1                       an object on the NEO Confirmation Page
+
+Meant for short arcs: a few observations, up to about five hours.
+Method: systematic ranging (Chesley 2005; Farnocchia, Chesley and Micheli 2015).
+Year in the Sky, MIT licence
+&quot;&quot;&quot;</span>
+<span class="k">import</span> argparse
+<span class="k">import</span> json
+<span class="k">import</span> os
+<span class="k">import</span> re
+<span class="k">import</span> sys
+<span class="k">import</span> urllib.parse
+<span class="k">import</span> urllib.request
+<span class="k">from</span> collections <span class="k">import</span> Counter
+<span class="k">from</span> functools <span class="k">import</span> lru_cache
+<span class="k">from</span> pathlib <span class="k">import</span> Path
+
+<span class="k">import</span> numpy <span class="k">as</span> np
+<span class="k">import</span> spiceypy <span class="k">as</span> sp
+
+HERE = Path(__file__).parent
+KERNELS = HERE / <span class="s">&quot;kernels&quot;</span>
+<span class="k">if</span> <span class="k">not</span> KERNELS.exists():                                                 <span class="c"># shared with the other programs</span>
+    KERNELS = HERE.parent / <span class="s">&quot;spice-ephemeris&quot;</span> / <span class="s">&quot;kernels&quot;</span>
+KERNEL_FILES = [<span class="s">&quot;naif0012.tls&quot;</span>, <span class="s">&quot;pck00011.tpc&quot;</span>, <span class="s">&quot;de442s.bsp&quot;</span>,
+                <span class="s">&quot;earth_1962_260806_2126_combined.bpc&quot;</span>, <span class="s">&quot;earth_latest_high_prec.bpc&quot;</span>]
+
+GM_SUN, GM_EARTH, GM_MOON = <span class="n">1.32712440018e11</span>, <span class="n">398600.4418</span>, <span class="n">4902.8001</span>     <span class="c"># km^3/s^2</span>
+EARTH_A, EARTH_F, J2 = <span class="n">6378.137</span>, <span class="n">1</span> / <span class="n">298.257223563</span>, <span class="n">1.08262668e-3</span>
+LIGHT = <span class="n">299792.458</span>                                                       <span class="c"># km/s</span>
+ENTRY_HEIGHT = <span class="n">100.0</span>                                                     <span class="c"># km, where we say the atmosphere begins</span>
+SIGMA = {<span class="s">&quot;703&quot;</span>: <span class="n">0.8</span>, <span class="s">&quot;G96&quot;</span>: <span class="n">0.5</span>}         <span class="c"># typical errors in arcseconds (Veres and others 2017, from 2014 on)</span>
+SIGMA_OTHER = <span class="n">1.0</span>
+
+
+<span class="c"># ---------------------------------------------------------------- observations</span>
+
+<span class="k">def</span> <span class="d">ask</span>(url, body=<span class="k">None</span>):
+    request = urllib.request.Request(url, data=body <span class="k">and</span> json.dumps(body).encode(), method=<span class="s">&quot;GET&quot;</span>,
+                                     headers={<span class="s">&quot;Content-Type&quot;</span>: <span class="s">&quot;application/json&quot;</span>, <span class="s">&quot;User-Agent&quot;</span>: <span class="s">&quot;short-arc-tutorial&quot;</span>})
+    <span class="k">try</span>:
+        <span class="k">with</span> urllib.request.urlopen(request, timeout=<span class="n">60</span>) <span class="k">as</span> answer:
+            <span class="k">return</span> answer.read().decode()
+    <span class="k">except</span> OSError <span class="k">as</span> e:
+        sys.exit(<span class="s">f&quot;{urllib.parse.urlsplit(url).netloc} did not answer ({e}). Is the name right?&quot;</span>)
+
+
+<span class="k">def</span> <span class="d">save</span>(file, text):
+    <span class="s">&quot;&quot;&quot;Write a file completely before it gets its name, so that no other run reads half of it.&quot;&quot;&quot;</span>
+    file.parent.mkdir(exist_ok=<span class="k">True</span>)
+    part = file.with_suffix(<span class="s">f&quot;.{os.getpid()}&quot;</span>)
+    part.write_text(text, encoding=<span class="s">&quot;utf-8&quot;</span>, newline=<span class="s">&quot;\n&quot;</span>)
+    <span class="k">try</span>:
+        part.replace(file)
+    <span class="k">except</span> PermissionError:                             <span class="c"># Windows: another run has just saved the same file</span>
+        part.unlink()
+
+
+<span class="k">def</span> <span class="d">get_observations</span>(name):
+    <span class="s">&quot;&quot;&quot;The observations as 80-column lines, from the Minor Planet Center; kept in a file for the next run.&quot;&quot;&quot;</span>
+    file = HERE / <span class="s">&quot;observations&quot;</span> / (re.sub(<span class="s">r&quot;\W&quot;</span>, <span class="s">&quot;_&quot;</span>, name) + <span class="s">&quot;.txt&quot;</span>)
+    <span class="k">if</span> <span class="k">not</span> file.exists():
+        <span class="k">if</span> <span class="s">&quot; &quot;</span> <span class="k">in</span> name:
+            answer = json.loads(ask(<span class="s">&quot;https://data.minorplanetcenter.net/api/get-obs&quot;</span>,
+                                    {<span class="s">&quot;desigs&quot;</span>: [name], <span class="s">&quot;output_format&quot;</span>: [<span class="s">&quot;OBS80&quot;</span>]}))
+            text = answer[<span class="n">0</span>][<span class="s">&quot;OBS80&quot;</span>]
+        <span class="k">else</span>:                                           <span class="c"># temporary name: still on the NEO Confirmation Page</span>
+            text = ask(<span class="s">&quot;https://cgi.minorplanetcenter.net/cgi-bin/showobsorbs.cgi?&quot;</span>
+                       + urllib.parse.urlencode({<span class="s">&quot;Obj&quot;</span>: name, <span class="s">&quot;obs&quot;</span>: <span class="s">&quot;y&quot;</span>}))
+        lines = [x <span class="k">for</span> x <span class="k">in</span> text.splitlines() <span class="k">if</span> len(x) &gt;= <span class="n">80</span> <span class="k">and</span> x[<span class="n">14</span>] <span class="k">in</span> <span class="s">&quot;CBVnN &quot;</span>]
+        <span class="k">if</span> <span class="k">not</span> lines:
+            sys.exit(<span class="s">f&quot;The Minor Planet Center has no observations under the name {name}.&quot;</span>)
+        save(file, <span class="s">&quot;\n&quot;</span>.join(lines) + <span class="s">&quot;\n&quot;</span>)
+    <span class="k">return</span> file.read_text(encoding=<span class="s">&quot;ascii&quot;</span>).splitlines()
+
+
+@lru_cache(maxsize=<span class="k">None</span>)
+<span class="k">def</span> <span class="d">get_station</span>(code):
+    <span class="s">&quot;&quot;&quot;Longitude and the two parallax constants of an observatory; None for spacecraft and travelling observers.&quot;&quot;&quot;</span>
+    file = HERE / <span class="s">&quot;observations&quot;</span> / <span class="s">f&quot;station_{code}.json&quot;</span>
+    <span class="k">if</span> <span class="k">not</span> file.exists():
+        save(file, ask(<span class="s">&quot;https://data.minorplanetcenter.net/api/obscodes&quot;</span>, {<span class="s">&quot;obscode&quot;</span>: code}))
+    s = json.loads(file.read_text(encoding=<span class="s">&quot;utf-8&quot;</span>))
+    values = [s[<span class="s">&quot;longitude&quot;</span>], s[<span class="s">&quot;rhocosphi&quot;</span>], s[<span class="s">&quot;rhosinphi&quot;</span>]]
+    <span class="k">return</span> <span class="k">None</span> <span class="k">if</span> <span class="k">None</span> <span class="k">in</span> values <span class="k">else</span> [float(v) <span class="k">for</span> v <span class="k">in</span> values]
+
+
+<span class="k">def</span> <span class="d">read_observations</span>(lines, first=<span class="k">None</span>):
+    <span class="s">&quot;&quot;&quot;Time, direction, error and observer&#x27;s position for each line, or for the first ones only.&quot;&quot;&quot;</span>
+    obs = []
+    <span class="k">for</span> x <span class="k">in</span> lines:
+        year, month, day = x[<span class="n">15</span>:<span class="n">19</span>], x[<span class="n">20</span>:<span class="n">22</span>], float(x[<span class="n">23</span>:<span class="n">32</span>])
+        et = sp.str2et(<span class="s">f&quot;{year}-{month}-{int(day):02d} 00:00:00 UTC&quot;</span>) + (day % <span class="n">1</span>) * <span class="n">86400</span>
+        ra = [float(v) <span class="k">for</span> v <span class="k">in</span> (x[<span class="n">32</span>:<span class="n">34</span>], x[<span class="n">35</span>:<span class="n">37</span>], x[<span class="n">38</span>:<span class="n">44</span>])]
+        dec = [float(v) <span class="k">for</span> v <span class="k">in</span> (x[<span class="n">45</span>:<span class="n">47</span>], x[<span class="n">48</span>:<span class="n">50</span>], x[<span class="n">51</span>:<span class="n">56</span>])]
+        obs.append({<span class="s">&quot;et&quot;</span>: et, <span class="s">&quot;station&quot;</span>: x[<span class="n">77</span>:<span class="n">80</span>],
+                    <span class="s">&quot;ra&quot;</span>: np.radians(<span class="n">15</span> * (ra[<span class="n">0</span>] + ra[<span class="n">1</span>] / <span class="n">60</span> + ra[<span class="n">2</span>] / <span class="n">3600</span>)),
+                    <span class="s">&quot;dec&quot;</span>: np.radians((dec[<span class="n">0</span>] + dec[<span class="n">1</span>] / <span class="n">60</span> + dec[<span class="n">2</span>] / <span class="n">3600</span>) * (-<span class="n">1</span> <span class="k">if</span> x[<span class="n">44</span>] == <span class="s">&quot;-&quot;</span> <span class="k">else</span> <span class="n">1</span>)),
+                    <span class="s">&quot;sigma&quot;</span>: np.radians(SIGMA.get(x[<span class="n">77</span>:<span class="n">80</span>], SIGMA_OTHER) / <span class="n">3600</span>)})
+    obs.sort(key=<span class="k">lambda</span> o: o[<span class="s">&quot;et&quot;</span>])
+    used = []
+    <span class="k">for</span> o <span class="k">in</span> obs:
+        <span class="k">if</span> len(used) == first:
+            <span class="k">break</span>
+        <span class="k">if</span> get_station(o[<span class="s">&quot;station&quot;</span>]):
+            used.append(o | {<span class="s">&quot;site&quot;</span>: observer(o[<span class="s">&quot;station&quot;</span>], o[<span class="s">&quot;et&quot;</span>])[:<span class="n">3</span>]})
+    <span class="k">return</span> used
+
+
+<span class="k">def</span> <span class="d">share_errors</span>(obs):
+    <span class="s">&quot;&quot;&quot;More than four observations from one observatory count like four: they share the same small errors.&quot;&quot;&quot;</span>
+    count = Counter(o[<span class="s">&quot;station&quot;</span>] <span class="k">for</span> o <span class="k">in</span> obs)
+    <span class="k">for</span> o <span class="k">in</span> obs:
+        o[<span class="s">&quot;sigma&quot;</span>] *= max(<span class="n">1</span>, count[o[<span class="s">&quot;station&quot;</span>]] / <span class="n">4</span>) ** <span class="n">0.5</span>
+
+
+<span class="k">def</span> <span class="d">observer</span>(code, et):
+    <span class="s">&quot;&quot;&quot;Position and velocity of the observatory, seen from the centre of the Earth, in J2000.&quot;&quot;&quot;</span>
+    lon, rho_cos, rho_sin = get_station(code)
+    fixed = EARTH_A * np.array([rho_cos * np.cos(np.radians(lon)), rho_cos * np.sin(np.radians(lon)), rho_sin])
+    <span class="k">return</span> sp.sxform(<span class="s">&quot;ITRF93&quot;</span>, <span class="s">&quot;J2000&quot;</span>, et) @ np.concatenate([fixed, np.zeros(<span class="n">3</span>)])
+
+
+<span class="c"># ---------------------------------------------------------------- motion</span>
+
+@lru_cache(maxsize=<span class="k">None</span>)
+<span class="k">def</span> <span class="d">sun_and_moon</span>(et):
+    <span class="k">return</span> [(gm, sp.spkgps(body, et, <span class="s">&quot;J2000&quot;</span>, <span class="n">399</span>)[<span class="n">0</span>]) <span class="k">for</span> body, gm <span class="k">in</span> ((<span class="n">10</span>, GM_SUN), (<span class="n">301</span>, GM_MOON))]
+
+
+<span class="k">def</span> <span class="d">acceleration</span>(r, et):
+    <span class="s">&quot;&quot;&quot;Gravity of the Earth (with its flattening), the Sun and the Moon. r has one column per orbit.
+    The Earth&#x27;s axis is taken as the z axis of J2000; the small tilt between them does not matter here.&quot;&quot;&quot;</span>
+    d = np.maximum(np.linalg.norm(r, axis=<span class="n">0</span>), <span class="n">6000</span>)             <span class="c"># below ground the result does not matter</span>
+    z2 = (r[<span class="n">2</span>] / d) ** <span class="n">2</span>
+    a = -GM_EARTH * r / d**<span class="n">3</span>
+    a -= <span class="n">1.5</span> * J2 * GM_EARTH * EARTH_A**<span class="n">2</span> / d**<span class="n">5</span> * r * np.array([<span class="n">1</span> - <span class="n">5</span> * z2, <span class="n">1</span> - <span class="n">5</span> * z2, <span class="n">3</span> - <span class="n">5</span> * z2])
+    <span class="k">for</span> gm, body <span class="k">in</span> sun_and_moon(et):
+        to_body = body[:, <span class="k">None</span>] - r
+        a += gm * (to_body / np.linalg.norm(to_body, axis=<span class="n">0</span>) ** <span class="n">3</span> - body[:, <span class="k">None</span>] / np.linalg.norm(body) ** <span class="n">3</span>)
+    <span class="k">return</span> a
+
+
+<span class="k">def</span> <span class="d">step</span>(y, et, h):
+    <span class="s">&quot;&quot;&quot;One Runge-Kutta step of h seconds for all orbits together.&quot;&quot;&quot;</span>
+    <span class="k">def</span> <span class="d">f</span>(y, et):
+        <span class="k">return</span> np.vstack([y[<span class="n">3</span>:], acceleration(y[:<span class="n">3</span>], et)])
+    k1 = f(y, et)
+    k2 = f(y + h / <span class="n">2</span> * k1, et + h / <span class="n">2</span>)
+    k3 = f(y + h / <span class="n">2</span> * k2, et + h / <span class="n">2</span>)
+    k4 = f(y + h * k3, et + h)
+    <span class="k">return</span> y + h / <span class="n">6</span> * (k1 + <span class="n">2</span> * k2 + <span class="n">2</span> * k3 + k4)
+
+
+<span class="k">def</span> <span class="d">step_length</span>(y):
+    <span class="s">&quot;&quot;&quot;Seconds: short steps near the Earth, longer ones far away.&quot;&quot;&quot;</span>
+    <span class="k">return</span> np.clip(np.linalg.norm(y[:<span class="n">3</span>], axis=<span class="n">0</span>).min() / <span class="n">1000</span>, <span class="n">10</span>, <span class="n">600</span>)
+
+
+<span class="k">def</span> <span class="d">move</span>(y, et, end):
+    <span class="k">while</span> et &lt; end:
+        h = min(step_length(y), end - et)
+        y, et = step(y, et, h), et + h
+    <span class="k">return</span> y
+
+
+<span class="c"># ---------------------------------------------------------------- orbits that fit</span>
+
+<span class="k">def</span> <span class="d">start_state</span>(p, site):
+    <span class="s">&quot;&quot;&quot;State at the start from RA, Dec, their rates, distance and radial speed, all seen from the observatory.&quot;&quot;&quot;</span>
+    ra, dec, ra_rate, dec_rate, dist, speed = p
+    u = np.array([np.cos(dec) * np.cos(ra), np.cos(dec) * np.sin(ra), np.sin(dec)])
+    east = np.array([-np.sin(ra), np.cos(ra), <span class="n">0</span> * ra])
+    north = np.array([-np.sin(dec) * np.cos(ra), -np.sin(dec) * np.sin(ra), np.cos(dec)])
+    <span class="k">return</span> np.vstack([site[:<span class="n">3</span>, <span class="k">None</span>] + dist * u,
+                      site[<span class="n">3</span>:, <span class="k">None</span>] + speed * u + dist * (ra_rate * np.cos(dec) * east + dec_rate * north)])
+
+
+<span class="k">def</span> <span class="d">direction</span>(y, et, site):
+    <span class="s">&quot;&quot;&quot;Right ascension and declination as in star catalogues (astrometric), seen from the observatory.
+
+    The light left the object a little earlier. Meanwhile the object moved, and so did the Earth on its way
+    around the Sun. Without that second part all directions would be wrong by up to 20 arcseconds.&quot;&quot;&quot;</span>
+    earth_speed = sp.spkgeo(<span class="n">399</span>, et, <span class="s">&quot;J2000&quot;</span>, <span class="n">0</span>)[<span class="n">0</span>][<span class="n">3</span>:]
+    d = y[:<span class="n">3</span>] - site[:, <span class="k">None</span>]
+    <span class="k">for</span> _ <span class="k">in</span> range(<span class="n">3</span>):
+        d = y[:<span class="n">3</span>] - (y[<span class="n">3</span>:] + earth_speed[:, <span class="k">None</span>]) * np.linalg.norm(d, axis=<span class="n">0</span>) / LIGHT - site[:, <span class="k">None</span>]
+    <span class="k">return</span> np.arctan2(d[<span class="n">1</span>], d[<span class="n">0</span>]), np.arctan2(d[<span class="n">2</span>], np.hypot(d[<span class="n">0</span>], d[<span class="n">1</span>]))
+
+
+<span class="k">def</span> <span class="d">residuals</span>(y, et, obs):
+    <span class="s">&quot;&quot;&quot;Computed minus observed direction, divided by the error: two rows per observation.&quot;&quot;&quot;</span>
+    rows = []
+    <span class="k">for</span> o <span class="k">in</span> obs:
+        y = move(y, et, o[<span class="s">&quot;et&quot;</span>])
+        et = o[<span class="s">&quot;et&quot;</span>]
+        ra, dec = direction(y, et, o[<span class="s">&quot;site&quot;</span>])
+        d_ra = (ra - o[<span class="s">&quot;ra&quot;</span>] + np.pi) % (<span class="n">2</span> * np.pi) - np.pi
+        rows += [d_ra * np.cos(o[<span class="s">&quot;dec&quot;</span>]) / o[<span class="s">&quot;sigma&quot;</span>], (dec - o[<span class="s">&quot;dec&quot;</span>]) / o[<span class="s">&quot;sigma&quot;</span>]]
+    <span class="k">return</span> np.array(rows)
+
+
+STEPS = np.array([<span class="n">1e-6</span>, <span class="n">1e-6</span>, <span class="n">1e-9</span>, <span class="n">1e-9</span>, <span class="n">1.0</span>, <span class="n">1e-4</span>])           <span class="c"># for numerical derivatives</span>
+
+
+<span class="k">def</span> <span class="d">fit_direction</span>(p, et, site, obs, rounds=<span class="n">4</span>):
+    <span class="s">&quot;&quot;&quot;Least squares for many orbits at once. Distance and radial speed stay; the other four numbers change.&quot;&quot;&quot;</span>
+    <span class="k">def</span> <span class="d">f</span>(q):
+        <span class="k">return</span> residuals(start_state(q, site), et, obs)
+    free, m = <span class="n">4</span>, p.shape[<span class="n">1</span>]
+    <span class="k">for</span> _ <span class="k">in</span> range(rounds):
+        trial = np.hstack([p] + [p + np.eye(<span class="n">6</span>)[:, [k]] * STEPS[k] <span class="k">for</span> k <span class="k">in</span> range(free)])
+        r = f(trial).reshape(-<span class="n">1</span>, free + <span class="n">1</span>, m)
+        jac = (r[:, <span class="n">1</span>:] - r[:, :<span class="n">1</span>]).transpose(<span class="n">2</span>, <span class="n">0</span>, <span class="n">1</span>)          <span class="c"># change of the residuals per step</span>
+        change = np.array([np.linalg.lstsq(j, -v, rcond=<span class="n">1e-10</span>)[<span class="n">0</span>] <span class="k">for</span> j, v <span class="k">in</span> zip(jac, r[:, <span class="n">0</span>].T)]).T
+        p = p.copy()
+        p[:free] += change * STEPS[:free, <span class="k">None</span>]
+    <span class="k">return</span> p, f(p)
+
+
+<span class="k">def</span> <span class="d">best_orbit</span>(p, et, site, obs, extra=<span class="k">None</span>):
+    <span class="s">&quot;&quot;&quot;Least squares for one orbit with all six numbers free. The damping keeps the steps short
+    where the observations say little (Levenberg-Marquardt).&quot;&quot;&quot;</span>
+    <span class="k">def</span> <span class="d">f</span>(q):
+        y = start_state(q, site)
+        r = residuals(y, et, obs)
+        <span class="k">return</span> r <span class="k">if</span> extra <span class="k">is</span> <span class="k">None</span> <span class="k">else</span> np.vstack([r, extra(y, et)])
+    p = p[:, <span class="k">None</span>]
+    r, damping = f(p)[:, <span class="n">0</span>], <span class="n">1e-3</span>
+    <span class="k">for</span> _ <span class="k">in</span> range(<span class="n">200</span>):
+        jac = f(p + np.diag(STEPS)) - r[:, <span class="k">None</span>]
+        normal = jac.T @ jac
+        change = np.linalg.solve(normal + damping * np.diag(np.diag(normal)), -jac.T @ r)
+        q = p + (STEPS * change)[:, <span class="k">None</span>]
+        new = f(q)[:, <span class="n">0</span>] <span class="k">if</span> q[<span class="n">4</span>, <span class="n">0</span>] &gt; <span class="n">0</span> <span class="k">else</span> r * np.inf
+        <span class="k">if</span> new @ new &lt; r @ r:
+            done = r @ r - new @ new &lt; <span class="n">1e-9</span>
+            p, r, damping = q, new, damping / <span class="n">10</span>
+            <span class="k">if</span> done:
+                <span class="k">break</span>
+        <span class="k">elif</span> damping &gt; <span class="n">1e12</span>:
+            <span class="k">break</span>
+        <span class="k">else</span>:
+            damping *= <span class="n">10</span>
+    <span class="k">return</span> p[:, <span class="n">0</span>], r
+
+
+<span class="k">def</span> <span class="d">scan</span>(obs, et, site):
+    <span class="s">&quot;&quot;&quot;Try many distances and radial speeds; fit the other four numbers; keep what agrees with the observations.&quot;&quot;&quot;</span>
+    t = np.array([o[<span class="s">&quot;et&quot;</span>] - et <span class="k">for</span> o <span class="k">in</span> obs])
+    near = t - t[<span class="n">0</span>] &lt; <span class="n">1800</span>                                      <span class="c"># the first half hour gives the first guess</span>
+    ra = np.unwrap([o[<span class="s">&quot;ra&quot;</span>] <span class="k">for</span> o <span class="k">in</span> obs])
+    dec = np.array([o[<span class="s">&quot;dec&quot;</span>] <span class="k">for</span> o <span class="k">in</span> obs])
+    (ra_rate, ra0), (dec_rate, dec0) = [np.polyfit(t[near], v[near], <span class="n">1</span>) <span class="k">for</span> v <span class="k">in</span> (ra, dec)]
+
+    <span class="k">def</span> <span class="d">look</span>(box, grid):
+        dist, speed = [v.ravel() <span class="k">for</span> v <span class="k">in</span> np.meshgrid(np.exp(np.linspace(*box[<span class="n">0</span>], grid)), np.linspace(*box[<span class="n">1</span>], grid))]
+        one = np.ones_like(dist)
+        p = np.array([ra0 * one, dec0 * one, ra_rate * one, dec_rate * one, dist, speed])
+        p, r = fit_direction(p, et, site, obs)
+        chi2 = np.nan_to_num((r**<span class="n">2</span>).sum(<span class="n">0</span>), nan=<span class="n">1e99</span>, posinf=<span class="n">1e99</span>)
+        <span class="k">return</span> p, chi2, chi2 &lt; chi2.min() + <span class="n">9.2</span>                 <span class="c"># roughly 99 percent for two numbers</span>
+
+    <span class="k">def</span> <span class="d">around</span>(p, wanted, grid):
+        <span class="s">&quot;&quot;&quot;The part of the map that holds the wanted points, and one grid step more.&quot;&quot;&quot;</span>
+        new = []
+        <span class="k">for</span> (low, high), v <span class="k">in</span> zip(box, (np.log(p[<span class="n">4</span>]), p[<span class="n">5</span>])):
+            margin = (high - low) / (grid - <span class="n">1</span>)
+            new.append((v[wanted].min() - margin, v[wanted].max() + margin))
+        <span class="k">return</span> new
+
+    box = [np.log([<span class="n">8e3</span>, <span class="n">8e6</span>]), (-<span class="n">35.0</span>, <span class="n">15.0</span>)]                   <span class="c"># distance in km (logarithm), radial speed in km/s</span>
+    <span class="k">for</span> _ <span class="k">in</span> range(<span class="n">15</span>):
+        p, chi2, good = look(box, <span class="n">25</span>)
+        <span class="k">if</span> good.sum() &gt; <span class="n">25</span>:
+            <span class="k">break</span>
+        box = around(p, chi2 &lt;= np.sort(chi2)[<span class="n">12</span>], <span class="n">25</span>)          <span class="c"># only a narrow valley fits: look closer</span>
+    <span class="k">return</span> look(around(p, good, <span class="n">25</span>), <span class="n">60</span>)
+
+
+<span class="k">def</span> <span class="d">bound_to_sun</span>(y, et):
+    <span class="s">&quot;&quot;&quot;True where the object is slower than the escape speed from the Sun.&quot;&quot;&quot;</span>
+    sun = sp.spkgeo(<span class="n">10</span>, et, <span class="s">&quot;J2000&quot;</span>, <span class="n">399</span>)[<span class="n">0</span>]
+    r, v = y[:<span class="n">3</span>] - sun[:<span class="n">3</span>, <span class="k">None</span>], y[<span class="n">3</span>:] - sun[<span class="n">3</span>:, <span class="k">None</span>]
+    <span class="k">return</span> (v**<span class="n">2</span>).sum(<span class="n">0</span>) &lt; <span class="n">2</span> * GM_SUN / np.linalg.norm(r, axis=<span class="n">0</span>)
+
+
+<span class="c"># ---------------------------------------------------------------- entry into the atmosphere</span>
+
+<span class="k">def</span> <span class="d">height</span>(r, et):
+    <span class="s">&quot;&quot;&quot;Height above the ellipsoid in km (good to about 0.05 km).&quot;&quot;&quot;</span>
+    z = (sp.pxform(<span class="s">&quot;J2000&quot;</span>, <span class="s">&quot;ITRF93&quot;</span>, et) @ r)[<span class="n">2</span>]
+    d = np.linalg.norm(r, axis=<span class="n">0</span>)
+    <span class="k">return</span> d - EARTH_A * (<span class="n">1</span> - EARTH_F * (z / d) ** <span class="n">2</span>)
+
+
+<span class="k">def</span> <span class="d">find_entries</span>(y, et, hours=<span class="n">36</span>, level=ENTRY_HEIGHT):
+    <span class="s">&quot;&quot;&quot;For each orbit: time, latitude, longitude, speed and angle at 100 km height, or None.&quot;&quot;&quot;</span>
+    entries = [<span class="k">None</span>] * y.shape[<span class="n">1</span>]
+    waiting = np.arange(y.shape[<span class="n">1</span>])
+    end = et + hours * <span class="n">3600</span>
+    <span class="k">while</span> et &lt; end <span class="k">and</span> len(waiting):
+        h = step_length(y)
+        after = step(y, et, h)
+        <span class="k">for</span> k <span class="k">in</span> np.flatnonzero(height(after[:<span class="n">3</span>], et + h) &lt; level):
+            entries[waiting[k]] = entry(y[:, [k]], et, h, level)
+        keep = height(after[:<span class="n">3</span>], et + h) &gt;= level
+        y, et, waiting = after[:, keep], et + h, waiting[keep]
+        inbound = (y[:<span class="n">3</span>] * y[<span class="n">3</span>:]).sum(<span class="n">0</span>) &lt; <span class="n">0</span>                    <span class="c"># what moves away will not come back</span>
+        y, waiting = y[:, inbound], waiting[inbound]
+    <span class="k">return</span> entries
+
+
+<span class="k">def</span> <span class="d">entry</span>(y, et, h, level):
+    low, high = <span class="n">0.0</span>, h
+    <span class="k">while</span> high - low &gt; <span class="n">0.001</span>:
+        mid = (low + high) / <span class="n">2</span>
+        <span class="k">if</span> height(step(y, et, mid)[:<span class="n">3</span>], et + mid)[<span class="n">0</span>] &lt; level:
+            high = mid
+        <span class="k">else</span>:
+            low = mid
+    et += high
+    fixed = sp.sxform(<span class="s">&quot;J2000&quot;</span>, <span class="s">&quot;ITRF93&quot;</span>, et) @ step(y, et - high, high)[:, <span class="n">0</span>]
+    lon, lat, _ = sp.recgeo(fixed[:<span class="n">3</span>], EARTH_A, EARTH_F)
+    v = np.linalg.norm(fixed[<span class="n">3</span>:])
+    up = np.array([np.cos(lat) * np.cos(lon), np.cos(lat) * np.sin(lon), np.sin(lat)])
+    <span class="k">return</span> et, np.degrees(lat), np.degrees(lon), v, np.degrees(np.arcsin(-fixed[<span class="n">3</span>:] @ up / v))
+
+
+<span class="c"># ---------------------------------------------------------------- program</span>
+
+<span class="k">def</span> <span class="d">rms</span>(r, obs):
+    <span class="s">&quot;&quot;&quot;Root mean square of the residuals in arcseconds.&quot;&quot;&quot;</span>
+    sigma = np.repeat([o[<span class="s">&quot;sigma&quot;</span>] <span class="k">for</span> o <span class="k">in</span> obs], <span class="n">2</span>)
+    <span class="k">return</span> np.degrees(np.sqrt(np.mean((r[:len(sigma)] * sigma) ** <span class="n">2</span>))) * <span class="n">3600</span>
+
+
+<span class="k">def</span> <span class="d">describe</span>(title, p, r, obs, et, site, level):
+    y = start_state(p[:, <span class="k">None</span>], site)
+    print(<span class="s">f&quot;\n{title}&quot;</span>)
+    print(<span class="s">f&quot;  distance at the start {p[4]:,.0f} km, radial speed {p[5]:.2f} km/s, &quot;</span>
+          <span class="s">f&quot;mean deviation {rms(r, obs):.2f} arcsec&quot;</span>)
+    hit = find_entries(y, et, level=level)[<span class="n">0</span>]
+    <span class="k">if</span> hit:
+        t, lat, lon, v, angle = hit
+        print(<span class="s">f&quot;  at {level:.0f} km height: {sp.et2utc(t, &#x27;ISOC&#x27;, 0).replace(&#x27;T&#x27;, &#x27; &#x27;)} UTC, &quot;</span>
+              <span class="s">f&quot;latitude {lat:.2f}, longitude {lon:.2f}, {v:.1f} km/s, {angle:.0f} degrees steep&quot;</span>)
+    <span class="k">else</span>:
+        print(<span class="s">&quot;  does not enter the atmosphere within 36 hours&quot;</span>)
+
+
+<span class="k">def</span> <span class="d">flash_condition</span>(text):
+    <span class="s">&quot;&quot;&quot;Extra residuals: at the given time the orbit should be at the given point, with an error of about 10 km.&quot;&quot;&quot;</span>
+    time, lat, lon, km = text.split(<span class="s">&quot;,&quot;</span>)
+    et = sp.str2et(time + <span class="s">&quot; UTC&quot;</span>)
+    fixed = sp.georec(np.radians(float(lon)), np.radians(float(lat)), float(km), EARTH_A, EARTH_F)
+    point = sp.pxform(<span class="s">&quot;ITRF93&quot;</span>, <span class="s">&quot;J2000&quot;</span>, et) @ fixed
+    <span class="k">return</span> <span class="k">lambda</span> y, start: (move(y, start, et)[:<span class="n">3</span>] - point[:, <span class="k">None</span>]) / <span class="n">10</span>
+
+
+<span class="k">def</span> <span class="d">main</span>():
+    a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    a.add_argument(<span class="s">&quot;name&quot;</span>, help=<span class="s">&#x27;designation such as &quot;2024 BX1&quot;, or a temporary name&#x27;</span>)
+    a.add_argument(<span class="s">&quot;--first&quot;</span>, type=int, help=<span class="s">&quot;use only the first N observations&quot;</span>)
+    a.add_argument(<span class="s">&quot;--flash&quot;</span>, help=<span class="s">&quot;TIME,LAT,LON,HEIGHT_KM: also fit an orbit that passes near this point&quot;</span>)
+    a.add_argument(<span class="s">&quot;--height&quot;</span>, type=float, default=ENTRY_HEIGHT, help=<span class="s">&quot;give the places at this height (km)&quot;</span>)
+    a.add_argument(<span class="s">&quot;--save&quot;</span>, help=<span class="s">&quot;write the entry points to this CSV file&quot;</span>)
+    a = a.parse_args()
+    <span class="k">if</span> <span class="k">not</span> (KERNELS / KERNEL_FILES[<span class="n">2</span>]).exists():
+        sys.exit(<span class="s">&quot;The SPICE kernels are missing. Please run get_kernels.py first.&quot;</span>)
+    <span class="k">for</span> k <span class="k">in</span> KERNEL_FILES:
+        sp.furnsh(str(KERNELS / k))
+
+    obs = read_observations(get_observations(a.name), a.first)
+    <span class="k">if</span> len(obs) &lt; <span class="n">3</span>:
+        sys.exit(<span class="s">&quot;At least three observations are needed.&quot;</span>)
+    share_errors(obs)
+    et = obs[<span class="n">0</span>][<span class="s">&quot;et&quot;</span>] - <span class="n">60</span>                                      <span class="c"># start one minute early: room for the light time</span>
+    site = observer(obs[<span class="n">0</span>][<span class="s">&quot;station&quot;</span>], et)
+    print(<span class="s">f&quot;{a.name}: {len(obs)} observations in {(obs[-1][&#x27;et&#x27;] - obs[0][&#x27;et&#x27;]) / 60:.1f} minutes, &quot;</span>
+          <span class="s">f&quot;first {sp.et2utc(obs[0][&#x27;et&#x27;], &#x27;ISOC&#x27;, 0).replace(&#x27;T&#x27;, &#x27; &#x27;)} UTC&quot;</span>)
+
+    p, chi2, good = scan(obs, et, site)
+    y = start_state(p, site)
+    good &amp;= bound_to_sun(y, et)
+    <span class="k">if</span> chi2.min() &gt; <span class="n">30</span> + <span class="n">4</span> * len(obs) <span class="k">or</span> <span class="k">not</span> good.any():
+        sys.exit(<span class="s">&quot;No orbit around the Sun fits these observations. Perhaps they belong to different objects.&quot;</span>)
+    hits = [h <span class="k">for</span> h <span class="k">in</span> find_entries(y[:, good], et, level=a.height) <span class="k">if</span> h]
+    d = p[<span class="n">4</span>][good]
+    print(<span class="s">f&quot;{good.sum()} of {good.size} grid points fit, distance {d.min():,.0f} to {d.max():,.0f} km. &quot;</span>
+          <span class="s">f&quot;{len(hits)} of them hit the Earth.&quot;</span>)
+    <span class="k">if</span> hits:
+        h = np.array(sorted(hits))
+        <span class="k">for</span> k, word <span class="k">in</span> ((<span class="n">0</span>, <span class="s">&quot;first&quot;</span>), (len(h) // <span class="n">2</span>, <span class="s">&quot;middle&quot;</span>), (-<span class="n">1</span>, <span class="s">&quot;last&quot;</span>)):
+            print(<span class="s">f&quot;  {word:6} {sp.et2utc(h[k, 0], &#x27;ISOC&#x27;, 0).replace(&#x27;T&#x27;, &#x27; &#x27;)} UTC  &quot;</span>
+                  <span class="s">f&quot;latitude {h[k, 1]:6.1f}  longitude {h[k, 2]:7.1f}&quot;</span>)
+        <span class="k">if</span> a.save:
+            rows = [<span class="s">f&quot;{sp.et2utc(t, &#x27;ISOC&#x27;, 1)},{lat:.3f},{lon:.3f},{v:.2f},{w:.1f}&quot;</span> <span class="k">for</span> t, lat, lon, v, w <span class="k">in</span> h]
+            Path(a.save).write_text(<span class="s">&quot;\n&quot;</span>.join([<span class="s">&quot;utc,lat,lon,speed_km_s,angle_deg&quot;</span>] + rows) + <span class="s">&quot;\n&quot;</span>, newline=<span class="s">&quot;\n&quot;</span>)
+
+    start = p[:, np.argmin(np.where(good, chi2, np.inf))]
+    describe(<span class="s">&quot;Best orbit&quot;</span>, *best_orbit(start, et, site, obs), obs, et, site, a.height)
+    <span class="k">if</span> a.flash:
+        describe(<span class="s">&quot;Best orbit that also passes near the flash&quot;</span>,
+                 *best_orbit(start, et, site, obs, flash_condition(a.flash)), obs, et, site, a.height)
+
+
+<span class="k">if</span> __name__ == <span class="s">&quot;__main__&quot;</span>:
+    main()
+</code></pre></div></details><details class="quelle"><summary><code>check_known.py</code>, 64 lines</summary><div class="code" data-copy><p class="name"><a href="files/check_known.py" download>Download check_known.py</a></p><pre tabindex="0"><code><span class="s">&quot;&quot;&quot;Check short_arc.py against JPL Horizons, for asteroids that really hit the Earth: the motion and the directions.
+
+python check_known.py
+Year in the Sky, MIT licence
+&quot;&quot;&quot;</span>
+<span class="k">import</span> re
+<span class="k">import</span> urllib.parse
+
+<span class="k">import</span> numpy <span class="k">as</span> np
+<span class="k">import</span> spiceypy <span class="k">as</span> sp
+
+<span class="k">import</span> short_arc <span class="k">as</span> sa
+
+<span class="c"># name, start, a moment shortly before the impact (TDB)</span>
+CASES = [(<span class="s">&quot;2008 TC3&quot;</span>, <span class="s">&quot;2008-10-06 07:00&quot;</span>, <span class="s">&quot;2008-10-07 02:40&quot;</span>),
+         (<span class="s">&quot;2014 AA&quot;</span>, <span class="s">&quot;2014-01-01 07:00&quot;</span>, <span class="s">&quot;2014-01-02 02:00&quot;</span>),
+         (<span class="s">&quot;2024 BX1&quot;</span>, <span class="s">&quot;2024-01-20 22:00&quot;</span>, <span class="s">&quot;2024-01-21 00:30&quot;</span>),
+         (<span class="s">&quot;2024 RW1&quot;</span>, <span class="s">&quot;2024-09-04 06:00&quot;</span>, <span class="s">&quot;2024-09-04 16:35&quot;</span>)]
+
+
+<span class="k">def</span> <span class="d">horizons</span>(name, time, **more):
+    <span class="s">&quot;&quot;&quot;One line of numbers from Horizons.&quot;&quot;&quot;</span>
+    q = {<span class="s">&quot;format&quot;</span>: <span class="s">&quot;text&quot;</span>, <span class="s">&quot;COMMAND&quot;</span>: <span class="s">f&quot;&#x27;DES={name};&#x27;&quot;</span>, <span class="s">&quot;TLIST&quot;</span>: <span class="s">f&quot;&#x27;{sp.j2000() + sp.str2et(time + &#x27; TDB&#x27;) / 86400:.9f}&#x27;&quot;</span>,
+         <span class="s">&quot;CSV_FORMAT&quot;</span>: <span class="s">&quot;YES&quot;</span>, <span class="s">&quot;OBJ_DATA&quot;</span>: <span class="s">&quot;NO&quot;</span>} | more
+    text = sa.ask(<span class="s">&quot;https://ssd.jpl.nasa.gov/api/horizons.api?&quot;</span> + urllib.parse.urlencode(q))
+    found = re.search(<span class="s">r&quot;\$\$SOE\s*(.*?)\s*\$\$EOE&quot;</span>, text, re.S)
+    <span class="k">if</span> <span class="k">not</span> found:
+        <span class="k">raise</span> SystemExit(text[-<span class="n">800</span>:])
+    <span class="k">return</span> found[<span class="n">1</span>].split(<span class="s">&quot;,&quot;</span>)
+
+
+<span class="k">def</span> <span class="d">state</span>(name, time):
+    <span class="s">&quot;&quot;&quot;Position and velocity seen from the centre of the Earth, in J2000.&quot;&quot;&quot;</span>
+    x = horizons(name, time, EPHEM_TYPE=<span class="s">&quot;VECTORS&quot;</span>, CENTER=<span class="s">&quot;&#x27;500@399&#x27;&quot;</span>, REF_PLANE=<span class="s">&quot;FRAME&quot;</span>, REF_SYSTEM=<span class="s">&quot;ICRF&quot;</span>,
+                 VEC_TABLE=<span class="s">&quot;2&quot;</span>, OUT_UNITS=<span class="s">&quot;KM-S&quot;</span>)
+    <span class="k">return</span> np.array([float(v) <span class="k">for</span> v <span class="k">in</span> x[<span class="n">2</span>:<span class="n">8</span>]])
+
+
+<span class="k">def</span> <span class="d">sky</span>(name, time):
+    <span class="s">&quot;&quot;&quot;Astrometric right ascension and declination in radians, seen from station 703.&quot;&quot;&quot;</span>
+    x = horizons(name, time, EPHEM_TYPE=<span class="s">&quot;OBSERVER&quot;</span>, CENTER=<span class="s">&quot;&#x27;703@399&#x27;&quot;</span>, QUANTITIES=<span class="s">&quot;&#x27;1&#x27;&quot;</span>, ANG_FORMAT=<span class="s">&quot;DEG&quot;</span>,
+                 EXTRA_PREC=<span class="s">&quot;YES&quot;</span>, TIME_TYPE=<span class="s">&quot;TT&quot;</span>)
+    <span class="k">return</span> np.radians([float(v) <span class="k">for</span> v <span class="k">in</span> x[<span class="n">3</span>:<span class="n">5</span>]])
+
+
+<span class="k">def</span> <span class="d">main</span>():
+    <span class="k">for</span> k <span class="k">in</span> sa.KERNEL_FILES:
+        sp.furnsh(str(sa.KERNELS / k))
+    <span class="k">for</span> name, start, end <span class="k">in</span> CASES:
+        t0, t1 = [sp.str2et(t + <span class="s">&quot; TDB&quot;</span>) <span class="k">for</span> t <span class="k">in</span> (start, end)]
+        first = state(name, start)
+        y = sa.move(first[:, <span class="k">None</span>], t0, t1)[:, <span class="n">0</span>]
+        true = state(name, end)
+        print(<span class="s">f&quot;{name}: after {(t1 - t0) / 3600:4.1f} hours, {np.linalg.norm(true[:3]) - 6371:7,.0f} km above ground: &quot;</span>
+              <span class="s">f&quot;{np.linalg.norm(y[:3] - true[:3]):.2f} km and {np.linalg.norm(y[3:] - true[3:]) * 1000:.2f} m/s from Horizons&quot;</span>)
+        ra, dec = sa.direction(first[:, <span class="k">None</span>], t0, sa.observer(<span class="s">&quot;703&quot;</span>, t0)[:<span class="n">3</span>])
+        ra_h, dec_h = sky(name, start)
+        off = np.degrees(((ra[<span class="n">0</span>] - ra_h + np.pi) % (<span class="n">2</span> * np.pi) - np.pi) * np.cos(dec_h)), np.degrees(dec[<span class="n">0</span>] - dec_h)
+        print(<span class="s">f&quot;           direction at the start, {np.linalg.norm(first[:3]):9,.0f} km away: &quot;</span>
+              <span class="s">f&quot;{np.hypot(*off) * 3600:.3f} arcsec from Horizons&quot;</span>)
+
+
+<span class="k">if</span> __name__ == <span class="s">&quot;__main__&quot;</span>:
+    main()
+</code></pre></div></details>
+<p class="leise">Observations and station data: <a href="https://www.minorplanetcenter.net/">IAU Minor Planet Center</a>. Kernels: NASA/JPL, NAIF. Coastlines: Natural Earth.</p></main><footer class="fuss">Computed with NAIF SPICE (JPL DE442), JPL Horizons, Minor Planet Center, Hipparcos/Tycho-2, IMO. No warranty. Results (PDF, KML, maps, data) under CC BY 4.0, code under the MIT licence.<br><a href="../../../en/impressum/">Legal notice and licences</a> · <a href="https://github.com/year-in-the-sky/ayear">Source code</a> · <a rel="me" href="https://academiccloud.social/@thomasrinder">Mastodon</a> · <a href="https://bsky.app/profile/year-in-the-sky.github.io">Bluesky</a> · <a href="https://x.com/yearintheskykie">X</a></footer>
+<script src="../../../seite.js?v=c73f1417"></script>
+<script src="../../../en/code/code.js?v=b12ee51e" defer></script>
+</body>
+</html>
